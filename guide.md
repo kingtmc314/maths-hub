@@ -22,13 +22,14 @@
 12. [立體切面實驗室（M0）](#立體切面實驗室m0--mensuration-net-lab-m0)
 13. [排列、組合及概率](#排列組合及概率--permutation-combination--probability)
 14. [生活化概率與期望值模擬器（M0）](#probability-ev-simulator-m0)
-15. [線性代數實驗室](#線性代數實驗室--linear-algebra-lab)
+15. [M2 三角實驗室](#m2-trig-lab)
 16. [級數與歸納法計算器](#級數與歸納法計算器--series-and-induction-calculator)
-17. [DSE M2 微積分遊戲](#dse-m2-微積分遊戲--dse-m2-calculus-game)
-18. [微分與曲線描繪](#微分與曲線描繪--differentiation-and-curve-sketching)
-19. [積分：面積與體積](#積分面積與體積--integration-area-and-volume)
-20. [不定積分與定積分](#不定積分與定積分--indefinite--definite-integration)
-21. [常見問題 FAQ](#常見問題-faq)
+17. [線性代數實驗室](#線性代數實驗室--linear-algebra-lab)
+18. [DSE M2 微積分遊戲](#dse-m2-微積分遊戲--dse-m2-calculus-game)
+19. [微分與曲線描繪](#微分與曲線描繪--differentiation-and-curve-sketching)
+20. [積分：面積與體積](#積分面積與體積--integration-area-and-volume)
+21. [不定積分與定積分](#不定積分與定積分--indefinite--definite-integration)
+22. [常見問題 FAQ](#常見問題-faq)
 ---
 
 ## 1. 平台概覽 Platform Overview
@@ -56,8 +57,9 @@ Core tools are ordered from junior to senior curriculum topics and grouped into 
 | 數學（必修）— 幾何、空間與度量 | 軌跡實驗室（M0） | [連結](https://kingtmc314.github.io/locus-lab/) |
 | 數學（必修）— 幾何、空間與度量 | 圓的幾何性質（M0） | [連結](https://kingtmc314.github.io/circle-geometry/?v=20261125) |
 | 數學（必修）— 幾何、空間與度量 | 立體切面實驗室（M0） | [連結](https://mensuration-net.kingaihome.org/) |
+| 數學 (M2) — 基礎 | M2 三角實驗室 | [連結](https://kingtmc314.github.io/m2-trig-lab/) |
+| 數學 (M2) — 基礎 | 級數與歸納法計算器 | [連結](https://miseriescalc.kingaihome.org) |
 | 數學 (M2) — 代數 | 線性代數實驗室 | [連結](https://dsem2linearalgebra.kingaihome.org) |
-| 數學 (M2) — 代數 | 級數與歸納法計算器 | [連結](https://miseriescalc.kingaihome.org) |
 | 數學 (M2) — 微積分 | DSE M2 微積分遊戲 | [連結](https://calcquest.kingaihome.org) |
 | 數學 (M2) — 微積分 | 微分與曲線描繪 | [連結](https://kingtmc314.github.io/curve-analyzer/) |
 | 數學 (M2) — 微積分 | 積分：面積與體積 | [連結](https://kingtmc314.github.io/integcalc-lab/) |
@@ -317,7 +319,68 @@ Simulate probability and expected value in everyday contexts, connecting M0 prob
 3. 使用期望值評估長期平均結果，並注意期望值不一定是實際可出現的結果。 / Use expected value to assess the long-run average; it need not be an actual outcome.
 $$E(X)=\sum_x xP(X=x)$$
 
-## 15. 線性代數實驗室 / Linear Algebra Lab
+## 15. M2 三角實驗室 / M2 Trig Lab
+**連結 / Link：** https://kingtmc314.github.io/m2-trig-lab/
+以互動圖像探索 M2 三角函數、恆等式、圖像及方程，連結代數表示與週期性變化。
+Explore M2 trigonometric functions, identities, graphs and equations interactively, connecting algebraic representations with periodic behaviour.
+
+### 建議使用方法 / Suggested Workflow
+1. 先觀察正弦、餘弦及正切函數圖像的週期、振幅及平移。 / First observe the period, amplitude and translations of sine, cosine and tangent graphs.
+2. 調整參數，比較代數式與圖像變化的關係。 / Adjust parameters and compare algebraic expressions with graph changes.
+3. 利用恆等式及圖像驗證三角方程的解。 / Use identities and graphs to verify solutions of trigonometric equations.
+$$\sin^2x+\cos^2x=1$$
+
+## 16. 級數與歸納法計算器 / Series and Induction Calculator
+
+**連結：** https://miseriescalc.kingaihome.org
+
+### 功能概覽
+
+本工具分為三個部分，涵蓋 M2 級數的封閉式推導、數學歸納法證明及數值計算驗證。
+
+### 第一部分：封閉式推導（Closed-Form Derivation）
+
+**目的：** 將 $\sum_{r=a}^{n} f(r)$ 化簡為關於 $n$ 的封閉式表達式。
+
+**操作方法：**
+
+| 欄位 | 說明 | 範例 |
+|------|------|------|
+| 下限 (Lower Limit) | 求和的起始值 | `1`、`0`、常數 |
+| 上限 (Upper Limit) | 求和的終止值 | `n`、`2n`、具體數字 |
+| 通項 (General Term) | 每一項的表達式 | `r`、`r^2`、`r*(r+1)`、`1/(r*(r+1))` |
+
+計算器會自動利用以下標準公式進行分拆與化簡：
+
+$$\sum_{r=1}^{n} 1 = n, \quad \sum_{r=1}^{n} r = \frac{n(n+1)}{2}, \quad \sum_{r=1}^{n} r^2 = \frac{n(n+1)(2n+1)}{6}, \quad \sum_{r=1}^{n} r^3 = \left[\frac{n(n+1)}{2}\right]^2$$
+
+結果以 LaTeX 精確值顯示，並可在「公式速查」頁面查閱所有標準公式。
+
+### 第二部分：數學歸納法證明（Proof by Mathematical Induction）
+
+**前提：** 須先完成第一部分的封閉式推導。
+
+本部分自動生成完整的**第一數學歸納法**證明，包含：
+
+1. **基礎步驟（Base Case）**：驗證 $n = 1$（或指定下限）時命題成立。
+2. **歸納假設（Inductive Hypothesis）**：假設 $n = k$ 時命題成立。
+3. **歸納步驟（Inductive Step）**：證明 $n = k+1$ 時命題亦成立，顯示完整代數推導。
+4. **結論（Conclusion）**：以標準格式作結。
+
+> **注意：** 上限應為 $n$ 或 $2n$ 以生成歸納法證明。
+
+### 第三部分：數值計算驗證（Numeric Evaluator）
+
+**目的：** 以具體數值驗算封閉式結果。
+
+- 輸入具體的數值下限和上限（如下限 `3`，上限 `10`）。
+- 若與第一部分的上下限不同，計算器自動應用**分拆求和恆等式**：$S(a,b) = F(b) - F(a-1)$。
+- 若第一部分無封閉式，則直接以逐項求和計算。
+
+---
+
+
+## 17. 線性代數實驗室 / Linear Algebra Lab
 
 **連結：** https://dsem2linearalgebra.kingaihome.org
 
@@ -373,57 +436,7 @@ $$E(X)=\sum_x xP(X=x)$$
 
 ---
 
-## 16. 級數與歸納法計算器 / Series and Induction Calculator
-
-**連結：** https://miseriescalc.kingaihome.org
-
-### 功能概覽
-
-本工具分為三個部分，涵蓋 M2 級數的封閉式推導、數學歸納法證明及數值計算驗證。
-
-### 第一部分：封閉式推導（Closed-Form Derivation）
-
-**目的：** 將 $\sum_{r=a}^{n} f(r)$ 化簡為關於 $n$ 的封閉式表達式。
-
-**操作方法：**
-
-| 欄位 | 說明 | 範例 |
-|------|------|------|
-| 下限 (Lower Limit) | 求和的起始值 | `1`、`0`、常數 |
-| 上限 (Upper Limit) | 求和的終止值 | `n`、`2n`、具體數字 |
-| 通項 (General Term) | 每一項的表達式 | `r`、`r^2`、`r*(r+1)`、`1/(r*(r+1))` |
-
-計算器會自動利用以下標準公式進行分拆與化簡：
-
-$$\sum_{r=1}^{n} 1 = n, \quad \sum_{r=1}^{n} r = \frac{n(n+1)}{2}, \quad \sum_{r=1}^{n} r^2 = \frac{n(n+1)(2n+1)}{6}, \quad \sum_{r=1}^{n} r^3 = \left[\frac{n(n+1)}{2}\right]^2$$
-
-結果以 LaTeX 精確值顯示，並可在「公式速查」頁面查閱所有標準公式。
-
-### 第二部分：數學歸納法證明（Proof by Mathematical Induction）
-
-**前提：** 須先完成第一部分的封閉式推導。
-
-本部分自動生成完整的**第一數學歸納法**證明，包含：
-
-1. **基礎步驟（Base Case）**：驗證 $n = 1$（或指定下限）時命題成立。
-2. **歸納假設（Inductive Hypothesis）**：假設 $n = k$ 時命題成立。
-3. **歸納步驟（Inductive Step）**：證明 $n = k+1$ 時命題亦成立，顯示完整代數推導。
-4. **結論（Conclusion）**：以標準格式作結。
-
-> **注意：** 上限應為 $n$ 或 $2n$ 以生成歸納法證明。
-
-### 第三部分：數值計算驗證（Numeric Evaluator）
-
-**目的：** 以具體數值驗算封閉式結果。
-
-- 輸入具體的數值下限和上限（如下限 `3`，上限 `10`）。
-- 若與第一部分的上下限不同，計算器自動應用**分拆求和恆等式**：$S(a,b) = F(b) - F(a-1)$。
-- 若第一部分無封閉式，則直接以逐項求和計算。
-
----
-
-
-## 17. DSE M2 微積分遊戲 / DSE M2 Calculus Game
+## 18. DSE M2 微積分遊戲 / DSE M2 Calculus Game
 
 **連結 / Link：** https://calcquest.kingaihome.org
 
@@ -431,7 +444,7 @@ $$\sum_{r=1}^{n} 1 = n, \quad \sum_{r=1}^{n} r = \frac{n(n+1)}{2}, \quad \sum_{r
 
 Use progressive challenges to review differentiation, integration and curve analysis with instant feedback. After a challenge, revisit the relevant M2 tool for full derivations and visualisations.
 
-## 18. 微分與曲線描繪 / Differentiation and Curve Sketching
+## 19. 微分與曲線描繪 / Differentiation and Curve Sketching
 
 **連結：** https://kingtmc314.github.io/curve-analyzer/
 
@@ -493,7 +506,7 @@ Use progressive challenges to review differentiation, integration and curve anal
 
 ---
 
-## 19. 積分：面積與體積 / Integration: Area and Volume
+## 20. 積分：面積與體積 / Integration: Area and Volume
 
 **連結：** https://kingtmc314.github.io/integcalc-lab/
 
@@ -542,7 +555,7 @@ Use progressive challenges to review differentiation, integration and curve anal
 
 ---
 
-## 20. 不定積分與定積分 / Indefinite & Definite Integration
+## 21. 不定積分與定積分 / Indefinite & Definite Integration
 
 **連結：** https://kingtmc314.github.io/integral-calculator-students/
 
@@ -595,7 +608,7 @@ Use progressive challenges to review differentiation, integration and curve anal
 
 ---
 
-## 21. 常見問題 FAQ
+## 22. 常見問題 FAQ
 
 **Q1：工具顯示的答案是近似值還是精確值？**
 所有工具均以精確值輸出（分數、根號、π、e），不使用近似小數，確保答案符合 HKDSE 考試要求。
