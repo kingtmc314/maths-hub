@@ -1,8 +1,8 @@
 {
   "manifest": {
-    "version": "e8728d8a37",
-    "built": "2026-11-29 00:26 (HKT)",
-    "tool_count": 29,
+    "version": "221bbd7e63",
+    "built": "2026-11-29 00:42 (HKT)",
+    "tool_count": 32,
     "categories": [
       {
         "id": "resources",
@@ -35,7 +35,7 @@
         "id": "m2",
         "zh": "數學 (M2)",
         "en": "Mathematics (M2)",
-        "count": 7,
+        "count": 10,
         "subs": [
           {
             "zh": "基礎",
@@ -452,6 +452,51 @@
           "shot": "assets/screenshots/linear-algebra-lab.png"
         },
         {
+          "zh": "聯立方程組",
+          "en": "Systems of Equations",
+          "desc_zh": "以互動方式建立及求解二元或三元線性方程組，逐步展示消元、代入及解的幾何意義，適合 M2 線性代數基礎學習。",
+          "desc_en": "Build and solve systems of two or three linear equations interactively, with step-by-step elimination, substitution and geometric interpretation for M2 linear algebra.",
+          "url": "https://kingtmc314.github.io/linear-algebra-lab/apps/systems-of-equations/",
+          "host": "kingtmc314.github.io/linear-algebra-lab/apps/systems-of-equations",
+          "points_zh": [
+            "以互動方式建立及求解二元或三元線性方程組，逐步展示消元、代入及解的幾何意義，適合 M2 線性代數基礎學習。"
+          ],
+          "points_en": [
+            "Build and solve systems of two or three linear equations interactively, with step-by-step elimination, substitution and geometric interpretation for M2 linear algebra."
+          ],
+          "shot": "assets/screenshots/systems-of-equations.png"
+        },
+        {
+          "zh": "矩陣實驗室",
+          "en": "Matrices Lab",
+          "desc_zh": "探索矩陣的加減、純量乘法、矩陣乘法、轉置、行列式及逆矩陣，配合逐步計算理解 M2 矩陣運算。",
+          "desc_en": "Explore matrix addition, scalar and matrix multiplication, transpose, determinants and inverses with step-by-step M2 calculations.",
+          "url": "https://kingtmc314.github.io/linear-algebra-lab/apps/matrices/",
+          "host": "kingtmc314.github.io/linear-algebra-lab/apps/matrices",
+          "points_zh": [
+            "探索矩陣的加減、純量乘法、矩陣乘法、轉置、行列式及逆矩陣，配合逐步計算理解 M2 矩陣運算。"
+          ],
+          "points_en": [
+            "Explore matrix addition, scalar and matrix multiplication, transpose, determinants and inverses with step-by-step M2 calculations."
+          ],
+          "shot": "assets/screenshots/matrices-lab.png"
+        },
+        {
+          "zh": "向量實驗室",
+          "en": "Vectors Lab",
+          "desc_zh": "以圖像及代數表示探索向量的加法、純量乘法、內積及線性組合，連結 M2 向量運算與幾何意義。",
+          "desc_en": "Explore vector addition, scalar multiplication, dot products and linear combinations visually and algebraically, connecting M2 operations with geometry.",
+          "url": "https://kingtmc314.github.io/linear-algebra-lab/apps/vector/",
+          "host": "kingtmc314.github.io/linear-algebra-lab/apps/vector",
+          "points_zh": [
+            "以圖像及代數表示探索向量的加法、純量乘法、內積及線性組合，連結 M2 向量運算與幾何意義。"
+          ],
+          "points_en": [
+            "Explore vector addition, scalar multiplication, dot products and linear combinations visually and algebraically, connecting M2 operations with geometry."
+          ],
+          "shot": "assets/screenshots/vectors-lab.png"
+        },
+        {
           "zh": "DSE M2 微積分遊戲",
           "en": "DSE M2 Calculus Game",
           "desc_zh": "以遊戲化挑戰鞏固 M2 微積分概念，在互動任務中練習微分、積分及曲線分析。",
@@ -698,10 +743,10 @@
       "title_zh": "Hub 全工具詳細指南",
       "title_en": "A Complete Guide to Every Tool",
       "zh": [
-        "29 個工具 · 4 大類別 · 中英對照"
+        "32 個工具 · 4 大類別 · 中英對照"
       ],
       "en": [
-        "29 tools · 4 categories · bilingual"
+        "32 tools · 4 categories · bilingual"
       ]
     },
     {
@@ -720,13 +765,13 @@
       "zh": [
         "相關學習資源：1 個工具",
         "數學（必修）：13 個工具",
-        "數學 (M2)：7 個工具",
+        "數學 (M2)：10 個工具",
         "其他數學工具：8 個工具"
       ],
       "en": [
         "Related Learning Resources: 1 tools",
         "Mathematics (Core): 13 tools",
-        "Mathematics (M2): 7 tools",
+        "Mathematics (M2): 10 tools",
         "Other Math Tools: 8 tools"
       ]
     },
@@ -824,10 +869,16 @@
       "title_zh": "M2 · 代數",
       "title_en": "M2 · Algebra",
       "zh": [
-        "線性代數實驗室：加減、純量乘、矩陣乘、轉置及行列式（逐步展開）"
+        "線性代數實驗室：加減、純量乘、矩陣乘、轉置及行列式（逐步展開）",
+        "聯立方程組：以互動方式建立及求解二元或三元線性方程組，逐步展示消元、代入及解的幾何意義，適合 M2 線性代數基礎學習。",
+        "矩陣實驗室：探索矩陣的加減、純量乘法、矩陣乘法、轉置、行列式及逆矩陣，配合逐步計算理解 M2 矩陣運算。",
+        "向量實驗室：以圖像及代數表示探索向量的加法、純量乘法、內積及線性組合，連結 M2 向量運算與幾何意義。"
       ],
       "en": [
-        "Linear Algebra Lab: Add/subtract, scalar multiply, matrix product, transpose, determinant by expansion"
+        "Linear Algebra Lab: Add/subtract, scalar multiply, matrix product, transpose, determinant by expansion",
+        "Systems of Equations: Build and solve systems of two or three linear equations interactively, with step-by-step elimination, substitution and geometric interpretation for M2 linear algebra.",
+        "Matrices Lab: Explore matrix addition, scalar and matrix multiplication, transpose, determinants and inverses with step-by-step M2 calculations.",
+        "Vectors Lab: Explore vector addition, scalar multiplication, dot products and linear combinations visually and algebraically, connecting M2 operations with geometry."
       ]
     },
     {

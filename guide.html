@@ -597,6 +597,9 @@
         <li><a href="#series" data-zh="級數與歸納法計算器" data-en="Series &amp; Induction">級數與歸納法計算器</a></li>
         <li class="sidebar-section-label" data-zh="數學 (M2) — 代數" data-en="M2 — Algebra">M2 — 代數</li>
         <li><a href="#linalg" data-zh="線性代數實驗室" data-en="Linear Algebra Lab">線性代數實驗室</a></li>
+        <li><a href="#systems-equations" class="nav-sub" data-zh="聯立方程組" data-en="Systems of Equations">聯立方程組</a></li>
+        <li><a href="#matrices" class="nav-sub" data-zh="矩陣實驗室" data-en="Matrices Lab">矩陣實驗室</a></li>
+        <li><a href="#vectors" class="nav-sub" data-zh="向量實驗室" data-en="Vectors Lab">向量實驗室</a></li>
         <li class="sidebar-section-label" data-zh="數學 (M2) — 微積分" data-en="M2 — Calculus">M2 — 微積分</li>
         <li><a href="#calcquest" data-zh="DSE M2 微積分遊戲" data-en="DSE M2 Calculus Game">DSE M2 微積分遊戲</a></li>
         <li><a href="#diff" data-zh="微分與曲線描繪" data-en="Differentiation &amp; Curve">微分與曲線描繪</a></li>
@@ -661,6 +664,9 @@
           <a href="#mensuration" class="toc-card"><span class="toc-card-num core">9</span><span data-zh="立體切面實驗室（M0）" data-en="Mensuration Net Lab (M0)">立體切面實驗室（M0）</span></a>
           <a href="#m2trig" class="toc-card"><span class="toc-card-num m2">10</span><span data-zh="M2 三角實驗室" data-en="M2 Trig Lab">M2 三角實驗室</span></a>
           <a href="#series" class="toc-card"><span class="toc-card-num m2">11</span><span data-zh="級數與歸納法計算器" data-en="Series and Induction Calculator">級數與歸納法計算器</span></a>
+          <a href="#systems-equations" class="toc-card"><span class="toc-card-num m2">16</span><span data-zh="聯立方程組" data-en="Systems of Equations">聯立方程組</span></a>
+          <a href="#matrices" class="toc-card"><span class="toc-card-num m2">17</span><span data-zh="矩陣實驗室" data-en="Matrices Lab">矩陣實驗室</span></a>
+          <a href="#vectors" class="toc-card"><span class="toc-card-num m2">18</span><span data-zh="向量實驗室" data-en="Vectors Lab">向量實驗室</span></a>
           <a href="#calcquest" class="toc-card">
             <span class="toc-card-num m2">12</span>
             <span data-zh="DSE M2 微積分遊戲" data-en="DSE M2 Calculus Game">DSE M2 微積分遊戲</span>
@@ -719,7 +725,7 @@
         <h2 data-zh="全工具詳細簡報" data-en="Complete Tool Guide Deck">全工具詳細簡報</h2>
         <div class="deck-guide-card">
           <div>
-            <h3 data-zh="29 個工具的中英對照導覽" data-en="Bilingual guide to all 29 tools">29 個工具的中英對照導覽</h3>
+            <h3 data-zh="32 個工具的中英對照導覽" data-en="Bilingual guide to all 32 tools">32 個工具的中英對照導覽</h3>
             <p data-zh="簡報逐一整理每個工具的定位、特色、主要功能及真實介面截圖；可在網頁閱讀，亦可下載 PowerPoint。簡報由首頁工具卡及功能資料自動產生，網站資料更新後會由 GitHub Actions 自動重建。" data-en="The deck presents each tool's purpose, distinctive features, key functions and real interface screenshots. Read it online or download the PowerPoint. It is generated from the hub's tool cards and detail data, then rebuilt automatically by GitHub Actions when the site data changes.">簡報逐一整理每個工具的定位、特色、主要功能及真實介面截圖；可在網頁閱讀，亦可下載 PowerPoint。簡報由首頁工具卡及功能資料自動產生，網站資料更新後會由 GitHub Actions 自動重建。</p>
           </div>
           <div class="deck-guide-actions">
@@ -995,6 +1001,25 @@
         <p data-zh="輸入具體數值上下限，驗算封閉式結果。若上下限與第一部分不同，自動應用分拆求和恆等式 S(a,b) = F(b) − F(a−1)。" data-en="Enter specific numerical limits to verify the closed-form result. If limits differ from Part 1, the split-sum identity S(a,b) = F(b) − F(a−1) is applied automatically.">輸入具體數值上下限，驗算封閉式結果。若上下限與第一部分不同，自動應用分拆求和恆等式 S(a,b) = F(b) − F(a−1)。</p>
       </section>
 
+
+      <section id="systems-equations">
+        <h2 data-zh="聯立方程組 / Systems of Equations" data-en="Systems of Equations">聯立方程組 / Systems of Equations</h2>
+        <div class="tool-header"><div class="tool-header-icon m2">≡</div><div class="tool-header-info"><div class="tool-header-title" data-zh="聯立方程組" data-en="Systems of Equations">聯立方程組</div><a href="https://kingtmc314.github.io/linear-algebra-lab/apps/systems-of-equations/" target="_blank" rel="noopener" class="tool-header-link">linear-algebra-lab/apps/systems-of-equations ↗</a></div><span class="tool-badge badge-m2" data-zh="M2 代數" data-en="M2 Algebra">M2 代數</span></div>
+        <p data-zh="建立及求解二元或三元線性方程組，逐步展示高斯消元及解的幾何意義。工具會區分唯一解、無解及無限多解。" data-en="Build and solve two- or three-variable linear systems with step-by-step Gaussian elimination and geometric interpretation. It distinguishes unique, no and infinitely many solutions.">建立及求解二元或三元線性方程組，逐步展示高斯消元及解的幾何意義。工具會區分唯一解、無解及無限多解。</p>
+        <div class="math-block">$$A\mathbf{x}=\mathbf{b}$$</div>
+      </section>
+      <section id="matrices">
+        <h2 data-zh="矩陣實驗室 / Matrices Lab" data-en="Matrices Lab">矩陣實驗室 / Matrices Lab</h2>
+        <div class="tool-header"><div class="tool-header-icon m2">▦</div><div class="tool-header-info"><div class="tool-header-title" data-zh="矩陣實驗室" data-en="Matrices Lab">矩陣實驗室</div><a href="https://kingtmc314.github.io/linear-algebra-lab/apps/matrices/" target="_blank" rel="noopener" class="tool-header-link">linear-algebra-lab/apps/matrices ↗</a></div><span class="tool-badge badge-m2" data-zh="M2 代數" data-en="M2 Algebra">M2 代數</span></div>
+        <p data-zh="涵蓋矩陣加減、純量乘法、矩陣乘法、轉置、行列式及逆矩陣，配合精確值及逐步計算。" data-en="Covers matrix addition, scalar and matrix multiplication, transpose, determinants and inverses with exact values and step-by-step calculations.">涵蓋矩陣加減、純量乘法、矩陣乘法、轉置、行列式及逆矩陣，配合精確值及逐步計算。</p>
+        <div class="math-block">$$\det(AB)=\det(A)\det(B)$$</div>
+      </section>
+      <section id="vectors">
+        <h2 data-zh="向量實驗室 / Vectors Lab" data-en="Vectors Lab">向量實驗室 / Vectors Lab</h2>
+        <div class="tool-header"><div class="tool-header-icon m2">→</div><div class="tool-header-info"><div class="tool-header-title" data-zh="向量實驗室" data-en="Vectors Lab">向量實驗室</div><a href="https://kingtmc314.github.io/linear-algebra-lab/apps/vector/" target="_blank" rel="noopener" class="tool-header-link">linear-algebra-lab/apps/vector ↗</a></div><span class="tool-badge badge-m2" data-zh="M2 代數" data-en="M2 Algebra">M2 代數</span></div>
+        <p data-zh="以圖像及代數表示探索向量加法、純量乘法、內積、長度、夾角及線性組合。" data-en="Explore vector addition, scalar multiplication, dot products, lengths, angles and linear combinations visually and algebraically.">以圖像及代數表示探索向量加法、純量乘法、內積、長度、夾角及線性組合。</p>
+        <div class="math-block">$$\mathbf a\cdot\mathbf b=|\mathbf a||\mathbf b|\cos\theta$$</div>
+      </section>
 
       <!-- Tool: DSE M2 Calculus Game -->
       <section id="linalg">

@@ -26,20 +26,23 @@
 15. [M2 三角實驗室](#m2-trig-lab)
 16. [級數與歸納法計算器](#級數與歸納法計算器--series-and-induction-calculator)
 17. [線性代數實驗室](#線性代數實驗室--linear-algebra-lab)
-18. [DSE M2 微積分遊戲](#dse-m2-微積分遊戲--dse-m2-calculus-game)
-19. [微分與曲線描繪](#微分與曲線描繪--differentiation-and-curve-sketching)
-20. [積分：面積與體積](#積分面積與體積--integration-area-and-volume)
-21. [不定積分與定積分](#不定積分與定積分--indefinite--definite-integration)
-22. [常見問題 FAQ](#常見問題-faq)
+18. [聯立方程組](#聯立方程組--systems-of-equations)
+19. [矩陣實驗室](#矩陣實驗室--matrices-lab)
+20. [向量實驗室](#向量實驗室--vectors-lab)
+21. [DSE M2 微積分遊戲](#dse-m2-微積分遊戲--dse-m2-calculus-game)
+22. [微分與曲線描繪](#微分與曲線描繪--differentiation-and-curve-sketching)
+23. [積分：面積與體積](#積分面積與體積--integration-area-and-volume)
+24. [不定積分與定積分](#不定積分與定積分--indefinite--definite-integration)
+25. [常見問題 FAQ](#常見問題-faq)
 ---
 
 ## 全工具詳細簡報 Complete Tool Guide Deck
 
 [開啟網頁簡報 / Open web deck](deck.html) ｜ [下載 PowerPoint / Download PPTX](assets/deck/maths-hub-tools-guide.pptx)
 
-本簡報以首頁工具卡及功能資料為來源，逐一介紹 Hub 內 **29 個工具** 的定位、特色、主要功能及真實介面截圖，提供中英對照版本。內容涵蓋學習資源、必修代數、統計、幾何／空間／度量、M2 基礎、M2 代數、M2 微積分及其他數學工具。
+本簡報以首頁工具卡及功能資料為來源，逐一介紹 Hub 內 **32 個工具** 的定位、特色、主要功能及真實介面截圖，提供中英對照版本。內容涵蓋學習資源、必修代數、統計、幾何／空間／度量、M2 基礎、M2 代數、M2 微積分及其他數學工具。
 
-This bilingual deck uses the hub's tool cards and detail data as its source. It introduces all **29 tools** with their purpose, distinctive features, key functions and real interface screenshots, covering learning resources, Core algebra, statistics, geometry/space/measurement, M2 foundation, M2 algebra, M2 calculus and other mathematics tools.
+This bilingual deck uses the hub's tool cards and detail data as its source. It introduces all **32 tools** with their purpose, distinctive features, key functions and real interface screenshots, covering learning resources, Core algebra, statistics, geometry/space/measurement, M2 foundation, M2 algebra, M2 calculus and other mathematics tools.
 
 每當 `index.html`、功能資料、生成器或截圖更新並推送至 `main`，GitHub Actions 會自動重建 PPTX、網頁版資料及版本 manifest，並提交更新後的簡報資產。
 
@@ -75,6 +78,9 @@ Core tools are ordered from junior to senior curriculum topics and grouped into 
 | 數學 (M2) — 基礎 | M2 三角實驗室 | [連結](https://kingtmc314.github.io/m2-trig-lab/) |
 | 數學 (M2) — 基礎 | 級數與歸納法計算器 | [連結](https://miseriescalc.kingaihome.org) |
 | 數學 (M2) — 代數 | 線性代數實驗室 | [連結](https://dsem2linearalgebra.kingaihome.org) |
+| 數學 (M2) — 代數 | 聯立方程組 | [連結](https://kingtmc314.github.io/linear-algebra-lab/apps/systems-of-equations/) |
+| 數學 (M2) — 代數 | 矩陣實驗室 | [連結](https://kingtmc314.github.io/linear-algebra-lab/apps/matrices/) |
+| 數學 (M2) — 代數 | 向量實驗室 | [連結](https://kingtmc314.github.io/linear-algebra-lab/apps/vector/) |
 | 數學 (M2) — 微積分 | DSE M2 微積分遊戲 | [連結](https://calcquest.kingaihome.org) |
 | 數學 (M2) — 微積分 | 微分與曲線描繪 | [連結](https://kingtmc314.github.io/curve-analyzer/) |
 | 數學 (M2) — 微積分 | 積分：面積與體積 | [連結](https://kingtmc314.github.io/integcalc-lab/) |
@@ -451,7 +457,37 @@ $$\sum_{r=1}^{n} 1 = n, \quad \sum_{r=1}^{n} r = \frac{n(n+1)}{2}, \quad \sum_{r
 
 ---
 
-## 18. DSE M2 微積分遊戲 / DSE M2 Calculus Game
+## 18. 聯立方程組 / Systems of Equations
+
+**連結 / Link：** https://kingtmc314.github.io/linear-algebra-lab/apps/systems-of-equations/
+
+建立及求解二元或三元線性方程組，逐步展示高斯消元，並區分唯一解、無解及無限多解。
+
+Build and solve two- or three-variable linear systems with step-by-step Gaussian elimination, distinguishing unique, no and infinitely many solutions.
+
+$$A\mathbf{x}=\mathbf{b}$$
+
+## 19. 矩陣實驗室 / Matrices Lab
+
+**連結 / Link：** https://kingtmc314.github.io/linear-algebra-lab/apps/matrices/
+
+涵蓋矩陣加減、純量乘法、矩陣乘法、轉置、行列式及逆矩陣，適合 M2 矩陣運算練習。
+
+Covers matrix addition, scalar and matrix multiplication, transpose, determinants and inverses for M2 practice.
+
+$$\det(AB)=\det(A)\det(B)$$
+
+## 20. 向量實驗室 / Vectors Lab
+
+**連結 / Link：** https://kingtmc314.github.io/linear-algebra-lab/apps/vector/
+
+以圖像及代數表示探索向量加法、純量乘法、內積、長度、夾角及線性組合。
+
+Explore vector addition, scalar multiplication, dot products, lengths, angles and linear combinations visually and algebraically.
+
+$$\mathbf a\cdot\mathbf b=|\mathbf a||\mathbf b|\cos\theta$$
+
+## 21. DSE M2 微積分遊戲 / DSE M2 Calculus Game
 
 **連結 / Link：** https://calcquest.kingaihome.org
 
