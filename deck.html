@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="zh-HK">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>工具總覽簡報 | Maths Hub Tool Guide</title>
+<meta name="description" content="Maths Learning Hub 全工具中英對照簡報：29 個工具的功能、特色、介面截圖及下載。" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700&family=Inter:wght@300;400;500;600;700&family=Noto+Serif+TC:wght@400;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="style.css" />
+<style>
+  .deck-hero{background:linear-gradient(135deg,#3b5bdb 0%,#2f4ac4 55%,#0d9488 100%);color:#fff;padding:64px 0 56px;margin-top:64px}
+  .deck-hero .wrap{max-width:1180px;margin:0 auto;padding:0 24px}
+  .deck-kicker{font-size:.78rem;letter-spacing:.16em;text-transform:uppercase;opacity:.82;font-weight:600}
+  .deck-hero h1{font-family:"Source Serif 4","Noto Serif TC",serif;font-size:clamp(1.9rem,4vw,2.9rem);line-height:1.2;margin:12px 0 8px}
+  .deck-hero .sub{font-size:clamp(.95rem,1.6vw,1.1rem);opacity:.92;max-width:52ch}
+  .deck-meta{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+  .deck-chip{background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.28);border-radius:999px;padding:6px 14px;font-size:.8rem;font-weight:500}
+  .deck-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+  .btn-solid{background:#fff;color:#2f4ac4;border-radius:10px;padding:12px 22px;font-weight:600;font-size:.9rem;text-decoration:none;display:inline-flex;align-items:center;gap:8px;transition:transform .16s ease,box-shadow .16s ease}
+  .btn-solid:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(0,0,0,.18)}
+  .btn-ghost{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.4);border-radius:10px;padding:12px 22px;font-weight:600;font-size:.9rem;text-decoration:none;transition:background .16s ease}
+  .btn-ghost:hover{background:rgba(255,255,255,.22)}
+  .deck-body{max-width:1180px;margin:0 auto;padding:48px 24px 80px}
+  .deck-section{margin-bottom:56px}
+  .deck-section > h2{font-family:"Source Serif 4","Noto Serif TC",serif;font-size:1.5rem;margin:0 0 6px;color:var(--text-primary)}
+  .deck-section > .lead{color:var(--text-muted);font-size:.9rem;margin:0 0 22px}
+  .tool-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:20px}
+  .tool-panel{background:var(--surface);border:1px solid var(--border);border-radius:14px;overflow:hidden;display:flex;flex-direction:column;transition:transform .18s ease,box-shadow .18s ease}
+  .tool-panel:hover{transform:translateY(-3px);box-shadow:0 12px 28px rgba(20,30,70,.09)}
+  .tool-panel .shot{aspect-ratio:16/9;background:#eef2ff;overflow:hidden;border-bottom:1px solid var(--border)}
+  .tool-panel .shot img{width:100%;height:100%;object-fit:cover;object-position:top center;display:block}
+  .tool-panel .no-shot{display:flex;align-items:center;justify-content:center;height:100%;color:#93a1c4;font-size:.78rem}
+  .tool-panel .body{padding:16px 18px 18px;display:flex;flex-direction:column;gap:8px;flex:1}
+  .tool-panel h3{margin:0;font-size:1.02rem;color:var(--text-primary)}
+  .tool-panel .en{font-size:.76rem;color:var(--text-muted);font-style:italic;margin-top:-4px}
+  .tool-panel ul{margin:6px 0 0;padding-left:18px;display:flex;flex-direction:column;gap:5px}
+  .tool-panel li{font-size:.82rem;color:var(--text-secondary);line-height:1.45}
+  .tool-panel .foot{margin-top:auto;padding-top:12px;display:flex;align-items:center;justify-content:space-between;gap:8px}
+  .tool-panel .host{font-size:.7rem;color:var(--text-muted);font-family:"JetBrains Mono",monospace;word-break:break-all}
+  .tool-panel .go{font-size:.78rem;font-weight:600;color:var(--indigo);text-decoration:none;white-space:nowrap}
+  .cat-head{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin:0 0 4px}
+  .cat-head h2{margin:0}
+  .cat-count{font-size:.78rem;font-weight:600;color:var(--indigo);background:var(--indigo-light);border-radius:999px;padding:3px 10px}
+  .lang-note{background:var(--indigo-light);border:1px solid var(--indigo-mid);border-radius:12px;padding:16px 18px;font-size:.85rem;color:var(--text-secondary);margin-bottom:28px}
+  .slide-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px}
+  .slide-item{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:12px 14px;font-size:.83rem;color:var(--text-secondary)}
+  .slide-item b{display:block;color:var(--text-primary);font-size:.88rem;margin-bottom:3px}
+  @media(max-width:640px){.deck-hero{padding:44px 0 40px}.deck-body{padding:32px 16px 60px}.tool-grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<nav class="navbar" id="navbar">
+  <div class="nav-inner">
+    <a href="index.html" class="nav-brand">
+      <div class="brand-logo"><span class="brand-sigma">Σ</span></div>
+      <div class="brand-text-wrap">
+        <span class="brand-text" data-zh="數學學習資源中心" data-en="Maths Learning Hub">數學學習資源中心</span>
+        <span class="brand-sub">HKDSE Mathematics</span>
+      </div>
+    </a>
+    <div class="nav-right">
+      <a href="index.html#resources" class="nav-link" data-zh="學習資源" data-en="Resources">學習資源</a>
+      <a href="index.html#core" class="nav-link" data-zh="必修" data-en="Core">必修</a>
+      <a href="index.html#m2" class="nav-link" data-zh="M2" data-en="M2">M2</a>
+      <a href="index.html#other" class="nav-link" data-zh="其他工具" data-en="Other Tools">其他工具</a>
+      <a href="deck.html" class="nav-link active" data-zh="工具簡報" data-en="Deck">工具簡報</a>
+      <a href="guide.html" class="nav-link" data-zh="使用說明" data-en="Guide">使用說明</a>
+      <button class="lang-toggle" id="langToggle" aria-label="Toggle language"><span id="langLabel">EN</span></button>
+      <button class="hamburger" id="hamburger" aria-label="Open menu" aria-expanded="false">
+        <span class="hamburger-line"></span><span class="hamburger-line"></span><span class="hamburger-line"></span>
+      </button>
+    </div>
+  </div>
+</nav>
+<div class="mobile-menu" id="mobileMenu" role="navigation" aria-label="Mobile navigation">
+  <a href="index.html#resources" class="mobile-nav-link" data-zh="學習資源" data-en="Resources">學習資源</a>
+  <a href="index.html#core" class="mobile-nav-link" data-zh="必修" data-en="Core">必修</a>
+  <a href="index.html#m2" class="mobile-nav-link" data-zh="M2" data-en="M2">M2</a>
+  <a href="index.html#other" class="mobile-nav-link" data-zh="其他工具" data-en="Other Tools">其他工具</a>
+  <a href="deck.html" class="mobile-nav-link" data-zh="工具簡報" data-en="Deck">工具簡報</a>
+  <a href="guide.html" class="mobile-nav-link" data-zh="使用說明" data-en="Guide">使用說明</a>
+  <div class="mobile-lang-row">
+    <span class="mobile-lang-label" data-zh="切換語言" data-en="Switch Language">切換語言</span>
+    <button class="lang-toggle" id="langToggleMobile" aria-label="Toggle language"><span id="langLabelMobile">EN</span></button>
+  </div>
+</div>
+
+<header class="deck-hero">
+  <div class="wrap">
+    <div class="deck-kicker">Tool Guide · 工具總覽簡報</div>
+    <h1><span data-zh="Hub 全工具詳細指南" data-en="A Complete Guide to Every Tool">Hub 全工具詳細指南</span></h1>
+    <p class="sub" data-zh="29 個工具、4 大類別，逐一說明用途、特色與操作重點，附真實介面截圖，中英對照。" data-en="29 tools across 4 categories, each with its purpose, key features and interface screenshot — bilingual throughout.">29 個工具、4 大類別，逐一說明用途、特色與操作重點，附真實介面截圖，中英對照。</p>
+    <div class="deck-meta" id="deckMeta">
+      <span class="deck-chip" data-zh="載入中…" data-en="Loading…">載入中…</span>
+    </div>
+    <div class="deck-actions">
+      <a class="btn-solid" href="assets/deck/maths-hub-tools-guide.pptx" download>
+        <span data-zh="下載 PowerPoint" data-en="Download PowerPoint">下載 PowerPoint</span>
+      </a>
+      <a class="btn-ghost" href="guide.html"><span data-zh="完整使用說明" data-en="Full usage guide">完整使用說明</span></a>
+      <a class="btn-ghost" href="index.html"><span data-zh="返回首頁" data-en="Back to hub">返回首頁</span></a>
+    </div>
+  </div>
+</header>
+
+<main class="deck-body">
+  <div class="lang-note">
+    <strong data-zh="中英對照" data-en="Bilingual">中英對照</strong> —
+    <span data-zh="本頁與可下載的簡報均由網站的工具資料自動生成；每當 Hub 更新，內容與版本號會同步重建。" data-en="This page and the downloadable deck are generated from the hub's own tool data; whenever the hub changes, both are rebuilt with a new version.">本頁與可下載的簡報均由網站的工具資料自動生成；每當 Hub 更新，內容與版本號會同步重建。</span>
+  </div>
+  <div id="deckSections"></div>
+
+  <section class="deck-section">
+    <h2 data-zh="簡報結構" data-en="Deck structure">簡報結構</h2>
+    <p class="lead" data-zh="可下載的 PowerPoint 共 23 頁，順序如下。" data-en="The downloadable PowerPoint runs to 23 slides, in this order.">可下載的 PowerPoint 共 23 頁，順序如下。</p>
+    <div class="slide-list" id="slideList"></div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="footer-inner">
+    <p data-zh="Maths Learning Hub · 為 HKDSE 學生而設的數學學習資源中心" data-en="Maths Learning Hub · A mathematics learning centre for HKDSE students">Maths Learning Hub · 為 HKDSE 學生而設的數學學習資源中心</p>
+  </div>
+</footer>
+
+<script src="script.js"></script>
+<script>
+(async function(){
+  const lang = () => (localStorage.getItem('mlh-lang') === 'en') ? 'en' : 'zh';
+  function t(zh,en){ return lang()==='en' ? en : zh; }
+  let data = null;
+  try{
+    const res = await fetch('assets/deck/slides-data.json?v=' + Date.now());
+    data = await res.json();
+  }catch(e){
+    document.getElementById('deckSections').innerHTML =
+      '<p style="color:#b91c1c">未能載入簡報資料 / Could not load deck data.</p>';
+    return;
+  }
+  function render(){
+    const m = data.manifest;
+    document.getElementById('deckMeta').innerHTML = [
+      `${m.tool_count} ${t('個工具','tools')}`,
+      `${m.categories.length} ${t('個類別','categories')}`,
+      `${m.slides} ${t('頁簡報','slides')}`,
+      `${t('版本','version')} ${m.version}`,
+      m.built
+    ].map(x=>`<span class="deck-chip">${x}</span>`).join('');
+
+    document.getElementById('deckSections').innerHTML = data.sections.map(sec=>{
+      const cards = sec.tools.map(tool=>{
+        const pts = (lang()==='en' ? tool.points_en : tool.points_zh) || [];
+        const shot = tool.shot ? `<div class="shot"><img loading="lazy" src="${tool.shot}" alt="${tool.en} interface"></div>`
+                               : `<div class="shot"><div class="no-shot">${t('外部平台','External platform')}</div></div>`;
+        return `<article class="tool-panel">
+          ${shot}
+          <div class="body">
+            <h3>${lang()==='en'?tool.en:tool.zh}</h3>
+            <div class="en">${lang()==='en'?tool.zh:tool.en}</div>
+            <ul>${pts.map(p=>`<li>${p}</li>`).join('')}</ul>
+            <div class="foot">
+              <span class="host">${tool.host}</span>
+              <a class="go" href="${tool.url}" target="_blank" rel="noopener">${t('開啟','Open')} →</a>
+            </div>
+          </div>
+        </article>`;
+      }).join('');
+      return `<section class="deck-section">
+        <div class="cat-head">
+          <h2>${lang()==='en'?sec.en:sec.zh}</h2>
+          <span class="cat-count">${sec.tools.length} ${t('個工具','tools')}</span>
+        </div>
+        <p class="lead">${lang()==='en'?sec.zh:sec.en}</p>
+        <div class="tool-grid">${cards}</div>
+      </section>`;
+    }).join('');
+
+    document.getElementById('slideList').innerHTML = data.slides.map(s=>
+      `<div class="slide-item"><b>${String(s.n).padStart(2,'0')} · ${lang()==='en'?s.title_en:s.title_zh}</b>${
+        (lang()==='en'?s.title_zh:s.title_en)}</div>`).join('');
+  }
+  render();
+  document.querySelectorAll('#langToggle, #langToggleMobile').forEach(b=>b.addEventListener('click',()=>setTimeout(render,60)));
+})();
+</script>
+</body>
+</html>

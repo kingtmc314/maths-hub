@@ -1,0 +1,80 @@
+{
+  "version": "e8728d8a37",
+  "built": "2026-11-29 00:26 (HKT)",
+  "tool_count": 29,
+  "categories": [
+    {
+      "id": "resources",
+      "zh": "相關學習資源",
+      "en": "Related Learning Resources",
+      "count": 1,
+      "subs": []
+    },
+    {
+      "id": "core",
+      "zh": "數學（必修）",
+      "en": "Mathematics (Core)",
+      "count": 13,
+      "subs": [
+        {
+          "zh": "代數",
+          "en": "Algebra"
+        },
+        {
+          "zh": "統計",
+          "en": "Statistics"
+        },
+        {
+          "zh": "幾何、空間與度量",
+          "en": "Geometry, Space & Measurement"
+        }
+      ]
+    },
+    {
+      "id": "m2",
+      "zh": "數學 (M2)",
+      "en": "Mathematics (M2)",
+      "count": 7,
+      "subs": [
+        {
+          "zh": "基礎",
+          "en": "Foundation"
+        },
+        {
+          "zh": "代數",
+          "en": "Algebra"
+        },
+        {
+          "zh": "微積分",
+          "en": "Calculus"
+        }
+      ]
+    },
+    {
+      "id": "other",
+      "zh": "其他數學工具",
+      "en": "Other Math Tools",
+      "count": 8,
+      "subs": [
+        {
+          "zh": "符號計算 & 方程求解",
+          "en": "Symbolic Computation & Equation Solving"
+        },
+        {
+          "zh": "繪圖 & 幾何可視化",
+          "en": "Graphing & Geometry Visualization"
+        },
+        {
+          "zh": "數值計算 & 編程",
+          "en": "Numerical Computing & Programming"
+        },
+        {
+          "zh": "AI 輔助求解",
+          "en": "AI-Assisted Solving"
+        }
+      ]
+    }
+  ],
+  "file": "assets/deck/maths-hub-tools-guide.pptx",
+  "slides": 23
+}

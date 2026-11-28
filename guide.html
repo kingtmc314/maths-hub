@@ -435,6 +435,28 @@
       font-size: 0.9rem;
       color: #475569;
     }
+    .deck-guide-card {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 1.25rem;
+      align-items: center;
+      padding: 1.25rem 1.5rem;
+      margin: 1.25rem 0 1.5rem;
+      border: 1px solid #c7d2fe;
+      border-radius: 14px;
+      background: linear-gradient(135deg, #eef2ff, #f0fdfa);
+    }
+    .deck-guide-card h3 { margin: 0 0 0.45rem; color: #1e3a8a; }
+    .deck-guide-card p { margin: 0; }
+    .deck-guide-actions { display: flex; flex-wrap: wrap; gap: 0.6rem; justify-content: flex-end; }
+    .deck-guide-actions a {
+      display: inline-flex; align-items: center; justify-content: center;
+      padding: 0.65rem 0.9rem; border-radius: 8px; text-decoration: none;
+      font: 600 0.82rem Inter, sans-serif; white-space: nowrap;
+    }
+    .deck-guide-actions a:first-child { background: #3730a3; color: white; }
+    .deck-guide-actions a:last-child { background: white; color: #3730a3; border: 1px solid #a5b4fc; }
+
     /* ── RESPONSIVE ── */
 
     /* Tablet: ≤900px */
@@ -517,6 +539,7 @@
         <a href="index.html#core" class="nav-link" data-zh="必修" data-en="Core">必修</a>
         <a href="index.html#m2" class="nav-link" data-zh="M2" data-en="M2">M2</a>
         <a href="index.html#other" class="nav-link" data-zh="其他工具" data-en="Other Tools">其他工具</a>
+        <a href="deck.html" class="nav-link" data-zh="工具簡報" data-en="Deck">工具簡報</a>
         <a href="guide.html" class="nav-link active" data-zh="使用說明" data-en="Guide">使用說明</a>
         <button class="lang-toggle" id="langToggle" aria-label="Toggle language">
           <span id="langLabel">EN</span>
@@ -549,6 +572,7 @@
       <div class="sidebar-title" data-zh="目錄" data-en="Contents">目錄</div>
       <ul class="sidebar-nav">
         <li><a href="#overview" data-zh="平台概覽" data-en="Platform Overview">平台概覽</a></li>
+        <li><a href="#tool-deck" data-zh="全工具詳細簡報" data-en="Complete Tool Deck">全工具詳細簡報</a></li>
         <li class="sidebar-section-label" data-zh="學習資源" data-en="Learning Resources">學習資源</li>
         <li><a href="#resources" data-zh="相關資源" data-en="Related Resources">相關資源</a></li>
         <li class="sidebar-section-label" data-zh="數學（必修）" data-en="Core Mathematics">數學（必修）</li>
@@ -635,10 +659,6 @@
           </a>
           <a href="#circle" class="toc-card"><span class="toc-card-num core">9</span><span data-zh="圓的幾何性質（M0）" data-en="Circle Geometry Lab (M0)">圓的幾何性質（M0）</span></a>
           <a href="#mensuration" class="toc-card"><span class="toc-card-num core">9</span><span data-zh="立體切面實驗室（M0）" data-en="Mensuration Net Lab (M0)">立體切面實驗室（M0）</span></a>
-          <a href="#mensuration" class="toc-card">
-            <span class="toc-card-num core">9</span>
-            <span data-zh="立體切面實驗室（M0）" data-en="Mensuration Net Lab (M0)">立體切面實驗室（M0）</span>
-          </a>
           <a href="#m2trig" class="toc-card"><span class="toc-card-num m2">10</span><span data-zh="M2 三角實驗室" data-en="M2 Trig Lab">M2 三角實驗室</span></a>
           <a href="#series" class="toc-card"><span class="toc-card-num m2">11</span><span data-zh="級數與歸納法計算器" data-en="Series and Induction Calculator">級數與歸納法計算器</span></a>
           <a href="#calcquest" class="toc-card">
@@ -693,6 +713,21 @@
         <blockquote>
           <p data-zh="💡 語言切換：點擊各工具右上角的「中 / EN」按鈕即可切換介面語言，設定自動儲存。" data-en="💡 Language Toggle: Click the 'EN / 中' button at the top-right of each tool to switch interface language. The setting is saved automatically.">💡 語言切換：點擊各工具右上角的「中 / EN」按鈕即可切換介面語言，設定自動儲存。</p>
         </blockquote>
+      </section>
+
+      <section id="tool-deck">
+        <h2 data-zh="全工具詳細簡報" data-en="Complete Tool Guide Deck">全工具詳細簡報</h2>
+        <div class="deck-guide-card">
+          <div>
+            <h3 data-zh="29 個工具的中英對照導覽" data-en="Bilingual guide to all 29 tools">29 個工具的中英對照導覽</h3>
+            <p data-zh="簡報逐一整理每個工具的定位、特色、主要功能及真實介面截圖；可在網頁閱讀，亦可下載 PowerPoint。簡報由首頁工具卡及功能資料自動產生，網站資料更新後會由 GitHub Actions 自動重建。" data-en="The deck presents each tool's purpose, distinctive features, key functions and real interface screenshots. Read it online or download the PowerPoint. It is generated from the hub's tool cards and detail data, then rebuilt automatically by GitHub Actions when the site data changes.">簡報逐一整理每個工具的定位、特色、主要功能及真實介面截圖；可在網頁閱讀，亦可下載 PowerPoint。簡報由首頁工具卡及功能資料自動產生，網站資料更新後會由 GitHub Actions 自動重建。</p>
+          </div>
+          <div class="deck-guide-actions">
+            <a href="deck.html" data-zh="開啟網頁簡報 ↗" data-en="Open web deck ↗">開啟網頁簡報 ↗</a>
+            <a href="assets/deck/maths-hub-tools-guide.pptx" download data-zh="下載 PPTX" data-en="Download PPTX">下載 PPTX</a>
+          </div>
+        </div>
+        <p data-zh="內容分為學習資源、必修代數、統計、幾何／空間／度量、M2 基礎、M2 代數、M2 微積分及其他工具；每個分類均提供中英重點及適用學習情境。" data-en="The deck covers learning resources, Core algebra, statistics, geometry/space/measurement, M2 foundation, M2 algebra, M2 calculus and other tools, with bilingual highlights and suggested learning contexts for each category.">內容分為學習資源、必修代數、統計、幾何／空間／度量、M2 基礎、M2 代數、M2 微積分及其他工具；每個分類均提供中英重點及適用學習情境。</p>
       </section>
 
       <!-- Tool 1: Trigonometry -->

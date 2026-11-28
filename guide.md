@@ -9,6 +9,7 @@
 
 ## 目錄 / Table of Contents
 1. [平台概覽 Platform Overview](#平台概覽-platform-overview)
+2. [全工具詳細簡報 Complete Tool Guide Deck](#全工具詳細簡報-complete-tool-guide-deck)
 2. [百分法實驗室（M0）](#2-百分法實驗室m0--percentage-lab-m0)
 3. [圖像變換（M0）](#圖像變換m0--graph-transformations-m0)
 4. [StatSpace 統計實驗室](#statspace-統計實驗室--statspace-statistics-lab)
@@ -30,6 +31,20 @@
 20. [積分：面積與體積](#積分面積與體積--integration-area-and-volume)
 21. [不定積分與定積分](#不定積分與定積分--indefinite--definite-integration)
 22. [常見問題 FAQ](#常見問題-faq)
+---
+
+## 全工具詳細簡報 Complete Tool Guide Deck
+
+[開啟網頁簡報 / Open web deck](deck.html) ｜ [下載 PowerPoint / Download PPTX](assets/deck/maths-hub-tools-guide.pptx)
+
+本簡報以首頁工具卡及功能資料為來源，逐一介紹 Hub 內 **29 個工具** 的定位、特色、主要功能及真實介面截圖，提供中英對照版本。內容涵蓋學習資源、必修代數、統計、幾何／空間／度量、M2 基礎、M2 代數、M2 微積分及其他數學工具。
+
+This bilingual deck uses the hub's tool cards and detail data as its source. It introduces all **29 tools** with their purpose, distinctive features, key functions and real interface screenshots, covering learning resources, Core algebra, statistics, geometry/space/measurement, M2 foundation, M2 algebra, M2 calculus and other mathematics tools.
+
+每當 `index.html`、功能資料、生成器或截圖更新並推送至 `main`，GitHub Actions 會自動重建 PPTX、網頁版資料及版本 manifest，並提交更新後的簡報資產。
+
+Whenever `index.html`, the feature data, generator or screenshots change and are pushed to `main`, GitHub Actions automatically rebuilds the PPTX, web-deck data and version manifest, then commits the refreshed deck assets.
+
 ---
 
 ## 1. 平台概覽 Platform Overview
@@ -633,5 +648,5 @@ Use progressive challenges to review differentiation, integration and curve anal
 
 ---
 
-*本文檔由 Maths Learning Hub 製作，適用於 2025–26 學年 HKDSE 數學課程。*
-*This guide is produced by Maths Learning Hub for the 2025–26 HKDSE Mathematics curriculum.*
+*本文檔由 Maths Learning Hub 製作，適用於 2026–27 學年 HKDSE 數學課程。*
+*This guide is produced by Maths Learning Hub for the 2026–27 HKDSE Mathematics curriculum.*
