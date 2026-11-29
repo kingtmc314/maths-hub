@@ -40,9 +40,9 @@
 
 [開啟網頁簡報 / Open web deck](deck.html) ｜ [下載 PowerPoint / Download PPTX](assets/deck/maths-hub-tools-guide.pptx)
 
-本簡報以首頁工具卡及功能資料為來源，逐一介紹 Hub 內 **32 個工具** 的定位、特色、主要功能及真實介面截圖，提供中英對照版本。內容涵蓋學習資源、必修代數、統計、幾何／空間／度量、M2 基礎、M2 代數、M2 微積分及其他數學工具。
+本簡報以首頁工具卡及功能資料為來源，逐一介紹 Hub 內 **33 個工具** 的定位、特色、主要功能及真實介面截圖，提供中英對照版本。內容涵蓋學習資源、必修代數、統計、幾何／空間／度量、M2 基礎、M2 代數、M2 微積分及其他數學工具。
 
-This bilingual deck uses the hub's tool cards and detail data as its source. It introduces all **32 tools** with their purpose, distinctive features, key functions and real interface screenshots, covering learning resources, Core algebra, statistics, geometry/space/measurement, M2 foundation, M2 algebra, M2 calculus and other mathematics tools.
+This bilingual deck uses the hub's tool cards and detail data as its source. It introduces all **33 tools** with their purpose, distinctive features, key functions and real interface screenshots, covering learning resources, Core algebra, statistics, geometry/space/measurement, M2 foundation, M2 algebra, M2 calculus and other mathematics tools.
 
 每當 `index.html`、功能資料、生成器或截圖更新並推送至 `main`，GitHub Actions 會自動重建 PPTX、網頁版資料及版本 manifest，並提交更新後的簡報資產。
 
@@ -75,6 +75,7 @@ Core tools are ordered from junior to senior curriculum topics and grouped into 
 | 數學（必修）— 幾何、空間與度量 | 軌跡實驗室（M0） | [連結](https://kingtmc314.github.io/locus-lab/) |
 | 數學（必修）— 幾何、空間與度量 | 圓的幾何性質（M0） | [連結](https://kingtmc314.github.io/circle-geometry/?v=20261125) |
 | 數學（必修）— 幾何、空間與度量 | 立體切面實驗室（M0） | [連結](https://mensuration-net.kingaihome.org/) |
+| 數學（必修）— 幾何、空間與度量 | 演繹幾何實驗室（M0） | [連結](https://deductivegeo.kingaihome.org) |
 | 數學 (M2) — 基礎 | M2 三角實驗室 | [連結](https://kingtmc314.github.io/m2-trig-lab/) |
 | 數學 (M2) — 基礎 | 級數與歸納法計算器 | [連結](https://miseriescalc.kingaihome.org) |
 | 數學 (M2) — 代數 | 線性代數實驗室 | [連結](https://dsem2linearalgebra.kingaihome.org) |
@@ -289,7 +290,23 @@ $$V=\frac{1}{3}\pi r^2h\qquad A=2\pi r^2+2\pi rh$$
 
 ---
 
-## 13. 排列、組合及概率 / Permutation, Combination & Probability
+## 13. 演繹幾何實驗室（M0） / Deductive Geometry Lab (M0)
+
+**連結 / Link：** https://deductivegeo.kingaihome.org
+
+以互動圖形及邏輯推理探索幾何定理、角度關係及證明步驟，將觀察轉化為嚴謹的演繹幾何論證。
+
+Explore geometric theorems, angle relationships and proof steps through interactive figures and logical reasoning, turning observations into rigorous deductive arguments.
+
+$$\angle A+\angle B+\angle C=180^\circ$$
+
+### 建議使用方法 / Suggested Workflow
+
+1. 先觀察互動圖形及記錄已知條件。 / Inspect the interactive figure and record the given conditions.
+2. 以角度、平行線、三角形及圓形性質建立推理鏈。 / Build a chain of reasoning using angle, parallel-line, triangle and circle properties.
+3. 將觀察整理為有理由支持的證明步驟。 / Turn the observation into proof steps supported by reasons.
+
+## 14. 排列、組合及概率 / Permutation, Combination & Probability
 
 **連結：** https://kingtmc314.github.io/dse-pc-prob-calculator/
 
@@ -329,7 +346,7 @@ $$V=\frac{1}{3}\pi r^2h\qquad A=2\pi r^2+2\pi rh$$
 ---
 
 <a id="probability-ev-simulator-m0"></a>
-## 14. 生活化概率與期望值模擬器（M0） / Probability & EV Simulator (M0)
+## 15. 生活化概率與期望值模擬器（M0） / Probability & EV Simulator (M0)
 **連結 / Link：** https://furtherprob.kingaihome.org/
 以生活化情境模擬概率及期望值，將 M0 概率概念連結至日常決策與實際問題。
 Simulate probability and expected value in everyday contexts, connecting M0 probability concepts with real-life decisions and problems.
@@ -340,7 +357,7 @@ Simulate probability and expected value in everyday contexts, connecting M0 prob
 3. 使用期望值評估長期平均結果，並注意期望值不一定是實際可出現的結果。 / Use expected value to assess the long-run average; it need not be an actual outcome.
 $$E(X)=\sum_x xP(X=x)$$
 
-## 15. M2 三角實驗室 / M2 Trig Lab
+## 16. M2 三角實驗室 / M2 Trig Lab
 **連結 / Link：** https://kingtmc314.github.io/m2-trig-lab/
 以互動圖像探索 M2 三角函數、恆等式、圖像及方程，連結代數表示與週期性變化。
 Explore M2 trigonometric functions, identities, graphs and equations interactively, connecting algebraic representations with periodic behaviour.
@@ -351,7 +368,7 @@ Explore M2 trigonometric functions, identities, graphs and equations interactive
 3. 利用恆等式及圖像驗證三角方程的解。 / Use identities and graphs to verify solutions of trigonometric equations.
 $$\sin^2x+\cos^2x=1$$
 
-## 16. 級數與歸納法計算器 / Series and Induction Calculator
+## 17. 級數與歸納法計算器 / Series and Induction Calculator
 
 **連結：** https://miseriescalc.kingaihome.org
 
@@ -401,7 +418,7 @@ $$\sum_{r=1}^{n} 1 = n, \quad \sum_{r=1}^{n} r = \frac{n(n+1)}{2}, \quad \sum_{r
 ---
 
 
-## 17. 線性代數實驗室 / Linear Algebra Lab
+## 18. 線性代數實驗室 / Linear Algebra Lab
 
 **連結：** https://dsem2linearalgebra.kingaihome.org
 
@@ -457,7 +474,7 @@ $$\sum_{r=1}^{n} 1 = n, \quad \sum_{r=1}^{n} r = \frac{n(n+1)}{2}, \quad \sum_{r
 
 ---
 
-## 18. 聯立方程組 / Systems of Equations
+## 19. 聯立方程組 / Systems of Equations
 
 **連結 / Link：** https://kingtmc314.github.io/linear-algebra-lab/apps/systems-of-equations/
 
@@ -467,7 +484,7 @@ Build and solve two- or three-variable linear systems with step-by-step Gaussian
 
 $$A\mathbf{x}=\mathbf{b}$$
 
-## 19. 矩陣實驗室 / Matrices Lab
+## 20. 矩陣實驗室 / Matrices Lab
 
 **連結 / Link：** https://kingtmc314.github.io/linear-algebra-lab/apps/matrices/
 
@@ -477,7 +494,7 @@ Covers matrix addition, scalar and matrix multiplication, transpose, determinant
 
 $$\det(AB)=\det(A)\det(B)$$
 
-## 20. 向量實驗室 / Vectors Lab
+## 21. 向量實驗室 / Vectors Lab
 
 **連結 / Link：** https://kingtmc314.github.io/linear-algebra-lab/apps/vector/
 
@@ -487,7 +504,7 @@ Explore vector addition, scalar multiplication, dot products, lengths, angles an
 
 $$\mathbf a\cdot\mathbf b=|\mathbf a||\mathbf b|\cos\theta$$
 
-## 21. DSE M2 微積分遊戲 / DSE M2 Calculus Game
+## 22. DSE M2 微積分遊戲 / DSE M2 Calculus Game
 
 **連結 / Link：** https://calcquest.kingaihome.org
 

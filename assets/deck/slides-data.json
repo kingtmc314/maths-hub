@@ -1,8 +1,8 @@
 {
   "manifest": {
-    "version": "221bbd7e63",
-    "built": "2026-11-29 00:42 (HKT)",
-    "tool_count": 32,
+    "version": "59e7938e8c",
+    "built": "2026-11-29 12:34 (HKT)",
+    "tool_count": 33,
     "categories": [
       {
         "id": "resources",
@@ -15,7 +15,7 @@
         "id": "core",
         "zh": "數學（必修）",
         "en": "Mathematics (Core)",
-        "count": 13,
+        "count": 14,
         "subs": [
           {
             "zh": "代數",
@@ -77,7 +77,7 @@
       }
     ],
     "file": "assets/deck/maths-hub-tools-guide.pptx",
-    "slides": 23
+    "slides": 24
   },
   "sections": [
     {
@@ -372,6 +372,21 @@
             "Verify observations with theorems — a lead-in to formal proof"
           ],
           "shot": "assets/screenshots/circle-geometry-lab.png"
+        },
+        {
+          "zh": "演繹幾何實驗室",
+          "en": "Deductive Geometry Lab",
+          "desc_zh": "以互動圖形及邏輯推理探索幾何定理、角度關係及證明步驟，將觀察轉化為嚴謹的演繹幾何論證。",
+          "desc_en": "Explore geometric theorems, angle relationships and proof steps through interactive figures and logical reasoning, turning observations into rigorous deductive arguments.",
+          "url": "https://deductivegeo.kingaihome.org",
+          "host": "deductivegeo.kingaihome.org",
+          "points_zh": [
+            "以互動圖形及邏輯推理探索幾何定理、角度關係及證明步驟，將觀察轉化為嚴謹的演繹幾何論證。"
+          ],
+          "points_en": [
+            "Explore geometric theorems, angle relationships and proof steps through interactive figures and logical reasoning, turning observations into rigorous deductive arguments."
+          ],
+          "shot": "assets/screenshots/deductive-geometry-lab.png"
         }
       ]
     },
@@ -743,10 +758,10 @@
       "title_zh": "Hub 全工具詳細指南",
       "title_en": "A Complete Guide to Every Tool",
       "zh": [
-        "32 個工具 · 4 大類別 · 中英對照"
+        "33 個工具 · 4 大類別 · 中英對照"
       ],
       "en": [
-        "32 tools · 4 categories · bilingual"
+        "33 tools · 4 categories · bilingual"
       ]
     },
     {
@@ -764,13 +779,13 @@
       "title_en": "At a glance",
       "zh": [
         "相關學習資源：1 個工具",
-        "數學（必修）：13 個工具",
+        "數學（必修）：14 個工具",
         "數學 (M2)：10 個工具",
         "其他數學工具：8 個工具"
       ],
       "en": [
         "Related Learning Resources: 1 tools",
-        "Mathematics (Core): 13 tools",
+        "Mathematics (Core): 14 tools",
         "Mathematics (M2): 10 tools",
         "Other Math Tools: 8 tools"
       ]
@@ -852,6 +867,18 @@
     {
       "n": 9,
       "kind": "category",
+      "title_zh": "必修 · 幾何、空間與度量（續）",
+      "title_en": "Core · Geometry, Space & Measurement (cont.)",
+      "zh": [
+        "演繹幾何實驗室：以互動圖形及邏輯推理探索幾何定理、角度關係及證明步驟，將觀察轉化為嚴謹的演繹幾何論證。"
+      ],
+      "en": [
+        "Deductive Geometry Lab: Explore geometric theorems, angle relationships and proof steps through interactive figures and logical reasoning, turning observations into rigorous deductive arguments."
+      ]
+    },
+    {
+      "n": 10,
+      "kind": "category",
       "title_zh": "M2 · 基礎",
       "title_en": "M2 · Foundation",
       "zh": [
@@ -864,7 +891,7 @@
       ]
     },
     {
-      "n": 10,
+      "n": 11,
       "kind": "category",
       "title_zh": "M2 · 代數",
       "title_en": "M2 · Algebra",
@@ -882,7 +909,7 @@
       ]
     },
     {
-      "n": 11,
+      "n": 12,
       "kind": "category",
       "title_zh": "M2 · 微積分",
       "title_en": "M2 · Calculus",
@@ -900,7 +927,7 @@
       ]
     },
     {
-      "n": 12,
+      "n": 13,
       "kind": "category",
       "title_zh": "學習資源",
       "title_en": "Learning Resources",
@@ -912,7 +939,7 @@
       ]
     },
     {
-      "n": 13,
+      "n": 14,
       "kind": "category",
       "title_zh": "其他數學工具",
       "title_en": "Other Mathematics Tools",
@@ -938,7 +965,7 @@
       ]
     },
     {
-      "n": 14,
+      "n": 15,
       "kind": "deep",
       "title_zh": "代數工具實測",
       "title_en": "Algebra tools in action",
@@ -956,7 +983,7 @@
       ]
     },
     {
-      "n": 15,
+      "n": 16,
       "kind": "deep",
       "title_zh": "代數工具實測（續）",
       "title_en": "Algebra tools in action (cont.)",
@@ -970,7 +997,7 @@
       ]
     },
     {
-      "n": 16,
+      "n": 17,
       "kind": "deep",
       "title_zh": "統計、概率與幾何工具實測",
       "title_en": "Statistics, probability & geometry in action",
@@ -988,7 +1015,7 @@
       ]
     },
     {
-      "n": 17,
+      "n": 18,
       "kind": "deep",
       "title_zh": "統計、概率與幾何工具實測（續）",
       "title_en": "Statistics, probability & geometry in action (cont.)",
@@ -1004,7 +1031,7 @@
       ]
     },
     {
-      "n": 18,
+      "n": 19,
       "kind": "deep",
       "title_zh": "M2 工具實測",
       "title_en": "M2 tools in action",
@@ -1022,7 +1049,7 @@
       ]
     },
     {
-      "n": 19,
+      "n": 20,
       "kind": "deep",
       "title_zh": "M2 工具實測（續）",
       "title_en": "M2 tools in action (cont.)",
@@ -1038,7 +1065,7 @@
       ]
     },
     {
-      "n": 20,
+      "n": 21,
       "kind": "workflow",
       "title_zh": "按學習目標選工具",
       "title_en": "Choose by learning goal",
@@ -1046,7 +1073,7 @@
       "en": []
     },
     {
-      "n": 21,
+      "n": 22,
       "kind": "practice",
       "title_zh": "教學與自學建議",
       "title_en": "Teaching and self-study",
@@ -1054,7 +1081,7 @@
       "en": []
     },
     {
-      "n": 22,
+      "n": 23,
       "kind": "access",
       "title_zh": "入口、版本與自動更新",
       "title_en": "Access, version and auto-update",
@@ -1062,7 +1089,7 @@
       "en": []
     },
     {
-      "n": 23,
+      "n": 24,
       "kind": "closing",
       "title_zh": "一個入口，貫穿整個中學數學課程",
       "title_en": "One entry point across the curriculum",
