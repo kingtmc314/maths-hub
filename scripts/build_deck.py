@@ -31,6 +31,10 @@ from pptx.enum.shapes import MSO_SHAPE
 from pptx.enum.text import MSO_ANCHOR, PP_ALIGN
 from pptx.util import Emu, Inches, Pt
 
+from add_deck_qr import augment_deck
+from sync_guide_navigation import main as sync_guide_navigation
+from sync_guide_markdown import main as sync_guide_markdown
+
 ROOT = Path(__file__).resolve().parent.parent
 SHOTS = ROOT / "assets" / "screenshots"
 OUT_DIR = ROOT / "assets" / "deck"
@@ -279,6 +283,10 @@ def slug(text: str) -> str:
 
 
 # ── read the hub ───────────────────────────────────────────────────────────
+sync_guide_navigation()
+sync_guide_markdown()
+
+
 def read_hub():
     soup = BeautifulSoup((ROOT / "index.html").read_text(encoding="utf-8"), "html.parser")
     sections = []
@@ -485,8 +493,10 @@ text(s, 1.0, 1.22, 11.3, 0.85, [{"t": "Hub 全工具詳細指南", "size": 46, "
 text(s, 1.0, 2.05, 11.3, 0.6, [{"t": "A Complete Guide to Every Tool in the Hub", "size": 20, "color": RGBColor(0xD7, 0xDF, 0xFF)}])
 text(s, 1.0, 2.62, 11.0, 0.34, [{"t": f"{TOTAL} 個工具 · 4 大類別 · 中英對照 · 真實介面截圖", "size": 12, "color": RGBColor(0xB9, 0xC7, 0xFF)}])
 
+hub_tool_count = sum(len(sec['tools']) for sec in SECTIONS if sec['id'] in ('core', 'm2'))
 stats = [(str(TOTAL), "工具總數", "Total tools"), ("4", "學習類別", "Categories"),
-         ("21", "互動實驗室", "Interactive labs"), ("8", "延伸工具", "External tools")]
+         (str(hub_tool_count), "必修及 M2 工具", "Core & M2 tools"),
+         (str(len(next(sec for sec in SECTIONS if sec['id'] == 'other')['tools'])), "延伸工具", "External tools")]
 x = 1.0
 for val, zh, en in stats:
     box(s, x, 3.55, 2.7, 1.35, fill=SURFACE, line=BORDER, shape=MSO_SHAPE.ROUNDED_RECTANGLE, radius=0.09)
@@ -507,7 +517,7 @@ header(s, "CONTENTS · 目錄", "這份簡報怎樣讀", "How to read this deck"
 toc = [
     ("01", "一覽與導航", "At a glance & navigation", "工具總數、分類、如何使用 Hub"),
     ("02", "四大類別逐一介紹", "Category by category", "必修代數／統計／幾何、M2 基礎／代數／微積分"),
-    ("03", "深入導覽", "Deep dive with screenshots", "21 個互動工具的實際介面與功能重點"),
+    ("03", "深入導覽", "Deep dive with screenshots", "互動工具的實際介面與功能重點"),
     ("04", "按目標選工具", "Choose by learning goal", "六種學習任務對應的工具組合"),
     ("05", "教學、自學與入口", "Teaching, self-study & access", "建議流程、常見問題、連結與版本"),
 ]
@@ -668,10 +678,10 @@ def category_slide(idx, sec_id, sub_zh, title_zh, title_en, lead_zh, lead_en):
             box(s, 0.62, top + 2.28, 12.1, 2.22, fill=light, line=BORDER,
                 shape=MSO_SHAPE.ROUNDED_RECTANGLE, radius=0.05)
             text(s, 0.92, top + 2.5, 11.5, 0.3,
-                 [{"t": "為何放在最前？ / Why this comes first", "size": 10.5, "bold": True, "color": accent}])
+                 [{"t": "為何放在最前？ / Why this comes first" if sec_id == "resources" else "學習重點 / Learning focus", "size": 10.5, "bold": True, "color": accent}])
             text(s, 0.92, top + 2.85, 11.4, 1.5, [[
-                {"t": "歷屆試題數據是所有温習規劃的起點：先看清哪些年份、課題與題型的得分率偏低，再決定用哪個互動工具補強。它本身不是計算工具，而是整個 Hub 的導航圖；頁面顯示的最新年份由 DSE Hub 自動同步，無需人手更新。", "size": 9.4, "color": INK2}],
-                [{"t": "Past-paper data is where revision planning starts: see which years, topics and question types score lowest, then choose the tool that fixes them. It is not a calculator but the map for the whole hub — and the latest year shown is synced automatically from the DSE Hub.", "size": 8.4, "color": MUTED, "italic": True}]], spacing=1.35)
+                {"t": "歷屆試題數據是所有温習規劃的起點：先看清哪些年份、課題與題型的得分率偏低，再決定用哪個互動工具補強。它本身不是計算工具，而是整個 Hub 的導航圖；頁面顯示的最新年份由 DSE Hub 自動同步，無需人手更新。" if sec_id == "resources" else group[0]["desc_zh"], "size": 9.4, "color": INK2}],
+                [{"t": "Past-paper data is where revision planning starts: see which years, topics and question types score lowest, then choose the tool that fixes them. It is not a calculator but the map for the whole hub — and the latest year shown is synced automatically from the DSE Hub." if sec_id == "resources" else group[0]["desc_en"], "size": 8.4, "color": MUTED, "italic": True}]], spacing=1.35)
         else:
             gap = 0.2
             cw = (12.1 - gap) / 2
@@ -864,15 +874,15 @@ box(s, 6.85, 1.95, 5.88, 3.85, fill=INDIGO_L, line=RGBColor(0xC5, 0xD0, 0xF5), s
 text(s, 7.13, 2.12, 5.3, 0.3, [{"t": "自動更新 / Auto-update", "size": 11.5, "bold": True, "color": INDIGO}])
 auto_zh = [
     "簡報由 index.html 的工具資料自動生成，不人手抄寫。",
-    "每次網站更新推送後，GitHub Actions 重新產生 PPTX 及網頁資料。",
+    "執行建置時同步產生 PPTX、工具編號、QR Code 及網頁資料。",
     "版本號、更新時間與工具數會寫入清單檔，頁面即時顯示。",
-    "如工具新增或改名，簡報與網頁檢視會同步反映。",
+    "GitHub Actions 工作流程待 workflow 權限，尚未在遠端啟用。",
 ]
 auto_en = [
     "The deck is generated from the tool data in index.html, never hand-copied.",
-    "On every push that changes the hub, GitHub Actions rebuilds the PPTX and web data.",
+    "Each build synchronises the PPTX, tool numbering, QR codes and web data.",
     "Version, build time and tool count are written to a manifest and shown on the page.",
-    "Add or rename a tool and both the deck and the web viewer follow.",
+    "The prepared GitHub Actions workflow awaits workflow permission; it is not enabled remotely.",
 ]
 y = 2.5
 for zh, en in zip(auto_zh, auto_en):
@@ -940,7 +950,10 @@ web = {
     ],
     "slides": slides_meta,
 }
+# QR augmentation edits the actual saved PPTX in place and keeps the viewer in sync.
+augment_deck(pptx_path, web, manifest)
+(OUT_DIR / "deck-manifest.json").write_text(json.dumps(manifest, ensure_ascii=False, indent=2), encoding="utf-8")
 (OUT_DIR / "slides-data.json").write_text(json.dumps(web, ensure_ascii=False, indent=2), encoding="utf-8")
 
-print(f"slides: {len(slides_meta)}  tools: {TOTAL}  version: {version}")
+print(f"slides: {manifest['slides']}  tools: {TOTAL}  QR: {manifest.get('qr_count', 0)}  version: {manifest['version']}")
 print(f"pptx:   {pptx_path}  ({pptx_path.stat().st_size/1024:.0f} KB)")

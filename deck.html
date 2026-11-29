@@ -4,7 +4,7 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>工具總覽簡報 | Maths Hub Tool Guide</title>
-<meta name="description" content="Maths Learning Hub 全工具中英對照簡報：29 個工具的功能、特色、介面截圖及下載。" />
+<meta name="description" content="Maths Learning Hub 全工具中英對照簡報：工具功能、特色、介面截圖、QR Code 及 PowerPoint 下載。" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700&family=Inter:wght@300;400;500;600;700&family=Noto+Serif+TC:wght@400;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
@@ -40,6 +40,9 @@
   .tool-panel .foot{margin-top:auto;padding-top:12px;display:flex;align-items:center;justify-content:space-between;gap:8px}
   .tool-panel .host{font-size:.7rem;color:var(--text-muted);font-family:"JetBrains Mono",monospace;word-break:break-all}
   .tool-panel .go{font-size:.78rem;font-weight:600;color:var(--indigo);text-decoration:none;white-space:nowrap}
+  .tool-qr{margin:8px 0 0;align-self:center;text-align:center}
+  .tool-qr img{display:block;width:144px;height:144px;image-rendering:pixelated;background:#fff}
+  .tool-qr figcaption{font-size:.72rem;color:var(--text-muted);margin-top:4px}
   .cat-head{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin:0 0 4px}
   .cat-head h2{margin:0}
   .cat-count{font-size:.78rem;font-weight:600;color:var(--indigo);background:var(--indigo-light);border-radius:999px;padding:3px 10px}
@@ -91,7 +94,7 @@
   <div class="wrap">
     <div class="deck-kicker">Tool Guide · 工具總覽簡報</div>
     <h1><span data-zh="Hub 全工具詳細指南" data-en="A Complete Guide to Every Tool">Hub 全工具詳細指南</span></h1>
-    <p class="sub" data-zh="29 個工具、4 大類別，逐一說明用途、特色與操作重點，附真實介面截圖，中英對照。" data-en="29 tools across 4 categories, each with its purpose, key features and interface screenshot — bilingual throughout.">29 個工具、4 大類別，逐一說明用途、特色與操作重點，附真實介面截圖，中英對照。</p>
+    <p class="sub" id="deckSummary" data-zh="逐一說明全部工具的用途、特色與操作重點，附介面截圖及 QR Code，中英對照。" data-en="A bilingual guide to every tool's purpose and key features, with interface screenshots and QR codes.">逐一說明全部工具的用途、特色與操作重點，附介面截圖及 QR Code，中英對照。</p>
     <div class="deck-meta" id="deckMeta">
       <span class="deck-chip" data-zh="載入中…" data-en="Loading…">載入中…</span>
     </div>
@@ -114,7 +117,7 @@
 
   <section class="deck-section">
     <h2 data-zh="簡報結構" data-en="Deck structure">簡報結構</h2>
-    <p class="lead" data-zh="可下載的 PowerPoint 共 23 頁，順序如下。" data-en="The downloadable PowerPoint runs to 23 slides, in this order.">可下載的 PowerPoint 共 23 頁，順序如下。</p>
+    <p class="lead" id="deckStructureSummary" data-zh="可下載的 PowerPoint 頁面順序如下。" data-en="The downloadable PowerPoint follows this slide order.">可下載的 PowerPoint 頁面順序如下。</p>
     <div class="slide-list" id="slideList"></div>
   </section>
 </main>
@@ -141,6 +144,14 @@
   }
   function render(){
     const m = data.manifest;
+    const summary = document.getElementById('deckSummary');
+    summary.setAttribute('data-zh', `${m.tool_count} 個工具、${m.categories.length} 大類別，逐一說明用途、特色與操作重點，附介面截圖及 QR Code，中英對照。`);
+    summary.setAttribute('data-en', `${m.tool_count} tools across ${m.categories.length} categories, with purposes, key features, interface screenshots and QR codes — bilingual throughout.`);
+    summary.textContent = summary.getAttribute('data-' + lang());
+    const structure = document.getElementById('deckStructureSummary');
+    structure.setAttribute('data-zh', `可下載的 PowerPoint 共 ${m.slides} 頁，順序如下。`);
+    structure.setAttribute('data-en', `The downloadable PowerPoint runs to ${m.slides} slides, in this order.`);
+    structure.textContent = structure.getAttribute('data-' + lang());
     document.getElementById('deckMeta').innerHTML = [
       `${m.tool_count} ${t('個工具','tools')}`,
       `${m.categories.length} ${t('個類別','categories')}`,
@@ -160,6 +171,7 @@
             <h3>${lang()==='en'?tool.en:tool.zh}</h3>
             <div class="en">${lang()==='en'?tool.zh:tool.en}</div>
             <ul>${pts.map(p=>`<li>${p}</li>`).join('')}</ul>
+            ${tool.qr ? `<figure class="tool-qr"><a href="${tool.url}" target="_blank" rel="noopener"><img loading="lazy" src="${tool.qr}" alt="${tool.en} QR Code" width="144" height="144"></a><figcaption>${t('掃描開啟工具','Scan to open tool')}</figcaption></figure>` : ''}
             <div class="foot">
               <span class="host">${tool.host}</span>
               <a class="go" href="${tool.url}" target="_blank" rel="noopener">${t('開啟','Open')} →</a>

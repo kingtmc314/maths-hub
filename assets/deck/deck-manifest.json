@@ -1,6 +1,6 @@
 {
-  "version": "59e7938e8c",
-  "built": "2026-11-29 12:34 (HKT)",
+  "version": "bf46d579a3",
+  "built": "2026-11-29 12:53 (HKT)",
   "tool_count": 33,
   "categories": [
     {
@@ -76,5 +76,6 @@
     }
   ],
   "file": "assets/deck/maths-hub-tools-guide.pptx",
-  "slides": 24
+  "slides": 26,
+  "qr_count": 33
 }

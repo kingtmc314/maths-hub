@@ -33,7 +33,7 @@
     /* ── Guide-specific styles ── */
     .guide-layout {
       display: grid;
-      grid-template-columns: 260px 1fr;
+      grid-template-columns: 260px minmax(0, 1fr);
       gap: 0;
       min-height: calc(100vh - 64px);
       margin-top: 0;
@@ -102,6 +102,8 @@
     .guide-content {
       padding: 3rem 4rem 6rem;
       max-width: 860px;
+      min-width: 0;
+      width: 100%;
     }
     .guide-hero {
       background: linear-gradient(135deg, #1e3a5f 0%, #1e40af 60%, #0e7490 100%);
@@ -400,6 +402,7 @@
     .toc-card-num.core { background: #fef3c7; color: #92400e; }
     .toc-card-num.m2 { background: #d1fae5; color: #065f46; }
     .toc-card-num.other { background: #f3e8ff; color: #6b21a8; }
+    .toc-card-num.resources { background: #e0f2fe; color: #075985; }
     .tool-header-icon.other { background: linear-gradient(135deg, #f3e8ff, #e9d5ff); }
     .faq-item {
       border: 1px solid #e2e8f0;
@@ -462,7 +465,7 @@
     /* Tablet: ≤900px */
     @media (max-width: 900px) {
       .guide-layout {
-        grid-template-columns: 1fr;
+        grid-template-columns: minmax(0, 1fr);
         margin-top: 0;
       }
       .guide-sidebar { display: none; }
@@ -477,6 +480,11 @@
       .guide-content { padding: 2rem 1.5rem 4rem; max-width: 100%; }
       .toc-grid { grid-template-columns: 1fr; }
       .tool-header { flex-wrap: wrap; gap: 0.75rem; }
+      .guide-content table { display: block; overflow-x: auto; max-width: 100%; }
+      .tool-header-info { min-width: 0; }
+      .tool-header-link { overflow-wrap: anywhere; }
+      .deck-guide-card { grid-template-columns: minmax(0, 1fr); }
+      .deck-guide-actions { justify-content: flex-start; }
     }
 
     /* Large phone: ≤640px */
@@ -629,92 +637,136 @@
         <p class="guide-note" data-zh="必修工具按初中至高中課程脈絡排列，並整理為三個學習範疇：代數、統計，以及幾何、空間與度量。" data-en="Core tools are ordered from junior to senior curriculum topics and grouped into three strands: Algebra, Statistics, and Geometry, Space &amp; Measurement.">必修工具按初中至高中課程脈絡排列，並整理為三個學習範疇：代數、統計，以及幾何、空間與度量。</p>
 
         <div class="toc-grid">
+          <a href="#resources" class="toc-card">
+            <span class="toc-card-num resources">1</span>
+            <span data-zh="DSE 數學詳細分析" data-en="DSE Math Past Papers Analysis">DSE 數學詳細分析</span>
+          </a>
+          <a href="#percentlab" class="toc-card">
+            <span class="toc-card-num core">2</span>
+            <span data-zh="百分法實驗室（M0）" data-en="Percentage Lab (M0)">百分法實驗室（M0）</span>
+          </a>
           <a href="#graphtransform" class="toc-card">
-            <span class="toc-card-num core">1</span>
+            <span class="toc-card-num core">3</span>
             <span data-zh="圖像變換（M0）" data-en="Graph Transformations (M0)">圖像變換（M0）</span>
           </a>
           <a href="#quadratic" class="toc-card">
-            <span class="toc-card-num core">2</span>
+            <span class="toc-card-num core">4</span>
             <span data-zh="二次函數實驗室" data-en="Quadratic Functions Lab">二次函數實驗室</span>
           </a>
           <a href="#polynomial" class="toc-card">
-            <span class="toc-card-num core">3</span>
+            <span class="toc-card-num core">5</span>
             <span data-zh="多項式動態實驗室（M0）" data-en="Polynomial DSE Lab (M0)">多項式動態實驗室（M0）</span>
           </a>
+          <a href="#mathflow" class="toc-card">
+            <span class="toc-card-num core">6</span>
+            <span data-zh="MathFlow 數學動畫實驗室（M0）" data-en="MathFlow Maths Animation Lab (M0)">MathFlow 數學動畫實驗室（M0）</span>
+          </a>
           <a href="#linearprog" class="toc-card">
-            <span class="toc-card-num core">4</span>
+            <span class="toc-card-num core">7</span>
             <span data-zh="線性規劃（M0）" data-en="Linear Programming (M0)">線性規劃（M0）</span>
           </a>
           <a href="#statsview" class="toc-card">
-            <span class="toc-card-num core">5</span>
+            <span class="toc-card-num core">8</span>
             <span data-zh="StatSpace 統計實驗室" data-en="StatSpace Statistics Lab">StatSpace 統計實驗室</span>
           </a>
           <a href="#pc" class="toc-card">
-            <span class="toc-card-num core">6</span>
+            <span class="toc-card-num core">9</span>
             <span data-zh="排列、組合及概率" data-en="Permutation, Combination &amp; Probability">排列、組合及概率</span>
           </a>
+          <a href="#furtherprob" class="toc-card">
+            <span class="toc-card-num core">10</span>
+            <span data-zh="生活化概率與期望值模擬器（M0）" data-en="Probability &amp; EV Simulator (M0)">生活化概率與期望值模擬器（M0）</span>
+          </a>
           <a href="#trig" class="toc-card">
-            <span class="toc-card-num core">7</span>
+            <span class="toc-card-num core">11</span>
             <span data-zh="三角計算器（2D &amp; 3D）" data-en="Trigonometry Calculator (2D &amp; 3D)">三角計算器（2D &amp; 3D）</span>
           </a>
           <a href="#locus" class="toc-card">
-            <span class="toc-card-num core">8</span>
+            <span class="toc-card-num core">12</span>
             <span data-zh="軌跡實驗室（M0）" data-en="Locus Lab (M0)">軌跡實驗室（M0）</span>
           </a>
-          <a href="#circle" class="toc-card"><span class="toc-card-num core">9</span><span data-zh="圓的幾何性質（M0）" data-en="Circle Geometry Lab (M0)">圓的幾何性質（M0）</span></a>
-          <a href="#mensuration" class="toc-card"><span class="toc-card-num core">9</span><span data-zh="立體切面實驗室（M0）" data-en="Mensuration Net Lab (M0)">立體切面實驗室（M0）</span></a>
-          <a href="#deductivegeo" class="toc-card"><span class="toc-card-num core">13</span><span data-zh="演繹幾何實驗室（M0）" data-en="Deductive Geometry Lab (M0)">演繹幾何實驗室（M0）</span></a>
-          <a href="#m2trig" class="toc-card"><span class="toc-card-num m2">10</span><span data-zh="M2 三角實驗室" data-en="M2 Trig Lab">M2 三角實驗室</span></a>
-          <a href="#series" class="toc-card"><span class="toc-card-num m2">11</span><span data-zh="級數與歸納法計算器" data-en="Series and Induction Calculator">級數與歸納法計算器</span></a>
-          <a href="#systems-equations" class="toc-card"><span class="toc-card-num m2">16</span><span data-zh="聯立方程組" data-en="Systems of Equations">聯立方程組</span></a>
-          <a href="#matrices" class="toc-card"><span class="toc-card-num m2">17</span><span data-zh="矩陣實驗室" data-en="Matrices Lab">矩陣實驗室</span></a>
-          <a href="#vectors" class="toc-card"><span class="toc-card-num m2">18</span><span data-zh="向量實驗室" data-en="Vectors Lab">向量實驗室</span></a>
+          <a href="#circle" class="toc-card">
+            <span class="toc-card-num core">13</span>
+            <span data-zh="圓的幾何性質（M0）" data-en="Circle Geometry Lab (M0)">圓的幾何性質（M0）</span>
+          </a>
+          <a href="#mensuration" class="toc-card">
+            <span class="toc-card-num core">14</span>
+            <span data-zh="立體切面實驗室（M0）" data-en="Mensuration Net Lab (M0)">立體切面實驗室（M0）</span>
+          </a>
+          <a href="#deductivegeo" class="toc-card">
+            <span class="toc-card-num core">15</span>
+            <span data-zh="演繹幾何實驗室（M0）" data-en="Deductive Geometry Lab (M0)">演繹幾何實驗室（M0）</span>
+          </a>
+          <a href="#m2trig" class="toc-card">
+            <span class="toc-card-num m2">16</span>
+            <span data-zh="M2 三角實驗室" data-en="M2 Trig Lab">M2 三角實驗室</span>
+          </a>
+          <a href="#series" class="toc-card">
+            <span class="toc-card-num m2">17</span>
+            <span data-zh="級數與歸納法計算器" data-en="Series and Induction Calculator">級數與歸納法計算器</span>
+          </a>
+          <a href="#linalg" class="toc-card">
+            <span class="toc-card-num m2">18</span>
+            <span data-zh="線性代數實驗室" data-en="Linear Algebra Lab">線性代數實驗室</span>
+          </a>
+          <a href="#systems-equations" class="toc-card">
+            <span class="toc-card-num m2">19</span>
+            <span data-zh="聯立方程組" data-en="Systems of Equations">聯立方程組</span>
+          </a>
+          <a href="#matrices" class="toc-card">
+            <span class="toc-card-num m2">20</span>
+            <span data-zh="矩陣實驗室" data-en="Matrices Lab">矩陣實驗室</span>
+          </a>
+          <a href="#vectors" class="toc-card">
+            <span class="toc-card-num m2">21</span>
+            <span data-zh="向量實驗室" data-en="Vectors Lab">向量實驗室</span>
+          </a>
           <a href="#calcquest" class="toc-card">
-            <span class="toc-card-num m2">12</span>
+            <span class="toc-card-num m2">22</span>
             <span data-zh="DSE M2 微積分遊戲" data-en="DSE M2 Calculus Game">DSE M2 微積分遊戲</span>
           </a>
           <a href="#diff" class="toc-card">
-            <span class="toc-card-num m2">13</span>
+            <span class="toc-card-num m2">23</span>
             <span data-zh="微分與曲線描繪" data-en="Differentiation and Curve Sketching">微分與曲線描繪</span>
           </a>
           <a href="#intav" class="toc-card">
-            <span class="toc-card-num m2">14</span>
+            <span class="toc-card-num m2">24</span>
             <span data-zh="積分：面積與體積" data-en="Integration: Area and Volume">積分：面積與體積</span>
           </a>
           <a href="#indef" class="toc-card">
-            <span class="toc-card-num m2">15</span>
+            <span class="toc-card-num m2">25</span>
             <span data-zh="不定積分與定積分" data-en="Indefinite &amp; Definite Integration">不定積分與定積分</span>
           </a>
           <a href="#wolfram" class="toc-card">
-            <span class="toc-card-num other">16</span>
+            <span class="toc-card-num other">26</span>
             <span data-zh="Wolfram Alpha" data-en="Wolfram Alpha">Wolfram Alpha</span>
           </a>
           <a href="#symbolab" class="toc-card">
-            <span class="toc-card-num other">17</span>
+            <span class="toc-card-num other">27</span>
             <span data-zh="Symbolab" data-en="Symbolab">Symbolab</span>
           </a>
           <a href="#desmos" class="toc-card">
-            <span class="toc-card-num other">18</span>
+            <span class="toc-card-num other">28</span>
             <span data-zh="Desmos" data-en="Desmos">Desmos</span>
           </a>
           <a href="#geogebra" class="toc-card">
-            <span class="toc-card-num other">19</span>
+            <span class="toc-card-num other">29</span>
             <span data-zh="GeoGebra" data-en="GeoGebra">GeoGebra</span>
           </a>
           <a href="#matlab" class="toc-card">
-            <span class="toc-card-num other">20</span>
+            <span class="toc-card-num other">30</span>
             <span data-zh="MATLAB" data-en="MATLAB">MATLAB</span>
           </a>
           <a href="#maple" class="toc-card">
-            <span class="toc-card-num other">21</span>
+            <span class="toc-card-num other">31</span>
             <span data-zh="Maple" data-en="Maple">Maple</span>
           </a>
           <a href="#mathway" class="toc-card">
-            <span class="toc-card-num other">22</span>
+            <span class="toc-card-num other">32</span>
             <span data-zh="Mathway" data-en="Mathway">Mathway</span>
           </a>
           <a href="#gmath" class="toc-card">
-            <span class="toc-card-num other">23</span>
+            <span class="toc-card-num other">33</span>
             <span data-zh="gMath" data-en="gMath">gMath</span>
           </a>
         </div>
@@ -728,7 +780,7 @@
         <div class="deck-guide-card">
           <div>
             <h3 data-zh="33 個工具的中英對照導覽" data-en="Bilingual guide to all 33 tools">33 個工具的中英對照導覽</h3>
-            <p data-zh="簡報逐一整理每個工具的定位、特色、主要功能及真實介面截圖；可在網頁閱讀，亦可下載 PowerPoint。簡報由首頁工具卡及功能資料自動產生，網站資料更新後會由 GitHub Actions 自動重建。" data-en="The deck presents each tool's purpose, distinctive features, key functions and real interface screenshots. Read it online or download the PowerPoint. It is generated from the hub's tool cards and detail data, then rebuilt automatically by GitHub Actions when the site data changes.">簡報逐一整理每個工具的定位、特色、主要功能及真實介面截圖；可在網頁閱讀，亦可下載 PowerPoint。簡報由首頁工具卡及功能資料自動產生，網站資料更新後會由 GitHub Actions 自動重建。</p>
+            <p data-zh="簡報逐一整理每個工具的定位、特色、主要功能、介面截圖及 QR Code；可在網頁閱讀，亦可下載 PowerPoint。執行建置程序時，簡報、工具編號及 QR Code 會按網站資料同步生成。" data-en="The deck presents each tool's purpose, distinctive features, key functions, interface screenshots and QR code. Read it online or download the PowerPoint. Each build synchronises the deck, tool numbering and QR codes with the hub's data.">簡報逐一整理每個工具的定位、特色、主要功能、介面截圖及 QR Code；可在網頁閱讀，亦可下載 PowerPoint。執行建置程序時，簡報、工具編號及 QR Code 會按網站資料同步生成。</p>
           </div>
           <div class="deck-guide-actions">
             <a href="deck.html" data-zh="開啟網頁簡報 ↗" data-en="Open web deck ↗">開啟網頁簡報 ↗</a>
@@ -1599,6 +1651,7 @@
     </div>
   </footer>
 
+  <script src="guide-navigation.js"></script>
   <script src="script.js"></script>
   <script>
     function toggleFaq(el) {

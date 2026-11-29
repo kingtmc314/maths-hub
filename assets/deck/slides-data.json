@@ -1,7 +1,7 @@
 {
   "manifest": {
-    "version": "59e7938e8c",
-    "built": "2026-11-29 12:34 (HKT)",
+    "version": "bf46d579a3",
+    "built": "2026-11-29 12:53 (HKT)",
     "tool_count": 33,
     "categories": [
       {
@@ -77,7 +77,8 @@
       }
     ],
     "file": "assets/deck/maths-hub-tools-guide.pptx",
-    "slides": 24
+    "slides": 26,
+    "qr_count": 33
   },
   "sections": [
     {
@@ -103,7 +104,8 @@
             "Score rates for long questions; A–D option distribution for MC",
             "Filter by year and topic, then compare with answers and pitfalls"
           ],
-          "shot": "assets/screenshots/dse-math-past-papers.png"
+          "shot": "assets/screenshots/dse-math-past-papers.png",
+          "qr": "assets/deck/qr/dse-math-past-papers-cfcfc243b50849bf.png"
         }
       ]
     },
@@ -143,7 +145,8 @@
             "Maps each parameter in y = af(b(x−h)) + k to its visual effect",
             "Stack transformations step by step and compare image with pre-image"
           ],
-          "shot": "assets/screenshots/graph-transformations.png"
+          "shot": "assets/screenshots/graph-transformations.png",
+          "qr": "assets/deck/qr/graph-transformations-67a73688532edbde.png"
         },
         {
           "zh": "二次函數實驗室",
@@ -162,7 +165,8 @@
             "Adjust a, b, c to see opening direction, width and position change",
             "Links the discriminant to visible graph features"
           ],
-          "shot": "assets/screenshots/quadratic-functions-lab.png"
+          "shot": "assets/screenshots/quadratic-functions-lab.png",
+          "qr": "assets/deck/qr/quadratic-functions-lab-89d6f90aa3a0e310.png"
         },
         {
           "zh": "多項式動態實驗室",
@@ -181,7 +185,8 @@
             "Graph, intercepts and roots update as coefficients change",
             "Supports remainder theorem, factor theorem and graph analysis"
           ],
-          "shot": "assets/screenshots/polynomial-dse-lab.png"
+          "shot": "assets/screenshots/polynomial-dse-lab.png",
+          "qr": "assets/deck/qr/polynomial-dse-lab-8f9f7e6eb1e9df28.png"
         },
         {
           "zh": "MathFlow｜數學動畫實驗室",
@@ -200,7 +205,8 @@
             "Adjustable parameters expose what changes and what stays invariant",
             "Ideal for introducing concepts and asking students to describe patterns"
           ],
-          "shot": "assets/screenshots/mathflow-maths-animation-lab.png"
+          "shot": "assets/screenshots/mathflow-maths-animation-lab.png",
+          "qr": "assets/deck/qr/mathflow-maths-animation-lab-34b6bb687901ac6f.png"
         },
         {
           "zh": "線性規劃",
@@ -219,7 +225,8 @@
             "Compare objective values at vertices to locate the optimum",
             "Turns linear programming word problems into a visual argument"
           ],
-          "shot": "assets/screenshots/linear-programming.png"
+          "shot": "assets/screenshots/linear-programming.png",
+          "qr": "assets/deck/qr/linear-programming-d1b373ca3fc589b3.png"
         },
         {
           "zh": "百分法實驗室",
@@ -238,7 +245,8 @@
             "Enter whole and part values in everyday contexts to see the percentage",
             "Formula shown beside the numbers, bridging junior to senior Core"
           ],
-          "shot": "assets/screenshots/percentage-lab.png"
+          "shot": "assets/screenshots/percentage-lab.png",
+          "qr": "assets/deck/qr/percentage-lab-4f63bf3b8e93665a.png"
         },
         {
           "zh": "StatSpace 統計實驗室",
@@ -257,7 +265,8 @@
             "Compare central tendency, spread and shape side by side",
             "Suits statistical investigation, data literacy and SBA work"
           ],
-          "shot": "assets/screenshots/statspace-statistics-lab.png"
+          "shot": "assets/screenshots/statspace-statistics-lab.png",
+          "qr": "assets/deck/qr/statspace-statistics-lab-da7529e905b716e0.png"
         },
         {
           "zh": "排列、組合及概率",
@@ -276,7 +285,8 @@
             "Built-in contexts: committee, graduation photo, cha chaan teng, family dinner",
             "Supports P(n,r), C(n,r), conditional, mutually exclusive and independent events"
           ],
-          "shot": "assets/screenshots/permutation-combination-probability.png"
+          "shot": "assets/screenshots/permutation-combination-probability.png",
+          "qr": "assets/deck/qr/permutation-combination-probability-5c50b795c6511013.png"
         },
         {
           "zh": "生活化概率與期望值模擬器",
@@ -295,7 +305,8 @@
             "Run repeated simulations and compare experimental with theoretical probability",
             "Use expected value for long-run averages, noting it need not be attainable"
           ],
-          "shot": "assets/screenshots/probability-ev-simulator.png"
+          "shot": "assets/screenshots/probability-ev-simulator.png",
+          "qr": "assets/deck/qr/probability-ev-simulator-86d5b9a3113f3a28.png"
         },
         {
           "zh": "立體切面實驗室",
@@ -314,7 +325,8 @@
             "Change dimensions or section position to watch area, volume and section shape",
             "Covers cylinders, cones, spheres, prisms and pyramids"
           ],
-          "shot": "assets/screenshots/mensuration-net-lab.png"
+          "shot": "assets/screenshots/mensuration-net-lab.png",
+          "qr": "assets/deck/qr/mensuration-net-lab-7fcbf6e8ccf7c5b5.png"
         },
         {
           "zh": "三角計算器（2D & 3D）",
@@ -333,7 +345,8 @@
             "Step-by-step sine/cosine rule working, plus four centres and area",
             "Needs three knowns (at least one side); exports the working to PDF"
           ],
-          "shot": "assets/screenshots/trigonometry-calculator-2d-3d.png"
+          "shot": "assets/screenshots/trigonometry-calculator-2d-3d.png",
+          "qr": "assets/deck/qr/trigonometry-calculator-2d-3d-dad263595a0afd18.png"
         },
         {
           "zh": "軌跡實驗室",
@@ -352,7 +365,8 @@
             "Compare the effect of fixed points, fixed lines and fixed distances",
             "Verify locus properties with coordinates and distance conditions"
           ],
-          "shot": "assets/screenshots/locus-lab.png"
+          "shot": "assets/screenshots/locus-lab.png",
+          "qr": "assets/deck/qr/locus-lab-44c53f6534aedda0.png"
         },
         {
           "zh": "圓的幾何性質",
@@ -371,7 +385,8 @@
             "Drag points to see angle relationships update in real time",
             "Verify observations with theorems — a lead-in to formal proof"
           ],
-          "shot": "assets/screenshots/circle-geometry-lab.png"
+          "shot": "assets/screenshots/circle-geometry-lab.png",
+          "qr": "assets/deck/qr/circle-geometry-lab-8195b8421d4af66c.png"
         },
         {
           "zh": "演繹幾何實驗室",
@@ -386,7 +401,8 @@
           "points_en": [
             "Explore geometric theorems, angle relationships and proof steps through interactive figures and logical reasoning, turning observations into rigorous deductive arguments."
           ],
-          "shot": "assets/screenshots/deductive-geometry-lab.png"
+          "shot": "assets/screenshots/deductive-geometry-lab.png",
+          "qr": "assets/deck/qr/deductive-geometry-lab-a4e759bf78fec278.png"
         }
       ]
     },
@@ -426,7 +442,8 @@
             "Adjust parameters to connect algebraic form with graph behaviour",
             "Verify trigonometric equations by identity and graph; key identity sin²x + cos²x = 1"
           ],
-          "shot": "assets/screenshots/m2-trig-lab.png"
+          "shot": "assets/screenshots/m2-trig-lab.png",
+          "qr": "assets/deck/qr/m2-trig-lab-65ac95dc060bc65b.png"
         },
         {
           "zh": "級數與歸納法計算器",
@@ -445,7 +462,8 @@
             "Generates a full induction proof: basis, assumption, induction step",
             "Numerical verification plus a built-in reference of standard series"
           ],
-          "shot": "assets/screenshots/series-and-induction-calculator.png"
+          "shot": "assets/screenshots/series-and-induction-calculator.png",
+          "qr": "assets/deck/qr/series-and-induction-calculator-0a0b92f342f068a3.png"
         },
         {
           "zh": "線性代數實驗室",
@@ -464,7 +482,8 @@
             "Inverse, eigenvalues and eigenvectors, diagonalisation and Aⁿ",
             "Supports 2×2 and 3×3 matrices with exact fractions and surds"
           ],
-          "shot": "assets/screenshots/linear-algebra-lab.png"
+          "shot": "assets/screenshots/linear-algebra-lab.png",
+          "qr": "assets/deck/qr/linear-algebra-lab-a68817ec7b8d6bab.png"
         },
         {
           "zh": "聯立方程組",
@@ -479,7 +498,8 @@
           "points_en": [
             "Build and solve systems of two or three linear equations interactively, with step-by-step elimination, substitution and geometric interpretation for M2 linear algebra."
           ],
-          "shot": "assets/screenshots/systems-of-equations.png"
+          "shot": "assets/screenshots/systems-of-equations.png",
+          "qr": "assets/deck/qr/systems-of-equations-57c7e9206e5cd831.png"
         },
         {
           "zh": "矩陣實驗室",
@@ -494,7 +514,8 @@
           "points_en": [
             "Explore matrix addition, scalar and matrix multiplication, transpose, determinants and inverses with step-by-step M2 calculations."
           ],
-          "shot": "assets/screenshots/matrices-lab.png"
+          "shot": "assets/screenshots/matrices-lab.png",
+          "qr": "assets/deck/qr/matrices-lab-a984ee7965ea2ff2.png"
         },
         {
           "zh": "向量實驗室",
@@ -509,7 +530,8 @@
           "points_en": [
             "Explore vector addition, scalar multiplication, dot products and linear combinations visually and algebraically, connecting M2 operations with geometry."
           ],
-          "shot": "assets/screenshots/vectors-lab.png"
+          "shot": "assets/screenshots/vectors-lab.png",
+          "qr": "assets/deck/qr/vectors-lab-2f7704242a251246.png"
         },
         {
           "zh": "DSE M2 微積分遊戲",
@@ -528,7 +550,8 @@
             "Instant feedback and scoring — suits revision lessons and flipped classrooms",
             "After each challenge, return to the matching M2 tool for full derivations"
           ],
-          "shot": "assets/screenshots/dse-m2-calculus-game.png"
+          "shot": "assets/screenshots/dse-m2-calculus-game.png",
+          "qr": "assets/deck/qr/dse-m2-calculus-game-20a90bd327fa04df.png"
         },
         {
           "zh": "微分與曲線描繪",
@@ -547,7 +570,8 @@
             "Analyses monotonicity, concavity, extrema, inflexion and asymptotes",
             "GeoGebra-style graph with wheel zoom and drag pan"
           ],
-          "shot": "assets/screenshots/differentiation-and-curve-sketching.png"
+          "shot": "assets/screenshots/differentiation-and-curve-sketching.png",
+          "qr": "assets/deck/qr/differentiation-and-curve-sketching-b6a8acafb1b1904d.png"
         },
         {
           "zh": "積分：面積與體積",
@@ -566,7 +590,8 @@
             "Upper/lower curves and limits accept expressions such as pi/2, sqrt(2), ln 3",
             "Exact values, full LaTeX steps and an animated 3D solid"
           ],
-          "shot": "assets/screenshots/integration-area-and-volume.png"
+          "shot": "assets/screenshots/integration-area-and-volume.png",
+          "qr": "assets/deck/qr/integration-area-and-volume-0bc529d9c2321f83.png"
         },
         {
           "zh": "不定積分與定積分",
@@ -585,7 +610,8 @@
             "Separate formula reference page and a multi-question batch mode",
             "Methods restricted to the M2 syllabus, avoiding out-of-scope tricks"
           ],
-          "shot": "assets/screenshots/indefinite-definite-integration.png"
+          "shot": "assets/screenshots/indefinite-definite-integration.png",
+          "qr": "assets/deck/qr/indefinite-definite-integration-20d519182fa2f029.png"
         }
       ]
     },
@@ -627,7 +653,8 @@
             "Natural-language input across equations, calculus, linear algebra and statistics",
             "Best for checking answers and extending inquiry, not replacing working"
           ],
-          "shot": null
+          "shot": null,
+          "qr": "assets/deck/qr/wolfram-alpha-48f18675bbe35792.png"
         },
         {
           "zh": "Symbolab",
@@ -644,7 +671,8 @@
             "Student-oriented step-by-step solutions from algebra to calculus",
             "Clear steps make it easy to compare with your own working"
           ],
-          "shot": null
+          "shot": null,
+          "qr": "assets/deck/qr/symbolab-edc206baa10ce275.png"
         },
         {
           "zh": "Desmos",
@@ -661,7 +689,8 @@
             "Free graphing calculator with sliders, inequalities and polar plots",
             "Ideal for live classroom demonstration of functions and graphs"
           ],
-          "shot": null
+          "shot": null,
+          "qr": "assets/deck/qr/desmos-3011f73ae8fb25c5.png"
         },
         {
           "zh": "GeoGebra",
@@ -678,7 +707,8 @@
             "Dynamic software uniting geometry, algebra, statistics and calculus",
             "2D/3D construction supports exploration and proof"
           ],
-          "shot": null
+          "shot": null,
+          "qr": "assets/deck/qr/geogebra-282f5c7e9dfd3062.png"
         },
         {
           "zh": "MATLAB",
@@ -695,7 +725,8 @@
             "Numerical computing environment used in engineering and research",
             "Matrix computation, numerical analysis, visualisation and programming"
           ],
-          "shot": null
+          "shot": null,
+          "qr": "assets/deck/qr/matlab-c1cfb216ec13d2d6.png"
         },
         {
           "zh": "Maple",
@@ -712,7 +743,8 @@
             "CAS combining exact symbolic work with numerical computation",
             "Suits advanced calculus, linear algebra and courseware authoring"
           ],
-          "shot": null
+          "shot": null,
+          "qr": "assets/deck/qr/maple-77f9bcc13d0ad659.png"
         },
         {
           "zh": "Mathway",
@@ -729,7 +761,8 @@
             "Clean AI solver covering many topics",
             "Good for quick checks; not a substitute for full working practice"
           ],
-          "shot": null
+          "shot": null,
+          "qr": "assets/deck/qr/mathway-a0b9bb85c4fec632.png"
         },
         {
           "zh": "gMath",
@@ -746,7 +779,8 @@
             "GeoGebra applet library designed by local teachers",
             "Covers the HK secondary curriculum S1–S6, free for students and teachers"
           ],
-          "shot": null
+          "shot": null,
+          "qr": "assets/deck/qr/gmath-bdf73845eac75ce4.png"
         }
       ]
     }
@@ -1095,6 +1129,206 @@
       "title_en": "One entry point across the curriculum",
       "zh": [],
       "en": []
+    },
+    {
+      "n": 25,
+      "kind": "qr",
+      "qr_owner": "maths-hub-qr-v1",
+      "section_id": "other",
+      "title_zh": "其他數學工具 · 二維碼目錄（1/2）",
+      "title_en": "Other Math Tools · QR Directory (1/2)",
+      "zh": [
+        "Wolfram Alpha：掃碼或點擊開啟工具",
+        "Symbolab：掃碼或點擊開啟工具",
+        "Desmos：掃碼或點擊開啟工具",
+        "GeoGebra：掃碼或點擊開啟工具"
+      ],
+      "en": [
+        "Wolfram Alpha: scan or click to open the tool",
+        "Symbolab: scan or click to open the tool",
+        "Desmos: scan or click to open the tool",
+        "GeoGebra: scan or click to open the tool"
+      ],
+      "tools": [
+        "https://www.wolframalpha.com",
+        "https://www.symbolab.com",
+        "https://www.desmos.com/calculator",
+        "https://www.geogebra.org"
+      ],
+      "qr_tools": [
+        {
+          "zh": "Wolfram Alpha",
+          "en": "Wolfram Alpha",
+          "desc_zh": "通用計算引擎，支援方程求解、積分、微分、線性代數、統計等多個領域，自然語言輸入。",
+          "desc_en": "Universal computational engine supporting equation solving, integration, differentiation, linear algebra, statistics and more with natural language input.",
+          "url": "https://www.wolframalpha.com",
+          "host": "wolframalpha.com",
+          "points_zh": [
+            "自然語言輸入，涵蓋方程、微積分、線性代數及統計",
+            "適合驗證答案及延伸探究，不直接代替解題步驟"
+          ],
+          "points_en": [
+            "Natural-language input across equations, calculus, linear algebra and statistics",
+            "Best for checking answers and extending inquiry, not replacing working"
+          ],
+          "shot": null,
+          "qr": "assets/deck/qr/wolfram-alpha-48f18675bbe35792.png"
+        },
+        {
+          "zh": "Symbolab",
+          "en": "Symbolab",
+          "desc_zh": "專為學生設計的數學問題求解器，提供詳細逐步解答，涵蓋代數、微積分、矩陣、統計等。",
+          "desc_en": "Math problem solver designed for students with detailed step-by-step solutions covering algebra, calculus, matrices, statistics and more.",
+          "url": "https://www.symbolab.com",
+          "host": "symbolab.com",
+          "points_zh": [
+            "以學生為本的逐步解答，涵蓋代數至微積分",
+            "步驟清晰，適合對照自己的解法"
+          ],
+          "points_en": [
+            "Student-oriented step-by-step solutions from algebra to calculus",
+            "Clear steps make it easy to compare with your own working"
+          ],
+          "shot": null,
+          "qr": "assets/deck/qr/symbolab-edc206baa10ce275.png"
+        },
+        {
+          "zh": "Desmos",
+          "en": "Desmos",
+          "desc_zh": "免費線上圖形計算器，支援函數繪圖、動態滑桿、不等式、極座標等，介面直觀易用。",
+          "desc_en": "Free online graphing calculator supporting function graphing, dynamic sliders, inequalities, polar coordinates, with an intuitive interface.",
+          "url": "https://www.desmos.com/calculator",
+          "host": "desmos.com/calculator",
+          "points_zh": [
+            "免費圖形計算器，支援滑桿、不等式及極座標",
+            "適合課堂即時演示函數與圖像關係"
+          ],
+          "points_en": [
+            "Free graphing calculator with sliders, inequalities and polar plots",
+            "Ideal for live classroom demonstration of functions and graphs"
+          ],
+          "shot": null,
+          "qr": "assets/deck/qr/desmos-3011f73ae8fb25c5.png"
+        },
+        {
+          "zh": "GeoGebra",
+          "en": "GeoGebra",
+          "desc_zh": "動態數學軟件，集幾何、代數、統計和微積分於一身，支援 2D/3D 幾何構造及互動探索。",
+          "desc_en": "Dynamic mathematics software combining geometry, algebra, statistics and calculus, supporting 2D/3D geometric constructions and interactive exploration.",
+          "url": "https://www.geogebra.org",
+          "host": "geogebra.org",
+          "points_zh": [
+            "幾何、代數、統計與微積分整合的動態軟件",
+            "支援 2D/3D 構作，適合探究與證明"
+          ],
+          "points_en": [
+            "Dynamic software uniting geometry, algebra, statistics and calculus",
+            "2D/3D construction supports exploration and proof"
+          ],
+          "shot": null,
+          "qr": "assets/deck/qr/geogebra-282f5c7e9dfd3062.png"
+        }
+      ]
+    },
+    {
+      "n": 26,
+      "kind": "qr",
+      "qr_owner": "maths-hub-qr-v1",
+      "section_id": "other",
+      "title_zh": "其他數學工具 · 二維碼目錄（2/2）",
+      "title_en": "Other Math Tools · QR Directory (2/2)",
+      "zh": [
+        "MATLAB：掃碼或點擊開啟工具",
+        "Maple：掃碼或點擊開啟工具",
+        "Mathway：掃碼或點擊開啟工具",
+        "gMath：掃碼或點擊開啟工具"
+      ],
+      "en": [
+        "MATLAB: scan or click to open the tool",
+        "Maple: scan or click to open the tool",
+        "Mathway: scan or click to open the tool",
+        "gMath: scan or click to open the tool"
+      ],
+      "tools": [
+        "https://www.mathworks.com/products/matlab.html",
+        "https://www.maplesoft.com/products/maple/",
+        "https://www.mathway.com",
+        "https://www.gmath.hk"
+      ],
+      "qr_tools": [
+        {
+          "zh": "MATLAB",
+          "en": "MATLAB",
+          "desc_zh": "數值計算軟件，廣泛用於工程及科學研究。支援矩陣運算、數值分析、數據可視化及程式設計。",
+          "desc_en": "Numerical computing software widely used in engineering and scientific research. Supports matrix operations, numerical analysis, data visualization and programming.",
+          "url": "https://www.mathworks.com/products/matlab.html",
+          "host": "mathworks.com/products/matlab.html",
+          "points_zh": [
+            "工程及科研常用的數值計算環境",
+            "矩陣運算、數值分析、可視化與程式設計"
+          ],
+          "points_en": [
+            "Numerical computing environment used in engineering and research",
+            "Matrix computation, numerical analysis, visualisation and programming"
+          ],
+          "shot": null,
+          "qr": "assets/deck/qr/matlab-c1cfb216ec13d2d6.png"
+        },
+        {
+          "zh": "Maple",
+          "en": "Maple",
+          "desc_zh": "符號計算系統，結合精確符號運算與數值計算，支援進階微積分、線性代數及文檔製作。",
+          "desc_en": "Symbolic computation system combining exact symbolic operations with numerical computation, supporting advanced calculus, linear algebra and documentation.",
+          "url": "https://www.maplesoft.com/products/maple/",
+          "host": "maplesoft.com/products/maple",
+          "points_zh": [
+            "結合精確符號運算與數值計算的 CAS",
+            "適合進階微積分、線性代數及教材製作"
+          ],
+          "points_en": [
+            "CAS combining exact symbolic work with numerical computation",
+            "Suits advanced calculus, linear algebra and courseware authoring"
+          ],
+          "shot": null,
+          "qr": "assets/deck/qr/maple-77f9bcc13d0ad659.png"
+        },
+        {
+          "zh": "Mathway",
+          "en": "Mathway",
+          "desc_zh": "AI 數學求解器，支援代數、幾何、三角、微積分、統計等多科目，介面簡潔，適合快速查詢。",
+          "desc_en": "AI math solver supporting algebra, geometry, trigonometry, calculus, statistics and more with a clean interface ideal for quick lookups.",
+          "url": "https://www.mathway.com",
+          "host": "mathway.com",
+          "points_zh": [
+            "介面簡潔的 AI 解題器，覆蓋多個科目",
+            "適合快速查核，不建議取代完整解題訓練"
+          ],
+          "points_en": [
+            "Clean AI solver covering many topics",
+            "Good for quick checks; not a substitute for full working practice"
+          ],
+          "shot": null,
+          "qr": "assets/deck/qr/mathway-a0b9bb85c4fec632.png"
+        },
+        {
+          "zh": "gMath",
+          "en": "gMath",
+          "desc_zh": "以 GeoGebra 製作的互動數學課件庫，涵蓋香港中學數學課程（初中至高中），由本地教師設計，供學生及教師免費使用。",
+          "desc_en": "Interactive GeoGebra-based math applet library covering the Hong Kong secondary school curriculum (S1–S6), designed by local teachers and freely available to students and educators.",
+          "url": "https://www.gmath.hk",
+          "host": "gmath.hk",
+          "points_zh": [
+            "本地教師設計的 GeoGebra 互動課件庫",
+            "覆蓋香港中學課程 S1–S6，免費供師生使用"
+          ],
+          "points_en": [
+            "GeoGebra applet library designed by local teachers",
+            "Covers the HK secondary curriculum S1–S6, free for students and teachers"
+          ],
+          "shot": null,
+          "qr": "assets/deck/qr/gmath-bdf73845eac75ce4.png"
+        }
+      ]
     }
   ]
 }

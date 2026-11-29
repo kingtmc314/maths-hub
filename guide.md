@@ -8,49 +8,51 @@
 ---
 
 ## 目錄 / Table of Contents
-1. [平台概覽 Platform Overview](#平台概覽-platform-overview)
-2. [全工具詳細簡報 Complete Tool Guide Deck](#全工具詳細簡報-complete-tool-guide-deck)
-2. [百分法實驗室（M0）](#2-百分法實驗室m0--percentage-lab-m0)
-3. [圖像變換（M0）](#圖像變換m0--graph-transformations-m0)
-4. [StatSpace 統計實驗室](#statspace-統計實驗室--statspace-statistics-lab)
-5. [二次函數實驗室](#二次函數實驗室--quadratic-functions-lab)
-6. [多項式動態實驗室（M0）](#多項式動態實驗室m0--polynomial-dse-lab-m0)
-7. [MathFlow｜數學動畫實驗室（M0）](#mathflow-maths-animation-lab-m0)
-8. [線性規劃（M0）](#線性規劃m0--linear-programming-m0)
-9. [三角計算器（2D & 3D）](#三角計算器2d--3d--trigonometry-calculator-2d--3d)
-10. [軌跡實驗室（M0）](#軌跡實驗室m0--locus-lab-m0)
-11. [圓的幾何性質（M0）](#circle-geometry-m0)
-12. [立體切面實驗室（M0）](#立體切面實驗室m0--mensuration-net-lab-m0)
-13. [排列、組合及概率](#排列組合及概率--permutation-combination--probability)
-14. [生活化概率與期望值模擬器（M0）](#probability-ev-simulator-m0)
-15. [M2 三角實驗室](#m2-trig-lab)
-16. [級數與歸納法計算器](#級數與歸納法計算器--series-and-induction-calculator)
-17. [線性代數實驗室](#線性代數實驗室--linear-algebra-lab)
-18. [聯立方程組](#聯立方程組--systems-of-equations)
-19. [矩陣實驗室](#矩陣實驗室--matrices-lab)
-20. [向量實驗室](#向量實驗室--vectors-lab)
-21. [DSE M2 微積分遊戲](#dse-m2-微積分遊戲--dse-m2-calculus-game)
-22. [微分與曲線描繪](#微分與曲線描繪--differentiation-and-curve-sketching)
-23. [積分：面積與體積](#積分面積與體積--integration-area-and-volume)
-24. [不定積分與定積分](#不定積分與定積分--indefinite--definite-integration)
-25. [常見問題 FAQ](#常見問題-faq)
+- [平台概覽 / Platform Overview](#overview)
+- [全工具詳細簡報 / Complete Tool Guide Deck](#tool-deck)
+
+1. [DSE 數學詳細分析 / DSE Math Past Papers Analysis](#resources)
+2. [百分法實驗室（M0） / Percentage Lab (M0)](#percentlab)
+3. [圖像變換（M0） / Graph Transformations (M0)](#graphtransform)
+4. [二次函數實驗室 / Quadratic Functions Lab](#quadratic)
+5. [多項式動態實驗室（M0） / Polynomial DSE Lab (M0)](#polynomial)
+6. [MathFlow 數學動畫實驗室（M0） / MathFlow Maths Animation Lab (M0)](#mathflow)
+7. [線性規劃（M0） / Linear Programming (M0)](#linearprog)
+8. [StatSpace 統計實驗室 / StatSpace Statistics Lab](#statsview)
+9. [排列、組合及概率 / Permutation, Combination & Probability](#pc)
+10. [生活化概率與期望值模擬器（M0） / Probability & EV Simulator (M0)](#furtherprob)
+11. [三角計算器（2D & 3D） / Trigonometry Calculator (2D & 3D)](#trig)
+12. [軌跡實驗室（M0） / Locus Lab (M0)](#locus)
+13. [圓的幾何性質（M0） / Circle Geometry Lab (M0)](#circle)
+14. [立體切面實驗室（M0） / Mensuration Net Lab (M0)](#mensuration)
+15. [演繹幾何實驗室（M0） / Deductive Geometry Lab (M0)](#deductivegeo)
+16. [M2 三角實驗室 / M2 Trig Lab](#m2trig)
+17. [級數與歸納法計算器 / Series and Induction Calculator](#series)
+18. [線性代數實驗室 / Linear Algebra Lab](#linalg)
+19. [聯立方程組 / Systems of Equations](#systems-equations)
+20. [矩陣實驗室 / Matrices Lab](#matrices)
+21. [向量實驗室 / Vectors Lab](#vectors)
+22. [DSE M2 微積分遊戲 / DSE M2 Calculus Game](#calcquest)
+23. [微分與曲線描繪 / Differentiation and Curve Sketching](#diff)
+24. [積分：面積與體積 / Integration: Area and Volume](#intav)
+25. [不定積分與定積分 / Indefinite & Definite Integration](#indef)
+26. [Wolfram Alpha / Wolfram Alpha](guide.html#wolfram)
+27. [Symbolab / Symbolab](guide.html#symbolab)
+28. [Desmos / Desmos](guide.html#desmos)
+29. [GeoGebra / GeoGebra](guide.html#geogebra)
+30. [MATLAB / MATLAB](guide.html#matlab)
+31. [Maple / Maple](guide.html#maple)
+32. [Mathway / Mathway](guide.html#mathway)
+33. [gMath / gMath](guide.html#gmath)
+
+- [常見問題 / FAQ](#faq)
+
+其他數學工具的詳細說明見網頁版使用說明。 / Detailed instructions for other mathematics tools are available in the HTML guide.
+
 ---
 
-## 全工具詳細簡報 Complete Tool Guide Deck
-
-[開啟網頁簡報 / Open web deck](deck.html) ｜ [下載 PowerPoint / Download PPTX](assets/deck/maths-hub-tools-guide.pptx)
-
-本簡報以首頁工具卡及功能資料為來源，逐一介紹 Hub 內 **33 個工具** 的定位、特色、主要功能及真實介面截圖，提供中英對照版本。內容涵蓋學習資源、必修代數、統計、幾何／空間／度量、M2 基礎、M2 代數、M2 微積分及其他數學工具。
-
-This bilingual deck uses the hub's tool cards and detail data as its source. It introduces all **33 tools** with their purpose, distinctive features, key functions and real interface screenshots, covering learning resources, Core algebra, statistics, geometry/space/measurement, M2 foundation, M2 algebra, M2 calculus and other mathematics tools.
-
-每當 `index.html`、功能資料、生成器或截圖更新並推送至 `main`，GitHub Actions 會自動重建 PPTX、網頁版資料及版本 manifest，並提交更新後的簡報資產。
-
-Whenever `index.html`, the feature data, generator or screenshots change and are pushed to `main`, GitHub Actions automatically rebuilds the PPTX, web-deck data and version manifest, then commits the refreshed deck assets.
-
----
-
-## 1. 平台概覽 Platform Overview
+<a id="overview"></a>
+## 平台概覽 Platform Overview
 
 **數學學習資源中心**是一個整合 HKDSE 數學必修及 M2 互動工具的學習入口網站。所有工具均以精確值（分數、根號、π）輸出答案，並以 LaTeX 格式顯示完整解題步驟，支援中英文介面切換。
 
@@ -62,6 +64,7 @@ Core tools are ordered from junior to senior curriculum topics and grouped into 
 
 | 科目分類 | 工具 | 連結 |
 |----------|------|------|
+| 學習資源 | DSE 數學詳細分析 | [連結](https://dsemathshubstat.kingaihome.org) |
 | 數學（必修）— 統計 | 百分法實驗室（M0） | [連結](https://percentlab.kingaihome.org/) |
 | 數學（必修）— 代數 | 圖像變換（M0） | [連結](https://dsegraphtransformation.kingaihome.org) |
 | 數學（必修）— 代數 | 二次函數實驗室 | [連結](https://quadraticfunctions.kingaihome.org/) |
@@ -86,8 +89,8 @@ Core tools are ordered from junior to senior curriculum topics and grouped into 
 | 數學 (M2) — 微積分 | 微分與曲線描繪 | [連結](https://kingtmc314.github.io/curve-analyzer/) |
 | 數學 (M2) — 微積分 | 積分：面積與體積 | [連結](https://kingtmc314.github.io/integcalc-lab/) |
 | 數學 (M2) — 微積分 | 不定積分與定積分 | [連結](https://kingtmc314.github.io/integral-calculator-students/) |
-| 學習資源 | DSE 數學詳細分析 | [連結](https://dsemathshubstat.kingaihome.org) |
-### DSE 數學詳細分析 / DSE Math Past Papers Analysis
+<a id="resources"></a>
+### 1. DSE 數學詳細分析 / DSE Math Past Papers Analysis
 
 **連結 / Link：** https://dsemathshubstat.kingaihome.org
 
@@ -99,7 +102,22 @@ Analyses 2012–2026 Core Papers 1 & 2 and M2 questions, including score rates, 
 
 ---
 
+<a id="tool-deck"></a>
+## 全工具詳細簡報 Complete Tool Guide Deck
 
+[開啟網頁簡報 / Open web deck](deck.html) ｜ [下載 PowerPoint / Download PPTX](assets/deck/maths-hub-tools-guide.pptx)
+
+本簡報以首頁工具卡及功能資料為來源，逐一介紹 Hub 內 **33 個工具** 的定位、特色、主要功能、介面截圖及 **QR Code**，提供中英對照版本。內容涵蓋學習資源、必修代數、統計、幾何／空間／度量、M2 基礎、M2 代數、M2 微積分及其他數學工具。
+
+This bilingual deck uses the hub's tool cards and detail data as its source. It introduces all **33 tools** with their purpose, distinctive features, key functions, interface screenshots and **QR codes**, covering learning resources, Core algebra, statistics, geometry/space/measurement, M2 foundation, M2 algebra, M2 calculus and other mathematics tools.
+
+執行 `python scripts/build_deck.py` 時，程序會同步生成使用說明編號、PPTX、各工具 QR Code、網頁版資料及版本 manifest。GitHub Actions 工作流程已準備，但仍待 GitHub workflow 寫入權限，未在遠端啟用；目前更新由建置及推送程序完成。
+
+Running `python scripts/build_deck.py` synchronises the guide numbering, PPTX, each tool's QR code, web-deck data and version manifest. The prepared GitHub Actions workflow still needs workflow write permission and is not enabled remotely; updates are currently built and pushed together.
+
+---
+
+<a id="percentlab"></a>
 ## 2. 百分法實驗室（M0） / Percentage Lab (M0)
 **連結 / Link：** https://percentlab.kingaihome.org/
 以互動情境學習百分數、百分比變化、折扣、利潤及簡單利息，建立由初中至高中必修的數與量基礎。
@@ -111,6 +129,7 @@ Learn percentages, percentage change, discounts, profit and simple interest thro
 3. 用公式核對結果，並將百分法應用於 HKDSE M0 題目。 / Check the result with the formula and apply percentages to HKDSE M0 problems.
 $$\text{percentage}=\frac{\text{part}}{\text{whole}}\times100\%$$
 
+<a id="graphtransform"></a>
 ## 3. 圖像變換（M0） / Graph Transformations (M0)
 
 **連結 / Link：** https://dsegraphtransformation.kingaihome.org
@@ -125,20 +144,9 @@ Use interactive graphs to explore translations, reflections, stretches and combi
 - 反射 / Reflection：比較關於 $x$ 軸、$y$ 軸及原點的反射 / Compare reflections in the $x$-axis, $y$-axis and origin.
 - 伸縮 / Stretch：理解 $a$ 及 $b$ 對垂直及水平伸縮的影響 / Understand vertical and horizontal stretches controlled by $a$ and $b$.
 - 組合變換 / Combined transformations：逐步組合多種變換並比較圖像 / Combine transformations step by step and compare graphs.
-## 4. StatSpace 統計實驗室 / StatSpace Statistics Lab
 
-**連結 / Link：** https://stats-view-dse.kingaihome.org/
-
-透過互動圖表和數據操作理解統計概念，適合用作 HKDSE 必修統計課題的視覺化學習及探究工具。
-
-Use interactive charts and data exploration to understand statistics. It is suitable as a visual learning and investigation tool for HKDSE Core statistics topics.
-
-**建議使用方法 / Suggested workflow：**
-
-1. 選擇或輸入一組數據，觀察圖表如何反映數據特徵。 / Choose or enter a data set and observe how the chart reflects its features.
-2. 比較集中趨勢、分散程度及圖表形狀，並以統計量驗證觀察。 / Compare central tendency, spread and chart shape, then use statistical measures to verify your observations.
-3. 改變數據或參數，記錄圖表和統計量的變化。 / Change the data or parameters and record the changes in charts and measures.
-## 5. 二次函數實驗室 / Quadratic Functions Lab
+<a id="quadratic"></a>
+## 4. 二次函數實驗室 / Quadratic Functions Lab
 
 **連結 / Link：** https://quadraticfunctions.kingaihome.org/
 
@@ -151,7 +159,9 @@ Use an interactive parabola to investigate $y=ax^2+bx+c$ and connect its coeffic
 - 參數 $a,b,c$ / Parameters $a,b,c$：觀察係數改變如何影響開口方向、寬窄及位置 / See how coefficients change opening direction, width and position.
 - 頂點及對稱軸 / Vertex and axis of symmetry：從圖像和代數式找出兩者 / Find both from the graph and expression.
 - 根及截距 / Roots and intercepts：比較截距和判別式所反映的圖像特徵 / Compare intercepts and graph features reflected by the discriminant.
-## 6. 多項式動態實驗室（M0） / Polynomial DSE Lab (M0)
+
+<a id="polynomial"></a>
+## 5. 多項式動態實驗室（M0） / Polynomial DSE Lab (M0)
 
 **連結 / Link：** https://polynomial-dse.kingaihome.org/
 
@@ -167,8 +177,8 @@ Explore polynomial expansion, factorisation, roots, graphs and coefficient chang
 
 $$P(x)=a_nx^n+\cdots+a_1x+a_0$$
 
-<a id="mathflow-maths-animation-lab-m0"></a>
-## 7. MathFlow｜數學動畫實驗室（M0） / MathFlow Maths Animation Lab (M0)
+<a id="mathflow"></a>
+## 6. MathFlow｜數學動畫實驗室（M0） / MathFlow Maths Animation Lab (M0)
 **連結 / Link：** https://mathflow.kingaihome.org/
 以動畫及互動視覺化展示幾何與代數概念，幫助理解圖形、方程式及數學關係。
 Use animations and interactive visualisations to explore geometry and algebra, including shapes, equations and mathematical relationships.
@@ -177,7 +187,9 @@ Use animations and interactive visualisations to explore geometry and algebra, i
 1. 選擇幾何或代數主題，先觀察動畫中的變量及不變量。 / Choose a topic and identify the changing and invariant quantities.
 2. 調整參數，觀察圖形、方程式及數學關係如何互相影響。 / Adjust parameters and observe how shapes, equations and relationships affect one another.
 3. 用符號或圖形記錄規律，並以代數或幾何語言解釋結果。 / Record patterns and explain them using algebraic or geometric language.
-## 8. 線性規劃（M0） / Linear Programming (M0)
+
+<a id="linearprog"></a>
+## 7. 線性規劃（M0） / Linear Programming (M0)
 
 **連結 / Link：** https://dselinearprog.kingaihome.org
 
@@ -185,7 +197,75 @@ Use animations and interactive visualisations to explore geometry and algebra, i
 
 This interactive tool visualises constraints, feasible regions and objective functions. Define the variables and inequalities carefully, inspect the feasible-region vertices, and compare objective-function values to identify the optimum.
 
-## 9. 三角計算器（2D & 3D） / Trigonometry Calculator (2D & 3D)
+<a id="statsview"></a>
+## 8. StatSpace 統計實驗室 / StatSpace Statistics Lab
+
+**連結 / Link：** https://stats-view-dse.kingaihome.org/
+
+透過互動圖表和數據操作理解統計概念，適合用作 HKDSE 必修統計課題的視覺化學習及探究工具。
+
+Use interactive charts and data exploration to understand statistics. It is suitable as a visual learning and investigation tool for HKDSE Core statistics topics.
+
+**建議使用方法 / Suggested workflow：**
+
+1. 選擇或輸入一組數據，觀察圖表如何反映數據特徵。 / Choose or enter a data set and observe how the chart reflects its features.
+2. 比較集中趨勢、分散程度及圖表形狀，並以統計量驗證觀察。 / Compare central tendency, spread and chart shape, then use statistical measures to verify your observations.
+3. 改變數據或參數，記錄圖表和統計量的變化。 / Change the data or parameters and record the changes in charts and measures.
+
+<a id="pc"></a>
+## 9. 排列、組合及概率 / Permutation, Combination & Probability
+
+**連結：** https://kingtmc314.github.io/dse-pc-prob-calculator/
+
+### 功能概覽
+
+本工具以互動故事情境的方式，引導學生學習排列、組合及概率計算，適用於 HKDSE 數學必修課程。
+
+### 操作步驟（五步引導流程）
+
+本工具採用五步引導式介面：
+
+| 步驟 | 操作 |
+|------|------|
+| **第一步：選情境** | 選擇一個故事背景（辦公室選拔、影畢業相、茶餐廳點菜、家庭聚餐） |
+| **第二步：設數量** | 輸入各類別的人數或物品數量 |
+| **第三步：選動作** | 選擇計算類型（排列 / 組合 / 概率） |
+| **第四步：加條件** | 設定限制條件（如特定人必須入選、相鄰限制等） |
+| **第五步：看結果** | 查看逐步計算過程及最終答案 |
+
+### 情境說明
+
+| 情境 | 適用題型 |
+|------|----------|
+| 👔 辦公室選拔 | 從經理和員工中選出委員會或排隊 |
+| 👨‍🏫 影畢業相 | 老師和學生排隊影相（含相鄰 / 不相鄰條件） |
+| 🍛 茶餐廳點菜 | 從不同菜式和飲品中選擇（含至少 / 至多條件） |
+| 👨 家庭聚餐 | 成人和兒童圍坐或排隊（含圓形排列） |
+
+### 計算類型
+
+- **排列 P(n, r)**：從 n 個物件中取 r 個作有序排列，$P(n,r) = \dfrac{n!}{(n-r)!}$
+- **組合 C(n, r)**：從 n 個物件中取 r 個作無序選取，$C(n,r) = \dfrac{n!}{r!(n-r)!}$
+- **概率**：計算事件發生的概率，支援條件概率 $P(A|B) = \dfrac{P(A \cap B)}{P(B)}$
+- **互斥事件**：$P(A \cup B) = P(A) + P(B)$（當 $A \cap B = \emptyset$）
+- **獨立事件**：$P(A \cap B) = P(A) \cdot P(B)$
+
+---
+
+<a id="furtherprob"></a>
+## 10. 生活化概率與期望值模擬器（M0） / Probability & EV Simulator (M0)
+**連結 / Link：** https://furtherprob.kingaihome.org/
+以生活化情境模擬概率及期望值，將 M0 概率概念連結至日常決策與實際問題。
+Simulate probability and expected value in everyday contexts, connecting M0 probability concepts with real-life decisions and problems.
+
+### 建議使用方法 / Suggested Workflow
+1. 選擇生活化情境，設定各結果及其概率。 / Choose an everyday scenario and set outcomes and probabilities.
+2. 執行多次模擬，比較實驗結果與理論概率。 / Run repeated simulations and compare experimental and theoretical probabilities.
+3. 使用期望值評估長期平均結果，並注意期望值不一定是實際可出現的結果。 / Use expected value to assess the long-run average; it need not be an actual outcome.
+$$E(X)=\sum_x xP(X=x)$$
+
+<a id="trig"></a>
+## 11. 三角計算器（2D & 3D） / Trigonometry Calculator (2D & 3D)
 
 **連結：** https://dse2d3dtrigo.kingaihome.org
 
@@ -242,7 +322,8 @@ This interactive tool visualises constraints, feasible regions and objective fun
 
 ---
 
-## 10. 軌跡實驗室（M0） / Locus Lab (M0)
+<a id="locus"></a>
+## 12. 軌跡實驗室（M0） / Locus Lab (M0)
 
 **連結 / Link：** https://kingtmc314.github.io/locus-lab/
 
@@ -260,8 +341,8 @@ $$d(P,A)=d(P,B)$$
 
 ---
 
-<a id="circle-geometry-m0"></a>
-## 11. 圓的幾何性質（M0） / Circle Geometry Lab (M0)
+<a id="circle"></a>
+## 13. 圓的幾何性質（M0） / Circle Geometry Lab (M0)
 **連結 / Link：** https://kingtmc314.github.io/circle-geometry/?v=20261125
 以互動圖形探索圓心角、圓周角、弦、切線及圓的幾何關係，鞏固 HKDSE M0 幾何概念。
 Explore central and inscribed angles, chords, tangents and circle relationships interactively for HKDSE M0 geometry.
@@ -272,7 +353,8 @@ Explore central and inscribed angles, chords, tangents and circle relationships 
 3. 記錄圖形變化及角度關係，並以定理解釋觀察結果。 / Record changes and explain them using theorems.
 $$\angle AOB=2\angle ACB$$
 
-## 12. 立體切面實驗室（M0） / Mensuration Net Lab (M0)
+<a id="mensuration"></a>
+## 14. 立體切面實驗室（M0） / Mensuration Net Lab (M0)
 
 **連結 / Link：** https://mensuration-net.kingaihome.org/
 
@@ -290,7 +372,8 @@ $$V=\frac{1}{3}\pi r^2h\qquad A=2\pi r^2+2\pi rh$$
 
 ---
 
-## 13. 演繹幾何實驗室（M0） / Deductive Geometry Lab (M0)
+<a id="deductivegeo"></a>
+## 15. 演繹幾何實驗室（M0） / Deductive Geometry Lab (M0)
 
 **連結 / Link：** https://deductivegeo.kingaihome.org
 
@@ -306,57 +389,7 @@ $$\angle A+\angle B+\angle C=180^\circ$$
 2. 以角度、平行線、三角形及圓形性質建立推理鏈。 / Build a chain of reasoning using angle, parallel-line, triangle and circle properties.
 3. 將觀察整理為有理由支持的證明步驟。 / Turn the observation into proof steps supported by reasons.
 
-## 14. 排列、組合及概率 / Permutation, Combination & Probability
-
-**連結：** https://kingtmc314.github.io/dse-pc-prob-calculator/
-
-### 功能概覽
-
-本工具以互動故事情境的方式，引導學生學習排列、組合及概率計算，適用於 HKDSE 數學必修課程。
-
-### 操作步驟（五步引導流程）
-
-本工具採用五步引導式介面：
-
-| 步驟 | 操作 |
-|------|------|
-| **第一步：選情境** | 選擇一個故事背景（辦公室選拔、影畢業相、茶餐廳點菜、家庭聚餐） |
-| **第二步：設數量** | 輸入各類別的人數或物品數量 |
-| **第三步：選動作** | 選擇計算類型（排列 / 組合 / 概率） |
-| **第四步：加條件** | 設定限制條件（如特定人必須入選、相鄰限制等） |
-| **第五步：看結果** | 查看逐步計算過程及最終答案 |
-
-### 情境說明
-
-| 情境 | 適用題型 |
-|------|----------|
-| 👔 辦公室選拔 | 從經理和員工中選出委員會或排隊 |
-| 👨‍🏫 影畢業相 | 老師和學生排隊影相（含相鄰 / 不相鄰條件） |
-| 🍛 茶餐廳點菜 | 從不同菜式和飲品中選擇（含至少 / 至多條件） |
-| 👨 家庭聚餐 | 成人和兒童圍坐或排隊（含圓形排列） |
-
-### 計算類型
-
-- **排列 P(n, r)**：從 n 個物件中取 r 個作有序排列，$P(n,r) = \dfrac{n!}{(n-r)!}$
-- **組合 C(n, r)**：從 n 個物件中取 r 個作無序選取，$C(n,r) = \dfrac{n!}{r!(n-r)!}$
-- **概率**：計算事件發生的概率，支援條件概率 $P(A|B) = \dfrac{P(A \cap B)}{P(B)}$
-- **互斥事件**：$P(A \cup B) = P(A) + P(B)$（當 $A \cap B = \emptyset$）
-- **獨立事件**：$P(A \cap B) = P(A) \cdot P(B)$
-
----
-
-<a id="probability-ev-simulator-m0"></a>
-## 15. 生活化概率與期望值模擬器（M0） / Probability & EV Simulator (M0)
-**連結 / Link：** https://furtherprob.kingaihome.org/
-以生活化情境模擬概率及期望值，將 M0 概率概念連結至日常決策與實際問題。
-Simulate probability and expected value in everyday contexts, connecting M0 probability concepts with real-life decisions and problems.
-
-### 建議使用方法 / Suggested Workflow
-1. 選擇生活化情境，設定各結果及其概率。 / Choose an everyday scenario and set outcomes and probabilities.
-2. 執行多次模擬，比較實驗結果與理論概率。 / Run repeated simulations and compare experimental and theoretical probabilities.
-3. 使用期望值評估長期平均結果，並注意期望值不一定是實際可出現的結果。 / Use expected value to assess the long-run average; it need not be an actual outcome.
-$$E(X)=\sum_x xP(X=x)$$
-
+<a id="m2trig"></a>
 ## 16. M2 三角實驗室 / M2 Trig Lab
 **連結 / Link：** https://kingtmc314.github.io/m2-trig-lab/
 以互動圖像探索 M2 三角函數、恆等式、圖像及方程，連結代數表示與週期性變化。
@@ -368,6 +401,7 @@ Explore M2 trigonometric functions, identities, graphs and equations interactive
 3. 利用恆等式及圖像驗證三角方程的解。 / Use identities and graphs to verify solutions of trigonometric equations.
 $$\sin^2x+\cos^2x=1$$
 
+<a id="series"></a>
 ## 17. 級數與歸納法計算器 / Series and Induction Calculator
 
 **連結：** https://miseriescalc.kingaihome.org
@@ -417,7 +451,7 @@ $$\sum_{r=1}^{n} 1 = n, \quad \sum_{r=1}^{n} r = \frac{n(n+1)}{2}, \quad \sum_{r
 
 ---
 
-
+<a id="linalg"></a>
 ## 18. 線性代數實驗室 / Linear Algebra Lab
 
 **連結：** https://dsem2linearalgebra.kingaihome.org
@@ -474,6 +508,7 @@ $$\sum_{r=1}^{n} 1 = n, \quad \sum_{r=1}^{n} r = \frac{n(n+1)}{2}, \quad \sum_{r
 
 ---
 
+<a id="systems-equations"></a>
 ## 19. 聯立方程組 / Systems of Equations
 
 **連結 / Link：** https://kingtmc314.github.io/linear-algebra-lab/apps/systems-of-equations/
@@ -484,6 +519,7 @@ Build and solve two- or three-variable linear systems with step-by-step Gaussian
 
 $$A\mathbf{x}=\mathbf{b}$$
 
+<a id="matrices"></a>
 ## 20. 矩陣實驗室 / Matrices Lab
 
 **連結 / Link：** https://kingtmc314.github.io/linear-algebra-lab/apps/matrices/
@@ -494,6 +530,7 @@ Covers matrix addition, scalar and matrix multiplication, transpose, determinant
 
 $$\det(AB)=\det(A)\det(B)$$
 
+<a id="vectors"></a>
 ## 21. 向量實驗室 / Vectors Lab
 
 **連結 / Link：** https://kingtmc314.github.io/linear-algebra-lab/apps/vector/
@@ -504,6 +541,7 @@ Explore vector addition, scalar multiplication, dot products, lengths, angles an
 
 $$\mathbf a\cdot\mathbf b=|\mathbf a||\mathbf b|\cos\theta$$
 
+<a id="calcquest"></a>
 ## 22. DSE M2 微積分遊戲 / DSE M2 Calculus Game
 
 **連結 / Link：** https://calcquest.kingaihome.org
@@ -512,7 +550,8 @@ $$\mathbf a\cdot\mathbf b=|\mathbf a||\mathbf b|\cos\theta$$
 
 Use progressive challenges to review differentiation, integration and curve analysis with instant feedback. After a challenge, revisit the relevant M2 tool for full derivations and visualisations.
 
-## 19. 微分與曲線描繪 / Differentiation and Curve Sketching
+<a id="diff"></a>
+## 23. 微分與曲線描繪 / Differentiation and Curve Sketching
 
 **連結：** https://kingtmc314.github.io/curve-analyzer/
 
@@ -574,7 +613,8 @@ Use progressive challenges to review differentiation, integration and curve anal
 
 ---
 
-## 20. 積分：面積與體積 / Integration: Area and Volume
+<a id="intav"></a>
+## 24. 積分：面積與體積 / Integration: Area and Volume
 
 **連結：** https://kingtmc314.github.io/integcalc-lab/
 
@@ -623,7 +663,8 @@ Use progressive challenges to review differentiation, integration and curve anal
 
 ---
 
-## 21. 不定積分與定積分 / Indefinite & Definite Integration
+<a id="indef"></a>
+## 25. 不定積分與定積分 / Indefinite & Definite Integration
 
 **連結：** https://kingtmc314.github.io/integral-calculator-students/
 
@@ -676,7 +717,8 @@ Use progressive challenges to review differentiation, integration and curve anal
 
 ---
 
-## 22. 常見問題 FAQ
+<a id="faq"></a>
+## 常見問題 FAQ
 
 **Q1：工具顯示的答案是近似值還是精確值？**
 所有工具均以精確值輸出（分數、根號、π、e），不使用近似小數，確保答案符合 HKDSE 考試要求。
