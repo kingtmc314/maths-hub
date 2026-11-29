@@ -27,6 +27,7 @@ import io
 import json
 import re
 from pathlib import Path
+from zipfile import ZipFile
 
 import qrcode
 import zxingcpp
@@ -35,6 +36,7 @@ from pptx import Presentation
 from pptx.dml.color import RGBColor
 from pptx.enum.shapes import MSO_SHAPE
 from pptx.enum.text import MSO_ANCHOR, PP_ALIGN
+from pptx.opc.packuri import PackURI
 from pptx.util import Inches, Pt
 
 OWNER = "maths-hub-qr-v1"
@@ -63,6 +65,9 @@ def qr_source_version(root: Path | str = ROOT) -> str:
     for name in ("index.html", "guide.html", "guide.md", "deck.html", "guide-navigation.js", "scripts/build_deck.py"):
         digest.update((root / name).read_bytes())
     digest.update(Path(__file__).read_bytes())
+    for path in sorted((root / "assets/screenshots").glob("*.png")):
+        digest.update(path.name.encode("utf-8"))
+        digest.update(path.read_bytes())
     return digest.hexdigest()[:10]
 
 
@@ -166,6 +171,21 @@ def _add_picture(slide, path: Path, tool: dict, x, y, size, original_widths=None
 def _add_category_qr(slide, title, tool: dict, path: Path):
     card = _card_for(slide, title)
     contents = [s for s in slide.shapes if s.has_text_frame and s.text and _contains(card, s)]
+    # Screenshot-integrated cards explicitly reserve a code slot, so no text
+    # widths or image dimensions need to be changed during augmentation.
+    slots = [s for s in slide.shapes if s.name == "MATHSHUB_QR_SLOT::" + tool["url"]]
+    if slots:
+        if len(slots) != 1 or not _contains(card, slots[0]):
+            raise ValueError(f"Invalid reserved QR slot for {tool['zh']!r}")
+        slot = slots[0]
+        size = min(slot.width, slot.height)
+        if size < Inches(1.10):
+            raise ValueError(f"Reserved QR slot is too small for {tool['zh']!r}")
+        picture = _add_picture(slide, path, tool, slot.left, slot.top, size)
+        images = [s for s in slide.shapes if s.name.startswith("MATHSHUB_SCREENSHOT::")]
+        if not _contains(card, picture) or any(_overlap(picture, s) for s in contents + images):
+            raise ValueError(f"QR overlaps screenshot or text for {tool['zh']!r}")
+        return picture
     features = [s for s in contents if all(p.text.startswith("• ") for p in s.text_frame.paragraphs)]
     links = [s for s in contents if s.text == tool["host"]]
     if len(features) != 1 or len(links) != 1:
@@ -278,6 +298,10 @@ def _add_directory(prs, tools, paths: dict, page: int, page_count: int, web: dic
 def verify_deck_qr(pptx_path: Path | str, web: dict) -> dict:
     """Decode all assets and embedded blobs at 96/150 DPI; verify links/counts."""
     pptx_path = Path(pptx_path).resolve()
+    with ZipFile(pptx_path) as package:
+        names = package.namelist()
+        if len(names) != len(set(names)) or package.testzip() is not None:
+            raise ValueError("PPTX package contains duplicate or corrupt entries")
     root = pptx_path.parent.parent.parent
     tools = [t for section in web["sections"] for t in section["tools"]]
     expected = {t["url"]: t for t in tools}
@@ -328,6 +352,12 @@ def augment_deck(pptx_path: Path | str, web: dict, manifest: dict) -> dict:
     new_manifest = copy.deepcopy(manifest)
     prs = Presentation(str(pptx_path))
     removed_pages, removed_pictures = _cleanup(prs, work)
+    # python-pptx allocates new slide part names using the active slide count.
+    # Removing directory pages from the middle otherwise collides with surviving
+    # later part names. Renumber the surviving parts before adding any pages.
+    surviving = list(prs.slides)
+    for n, existing in enumerate(surviving, 1):
+        existing.part.partname = PackURI(f"/ppt/slides/slide{n}.xml")
     if len(prs.slides) != len(work["slides"]):
         raise ValueError("Slide metadata does not match the existing deck; regenerate the base deck")
     if abs(prs.slide_width / EMU_PER_INCH - 13.333) > 0.01 or abs(prs.slide_height / EMU_PER_INCH - 7.5) > 0.01:
@@ -354,12 +384,32 @@ def augment_deck(pptx_path: Path | str, web: dict, manifest: dict) -> dict:
     for tool, slide, title in matches:
         _add_category_qr(slide, title, tool, paths[tool["url"]])
     page_count = (len(others) + 3) // 4
+    base_count = len(prs.slides)
     for page in range(1, page_count + 1):
         _add_directory(prs, others[(page - 1) * 4:page * 4], paths, page, page_count, work)
+    # Keep external-tool QR pages with their category, not after the closing.
+    if page_count:
+        insert_at = max(i + 1 for i, meta in enumerate(work["slides"][:base_count])
+                        if meta["kind"] == "category")
+        order = (list(range(insert_at)) + list(range(base_count, base_count + page_count))
+                 + list(range(insert_at, base_count)))
+        slide_ids = list(prs.slides._sldIdLst)
+        metadata = work["slides"][:]
+        for element in slide_ids:
+            prs.slides._sldIdLst.remove(element)
+        for index in order:
+            prs.slides._sldIdLst.append(slide_ids[index])
+        work["slides"] = [metadata[index] for index in order]
     for n, meta in enumerate(work["slides"], 1):
         meta["n"] = n
+        for shape in prs.slides[n - 1].shapes:
+            if (shape.has_text_frame and re.fullmatch(r"\d{2,}", shape.text or "")
+                    and abs(shape.top - Inches(7.10)) < Inches(0.02)
+                    and abs(shape.left - Inches(11.4)) < Inches(0.02)):
+                shape.text_frame.paragraphs[0].runs[0].text = f"{n:02d}"
     new_manifest.update({"version": qr_source_version(root), "slides": len(prs.slides),
-                         "tool_count": len(tools), "qr_count": len(tools)})
+                         "tool_count": len(tools), "qr_count": len(tools),
+                         "shot_count": sum(bool(t.get("shot")) for t in tools)})
     work["manifest"] = new_manifest
     temporary = pptx_path.with_name(pptx_path.stem + ".qr-tmp.pptx")
     try:

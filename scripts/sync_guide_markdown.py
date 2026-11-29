@@ -85,8 +85,10 @@ def main():
     ordered.extend(blocks[sid] for sid, *_rest in items if sid in blocks)
     ordered.append(blocks['faq'].rstrip() + '\n')
     result = prefix + '\n'.join(toc) + '\n' + ''.join(ordered)
+    result = re.sub(r'\*\*\d+ 個工具\*\*', f'**{len(items)} 個工具**', result)
+    result = re.sub(r'\*\*\d+ tools\*\*', f'**{len(items)} tools**', result)
     PATH.write_text(result, encoding='utf-8')
-    print('Markdown TOC: 1–33; stable anchors; detailed tool sections follow the same order')
+    print(f'Markdown TOC: 1–{len(items)}; stable anchors; detailed tool sections follow the same order')
 
 
 if __name__ == '__main__':

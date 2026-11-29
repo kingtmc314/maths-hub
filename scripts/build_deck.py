@@ -63,6 +63,14 @@ W, H = 13.333, 7.5  # inches, 16:9
 
 # ── curated bilingual detail, keyed by normalised URL ──────────────────────
 DETAIL = {
+    "matheagle.kingaihome.org": {
+        "zh": ["數學飛鷹計劃：動畫拆解思路與原創 DSE 風格練習",
+               "學習計時、成果與反思紀錄，可上載照片或 PDF 供老師查看及簽署",
+               "登入只限 @hoyu.edu.hk 學校電郵；學習紀錄及上載需要登入"],
+        "en": ["Mathematics Enrichment Scheme: animated explanations and original DSE-style practice",
+               "Study timer, learning and reflection records; upload photos or PDFs for teacher review and signature",
+               "Sign-in is restricted to @hoyu.edu.hk school email; records and uploads require sign-in"],
+    },
     "dsemathshubstat.kingaihome.org": {
         "zh": ["2012–2026 必修卷一、卷二及 M2 題目資料庫",
                "長題目顯示得分率，選擇題顯示 A–D 選項分布",
@@ -451,20 +459,13 @@ def screenshot_for(tool):
 
 
 def crop_16x9(path, dest):
-    """Centre-crop a screenshot to 16:9 so cards keep a consistent frame."""
+    """Fit the complete screenshot in a 16:9 frame without removing content."""
     im = Image.open(path).convert("RGB")
-    w, h = im.size
-    target = 16 / 9
-    if w / h > target:
-        nw = int(h * target)
-        im = im.crop(((w - nw) // 2, 0, (w + nw) // 2, h))
-    else:
-        nh = int(w / target)
-        top = 0
-        im = im.crop((0, top, w, top + nh))
     im.thumbnail((1280, 720), Image.LANCZOS)
+    frame = Image.new("RGB", (1280, 720), "#F7F8FC")
+    frame.paste(im, ((1280 - im.width) // 2, (720 - im.height) // 2))
     dest.parent.mkdir(parents=True, exist_ok=True)
-    im.save(dest, "JPEG", quality=82)
+    frame.save(dest, "JPEG", quality=90)
     return dest
 
 
@@ -516,10 +517,9 @@ s = slide()
 header(s, "CONTENTS · 目錄", "這份簡報怎樣讀", "How to read this deck", accent=TEAL)
 toc = [
     ("01", "一覽與導航", "At a glance & navigation", "工具總數、分類、如何使用 Hub"),
-    ("02", "四大類別逐一介紹", "Category by category", "必修代數／統計／幾何、M2 基礎／代數／微積分"),
-    ("03", "深入導覽", "Deep dive with screenshots", "互動工具的實際介面與功能重點"),
-    ("04", "按目標選工具", "Choose by learning goal", "六種學習任務對應的工具組合"),
-    ("05", "教學、自學與入口", "Teaching, self-study & access", "建議流程、常見問題、連結與版本"),
+    ("02", "類別工具、截圖與二維碼", "Categories, screenshots & QR codes", "學習資源 → 必修 → M2 → 其他工具；截圖與功能同頁"),
+    ("03", "按目標選工具", "Choose by learning goal", "六種學習任務對應的工具組合"),
+    ("04", "教學、自學與入口", "Teaching, self-study & access", "建議流程、常見問題、連結與版本"),
 ]
 y = 1.95
 for num, zh, en, note in toc:
@@ -602,13 +602,13 @@ CAT_COLORS = {
     "other": (VIOLET, VIOLET_L),
 }
 GROUP_SLIDES = [
+    ("resources", None, "學習資源", "Learning Resources", "由試題分析到學習紀錄，支援温習規劃與持續練習。", "Past-paper analysis and learning records support revision and regular practice."),
     ("core", "代數", "必修 · 代數", "Core · Algebra", "由函數圖像到線性規劃，建立必修代數的圖像直覺。", "From function graphs to linear programming — building visual intuition for Core algebra."),
     ("core", "統計", "必修 · 統計與概率", "Core · Statistics & Probability", "由數據描述到計數與模擬，處理不確定性。", "From describing data to counting and simulation — working with uncertainty."),
     ("core", "幾何、空間與度量", "必修 · 幾何、空間與度量", "Core · Geometry, Space & Measurement", "由平面幾何到立體度量，訓練空間想像與證明。", "From plane geometry to 3D mensuration — spatial reasoning and proof."),
     ("m2", "基礎", "M2 · 基礎", "M2 · Foundation", "三角與級數：M2 兩個最常考的基礎課題。", "Trigonometry and series — two foundation topics that dominate M2 papers."),
     ("m2", "代數", "M2 · 代數", "M2 · Algebra", "矩陣與線性代數，精確值輸出並附逐步推導。", "Matrices and linear algebra with exact values and full derivations."),
     ("m2", "微積分", "M2 · 微積分", "M2 · Calculus", "微分、積分與應用，由遊戲複習到完整推導。", "Differentiation, integration and applications — from game revision to full working."),
-    ("resources", None, "學習資源", "Learning Resources", "以歷屆試題數據規劃温習優先次序。", "Use past-paper data to prioritise revision."),
 ]
 
 
@@ -642,18 +642,46 @@ def section_tools(sec_id, sub_zh=None):
 
 
 def tool_card(s, x, y, w, h, tool, accent, compact=False):
-    """One tool card: bilingual title, three feature bullets, host."""
-    box(s, x, y, w, h, fill=SURFACE, line=BORDER, shape=MSO_SHAPE.ROUNDED_RECTANGLE, radius=0.05)
+    """One tool per category page: full screenshot, bilingual features and QR slot."""
+    card = box(s, x, y, w, h, fill=SURFACE, line=BORDER,
+               shape=MSO_SHAPE.ROUNDED_RECTANGLE, radius=0.025)
+    card.name = "MATHSHUB_TOOL_CARD::" + tool["url"]
     box(s, x, y, 0.07, h, fill=accent)
-    text(s, x + 0.26, y + 0.12, w - 0.5, 0.3, [{"t": tool["zh"], "size": 12.5, "bold": True, "color": INK}])
-    text(s, x + 0.26, y + 0.40, w - 0.5, 0.24, [{"t": tool["en"], "size": 8.4, "color": MUTED, "italic": True}])
-    feats = detail(tool, "zh")[:3]
-    if compact:
-        bullets(s, x + 0.26, y + 0.72, w - 0.52, h - 0.98, feats, size=9.2, color=INK2, gap=4, spacing=1.25)
+    text(s, x + 0.28, y + 0.16, w - 0.56, 0.38,
+         [{"t": tool["zh"], "size": 20, "bold": True, "color": INK}])
+    text(s, x + 0.28, y + 0.57, w - 0.56, 0.25,
+         [{"t": tool["en"], "size": 11, "color": MUTED, "italic": True}])
+    img = screenshot_for(tool)
+    if img:
+        with Image.open(img) as image:
+            iw, ih = image.size
+        scale = min(5.75 / iw, 3.60 / ih)
+        sw, sh = iw * scale, ih * scale
+        picture = s.shapes.add_picture(str(img), Inches(x + 0.30 + (5.75 - sw) / 2),
+                                      Inches(y + 0.91 + (3.60 - sh) / 2),
+                                      width=Inches(sw), height=Inches(sh))
+        picture.name = "MATHSHUB_SCREENSHOT::" + tool["url"]
+        picture._element.xpath(".//p:cNvPr")[0].set("descr", json.dumps({
+            "url": tool["url"], "source": img.relative_to(ROOT).as_posix(),
+            "fit": "contain", "section": tool.get("section_id", "")}, ensure_ascii=False))
+        text(s, x + 0.30, y + 4.55, 5.75, 0.17,
+             [{"t": "實際工具介面 · 完整截圖 / Actual interface · full screenshot", "size": 7.5, "color": MUTED}])
     else:
-        bullets(s, x + 0.26, y + 0.74, w - 0.52, h - 1.05, feats, size=9.4, color=INK2, gap=7, spacing=1.35)
-    text(s, x + 0.26, y + h - 0.28, w - 0.5, 0.22,
-         [{"t": norm(tool["url"]), "size": 7.4, "color": accent, "bold": True}])
+        text(s, x + 0.30, y + 1.20, 5.75, 0.60,
+             [{"t": "尚未提供介面截圖 / Interface screenshot not yet available", "size": 12, "color": MUTED}])
+    paragraphs = []
+    for zh, en in zip(detail(tool, "zh")[:3], detail(tool, "en")[:3]):
+        paragraphs.append([{"t": "• " + zh, "size": 11, "color": INK2}])
+        paragraphs.append([{"t": en, "size": 9.5, "color": MUTED}])
+    text(s, x + 6.42, y + 0.91, 5.36, 2.27, paragraphs,
+         spacing=1.18, space_after=6)
+    link = text(s, x + 6.42, y + 4.13, 3.92, 0.40,
+                [{"t": norm(tool["url"]), "size": 7.3, "color": accent, "bold": True}])
+    link.text_frame.paragraphs[0].runs[0].hyperlink.address = tool["url"]
+    slot = box(s, x + 10.57, y + 3.20, 1.35, 1.35)
+    slot.name = "MATHSHUB_QR_SLOT::" + tool["url"]
+    text(s, x + 10.42, y + 4.56, 1.65, 0.17,
+         [{"t": "掃碼開啟 / Scan to open", "size": 7.2, "color": MUTED}], align=PP_ALIGN.CENTER)
 
 
 def chunk(seq, size):
@@ -663,37 +691,29 @@ def chunk(seq, size):
 def category_slide(idx, sec_id, sub_zh, title_zh, title_en, lead_zh, lead_en):
     accent, light = CAT_COLORS[sec_id]
     tools = section_tools(sec_id, sub_zh)
-    pages = chunk(tools, 4)
+    pages = chunk(tools, 1)
     for pi, group in enumerate(pages):
         s = slide()
-        tzh = title_zh if pi == 0 else title_zh + "（續）"
-        ten = title_en if pi == 0 else title_en + " (cont.)"
+        tzh = title_zh + (f"（{pi + 1}/{len(pages)}）" if len(pages) > 1 else "")
+        ten = title_en + (f" ({pi + 1}/{len(pages)})" if len(pages) > 1 else "")
         header(s, f"CATEGORY · 類別 {idx:02d}", tzh, ten, accent=accent)
-        if pi == 0:
-            text(s, 0.85, 1.62, 11.9, 0.3, [{"t": lead_zh, "size": 10, "color": INK2}])
-            text(s, 0.85, 1.88, 11.9, 0.28, [{"t": lead_en, "size": 9, "color": MUTED, "italic": True}])
-        top = 2.28
-        if len(group) == 1:
-            tool_card(s, 0.62, top, 12.1, 2.05, group[0], accent, compact=True)
-            box(s, 0.62, top + 2.28, 12.1, 2.22, fill=light, line=BORDER,
-                shape=MSO_SHAPE.ROUNDED_RECTANGLE, radius=0.05)
-            text(s, 0.92, top + 2.5, 11.5, 0.3,
-                 [{"t": "為何放在最前？ / Why this comes first" if sec_id == "resources" else "學習重點 / Learning focus", "size": 10.5, "bold": True, "color": accent}])
-            text(s, 0.92, top + 2.85, 11.4, 1.5, [[
-                {"t": "歷屆試題數據是所有温習規劃的起點：先看清哪些年份、課題與題型的得分率偏低，再決定用哪個互動工具補強。它本身不是計算工具，而是整個 Hub 的導航圖；頁面顯示的最新年份由 DSE Hub 自動同步，無需人手更新。" if sec_id == "resources" else group[0]["desc_zh"], "size": 9.4, "color": INK2}],
-                [{"t": "Past-paper data is where revision planning starts: see which years, topics and question types score lowest, then choose the tool that fixes them. It is not a calculator but the map for the whole hub — and the latest year shown is synced automatically from the DSE Hub." if sec_id == "resources" else group[0]["desc_en"], "size": 8.4, "color": MUTED, "italic": True}]], spacing=1.35)
-        else:
-            gap = 0.2
-            cw = (12.1 - gap) / 2
-            rows = (len(group) + 1) // 2
-            ch = (6.85 - top - gap * (rows - 1)) / rows
-            for i, tool in enumerate(group):
-                r, c = divmod(i, 2)
-                tool_card(s, 0.62 + c * (cw + gap), top + r * (ch + gap), cw, ch, tool, accent)
+        text(s, 0.85, 1.81, 5.75, 0.25,
+             [{"t": lead_zh, "size": 8.5, "color": INK2}])
+        text(s, 6.72, 1.81, 5.80, 0.27,
+             [{"t": lead_en, "size": 7.5, "color": MUTED}])
+        for tool in group:
+            tool["section_id"] = sec_id
+            tool["subcategory_zh"] = sub_zh or ""
+            matching_sub = next((sub for sec in SECTIONS if sec["id"] == sec_id
+                                 for sub in sec["subs"] if sub["zh"] == sub_zh), None)
+            tool["subcategory_en"] = matching_sub["en"] if matching_sub else ""
+            tool_card(s, 0.62, 2.10, 12.1, 4.78, tool, accent)
         footer(s)
         add_slide_meta(s, "category", tzh, ten,
                        [f"{t['zh']}：{detail(t, 'zh')[0]}" for t in group],
                        [f"{t['en']}: {detail(t, 'en')[0]}" for t in group])
+        slides_meta[-1].update({"section_id": sec_id, "subcategory_zh": sub_zh or "",
+                                "tools": [t["url"] for t in group]})
 
 
 for i, (sec_id, sub, tzh, ten, lzh, len_) in enumerate(GROUP_SLIDES, start=1):
@@ -735,58 +755,6 @@ footer(s)
 add_slide_meta(s, "category", "其他數學工具", "Other Mathematics Tools",
                [f"{t['zh']}：{detail(t, 'zh')[0]}" for t in others],
                [f"{t['en']}: {detail(t, 'en')[0]}" for t in others])
-
-# ── deep dive slides (with screenshots) ────────────────────────────────────
-def deep_dive(idx, title_zh, title_en, hosts, accent=INDIGO):
-    tools = [TOOL_INDEX[h] for h in hosts if h in TOOL_INDEX]
-    for pi, group in enumerate(chunk(tools, 4)):
-        s = slide()
-        tzh = title_zh if pi == 0 else title_zh + "（續）"
-        ten = title_en if pi == 0 else title_en + " (cont.)"
-        header(s, f"DEEP DIVE · 深入導覽 {idx:02d}", tzh, ten, accent=accent)
-        top, gap = 1.72, 0.2
-        cw = (12.1 - gap) / 2
-        rows = (len(group) + 1) // 2
-        ch = (6.86 - top - gap * (rows - 1)) / rows
-        for i, tool in enumerate(group):
-            r, c = divmod(i, 2)
-            x = 0.62 + c * (cw + gap)
-            y = top + r * (ch + gap)
-            box(s, x, y, cw, ch, fill=SURFACE, line=BORDER, shape=MSO_SHAPE.ROUNDED_RECTANGLE, radius=0.06)
-            img = screenshot_for(tool)
-            if img:
-                dest = crop_16x9(img, CROP_DIR / f"{slug(tool['en'])}.jpg")
-                s.shapes.add_picture(str(dest), Inches(x + 0.18), Inches(y + 0.18), width=Inches(2.5))
-                tx = x + 2.82
-                tw = cw - (tx - x) - 0.2
-            else:
-                tx, tw = x + 0.24, cw - 0.48
-            text(s, tx, y + 0.14, tw, 0.3, [{"t": tool["zh"], "size": 11.5, "bold": True, "color": INK}])
-            text(s, tx, y + 0.41, tw, 0.22, [{"t": tool["en"], "size": 7.8, "color": MUTED, "italic": True}])
-            feats = detail(tool, "zh")[:3]
-            bullets(s, tx, y + 0.72, tw, ch - 1.0, feats, size=8.6, color=INK2, gap=5, spacing=1.3)
-            text(s, x + 0.18, y + ch - 0.27, cw - 0.36, 0.2,
-                 [{"t": norm(tool["url"]), "size": 6.8, "color": accent, "bold": True}])
-        footer(s)
-        add_slide_meta(s, "deep", tzh, ten,
-                       [f"{t['zh']}：{detail(t, 'zh')[0]}" for t in group],
-                       [f"{t['en']}: {detail(t, 'en')[0]}" for t in group])
-
-
-deep_dive(1, "代數工具實測", "Algebra tools in action",
-          ["dsegraphtransformation.kingaihome.org", "quadraticfunctions.kingaihome.org",
-           "polynomial-dse.kingaihome.org", "mathflow.kingaihome.org",
-           "dselinearprog.kingaihome.org", "percentlab.kingaihome.org"], accent=AMBER)
-deep_dive(2, "統計、概率與幾何工具實測", "Statistics, probability & geometry in action",
-          ["stats-view-dse.kingaihome.org", "kingtmc314.github.io/dse-pc-prob-calculator",
-           "furtherprob.kingaihome.org", "dse2d3dtrigo.kingaihome.org",
-           "mensuration-net.kingaihome.org", "kingtmc314.github.io/locus-lab",
-           "kingtmc314.github.io/circle-geometry"], accent=TEAL)
-deep_dive(3, "M2 工具實測", "M2 tools in action",
-          ["kingtmc314.github.io/m2-trig-lab", "miseriescalc.kingaihome.org",
-           "dsem2linearalgebra.kingaihome.org", "calcquest.kingaihome.org",
-           "kingtmc314.github.io/curve-analyzer", "kingtmc314.github.io/integcalc-lab",
-           "kingtmc314.github.io/integral-calculator-students"], accent=INDIGO)
 
 # ── choose by learning goal ────────────────────────────────────────────────
 s = slide()
@@ -940,8 +908,10 @@ web = {
                     "desc_zh": t["desc_zh"], "desc_en": t["desc_en"],
                     "url": t["url"], "host": t["host"],
                     "points_zh": detail(t, "zh"), "points_en": detail(t, "en"),
-                    "shot": f"assets/screenshots/{slug(t['en'])}.png"
-                    if (SHOTS / f"{slug(t['en'])}.png").exists() else None,
+                    "subcategory_zh": t.get("subcategory_zh", ""),
+                    "subcategory_en": t.get("subcategory_en", ""),
+                    "shot": screenshot_for(t).relative_to(ROOT).as_posix()
+                    if screenshot_for(t) else None,
                 }
                 for t in sec["tools"]
             ],

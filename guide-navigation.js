@@ -27,7 +27,8 @@
       kind = 'resources';
       source = target.querySelector('h3[data-zh][data-en]') || link;
     } else {
-      kind = target.closest('#other') ? 'other'
+      kind = target.dataset.category === 'resources' ? 'resources'
+        : target.closest('#other') ? 'other'
         : target.querySelector('.badge-m2') ? 'm2' : 'core';
       source = oldLabels.get(href)
         || target.querySelector('h2[data-zh][data-en]') || link;

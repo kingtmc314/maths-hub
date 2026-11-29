@@ -34,7 +34,9 @@ def navigation(soup):
             label = old.get(link['href'])
             if label is None:
                 label = target.select_one('h2[data-zh][data-en]') or link
-            if target.find_parent(id='other') or sid == 'other':
+            if target.get('data-category') == 'resources':
+                kind = 'resources'
+            elif target.find_parent(id='other') or sid == 'other':
                 kind = 'other'
             elif target.select_one('.badge-m2'):
                 kind = 'm2'
@@ -61,7 +63,17 @@ def main():
                          lambda _: '\n'.join(rows), text, count=1, flags=re.S)
     if count != 1:
         raise ValueError('Expected exactly one overview grid')
+    text = re.sub(r'全部\s*\d+\s*個工具', f'全部 {len(items)} 個工具', text)
+    text = re.sub(r'\d+ 個工具的中英對照導覽', f'{len(items)} 個工具的中英對照導覽', text)
+    text = re.sub(r'all\s+\d+\s+tools', f'all {len(items)} tools', text)
     GUIDE.write_text(text, encoding='utf-8')
+    index = ROOT / 'index.html'
+    hub = index.read_text(encoding='utf-8')
+    hub = re.sub(r'全部\s*\d+\s*個工具', f'全部 {len(items)} 個工具', hub)
+    hub = re.sub(r'all\s+\d+\s+tools', f'all {len(items)} tools', hub)
+    hub = re.sub(r'(<div class="hero-stats">\s*<div class="stat-item">\s*<span class="stat-n">)\d+(</span>)',
+                 lambda match: match.group(1) + str(len(items)) + match.group(2), hub, count=1)
+    index.write_text(hub, encoding='utf-8')
     print(f'Synchronised {len(items)} overview cards: 1–{len(items)}')
 
 

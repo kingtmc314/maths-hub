@@ -26,14 +26,18 @@
   .deck-section{margin-bottom:56px}
   .deck-section > h2{font-family:"Source Serif 4","Noto Serif TC",serif;font-size:1.5rem;margin:0 0 6px;color:var(--text-primary)}
   .deck-section > .lead{color:var(--text-muted);font-size:.9rem;margin:0 0 22px}
-  .tool-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:20px}
-  .tool-panel{background:var(--surface);border:1px solid var(--border);border-radius:14px;overflow:hidden;display:flex;flex-direction:column;transition:transform .18s ease,box-shadow .18s ease}
+  .deck-subcategory{margin-top:28px;min-width:0}
+  .subcategory-head{display:flex;align-items:baseline;flex-wrap:wrap;gap:10px;margin-bottom:16px;border-left:3px solid var(--indigo);padding-left:12px}
+  .subcategory-title{margin:0;font-size:1.12rem;color:var(--text-primary)}
+  .subcategory-translation{font-size:.78rem;color:var(--text-muted)}
+  .tool-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:20px}
+  .tool-panel{min-width:0;background:var(--surface);border:1px solid var(--border);border-radius:14px;overflow:hidden;display:flex;flex-direction:column;transition:transform .18s ease,box-shadow .18s ease}
   .tool-panel:hover{transform:translateY(-3px);box-shadow:0 12px 28px rgba(20,30,70,.09)}
   .tool-panel .shot{aspect-ratio:16/9;background:#eef2ff;overflow:hidden;border-bottom:1px solid var(--border)}
-  .tool-panel .shot img{width:100%;height:100%;object-fit:cover;object-position:top center;display:block}
+  .tool-panel .shot img{width:100%;height:100%;object-fit:contain;object-position:center;display:block}
   .tool-panel .no-shot{display:flex;align-items:center;justify-content:center;height:100%;color:#93a1c4;font-size:.78rem}
-  .tool-panel .body{padding:16px 18px 18px;display:flex;flex-direction:column;gap:8px;flex:1}
-  .tool-panel h3{margin:0;font-size:1.02rem;color:var(--text-primary)}
+  .tool-panel .body{min-width:0;padding:16px 18px 18px;display:flex;flex-direction:column;gap:8px;flex:1;overflow-wrap:anywhere}
+  .tool-panel .tool-name{margin:0;font-size:1.02rem;color:var(--text-primary)}
   .tool-panel .en{font-size:.76rem;color:var(--text-muted);font-style:italic;margin-top:-4px}
   .tool-panel ul{margin:6px 0 0;padding-left:18px;display:flex;flex-direction:column;gap:5px}
   .tool-panel li{font-size:.82rem;color:var(--text-secondary);line-height:1.45}
@@ -91,10 +95,10 @@
 </div>
 
 <header class="deck-hero">
-  <div class="wrap">
+    <div class="wrap">
     <div class="deck-kicker">Tool Guide · 工具總覽簡報</div>
     <h1><span data-zh="Hub 全工具詳細指南" data-en="A Complete Guide to Every Tool">Hub 全工具詳細指南</span></h1>
-    <p class="sub" id="deckSummary" data-zh="逐一說明全部工具的用途、特色與操作重點，附介面截圖及 QR Code，中英對照。" data-en="A bilingual guide to every tool's purpose and key features, with interface screenshots and QR codes.">逐一說明全部工具的用途、特色與操作重點，附介面截圖及 QR Code，中英對照。</p>
+    <p class="sub" id="deckSummary" data-zh="工具按所屬類別與子類別展示，完整介面截圖置於工具卡內，附用途、特色及 QR Code，中英對照。" data-en="Tools are grouped by category and subcategory, with full interface screenshots inside their tool cards, key features and QR codes — bilingual throughout.">工具按所屬類別與子類別展示，完整介面截圖置於工具卡內，附用途、特色及 QR Code，中英對照。</p>
     <div class="deck-meta" id="deckMeta">
       <span class="deck-chip" data-zh="載入中…" data-en="Loading…">載入中…</span>
     </div>
@@ -111,7 +115,7 @@
 <main class="deck-body">
   <div class="lang-note">
     <strong data-zh="中英對照" data-en="Bilingual">中英對照</strong> —
-    <span data-zh="本頁與可下載的簡報均由網站的工具資料自動生成；每當 Hub 更新，內容與版本號會同步重建。" data-en="This page and the downloadable deck are generated from the hub's own tool data; whenever the hub changes, both are rebuilt with a new version.">本頁與可下載的簡報均由網站的工具資料自動生成；每當 Hub 更新，內容與版本號會同步重建。</span>
+    <span data-zh="本頁與可下載的簡報均使用網站的工具資料；執行建置腳本後，內容與版本號會同步更新。遠端自動更新 workflow 尚未啟用。" data-en="This page and the downloadable deck use the hub's own tool data; running the build scripts updates the content and version together. The remote automatic-update workflow is not enabled.">本頁與可下載的簡報均使用網站的工具資料；執行建置腳本後，內容與版本號會同步更新。遠端自動更新 workflow 尚未啟用。</span>
   </div>
   <div id="deckSections"></div>
 
@@ -133,6 +137,9 @@
 (async function(){
   const lang = () => (localStorage.getItem('mlh-lang') === 'en') ? 'en' : 'zh';
   function t(zh,en){ return lang()==='en' ? en : zh; }
+  function escapeHTML(value){
+    return String(value ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  }
   let data = null;
   try{
     const res = await fetch('assets/deck/slides-data.json?v=' + Date.now());
@@ -144,9 +151,10 @@
   }
   function render(){
     const m = data.manifest;
+    const shotCount = data.sections.reduce((count, sec) => count + sec.tools.filter(tool => tool.shot).length, 0);
     const summary = document.getElementById('deckSummary');
-    summary.setAttribute('data-zh', `${m.tool_count} 個工具、${m.categories.length} 大類別，逐一說明用途、特色與操作重點，附介面截圖及 QR Code，中英對照。`);
-    summary.setAttribute('data-en', `${m.tool_count} tools across ${m.categories.length} categories, with purposes, key features, interface screenshots and QR codes — bilingual throughout.`);
+    summary.setAttribute('data-zh', `${m.tool_count} 個工具、${m.categories.length} 大類別，按所屬子類別分組；${shotCount} 張完整介面截圖置於類別內的工具卡，附用途、特色及 QR Code，中英對照。`);
+    summary.setAttribute('data-en', `${m.tool_count} tools across ${m.categories.length} categories, grouped by subcategory; ${shotCount} full interface screenshots appear inside the category tool cards, with purposes, key features and QR codes — bilingual throughout.`);
     summary.textContent = summary.getAttribute('data-' + lang());
     const structure = document.getElementById('deckStructureSummary');
     structure.setAttribute('data-zh', `可下載的 PowerPoint 共 ${m.slides} 頁，順序如下。`);
@@ -161,31 +169,54 @@
     ].map(x=>`<span class="deck-chip">${x}</span>`).join('');
 
     document.getElementById('deckSections').innerHTML = data.sections.map(sec=>{
-      const cards = sec.tools.map(tool=>{
+      // Insertion order preserves the source's subcategory and tool ordering.
+      const groups = new Map();
+      sec.tools.forEach(tool=>{
+        const zh = tool.subcategory_zh || '';
+        const en = tool.subcategory_en || '';
+        const key = JSON.stringify([zh,en]);
+        if(!groups.has(key)) groups.set(key, {zh,en,tools:[]});
+        groups.get(key).tools.push(tool);
+      });
+      const renderTool = (tool, grouped)=>{
         const pts = (lang()==='en' ? tool.points_en : tool.points_zh) || [];
-        const shot = tool.shot ? `<div class="shot"><img loading="lazy" src="${tool.shot}" alt="${tool.en} interface"></div>`
+        const shot = tool.shot ? `<div class="shot"><img loading="lazy" src="${escapeHTML(tool.shot)}" alt="${escapeHTML(t(tool.zh+' 完整介面截圖',tool.en+' full interface screenshot'))}"></div>`
                                : `<div class="shot"><div class="no-shot">${t('外部平台','External platform')}</div></div>`;
-        return `<article class="tool-panel">
+        const heading = grouped ? 'h4' : 'h3';
+        return `<article class="tool-panel" data-tool-url="${escapeHTML(tool.url)}">
           ${shot}
           <div class="body">
-            <h3>${lang()==='en'?tool.en:tool.zh}</h3>
-            <div class="en">${lang()==='en'?tool.zh:tool.en}</div>
-            <ul>${pts.map(p=>`<li>${p}</li>`).join('')}</ul>
-            ${tool.qr ? `<figure class="tool-qr"><a href="${tool.url}" target="_blank" rel="noopener"><img loading="lazy" src="${tool.qr}" alt="${tool.en} QR Code" width="144" height="144"></a><figcaption>${t('掃描開啟工具','Scan to open tool')}</figcaption></figure>` : ''}
+            <${heading} class="tool-name">${escapeHTML(t(tool.zh,tool.en))}</${heading}>
+            <div class="en">${escapeHTML(t(tool.en,tool.zh))}</div>
+            <ul>${pts.map(p=>`<li>${escapeHTML(p)}</li>`).join('')}</ul>
+            ${tool.qr ? `<figure class="tool-qr"><a href="${escapeHTML(tool.url)}" target="_blank" rel="noopener"><img loading="lazy" src="${escapeHTML(tool.qr)}" alt="${escapeHTML(t(tool.zh,tool.en))} QR Code" width="144" height="144"></a><figcaption>${t('掃描開啟工具','Scan to open tool')}</figcaption></figure>` : ''}
             <div class="foot">
-              <span class="host">${tool.host}</span>
-              <a class="go" href="${tool.url}" target="_blank" rel="noopener">${t('開啟','Open')} →</a>
+              <span class="host">${escapeHTML(tool.host)}</span>
+              <a class="go" href="${escapeHTML(tool.url)}" target="_blank" rel="noopener">${t('開啟','Open')} →</a>
             </div>
           </div>
         </article>`;
+      };
+      const groupedCards = Array.from(groups.values()).map(group=>{
+        const grouped = Boolean(group.zh || group.en);
+        const cards = group.tools.map(tool=>renderTool(tool,grouped)).join('');
+        if(!grouped) return `<div class="tool-grid">${cards}</div>`;
+        return `<section class="deck-subcategory" data-subcategory-zh="${escapeHTML(group.zh)}" data-subcategory-en="${escapeHTML(group.en)}">
+          <div class="subcategory-head">
+            <h3 class="subcategory-title">${escapeHTML(t(group.zh,group.en))}</h3>
+            <span class="subcategory-translation">${escapeHTML(t(group.en,group.zh))}</span>
+            <span class="cat-count">${group.tools.length} ${t('個工具','tools')}</span>
+          </div>
+          <div class="tool-grid">${cards}</div>
+        </section>`;
       }).join('');
-      return `<section class="deck-section">
+      return `<section class="deck-section" data-section-id="${escapeHTML(sec.id)}">
         <div class="cat-head">
-          <h2>${lang()==='en'?sec.en:sec.zh}</h2>
+          <h2>${escapeHTML(t(sec.zh,sec.en))}</h2>
           <span class="cat-count">${sec.tools.length} ${t('個工具','tools')}</span>
         </div>
-        <p class="lead">${lang()==='en'?sec.zh:sec.en}</p>
-        <div class="tool-grid">${cards}</div>
+        <p class="lead">${escapeHTML(t(sec.en,sec.zh))}</p>
+        ${groupedCards}
       </section>`;
     }).join('');
 
