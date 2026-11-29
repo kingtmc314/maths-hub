@@ -19,6 +19,9 @@ Purpose: keep the tool-guide deck, QR codes and guide navigation in sync with th
   - `assets/deck/deck-manifest.json` (source/screenshot hash, build time, actual counts, including `shot_count`).
   - `assets/deck/qr/*.png` (deterministic QR images).
 - Screenshots: `assets/screenshots/<slug>.png`, captured from real interfaces; source URLs are recorded in `assets/screenshots/index.json`.
+- Refresh all referenced screenshots before a visual update with `python3 scripts/capture_screenshots.py --concurrency 3`. It uses new browser contexts, disables network cache, blocks service workers, waits for visible content and preserves the previous file on failure. A failed capture must be resolved before rebuilding.
+- `assets/screenshots/capture-manifest.json` records source URL, capture time and SHA-256. The builder checks each referenced PNG against that record and shows the complete screenshot refresh time in the manifest/web viewer. The capture command does not log in or submit anything.
+- Web screenshots and all existing PowerPoint download links include the current manifest version as a query parameter, preventing mobile browsers from displaying cached older assets after deployment.
 - MathEagle is listed as 數學飛鷹計劃 / Mathematics Enrichment Scheme. Its public page describes original DSE-style practice and learning records; sign-in is restricted to `@hoyu.edu.hk` school email. The screenshot is of its public home page, not a signed-in account.
 - Feature copy: `DETAIL` dictionary in the generator, keyed by `host/path` for shared GitHub Pages hosts.
 - Regression checks:

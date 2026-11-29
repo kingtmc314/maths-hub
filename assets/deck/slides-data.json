@@ -1,7 +1,7 @@
 {
   "manifest": {
-    "version": "64f11ba98f",
-    "built": "2026-11-29 13:20 (HKT)",
+    "version": "1ef14d8730",
+    "built": "2026-11-29 13:31 (HKT)",
     "tool_count": 34,
     "categories": [
       {
@@ -78,6 +78,7 @@
     ],
     "file": "assets/deck/maths-hub-tools-guide.pptx",
     "slides": 37,
+    "screenshots_updated": "2026-11-29 13:29 (HKT)",
     "qr_count": 34,
     "shot_count": 26
   },

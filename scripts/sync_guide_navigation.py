@@ -5,6 +5,7 @@ Run after adding a guide sidebar link. The browser also rebuilds this overview,
 so card numbers never depend on hand-written IDs. No deck assets are modified.
 """
 from html import escape
+import hashlib
 from pathlib import Path
 import re
 from bs4 import BeautifulSoup
@@ -74,6 +75,12 @@ def main():
     hub = re.sub(r'(<div class="hero-stats">\s*<div class="stat-item">\s*<span class="stat-n">)\d+(</span>)',
                  lambda match: match.group(1) + str(len(items)) + match.group(2), hub, count=1)
     index.write_text(hub, encoding='utf-8')
+    script_version = hashlib.sha256((ROOT / 'script.js').read_bytes()).hexdigest()[:12]
+    for name in ('index.html', 'guide.html', 'deck.html'):
+        page = ROOT / name
+        content = re.sub(r'src="script\.js(?:\?[^"]*)?"',
+                         f'src="script.js?v={script_version}"', page.read_text(encoding='utf-8'))
+        page.write_text(content, encoding='utf-8')
     print(f'Synchronised {len(items)} overview cards: 1–{len(items)}')
 
 

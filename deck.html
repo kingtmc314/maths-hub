@@ -132,7 +132,7 @@
   </div>
 </footer>
 
-<script src="script.js"></script>
+<script src="script.js?v=738ec1766f57"></script>
 <script>
 (async function(){
   const lang = () => (localStorage.getItem('mlh-lang') === 'en') ? 'en' : 'zh';
@@ -151,6 +151,7 @@
   }
   function render(){
     const m = data.manifest;
+    document.querySelector('.deck-actions a[download]').href = m.file + '?v=' + encodeURIComponent(m.version);
     const shotCount = data.sections.reduce((count, sec) => count + sec.tools.filter(tool => tool.shot).length, 0);
     const summary = document.getElementById('deckSummary');
     summary.setAttribute('data-zh', `${m.tool_count} 個工具、${m.categories.length} 大類別，按所屬子類別分組；${shotCount} 張完整介面截圖置於類別內的工具卡，附用途、特色及 QR Code，中英對照。`);
@@ -165,6 +166,7 @@
       `${m.categories.length} ${t('個類別','categories')}`,
       `${m.slides} ${t('頁簡報','slides')}`,
       `${t('版本','version')} ${m.version}`,
+      ...(m.screenshots_updated ? [`${t('截圖更新','Screenshots updated')} ${m.screenshots_updated}`] : []),
       m.built
     ].map(x=>`<span class="deck-chip">${x}</span>`).join('');
 
@@ -180,7 +182,7 @@
       });
       const renderTool = (tool, grouped)=>{
         const pts = (lang()==='en' ? tool.points_en : tool.points_zh) || [];
-        const shot = tool.shot ? `<div class="shot"><img loading="lazy" src="${escapeHTML(tool.shot)}" alt="${escapeHTML(t(tool.zh+' 完整介面截圖',tool.en+' full interface screenshot'))}"></div>`
+        const shot = tool.shot ? `<div class="shot"><img loading="lazy" src="${escapeHTML(tool.shot)}?v=${encodeURIComponent(m.version)}" alt="${escapeHTML(t(tool.zh+' 完整介面截圖',tool.en+' full interface screenshot'))}"></div>`
                                : `<div class="shot"><div class="no-shot">${t('外部平台','External platform')}</div></div>`;
         const heading = grouped ? 'h4' : 'h3';
         return `<article class="tool-panel" data-tool-url="${escapeHTML(tool.url)}">

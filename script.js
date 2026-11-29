@@ -113,6 +113,24 @@
     });
   }
 
+  // Refresh existing deck download links without serving a cached older PPTX.
+  const deckDownloads = Array.from(document.querySelectorAll('a[href]')).filter(function (link) {
+    return /assets\/deck\/maths-hub-tools-guide\.pptx(?:\?|$)/.test(link.getAttribute('href'));
+  });
+  if (deckDownloads.length) {
+    fetch('assets/deck/deck-manifest.json?v=' + Date.now(), { cache: 'no-store' })
+      .then(function (response) {
+        if (!response.ok) throw new Error('Deck manifest unavailable');
+        return response.json();
+      })
+      .then(function (manifest) {
+        deckDownloads.forEach(function (link) {
+          link.href = manifest.file + '?v=' + encodeURIComponent(manifest.version);
+        });
+      })
+      .catch(function () {}); // Keep the original download URL if offline.
+  }
+
   // ── Init ──
   applyLang(currentLang);
 })();

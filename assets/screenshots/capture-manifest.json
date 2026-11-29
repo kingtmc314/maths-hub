@@ -1,0 +1,511 @@
+{
+  "run_at": "2026-11-29T05:30:52+00:00",
+  "captures": [
+    {
+      "slug": "dse-math-past-papers",
+      "source_url": "https://dsemathshubstat.kingaihome.org",
+      "loaded_url": "https://dsemathshubstat.kingaihome.org/?_hub_capture=20261129T052941Z",
+      "captured_at": "2026-11-29T05:29:50+00:00",
+      "status": "ok",
+      "http_status": 200,
+      "title": "DSE Maths Hub",
+      "viewport": [
+        1440,
+        900
+      ],
+      "sha256": "f5f9f38817d9a8ce5b910f1499fa80e5affd07369f341aea9ce7f1ccc0ca115c",
+      "previous_sha256": "ce5e88d6c7617d19c60a0e048db46463a27eaa3c8c7b108a34e7d32854e084aa",
+      "changed": true,
+      "cache_disabled": true,
+      "service_workers": "blocked"
+    },
+    {
+      "slug": "mathematics-enrichment-scheme",
+      "source_url": "https://matheagle.kingaihome.org",
+      "loaded_url": "https://matheagle.kingaihome.org/?_hub_capture=20261129T052941Z",
+      "captured_at": "2026-11-29T05:29:50+00:00",
+      "status": "ok",
+      "http_status": 200,
+      "title": "數學飛鷹計劃 | Mathematics Enrichment Scheme",
+      "viewport": [
+        1440,
+        900
+      ],
+      "sha256": "689796e774dd4e88cbca3d92b8d3f7d021162bc058fd986be559f34bf9670ab8",
+      "previous_sha256": "d6d2b9fa150af5af8b8837ce39bf107a65573f30a78b0a2a703ff74a8154ab51",
+      "changed": true,
+      "cache_disabled": true,
+      "service_workers": "blocked"
+    },
+    {
+      "slug": "graph-transformations",
+      "source_url": "https://dsegraphtransformation.kingaihome.org",
+      "loaded_url": "https://dsegraphtransformation.kingaihome.org/?_hub_capture=20261129T052941Z",
+      "captured_at": "2026-11-29T05:29:51+00:00",
+      "status": "ok",
+      "http_status": 200,
+      "title": "DSE 函數圖像變換工作室",
+      "viewport": [
+        1440,
+        900
+      ],
+      "sha256": "3a2e6c2816e908647e102a7398b91f2e522bd6487c491356f256d1c07dcd332e",
+      "previous_sha256": "3a2e6c2816e908647e102a7398b91f2e522bd6487c491356f256d1c07dcd332e",
+      "changed": false,
+      "cache_disabled": true,
+      "service_workers": "blocked"
+    },
+    {
+      "slug": "quadratic-functions-lab",
+      "source_url": "https://quadraticfunctions.kingaihome.org/",
+      "loaded_url": "https://quadraticfunctions.kingaihome.org/?_hub_capture=20261129T052941Z",
+      "captured_at": "2026-11-29T05:29:54+00:00",
+      "status": "ok",
+      "http_status": 200,
+      "title": "Parabola Lab｜二次函數實驗室",
+      "viewport": [
+        1440,
+        900
+      ],
+      "sha256": "5bdb82965026aac5304ce676ce61e7a8cd5edc96f6a55809e098c91364f1ccd6",
+      "previous_sha256": "5bdb82965026aac5304ce676ce61e7a8cd5edc96f6a55809e098c91364f1ccd6",
+      "changed": false,
+      "cache_disabled": true,
+      "service_workers": "blocked"
+    },
+    {
+      "slug": "polynomial-dse-lab",
+      "source_url": "https://polynomial-dse.kingaihome.org/",
+      "loaded_url": "https://polynomial-dse.kingaihome.org/?_hub_capture=20261129T052941Z",
+      "captured_at": "2026-11-29T05:30:00+00:00",
+      "status": "ok",
+      "http_status": 200,
+      "title": "多項式動態實驗室 | Poly / Lab",
+      "viewport": [
+        1440,
+        900
+      ],
+      "sha256": "ed0a0079f22f46425ba8120825efc86d9b9fb3bbcf91dc34196217a65b947ffd",
+      "previous_sha256": "ed0a0079f22f46425ba8120825efc86d9b9fb3bbcf91dc34196217a65b947ffd",
+      "changed": false,
+      "cache_disabled": true,
+      "service_workers": "blocked"
+    },
+    {
+      "slug": "mathflow-maths-animation-lab",
+      "source_url": "https://mathflow.kingaihome.org/",
+      "loaded_url": "https://mathflow.kingaihome.org/?_hub_capture=20261129T052941Z",
+      "captured_at": "2026-11-29T05:30:00+00:00",
+      "status": "ok",
+      "http_status": 200,
+      "title": "MathFlow｜數學動畫實驗室",
+      "viewport": [
+        1440,
+        900
+      ],
+      "sha256": "9bf09aa0ca36e2f89b6fb196e930f8537bdad56a11bf2ebea963783a49142522",
+      "previous_sha256": "187e91b816f0571b325332f2ae5f6c7894a82974223be2e88cf4455509a271f3",
+      "changed": true,
+      "cache_disabled": true,
+      "service_workers": "blocked"
+    },
+    {
+      "slug": "linear-programming",
+      "source_url": "https://dselinearprog.kingaihome.org",
+      "loaded_url": "https://dselinearprog.kingaihome.org/?_hub_capture=20261129T052941Z",
+      "captured_at": "2026-11-29T05:30:05+00:00",
+      "status": "ok",
+      "http_status": 200,
+      "title": "線域 · DSE 線性規劃",
+      "viewport": [
+        1440,
+        900
+      ],
+      "sha256": "61dab9b287d859964f6bdf1783212ba64308544a1921ba7f4ca300446907399c",
+      "previous_sha256": "99c250b5ee3380c6631589a11a5eab1dd98f2a04d1be00bf001dffdff1868f2b",
+      "changed": true,
+      "cache_disabled": true,
+      "service_workers": "blocked"
+    },
+    {
+      "slug": "percentage-lab",
+      "source_url": "https://percentlab.kingaihome.org/",
+      "loaded_url": "https://percentlab.kingaihome.org/?_hub_capture=20261129T052941Z",
+      "captured_at": "2026-11-29T05:30:08+00:00",
+      "status": "ok",
+      "http_status": 200,
+      "title": "百分法實驗室 / Percentage Lab",
+      "viewport": [
+        1440,
+        900
+      ],
+      "sha256": "3063a8575009906464e1a6746594b9b6ced8011bcd97fb62e73892ec83f75ee5",
+      "previous_sha256": "3063a8575009906464e1a6746594b9b6ced8011bcd97fb62e73892ec83f75ee5",
+      "changed": false,
+      "cache_disabled": true,
+      "service_workers": "blocked"
+    },
+    {
+      "slug": "statspace-statistics-lab",
+      "source_url": "https://stats-view-dse.kingaihome.org/",
+      "loaded_url": "https://stats-view-dse.kingaihome.org/?_hub_capture=20261129T052941Z",
+      "captured_at": "2026-11-29T05:30:08+00:00",
+      "status": "ok",
+      "http_status": 200,
+      "title": "StatSpace 統計實驗室",
+      "viewport": [
+        1440,
+        900
+      ],
+      "sha256": "928015c45d88a642baddc2248a5bc6a51590bc727d1fb45e3359c8f09eac1bdb",
+      "previous_sha256": "98207ddd90ba705a6d3ee7972a49aaac6fa3b2edc045c05d7cb84e5340cc3685",
+      "changed": true,
+      "cache_disabled": true,
+      "service_workers": "blocked"
+    },
+    {
+      "slug": "permutation-combination-probability",
+      "source_url": "https://kingtmc314.github.io/dse-pc-prob-calculator/",
+      "loaded_url": "https://kingtmc314.github.io/dse-pc-prob-calculator/?_hub_capture=20261129T052941Z",
+      "captured_at": "2026-11-29T05:30:09+00:00",
+      "status": "ok",
+      "http_status": 200,
+      "title": "DSE 數學 · 互動推導學習器",
+      "viewport": [
+        1440,
+        900
+      ],
+      "sha256": "b86427065496915b74587e0b59c381c352bfd0e594d1aa13b0e9dba56d8b3a35",
+      "previous_sha256": "b86427065496915b74587e0b59c381c352bfd0e594d1aa13b0e9dba56d8b3a35",
+      "changed": false,
+      "cache_disabled": true,
+      "service_workers": "blocked"
+    },
+    {
+      "slug": "probability-ev-simulator",
+      "source_url": "https://furtherprob.kingaihome.org/",
+      "loaded_url": "https://furtherprob.kingaihome.org/?_hub_capture=20261129T052941Z",
+      "captured_at": "2026-11-29T05:30:19+00:00",
+      "status": "ok",
+      "http_status": 200,
+      "title": "概率與期望值模擬器 · Probability & EV Simulator",
+      "viewport": [
+        1440,
+        900
+      ],
+      "sha256": "b321282c0e571106187163dfc028c12445423d2919a9698e4624580191e7d52c",
+      "previous_sha256": "d9d532555f6b2256af5d217ee1d3437c49eeea0f63b312bc7261f613dd8f315d",
+      "changed": true,
+      "cache_disabled": true,
+      "service_workers": "blocked"
+    },
+    {
+      "slug": "mensuration-net-lab",
+      "source_url": "https://mensuration-net.kingaihome.org/",
+      "loaded_url": "https://mensuration-net.kingaihome.org/?_hub_capture=20261129T052941Z",
+      "captured_at": "2026-11-29T05:30:13+00:00",
+      "status": "ok",
+      "http_status": 200,
+      "title": "立體切面實驗室 | Shape Lab",
+      "viewport": [
+        1440,
+        900
+      ],
+      "sha256": "7ba970e5bd161ee95548f4e39481fda91dcd72e8fd9ffae3eb137b5c8c52e92d",
+      "previous_sha256": "7ba970e5bd161ee95548f4e39481fda91dcd72e8fd9ffae3eb137b5c8c52e92d",
+      "changed": false,
+      "cache_disabled": true,
+      "service_workers": "blocked"
+    },
+    {
+      "slug": "trigonometry-calculator-2d-3d",
+      "source_url": "https://dse2d3dtrigo.kingaihome.org",
+      "loaded_url": "https://dse2d3dtrigo.kingaihome.org/?_hub_capture=20261129T052941Z",
+      "captured_at": "2026-11-29T05:30:23+00:00",
+      "status": "ok",
+      "http_status": 200,
+      "title": "平面及立體三角計算器 — Plane & Solid Trigonometry Calculator",
+      "viewport": [
+        1440,
+        900
+      ],
+      "sha256": "980d89369e2c6918df4324b6504d202bbd6775067f1b71beb87983bf8868a4eb",
+      "previous_sha256": "840c4020c1fcbf49e9e8483620399f5101929b5b7215ef45efab7ba3ff8aaf20",
+      "changed": true,
+      "cache_disabled": true,
+      "service_workers": "blocked"
+    },
+    {
+      "slug": "locus-lab",
+      "source_url": "https://kingtmc314.github.io/locus-lab/",
+      "loaded_url": "https://kingtmc314.github.io/locus-lab/?_hub_capture=20261129T052941Z",
+      "captured_at": "2026-11-29T05:30:16+00:00",
+      "status": "ok",
+      "http_status": 200,
+      "title": "軌跡實驗室 Locus Lab | HKDSE 數學",
+      "viewport": [
+        1440,
+        900
+      ],
+      "sha256": "d8fc6c8fbd4b8ee4f4fba8b0fc6ead5876e01385c17cc5ae338b62ed0fe57b78",
+      "previous_sha256": "4f4083ae1710dcf62e6cc6d3cde4e750e679da431ad2658481a7cb42bf9a851c",
+      "changed": true,
+      "cache_disabled": true,
+      "service_workers": "blocked"
+    },
+    {
+      "slug": "circle-geometry-lab",
+      "source_url": "https://kingtmc314.github.io/circle-geometry/?v=20261125",
+      "loaded_url": "https://kingtmc314.github.io/circle-geometry/?v=20261125&_hub_capture=20261129T052941Z",
+      "captured_at": "2026-11-29T05:30:19+00:00",
+      "status": "ok",
+      "http_status": 200,
+      "title": "圓的幾何性質 / Circle Geometry Lab",
+      "viewport": [
+        1440,
+        900
+      ],
+      "sha256": "612ba746096d6728ff5241e9fea425a170a215c31f90462188e600ef30b59b01",
+      "previous_sha256": "612ba746096d6728ff5241e9fea425a170a215c31f90462188e600ef30b59b01",
+      "changed": false,
+      "cache_disabled": true,
+      "service_workers": "blocked"
+    },
+    {
+      "slug": "m2-trig-lab",
+      "source_url": "https://kingtmc314.github.io/m2-trig-lab/",
+      "loaded_url": "https://kingtmc314.github.io/m2-trig-lab/?_hub_capture=20261129T052941Z",
+      "captured_at": "2026-11-29T05:30:23+00:00",
+      "status": "ok",
+      "http_status": 200,
+      "title": "M2 三角學實驗室 · HKDSE M2 Trigonometry Lab",
+      "viewport": [
+        1440,
+        900
+      ],
+      "sha256": "88aecd73e934f2d5da4b986d115521abbf255028563527ed197a39329edc4f5a",
+      "previous_sha256": "e85edd3c7d4f09549d889a945a3a4188f3297d091864e52b9f166b05dfe6c3c8",
+      "changed": true,
+      "cache_disabled": true,
+      "service_workers": "blocked"
+    },
+    {
+      "slug": "series-and-induction-calculator",
+      "source_url": "https://miseriescalc.kingaihome.org",
+      "loaded_url": "https://miseriescalc.kingaihome.org/?_hub_capture=20261129T052941Z",
+      "captured_at": "2026-11-29T05:30:32+00:00",
+      "status": "ok",
+      "http_status": 200,
+      "title": "Series Studio — HKDSE M2 級數計算器",
+      "viewport": [
+        1440,
+        900
+      ],
+      "sha256": "607ebfc3b7a2e92066ecac816071d16e6855352d6cbf04e2c85576dd03622965",
+      "previous_sha256": "607ebfc3b7a2e92066ecac816071d16e6855352d6cbf04e2c85576dd03622965",
+      "changed": false,
+      "cache_disabled": true,
+      "service_workers": "blocked"
+    },
+    {
+      "slug": "linear-algebra-lab",
+      "source_url": "https://dsem2linearalgebra.kingaihome.org",
+      "loaded_url": "https://dsem2linearalgebra.kingaihome.org/?_hub_capture=20261129T052941Z",
+      "captured_at": "2026-11-29T05:30:32+00:00",
+      "status": "ok",
+      "http_status": 200,
+      "title": "學習工作台 · 線性代數實驗室",
+      "viewport": [
+        1440,
+        900
+      ],
+      "sha256": "1ba9eadcf7a7950f204da0f737a5ced43bfa577b630b00a205509666e70d2bce",
+      "previous_sha256": "4150670aa7acf6489c61bdaf534dfcea82dd03b72326873a31100de4123ef254",
+      "changed": true,
+      "cache_disabled": true,
+      "service_workers": "blocked"
+    },
+    {
+      "slug": "dse-m2-calculus-game",
+      "source_url": "https://calcquest.kingaihome.org",
+      "loaded_url": "https://calcquest.kingaihome.org/?_hub_capture=20261129T052941Z",
+      "captured_at": "2026-11-29T05:30:32+00:00",
+      "status": "ok",
+      "http_status": 200,
+      "title": "CalcQuest · 微積分冒險",
+      "viewport": [
+        1440,
+        900
+      ],
+      "sha256": "ff79c3a292b3ca637433b8f55a38ffd1e7d26803212a3e5253b3379affb413d2",
+      "previous_sha256": "21790d1d794791663aacae802e7bc0c7de188f0f9203cde243ab22ec25ec0e15",
+      "changed": true,
+      "cache_disabled": true,
+      "service_workers": "blocked"
+    },
+    {
+      "slug": "differentiation-and-curve-sketching",
+      "source_url": "https://kingtmc314.github.io/curve-analyzer/",
+      "loaded_url": "https://kingtmc314.github.io/curve-analyzer/?_hub_capture=20261129T052941Z",
+      "captured_at": "2026-11-29T05:30:48+00:00",
+      "status": "ok",
+      "http_status": 200,
+      "title": "Differentiation and Curve Sketching",
+      "viewport": [
+        1440,
+        900
+      ],
+      "sha256": "0b2a2d9d3c00a675d80c989ace097e1a8a60eba8a3d86b54ee582c7028a6eacc",
+      "previous_sha256": "0b2a2d9d3c00a675d80c989ace097e1a8a60eba8a3d86b54ee582c7028a6eacc",
+      "changed": false,
+      "cache_disabled": true,
+      "service_workers": "blocked"
+    },
+    {
+      "slug": "integration-area-and-volume",
+      "source_url": "https://kingtmc314.github.io/integcalc-lab/",
+      "loaded_url": "https://kingtmc314.github.io/integcalc-lab/?_hub_capture=20261129T052941Z",
+      "captured_at": "2026-11-29T05:30:36+00:00",
+      "status": "ok",
+      "http_status": 200,
+      "title": "IntegCalc Lab — Integration, explained",
+      "viewport": [
+        1440,
+        900
+      ],
+      "sha256": "3df4126641324d6fb5780f6bac20b20e919abd78dd35589bbf9418ad42b1a76d",
+      "previous_sha256": "ea69552a2a32fcffc597cd1c25cfe9fd980daad60b9abaff0a9695786a9aa586",
+      "changed": true,
+      "cache_disabled": true,
+      "service_workers": "blocked"
+    },
+    {
+      "slug": "indefinite-definite-integration",
+      "source_url": "https://kingtmc314.github.io/integral-calculator-students/",
+      "loaded_url": "https://kingtmc314.github.io/integral-calculator-students/?_hub_capture=20261129T052941Z",
+      "captured_at": "2026-11-29T05:30:37+00:00",
+      "status": "ok",
+      "http_status": 200,
+      "title": "Integral. — HKDSE M2 積分工作室",
+      "viewport": [
+        1440,
+        900
+      ],
+      "sha256": "241bc3cb503caefd30efbf9874c020cdce63523979b145a03e74e62fe8d931a3",
+      "previous_sha256": "241bc3cb503caefd30efbf9874c020cdce63523979b145a03e74e62fe8d931a3",
+      "changed": false,
+      "cache_disabled": true,
+      "service_workers": "blocked"
+    },
+    {
+      "slug": "systems-of-equations",
+      "source_url": "https://kingtmc314.github.io/linear-algebra-lab/apps/systems-of-equations/",
+      "loaded_url": "https://kingtmc314.github.io/linear-algebra-lab/apps/systems-of-equations/?_hub_capture=20261129T052941Z",
+      "captured_at": "2026-11-29T05:30:40+00:00",
+      "status": "ok",
+      "http_status": 200,
+      "title": "聯立方程 · 聯立方程實驗室",
+      "viewport": [
+        1440,
+        900
+      ],
+      "sha256": "03fee1dc8eae993b576c3a0c12fac57a0d5929644f695183efef8ec47483e232",
+      "previous_sha256": "02b8106478af84ec7894a79d691d014397c26914da558c6ee1cb58ed980eb285",
+      "changed": true,
+      "cache_disabled": true,
+      "service_workers": "blocked"
+    },
+    {
+      "slug": "matrices-lab",
+      "source_url": "https://kingtmc314.github.io/linear-algebra-lab/apps/matrices/",
+      "loaded_url": "https://kingtmc314.github.io/linear-algebra-lab/apps/matrices/?_hub_capture=20261129T052941Z",
+      "captured_at": "2026-11-29T05:30:40+00:00",
+      "status": "ok",
+      "http_status": 200,
+      "title": "矩陣計算 · 矩陣實驗室",
+      "viewport": [
+        1440,
+        900
+      ],
+      "sha256": "3f7db2d4fbcdbd1f21721e79ba1e08d69fe2755ffd9b320f481517eead5310ba",
+      "previous_sha256": "2f3be5f99a67df305766dd5f81134027d5f4e2fcd51da6904b091f9aa0d83df7",
+      "changed": true,
+      "cache_disabled": true,
+      "service_workers": "blocked"
+    },
+    {
+      "slug": "vectors-lab",
+      "source_url": "https://kingtmc314.github.io/linear-algebra-lab/apps/vector/",
+      "loaded_url": "https://kingtmc314.github.io/linear-algebra-lab/apps/vector/?_hub_capture=20261129T052941Z",
+      "captured_at": "2026-11-29T05:30:46+00:00",
+      "status": "ok",
+      "http_status": 200,
+      "title": "向量計算 · 向量實驗室",
+      "viewport": [
+        1440,
+        900
+      ],
+      "sha256": "c45eb6bcadc85393b1e7c9f5d5f6777f3c9e46f981a598002ee9a6e73bcea36c",
+      "previous_sha256": "9a332842f263783f2b23a320ebd6b4c31ea10a9f156846ff98de6c66f1f0a5d1",
+      "changed": true,
+      "cache_disabled": true,
+      "service_workers": "blocked"
+    },
+    {
+      "slug": "deductive-geometry-lab",
+      "source_url": "https://deductivegeo.kingaihome.org",
+      "loaded_url": "https://deductivegeo.kingaihome.org/?_hub_capture=20261129T052941Z",
+      "captured_at": "2026-11-29T05:30:49+00:00",
+      "status": "ok",
+      "http_status": 200,
+      "title": "GeoProof 動幾何 — DSE 演繹幾何動畫",
+      "viewport": [
+        1440,
+        900
+      ],
+      "sha256": "9104007a601f574bc58495d484ab41adf6a8674569163389a9faca267f9afa38",
+      "previous_sha256": "bf7785836914a99861c7ea6ac120ef145665a31b28db075ed38e358d0f23b2a8",
+      "changed": true,
+      "cache_disabled": true,
+      "service_workers": "blocked"
+    },
+    {
+      "slug": "hub-home",
+      "source_url": "https://kingtmc314.github.io/maths-hub/",
+      "loaded_url": "https://kingtmc314.github.io/maths-hub/?_hub_capture=20261129T052941Z",
+      "captured_at": "2026-11-29T05:30:50+00:00",
+      "status": "ok",
+      "http_status": 200,
+      "title": "Maths Learning Hub | 數學學習資源中心",
+      "viewport": [
+        1440,
+        900
+      ],
+      "sha256": "e882c710cd4170ebe53fa52f9fba1f0682e958a5427cd752518c8178892e577b",
+      "previous_sha256": "23040a5bdfc7063b6f9bbbc28dfcb36b349680e5077862232a1ffe45c614982c",
+      "changed": true,
+      "cache_disabled": true,
+      "service_workers": "blocked"
+    },
+    {
+      "slug": "hub-guide",
+      "source_url": "https://kingtmc314.github.io/maths-hub/guide.html",
+      "loaded_url": "https://kingtmc314.github.io/maths-hub/guide.html?_hub_capture=20261129T052941Z",
+      "captured_at": "2026-11-29T05:30:52+00:00",
+      "status": "ok",
+      "http_status": 200,
+      "title": "使用說明 | Maths Learning Hub",
+      "viewport": [
+        1440,
+        900
+      ],
+      "sha256": "66962f25b8ea12e69d0bcd624a08306e734db80a464ec71259680022cd7bc7f7",
+      "previous_sha256": "2dad4d300621e2495b3cabe924a03ad06cea37904c7692e0be021b7b260f6c45",
+      "changed": true,
+      "cache_disabled": true,
+      "service_workers": "blocked"
+    }
+  ],
+  "successful_this_run": 28,
+  "failed_this_run": 0
+}

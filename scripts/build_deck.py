@@ -877,6 +877,22 @@ add_slide_meta(s, "closing", "一個入口，貫穿整個中學數學課程", "O
 
 # ── save ───────────────────────────────────────────────────────────────────
 pptx_path = OUT_DIR / "maths-hub-tools-guide.pptx"
+capture_file = SHOTS / "capture-manifest.json"
+screenshots_updated = None
+if capture_file.exists():
+    captures = {row["slug"]: row for row in json.loads(capture_file.read_text())["captures"]}
+    capture_times = []
+    for tool in ALL_TOOLS:
+        shot = screenshot_for(tool)
+        if not shot:
+            continue
+        row = captures.get(shot.stem)
+        if (not row or row["status"] != "ok" or row["source_url"] != tool["url"]
+                or row["sha256"] != hashlib.sha256(shot.read_bytes()).hexdigest()):
+            raise ValueError(f"Screenshot capture record is missing or stale: {tool['zh']}")
+        capture_times.append(datetime.fromisoformat(row["captured_at"]))
+    screenshots_updated = min(capture_times).astimezone(
+        timezone(timedelta(hours=8))).strftime("%Y-%m-%d %H:%M (HKT)")
 prs.save(pptx_path)
 
 # manifest + web data
@@ -895,6 +911,8 @@ manifest = {
     "file": "assets/deck/maths-hub-tools-guide.pptx",
     "slides": len(slides_meta),
 }
+if screenshots_updated:
+    manifest["screenshots_updated"] = screenshots_updated
 (OUT_DIR / "deck-manifest.json").write_text(json.dumps(manifest, ensure_ascii=False, indent=2), encoding="utf-8")
 
 web = {

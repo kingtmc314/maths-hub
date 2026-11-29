@@ -75,7 +75,9 @@ def assert_deck_view(page, data, tool_count, shot_count, language):
     assert page.locator('.shot img').count() == shot_count
     assert page.locator('img[src*="screenshots/"]').count() == shot_count, 'screenshots duplicated outside tool cards'
     wait_for_tool_images(page)
-    assert page.locator('.shot img').evaluate_all('(els) => els.map(e => e.getAttribute("src"))') == [tool['shot'] for tool in tools if tool.get('shot')]
+    version = data['manifest']['version']
+    assert page.locator('.shot img').evaluate_all('(els) => els.map(e => e.getAttribute("src"))') == [tool['shot'] + '?v=' + version for tool in tools if tool.get('shot')]
+    page.wait_for_function('(version) => document.querySelector(".deck-actions a[download]").href.endsWith("?v=" + version)', arg=version)
     suffix = ' full interface screenshot' if language == 'en' else ' 完整介面截圖'
     assert page.locator('.shot img').evaluate_all('(els) => els.map(e => e.alt)') == [tool[language] + suffix for tool in tools if tool.get('shot')]
     assert page.locator('.shot img').evaluate_all('''(els) => els.every(e => {
