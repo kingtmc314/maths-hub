@@ -63,6 +63,14 @@ W, H = 13.333, 7.5  # inches, 16:9
 
 # ── curated bilingual detail, keyed by normalised URL ──────────────────────
 DETAIL = {
+    "mathcalc.kingaihome.org": {
+        "zh": ["fx-50FH II／fx-3650P II 雙機按鍵模擬、逐步教學及計算紀錄",
+               "分類 Prog 程式庫、語法檢查、P1–P4 管理及容量估算",
+               "匯出 A4 程式手冊；非官方模擬器，重要結果及程式須以真機核對"],
+        "en": ["Two-model keypad simulation, guided demos and calculation history for fx-50FH II / fx-3650P II",
+               "Categorised Prog library, syntax checking, P1–P4 management and estimated byte usage",
+               "Export A4 program handbooks; non-official simulator—verify important results and programs on a real calculator"],
+    },
     "matheagle.kingaihome.org": {
         "zh": ["數學飛鷹計劃：動畫拆解思路與原創 DSE 風格練習",
                "學習計時、成果與反思紀錄，可上載照片或 PDF 供老師查看及簽署",
@@ -602,7 +610,7 @@ CAT_COLORS = {
     "other": (VIOLET, VIOLET_L),
 }
 GROUP_SLIDES = [
-    ("resources", None, "學習資源", "Learning Resources", "由試題分析到學習紀錄，支援温習規劃與持續練習。", "Past-paper analysis and learning records support revision and regular practice."),
+    ("resources", None, "學習資源", "Learning Resources", "試題分析、學習紀錄與計算機操作，支援溫習與練習。", "Past-paper analysis, learning records and calculator skills support revision."),
     ("core", "代數", "必修 · 代數", "Core · Algebra", "由函數圖像到線性規劃，建立必修代數的圖像直覺。", "From function graphs to linear programming — building visual intuition for Core algebra."),
     ("core", "統計", "必修 · 統計與概率", "Core · Statistics & Probability", "由數據描述到計數與模擬，處理不確定性。", "From describing data to counting and simulation — working with uncertainty."),
     ("core", "幾何、空間與度量", "必修 · 幾何、空間與度量", "Core · Geometry, Space & Measurement", "由平面幾何到立體度量，訓練空間想像與證明。", "From plane geometry to 3D mensuration — spatial reasoning and proof."),
@@ -806,10 +814,10 @@ for zh, en in zip(tips_zh, tips_en):
     y += 0.85
 
 faq = [
-    ("答案是精確值嗎？", "是，全部以分數、根號、π、e 輸出，符合 HKDSE 要求。"),
+    ("答案是精確值嗎？", "視乎工具；部分支援精確值，計算機模擬及數值工具可能輸出近似值。"),
     ("可以離線用嗎？", "需要瀏覽器及網絡載入頁面，建議使用 Chrome 或 Safari 最新版本。"),
     ("手機可用嗎？", "所有工具採響應式設計，手機、平板及桌面均可操作。"),
-    ("如何切換語言？", "各工具右上角「中 / EN」，設定會自動儲存。"),
+    ("如何切換語言？", "Hub 右上角「中 / EN」切換介紹；外部網站的語言選項各有不同。"),
 ]
 box(s, 6.85, 1.9, 5.88, 4.05, fill=SURFACE, line=BORDER, shape=MSO_SHAPE.ROUNDED_RECTANGLE, radius=0.05)
 text(s, 7.13, 2.05, 5.3, 0.3, [{"t": "常見問題 / FAQ", "size": 11, "bold": True, "color": INDIGO}])
@@ -869,8 +877,8 @@ box(s, 0, 0, W, H, fill=INDIGO)
 text(s, 1.0, 2.0, 11.3, 0.4, [{"t": "MORE THAN A LINK LIST", "size": 11, "bold": True, "color": RGBColor(0xC7, 0xD2, 0xFF)}])
 text(s, 1.0, 2.45, 11.3, 0.9, [{"t": "一個入口，貫穿整個中學數學課程", "size": 32, "bold": True, "color": RGBColor(0xFF, 0xFF, 0xFF)}])
 text(s, 1.0, 3.4, 11.3, 0.6, [{"t": "One entry point across the whole secondary mathematics curriculum", "size": 15, "color": RGBColor(0xD7, 0xDF, 0xFF)}])
-text(s, 1.0, 4.35, 11.3, 0.35, [{"t": f"{TOTAL} 個工具 · 中英雙語 · 精確值輸出 · 響應式設計", "size": 12, "color": RGBColor(0xB9, 0xC7, 0xFF)}])
-text(s, 1.0, 4.7, 11.3, 0.35, [{"t": f"{TOTAL} tools · bilingual · exact values · responsive", "size": 10, "color": RGBColor(0x9F, 0xB0, 0xF5)}])
+text(s, 1.0, 4.35, 11.3, 0.35, [{"t": f"{TOTAL} 個工具 · 中英介紹 · 互動學習 · 真實介面截圖", "size": 12, "color": RGBColor(0xB9, 0xC7, 0xFF)}])
+text(s, 1.0, 4.7, 11.3, 0.35, [{"t": f"{TOTAL} tools · bilingual guide · interactive learning · real screenshots", "size": 10, "color": RGBColor(0x9F, 0xB0, 0xF5)}])
 box(s, 1.0, 5.4, 3.4, 0.06, fill=TEAL)
 text(s, 1.0, 5.6, 11.3, 0.35, [{"t": "kingtmc314.github.io/maths-hub", "size": 12, "bold": True, "color": RGBColor(0xFF, 0xFF, 0xFF)}])
 add_slide_meta(s, "closing", "一個入口，貫穿整個中學數學課程", "One entry point across the curriculum")

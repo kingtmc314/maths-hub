@@ -584,6 +584,7 @@
         <li class="sidebar-section-label" data-zh="學習資源" data-en="Learning Resources">學習資源</li>
         <li><a href="#resources" data-zh="相關資源" data-en="Related Resources">相關資源</a></li>
         <li><a href="#matheagle" data-zh="數學飛鷹計劃" data-en="Mathematics Enrichment Scheme">數學飛鷹計劃</a></li>
+        <li><a href="#mathcalc" data-zh="DualCalc 計算機工作室" data-en="DualCalc Calculator Workbench">DualCalc 計算機工作室</a></li>
         <li class="sidebar-section-label" data-zh="數學（必修）" data-en="Core Mathematics">數學（必修）</li>
         <li class="sidebar-section-label" data-zh="初中至高中：數與代數" data-en="Junior to Senior: Number &amp; Algebra">初中至高中：數與代數</li>
         <li><a href="#percentlab" data-zh="百分法實驗室（M0）" data-en="Percentage Lab (M0)">百分法實驗室（M0）</a></li>
@@ -634,7 +635,7 @@
       <!-- Overview -->
       <section id="overview">
         <h2 data-zh="平台概覽" data-en="Platform Overview">平台概覽</h2>
-        <p data-zh="數學學習資源中心是一個整合 HKDSE 數學必修及 M2 互動工具的學習入口網站。所有工具均以精確值（分數、根號、π）輸出答案，並以 LaTeX 格式顯示完整解題步驟，支援中英文介面切換。" data-en="The Maths Learning Hub is a curated portal integrating interactive tools for HKDSE Core Mathematics and Module 2 (M2). All tools output exact-value answers (fractions, surds, π) with full LaTeX step-by-step working, and support bilingual (Chinese/English) interface switching.">數學學習資源中心是一個整合 HKDSE 數學必修及 M2 互動工具的學習入口網站。所有工具均以精確值（分數、根號、π）輸出答案，並以 LaTeX 格式顯示完整解題步驟，支援中英文介面切換。</p>
+        <p data-zh="數學學習資源中心整合 HKDSE 必修及 M2 互動工具，並提供中英資源介紹。部分工具支援精確值及 LaTeX 解題步驟；計算機模擬器和數值工具則可能輸出近似值。各外部網站的語言及功能以其實際介面為準。" data-en="The Maths Learning Hub brings together HKDSE Core and M2 tools with bilingual resource descriptions. Some tools provide exact values and LaTeX working; calculator simulations and numerical tools may return approximations. Languages and features vary by external site.">數學學習資源中心整合 HKDSE 必修及 M2 互動工具，並提供中英資源介紹。部分工具支援精確值及 LaTeX 解題步驟；計算機模擬器和數值工具則可能輸出近似值。各外部網站的語言及功能以其實際介面為準。</p>
         <p class="guide-note" data-zh="必修工具按初中至高中課程脈絡排列，並整理為三個學習範疇：代數、統計，以及幾何、空間與度量。" data-en="Core tools are ordered from junior to senior curriculum topics and grouped into three strands: Algebra, Statistics, and Geometry, Space &amp; Measurement.">必修工具按初中至高中課程脈絡排列，並整理為三個學習範疇：代數、統計，以及幾何、空間與度量。</p>
 
         <div class="toc-grid">
@@ -646,132 +647,136 @@
             <span class="toc-card-num resources">2</span>
             <span data-zh="數學飛鷹計劃" data-en="Mathematics Enrichment Scheme">數學飛鷹計劃</span>
           </a>
+          <a href="#mathcalc" class="toc-card">
+            <span class="toc-card-num resources">3</span>
+            <span data-zh="DualCalc 計算機工作室" data-en="DualCalc Calculator Workbench">DualCalc 計算機工作室</span>
+          </a>
           <a href="#percentlab" class="toc-card">
-            <span class="toc-card-num core">3</span>
+            <span class="toc-card-num core">4</span>
             <span data-zh="百分法實驗室（M0）" data-en="Percentage Lab (M0)">百分法實驗室（M0）</span>
           </a>
           <a href="#graphtransform" class="toc-card">
-            <span class="toc-card-num core">4</span>
+            <span class="toc-card-num core">5</span>
             <span data-zh="圖像變換（M0）" data-en="Graph Transformations (M0)">圖像變換（M0）</span>
           </a>
           <a href="#quadratic" class="toc-card">
-            <span class="toc-card-num core">5</span>
+            <span class="toc-card-num core">6</span>
             <span data-zh="二次函數實驗室" data-en="Quadratic Functions Lab">二次函數實驗室</span>
           </a>
           <a href="#polynomial" class="toc-card">
-            <span class="toc-card-num core">6</span>
+            <span class="toc-card-num core">7</span>
             <span data-zh="多項式動態實驗室（M0）" data-en="Polynomial DSE Lab (M0)">多項式動態實驗室（M0）</span>
           </a>
           <a href="#mathflow" class="toc-card">
-            <span class="toc-card-num core">7</span>
+            <span class="toc-card-num core">8</span>
             <span data-zh="MathFlow 數學動畫實驗室（M0）" data-en="MathFlow Maths Animation Lab (M0)">MathFlow 數學動畫實驗室（M0）</span>
           </a>
           <a href="#linearprog" class="toc-card">
-            <span class="toc-card-num core">8</span>
+            <span class="toc-card-num core">9</span>
             <span data-zh="線性規劃（M0）" data-en="Linear Programming (M0)">線性規劃（M0）</span>
           </a>
           <a href="#statsview" class="toc-card">
-            <span class="toc-card-num core">9</span>
+            <span class="toc-card-num core">10</span>
             <span data-zh="StatSpace 統計實驗室" data-en="StatSpace Statistics Lab">StatSpace 統計實驗室</span>
           </a>
           <a href="#pc" class="toc-card">
-            <span class="toc-card-num core">10</span>
+            <span class="toc-card-num core">11</span>
             <span data-zh="排列、組合及概率" data-en="Permutation, Combination &amp; Probability">排列、組合及概率</span>
           </a>
           <a href="#furtherprob" class="toc-card">
-            <span class="toc-card-num core">11</span>
+            <span class="toc-card-num core">12</span>
             <span data-zh="生活化概率與期望值模擬器（M0）" data-en="Probability &amp; EV Simulator (M0)">生活化概率與期望值模擬器（M0）</span>
           </a>
           <a href="#trig" class="toc-card">
-            <span class="toc-card-num core">12</span>
+            <span class="toc-card-num core">13</span>
             <span data-zh="三角計算器（2D &amp; 3D）" data-en="Trigonometry Calculator (2D &amp; 3D)">三角計算器（2D &amp; 3D）</span>
           </a>
           <a href="#locus" class="toc-card">
-            <span class="toc-card-num core">13</span>
+            <span class="toc-card-num core">14</span>
             <span data-zh="軌跡實驗室（M0）" data-en="Locus Lab (M0)">軌跡實驗室（M0）</span>
           </a>
           <a href="#circle" class="toc-card">
-            <span class="toc-card-num core">14</span>
+            <span class="toc-card-num core">15</span>
             <span data-zh="圓的幾何性質（M0）" data-en="Circle Geometry Lab (M0)">圓的幾何性質（M0）</span>
           </a>
           <a href="#mensuration" class="toc-card">
-            <span class="toc-card-num core">15</span>
+            <span class="toc-card-num core">16</span>
             <span data-zh="立體切面實驗室（M0）" data-en="Mensuration Net Lab (M0)">立體切面實驗室（M0）</span>
           </a>
           <a href="#deductivegeo" class="toc-card">
-            <span class="toc-card-num core">16</span>
+            <span class="toc-card-num core">17</span>
             <span data-zh="演繹幾何實驗室（M0）" data-en="Deductive Geometry Lab (M0)">演繹幾何實驗室（M0）</span>
           </a>
           <a href="#m2trig" class="toc-card">
-            <span class="toc-card-num m2">17</span>
+            <span class="toc-card-num m2">18</span>
             <span data-zh="M2 三角實驗室" data-en="M2 Trig Lab">M2 三角實驗室</span>
           </a>
           <a href="#series" class="toc-card">
-            <span class="toc-card-num m2">18</span>
+            <span class="toc-card-num m2">19</span>
             <span data-zh="級數與歸納法計算器" data-en="Series and Induction Calculator">級數與歸納法計算器</span>
           </a>
           <a href="#linalg" class="toc-card">
-            <span class="toc-card-num m2">19</span>
+            <span class="toc-card-num m2">20</span>
             <span data-zh="線性代數實驗室" data-en="Linear Algebra Lab">線性代數實驗室</span>
           </a>
           <a href="#systems-equations" class="toc-card">
-            <span class="toc-card-num m2">20</span>
+            <span class="toc-card-num m2">21</span>
             <span data-zh="聯立方程組" data-en="Systems of Equations">聯立方程組</span>
           </a>
           <a href="#matrices" class="toc-card">
-            <span class="toc-card-num m2">21</span>
+            <span class="toc-card-num m2">22</span>
             <span data-zh="矩陣實驗室" data-en="Matrices Lab">矩陣實驗室</span>
           </a>
           <a href="#vectors" class="toc-card">
-            <span class="toc-card-num m2">22</span>
+            <span class="toc-card-num m2">23</span>
             <span data-zh="向量實驗室" data-en="Vectors Lab">向量實驗室</span>
           </a>
           <a href="#calcquest" class="toc-card">
-            <span class="toc-card-num m2">23</span>
+            <span class="toc-card-num m2">24</span>
             <span data-zh="DSE M2 微積分遊戲" data-en="DSE M2 Calculus Game">DSE M2 微積分遊戲</span>
           </a>
           <a href="#diff" class="toc-card">
-            <span class="toc-card-num m2">24</span>
+            <span class="toc-card-num m2">25</span>
             <span data-zh="微分與曲線描繪" data-en="Differentiation and Curve Sketching">微分與曲線描繪</span>
           </a>
           <a href="#intav" class="toc-card">
-            <span class="toc-card-num m2">25</span>
+            <span class="toc-card-num m2">26</span>
             <span data-zh="積分：面積與體積" data-en="Integration: Area and Volume">積分：面積與體積</span>
           </a>
           <a href="#indef" class="toc-card">
-            <span class="toc-card-num m2">26</span>
+            <span class="toc-card-num m2">27</span>
             <span data-zh="不定積分與定積分" data-en="Indefinite &amp; Definite Integration">不定積分與定積分</span>
           </a>
           <a href="#wolfram" class="toc-card">
-            <span class="toc-card-num other">27</span>
+            <span class="toc-card-num other">28</span>
             <span data-zh="Wolfram Alpha" data-en="Wolfram Alpha">Wolfram Alpha</span>
           </a>
           <a href="#symbolab" class="toc-card">
-            <span class="toc-card-num other">28</span>
+            <span class="toc-card-num other">29</span>
             <span data-zh="Symbolab" data-en="Symbolab">Symbolab</span>
           </a>
           <a href="#desmos" class="toc-card">
-            <span class="toc-card-num other">29</span>
+            <span class="toc-card-num other">30</span>
             <span data-zh="Desmos" data-en="Desmos">Desmos</span>
           </a>
           <a href="#geogebra" class="toc-card">
-            <span class="toc-card-num other">30</span>
+            <span class="toc-card-num other">31</span>
             <span data-zh="GeoGebra" data-en="GeoGebra">GeoGebra</span>
           </a>
           <a href="#matlab" class="toc-card">
-            <span class="toc-card-num other">31</span>
+            <span class="toc-card-num other">32</span>
             <span data-zh="MATLAB" data-en="MATLAB">MATLAB</span>
           </a>
           <a href="#maple" class="toc-card">
-            <span class="toc-card-num other">32</span>
+            <span class="toc-card-num other">33</span>
             <span data-zh="Maple" data-en="Maple">Maple</span>
           </a>
           <a href="#mathway" class="toc-card">
-            <span class="toc-card-num other">33</span>
+            <span class="toc-card-num other">34</span>
             <span data-zh="Mathway" data-en="Mathway">Mathway</span>
           </a>
           <a href="#gmath" class="toc-card">
-            <span class="toc-card-num other">34</span>
+            <span class="toc-card-num other">35</span>
             <span data-zh="gMath" data-en="gMath">gMath</span>
           </a>
         </div>
@@ -784,7 +789,7 @@
         <h2 data-zh="全工具詳細簡報" data-en="Complete Tool Guide Deck">全工具詳細簡報</h2>
         <div class="deck-guide-card">
           <div>
-            <h3 data-zh="34 個工具的中英對照導覽" data-en="Bilingual guide to all 34 tools">34 個工具的中英對照導覽</h3>
+            <h3 data-zh="35 個工具的中英對照導覽" data-en="Bilingual guide to all 35 tools">35 個工具的中英對照導覽</h3>
             <p data-zh="簡報逐一整理每個工具的定位、特色、主要功能、介面截圖及 QR Code；可在網頁閱讀，亦可下載 PowerPoint。執行建置程序時，簡報、工具編號及 QR Code 會按網站資料同步生成。" data-en="The deck presents each tool's purpose, distinctive features, key functions, interface screenshots and QR code. Read it online or download the PowerPoint. Each build synchronises the deck, tool numbering and QR codes with the hub's data.">簡報逐一整理每個工具的定位、特色、主要功能、介面截圖及 QR Code；可在網頁閱讀，亦可下載 PowerPoint。執行建置程序時，簡報、工具編號及 QR Code 會按網站資料同步生成。</p>
           </div>
           <div class="deck-guide-actions">
@@ -1571,7 +1576,7 @@
             <span>▾</span>
           </div>
           <div class="faq-a">
-            <p data-zh="所有工具均以精確值輸出（分數、根號、π、e），不使用近似小數，確保答案符合 HKDSE 考試要求。" data-en="All tools output exact values (fractions, surds, π, e) without approximate decimals, ensuring answers meet HKDSE exam requirements.">所有工具均以精確值輸出（分數、根號、π、e），不使用近似小數，確保答案符合 HKDSE 考試要求。</p>
+            <p data-zh="視乎工具及運算模式。部分代數及微積分工具支援分數、根號、π 等精確值；DualCalc 計算機模擬及數值工具可能輸出近似小數。請按題目要求處理有效數字，並以真機核對重要結果。" data-en="It depends on the tool and mode. Some algebra and calculus tools support exact fractions, surds and π; DualCalc simulations and numerical tools may return approximate decimals. Follow the question's precision requirements and verify important results on a real calculator.">視乎工具及運算模式。部分代數及微積分工具支援分數、根號、π 等精確值；DualCalc 計算機模擬及數值工具可能輸出近似小數。請按題目要求處理有效數字，並以真機核對重要結果。</p>
           </div>
         </div>
 
@@ -1656,6 +1661,27 @@
           <li data-zh="記錄成果及反思，按需要上載解題照片或 PDF，供老師查看及簽署。" data-en="Record learning and reflections; upload solution photos or PDFs as needed for teacher review and signature.">記錄成果及反思，按需要上載解題照片或 PDF，供老師查看及簽署。</li>
         </ol>
         <blockquote><p data-zh="登入只限 @hoyu.edu.hk 學校電郵。練習題為原創 DSE 風格題目，並非公開試試題；學習紀錄和上載功能需要登入。" data-en="Sign-in is restricted to @hoyu.edu.hk school email addresses. Practice questions are original DSE-style questions, not past public-exam questions; learning records and uploads require sign-in.">登入只限 @hoyu.edu.hk 學校電郵。練習題為原創 DSE 風格題目，並非公開試試題；學習紀錄和上載功能需要登入。</p></blockquote>
+      </section>
+
+      <section id="mathcalc" data-category="resources">
+        <h2 data-zh="DualCalc 計算機工作室" data-en="DualCalc Calculator Workbench">DualCalc 計算機工作室</h2>
+        <p><a class="tool-header-link" href="https://mathcalc.kingaihome.org/" target="_blank" rel="noopener" data-zh="開啟 DualCalc 計算機工作室" data-en="Open DualCalc Calculator Workbench">開啟 DualCalc 計算機工作室</a></p>
+        <p data-zh="DUAL / CALC 以 Casio fx-50FH II 和 fx-3650P II 為模擬對象，結合按鍵操作、逐步教學、計算紀錄及程式設計，適合練習 HKDSE 計算機操作及課堂投影示範。" data-en="DUAL / CALC simulates the Casio fx-50FH II and fx-3650P II, combining keypad practice, guided demonstrations, calculation history and programming for HKDSE study and classroom projection.">DUAL / CALC 以 Casio fx-50FH II 和 fx-3650P II 為模擬對象，結合按鍵操作、逐步教學、計算紀錄及程式設計，適合練習 HKDSE 計算機操作及課堂投影示範。</p>
+        <h3 data-zh="主要功能" data-en="Key features">主要功能</h3>
+        <ul>
+          <li data-zh="計算工作台：切換雙機型號，練習按鍵、計算模式及角度單位；教學演示以高亮按鍵逐步示範。" data-en="Workbench: switch between two models and practise keys, modes and angle units; guided demos highlight the next key.">計算工作台：切換雙機型號，練習按鍵、計算模式及角度單位；教學演示以高亮按鍵逐步示範。</li>
+          <li data-zh="分類程式庫：按方程、代數、數論、幾何、三角及統計等課題選程式，查看輸入、輸出、用法和注意事項。" data-en="Categorised library: choose programs for equations, algebra, number theory, geometry, trigonometry and statistics, with inputs, outputs, instructions and caveats.">分類程式庫：按方程、代數、數論、幾何、三角及統計等課題選程式，查看輸入、輸出、用法和注意事項。</li>
+          <li data-zh="程式工作室：Casio 語法高亮、逐行檢查、P1–P4 管理及 bytes 容量估算，儲存後可在模擬器執行。" data-en="Studio: Casio syntax highlighting, line-by-line checking, P1–P4 management and estimated byte usage; saved programs can run in the simulator.">程式工作室：Casio 語法高亮、逐行檢查、P1–P4 管理及 bytes 容量估算，儲存後可在模擬器執行。</li>
+          <li data-zh="PDF 匯出：把選定程式編排成 A4 手冊，包含程式碼、輸入輸出、範例及注意事項，方便列印溫習。" data-en="PDF export: turn selected programs into A4 handbooks with code, inputs, outputs, examples and caveats for printed revision.">PDF 匯出：把選定程式編排成 A4 手冊，包含程式碼、輸入輸出、範例及注意事項，方便列印溫習。</li>
+        </ul>
+        <h3 data-zh="建議操作流程" data-en="Suggested workflow">建議操作流程</h3>
+        <ol>
+          <li data-zh="先選與手上真機相同的型號，確認 Deg／Rad 角度單位，再練習基本運算或跟隨教學演示。" data-en="Select the model matching your real calculator, check Deg/Rad, then practise basic calculations or follow a guided demo.">先選與手上真機相同的型號，確認 Deg／Rad 角度單位，再練習基本運算或跟隨教學演示。</li>
+          <li data-zh="在程式庫閱讀輸入及輸出次序，載入 P1–P4；如需修改，在工作室檢查語法及容量，再以簡單數據測試。" data-en="Read a library program's input/output order, load it into P1–P4, and use the studio to check syntax and capacity before testing with simple data.">在程式庫閱讀輸入及輸出次序，載入 P1–P4；如需修改，在工作室檢查語法及容量，再以簡單數據測試。</li>
+          <li data-zh="按需要匯出 PDF 手冊，並在真機重新輸入及測試程式；模擬結果不能取代完整解題步驟。" data-en="Export a PDF handbook if needed, then enter and test the program on a real calculator; simulation results do not replace full mathematical working.">按需要匯出 PDF 手冊，並在真機重新輸入及測試程式；模擬結果不能取代完整解題步驟。</li>
+        </ol>
+        <p><a href="https://mathcalc.kingaihome.org/library" target="_blank" rel="noopener" data-zh="程式庫" data-en="Program library">程式庫</a> · <a href="https://mathcalc.kingaihome.org/studio" target="_blank" rel="noopener" data-zh="程式工作室" data-en="Program studio">程式工作室</a> · <a href="https://mathcalc.kingaihome.org/guide" target="_blank" rel="noopener" data-zh="按鍵與語法指南" data-en="Keypad and syntax manual">按鍵與語法指南</a> · <a href="https://mathcalc.kingaihome.org/export" target="_blank" rel="noopener" data-zh="PDF 匯出" data-en="PDF export">PDF 匯出</a></p>
+        <blockquote><p data-zh="這是非官方學習模擬器，未獲 CASIO 或 HKEAA 認證。重要結果與程式應以真機核對；bytes 為估算值。fx-3650P II 的微分／積分功能是數值計算，並非符號運算；兩型號的功能及容量不同。" data-en="This is a non-official learning simulator, not certified by CASIO or HKEAA. Verify important results and programs on a real calculator; byte usage is estimated. The fx-3650P II's differentiation/integration is numerical, not symbolic; the two models differ in features and capacity.">這是非官方學習模擬器，未獲 CASIO 或 HKEAA 認證。重要結果與程式應以真機核對；bytes 為估算值。fx-3650P II 的微分／積分功能是數值計算，並非符號運算；兩型號的功能及容量不同。</p></blockquote>
       </section>
 
     </main>

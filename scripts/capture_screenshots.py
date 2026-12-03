@@ -102,11 +102,12 @@ async def run(args):
     referenced = {Path(t['shot']).stem for s in web['sections'] for t in s['tools'] if t.get('shot')}
     items = [item for item in indexed if item[0] in referenced]
     assert {item[0] for item in items} == referenced, 'screenshot source index is incomplete'
-    items += [['hub-home', 'https://kingtmc314.github.io/maths-hub/'],
-              ['hub-guide', 'https://kingtmc314.github.io/maths-hub/guide.html']]
+    hub_base = args.hub_base_url.rstrip('/') + '/'
+    items += [['hub-home', hub_base], ['hub-guide', hub_base + 'guide.html']]
     if args.slug:
         requested = set(args.slug)
-        items = [item for item in items if item[0] in requested]
+        candidates = indexed + [item for item in items if item[0].startswith('hub-')]
+        items = [item for item in candidates if item[0] in requested]
         assert {item[0] for item in items} == requested, 'unknown screenshot slug'
     nonce = datetime.now(timezone.utc).strftime('%Y%m%dT%H%M%SZ')
     evidence = Path('/home/ubuntu/maths-hub-screenshot-refresh') / nonce
@@ -133,6 +134,8 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--concurrency', type=int, default=3, choices=range(1, 7))
     parser.add_argument('--slug', action='append')
+    parser.add_argument('--hub-base-url', default='https://kingtmc314.github.io/maths-hub/',
+                        help='Hub URL, or a local preview URL for staged home/guide updates')
     asyncio.run(run(parser.parse_args()))
 
 

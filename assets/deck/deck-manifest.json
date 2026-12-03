@@ -1,13 +1,13 @@
 {
-  "version": "1ef14d8730",
-  "built": "2026-11-29 13:31 (HKT)",
-  "tool_count": 34,
+  "version": "a4f4a89dda",
+  "built": "2026-12-03 09:49 (HKT)",
+  "tool_count": 35,
   "categories": [
     {
       "id": "resources",
       "zh": "相關學習資源",
       "en": "Related Learning Resources",
-      "count": 2,
+      "count": 3,
       "subs": []
     },
     {
@@ -76,8 +76,8 @@
     }
   ],
   "file": "assets/deck/maths-hub-tools-guide.pptx",
-  "slides": 37,
+  "slides": 38,
   "screenshots_updated": "2026-11-29 13:29 (HKT)",
-  "qr_count": 34,
-  "shot_count": 26
+  "qr_count": 35,
+  "shot_count": 27
 }

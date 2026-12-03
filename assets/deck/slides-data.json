@@ -1,14 +1,14 @@
 {
   "manifest": {
-    "version": "1ef14d8730",
-    "built": "2026-11-29 13:31 (HKT)",
-    "tool_count": 34,
+    "version": "a4f4a89dda",
+    "built": "2026-12-03 09:49 (HKT)",
+    "tool_count": 35,
     "categories": [
       {
         "id": "resources",
         "zh": "相關學習資源",
         "en": "Related Learning Resources",
-        "count": 2,
+        "count": 3,
         "subs": []
       },
       {
@@ -77,10 +77,10 @@
       }
     ],
     "file": "assets/deck/maths-hub-tools-guide.pptx",
-    "slides": 37,
+    "slides": 38,
     "screenshots_updated": "2026-11-29 13:29 (HKT)",
-    "qr_count": 34,
-    "shot_count": 26
+    "qr_count": 35,
+    "shot_count": 27
   },
   "sections": [
     {
@@ -132,6 +132,28 @@
           "subcategory_en": "",
           "shot": "assets/screenshots/mathematics-enrichment-scheme.png",
           "qr": "assets/deck/qr/mathematics-enrichment-scheme-f91b57440f92e38d.png"
+        },
+        {
+          "zh": "DualCalc 計算機工作室",
+          "en": "DualCalc Calculator Workbench",
+          "desc_zh": "以 Casio fx-50FH II／fx-3650P II 雙機模擬學習按鍵及運算，整合分類程式庫、程式編輯與 PDF 手冊；適合 HKDSE 計算機操作練習。",
+          "desc_en": "Practise calculator skills with Casio fx-50FH II / fx-3650P II simulations, a categorised program library, program editor and PDF handbooks for HKDSE study.",
+          "url": "https://mathcalc.kingaihome.org/",
+          "host": "mathcalc.kingaihome.org",
+          "points_zh": [
+            "fx-50FH II／fx-3650P II 雙機按鍵模擬、逐步教學及計算紀錄",
+            "分類 Prog 程式庫、語法檢查、P1–P4 管理及容量估算",
+            "匯出 A4 程式手冊；非官方模擬器，重要結果及程式須以真機核對"
+          ],
+          "points_en": [
+            "Two-model keypad simulation, guided demos and calculation history for fx-50FH II / fx-3650P II",
+            "Categorised Prog library, syntax checking, P1–P4 management and estimated byte usage",
+            "Export A4 program handbooks; non-official simulator—verify important results and programs on a real calculator"
+          ],
+          "subcategory_zh": "",
+          "subcategory_en": "",
+          "shot": "assets/screenshots/dualcalc-calculator-workbench.png",
+          "qr": "assets/deck/qr/dualcalc-calculator-workbench-1326333899f65699.png"
         }
       ]
     },
@@ -882,10 +904,10 @@
       "title_zh": "Hub 全工具詳細指南",
       "title_en": "A Complete Guide to Every Tool",
       "zh": [
-        "34 個工具 · 4 大類別 · 中英對照"
+        "35 個工具 · 4 大類別 · 中英對照"
       ],
       "en": [
-        "34 tools · 4 categories · bilingual"
+        "35 tools · 4 categories · bilingual"
       ]
     },
     {
@@ -902,13 +924,13 @@
       "title_zh": "一覽：四層學習路徑",
       "title_en": "At a glance",
       "zh": [
-        "相關學習資源：2 個工具",
+        "相關學習資源：3 個工具",
         "數學（必修）：14 個工具",
         "數學 (M2)：10 個工具",
         "其他數學工具：8 個工具"
       ],
       "en": [
-        "Related Learning Resources: 2 tools",
+        "Related Learning Resources: 3 tools",
         "Mathematics (Core): 14 tools",
         "Mathematics (M2): 10 tools",
         "Other Math Tools: 8 tools"
@@ -925,8 +947,8 @@
     {
       "n": 5,
       "kind": "category",
-      "title_zh": "學習資源（1/2）",
-      "title_en": "Learning Resources (1/2)",
+      "title_zh": "學習資源（1/3）",
+      "title_en": "Learning Resources (1/3)",
       "zh": [
         "DSE 數學詳細分析：2012–2026 必修卷一、卷二及 M2 題目資料庫"
       ],
@@ -942,8 +964,8 @@
     {
       "n": 6,
       "kind": "category",
-      "title_zh": "學習資源（2/2）",
-      "title_en": "Learning Resources (2/2)",
+      "title_zh": "學習資源（2/3）",
+      "title_en": "Learning Resources (2/3)",
       "zh": [
         "數學飛鷹計劃：數學飛鷹計劃：動畫拆解思路與原創 DSE 風格練習"
       ],
@@ -958,6 +980,23 @@
     },
     {
       "n": 7,
+      "kind": "category",
+      "title_zh": "學習資源（3/3）",
+      "title_en": "Learning Resources (3/3)",
+      "zh": [
+        "DualCalc 計算機工作室：fx-50FH II／fx-3650P II 雙機按鍵模擬、逐步教學及計算紀錄"
+      ],
+      "en": [
+        "DualCalc Calculator Workbench: Two-model keypad simulation, guided demos and calculation history for fx-50FH II / fx-3650P II"
+      ],
+      "section_id": "resources",
+      "subcategory_zh": "",
+      "tools": [
+        "https://mathcalc.kingaihome.org/"
+      ]
+    },
+    {
+      "n": 8,
       "kind": "category",
       "title_zh": "必修 · 代數（1/6）",
       "title_en": "Core · Algebra (1/6)",
@@ -974,7 +1013,7 @@
       ]
     },
     {
-      "n": 8,
+      "n": 9,
       "kind": "category",
       "title_zh": "必修 · 代數（2/6）",
       "title_en": "Core · Algebra (2/6)",
@@ -991,7 +1030,7 @@
       ]
     },
     {
-      "n": 9,
+      "n": 10,
       "kind": "category",
       "title_zh": "必修 · 代數（3/6）",
       "title_en": "Core · Algebra (3/6)",
@@ -1008,7 +1047,7 @@
       ]
     },
     {
-      "n": 10,
+      "n": 11,
       "kind": "category",
       "title_zh": "必修 · 代數（4/6）",
       "title_en": "Core · Algebra (4/6)",
@@ -1025,7 +1064,7 @@
       ]
     },
     {
-      "n": 11,
+      "n": 12,
       "kind": "category",
       "title_zh": "必修 · 代數（5/6）",
       "title_en": "Core · Algebra (5/6)",
@@ -1042,7 +1081,7 @@
       ]
     },
     {
-      "n": 12,
+      "n": 13,
       "kind": "category",
       "title_zh": "必修 · 代數（6/6）",
       "title_en": "Core · Algebra (6/6)",
@@ -1059,7 +1098,7 @@
       ]
     },
     {
-      "n": 13,
+      "n": 14,
       "kind": "category",
       "title_zh": "必修 · 統計與概率（1/3）",
       "title_en": "Core · Statistics & Probability (1/3)",
@@ -1076,7 +1115,7 @@
       ]
     },
     {
-      "n": 14,
+      "n": 15,
       "kind": "category",
       "title_zh": "必修 · 統計與概率（2/3）",
       "title_en": "Core · Statistics & Probability (2/3)",
@@ -1093,7 +1132,7 @@
       ]
     },
     {
-      "n": 15,
+      "n": 16,
       "kind": "category",
       "title_zh": "必修 · 統計與概率（3/3）",
       "title_en": "Core · Statistics & Probability (3/3)",
@@ -1110,7 +1149,7 @@
       ]
     },
     {
-      "n": 16,
+      "n": 17,
       "kind": "category",
       "title_zh": "必修 · 幾何、空間與度量（1/5）",
       "title_en": "Core · Geometry, Space & Measurement (1/5)",
@@ -1127,7 +1166,7 @@
       ]
     },
     {
-      "n": 17,
+      "n": 18,
       "kind": "category",
       "title_zh": "必修 · 幾何、空間與度量（2/5）",
       "title_en": "Core · Geometry, Space & Measurement (2/5)",
@@ -1144,7 +1183,7 @@
       ]
     },
     {
-      "n": 18,
+      "n": 19,
       "kind": "category",
       "title_zh": "必修 · 幾何、空間與度量（3/5）",
       "title_en": "Core · Geometry, Space & Measurement (3/5)",
@@ -1161,7 +1200,7 @@
       ]
     },
     {
-      "n": 19,
+      "n": 20,
       "kind": "category",
       "title_zh": "必修 · 幾何、空間與度量（4/5）",
       "title_en": "Core · Geometry, Space & Measurement (4/5)",
@@ -1178,7 +1217,7 @@
       ]
     },
     {
-      "n": 20,
+      "n": 21,
       "kind": "category",
       "title_zh": "必修 · 幾何、空間與度量（5/5）",
       "title_en": "Core · Geometry, Space & Measurement (5/5)",
@@ -1195,7 +1234,7 @@
       ]
     },
     {
-      "n": 21,
+      "n": 22,
       "kind": "category",
       "title_zh": "M2 · 基礎（1/2）",
       "title_en": "M2 · Foundation (1/2)",
@@ -1212,7 +1251,7 @@
       ]
     },
     {
-      "n": 22,
+      "n": 23,
       "kind": "category",
       "title_zh": "M2 · 基礎（2/2）",
       "title_en": "M2 · Foundation (2/2)",
@@ -1229,7 +1268,7 @@
       ]
     },
     {
-      "n": 23,
+      "n": 24,
       "kind": "category",
       "title_zh": "M2 · 代數（1/4）",
       "title_en": "M2 · Algebra (1/4)",
@@ -1246,7 +1285,7 @@
       ]
     },
     {
-      "n": 24,
+      "n": 25,
       "kind": "category",
       "title_zh": "M2 · 代數（2/4）",
       "title_en": "M2 · Algebra (2/4)",
@@ -1263,7 +1302,7 @@
       ]
     },
     {
-      "n": 25,
+      "n": 26,
       "kind": "category",
       "title_zh": "M2 · 代數（3/4）",
       "title_en": "M2 · Algebra (3/4)",
@@ -1280,7 +1319,7 @@
       ]
     },
     {
-      "n": 26,
+      "n": 27,
       "kind": "category",
       "title_zh": "M2 · 代數（4/4）",
       "title_en": "M2 · Algebra (4/4)",
@@ -1297,7 +1336,7 @@
       ]
     },
     {
-      "n": 27,
+      "n": 28,
       "kind": "category",
       "title_zh": "M2 · 微積分（1/4）",
       "title_en": "M2 · Calculus (1/4)",
@@ -1314,7 +1353,7 @@
       ]
     },
     {
-      "n": 28,
+      "n": 29,
       "kind": "category",
       "title_zh": "M2 · 微積分（2/4）",
       "title_en": "M2 · Calculus (2/4)",
@@ -1331,7 +1370,7 @@
       ]
     },
     {
-      "n": 29,
+      "n": 30,
       "kind": "category",
       "title_zh": "M2 · 微積分（3/4）",
       "title_en": "M2 · Calculus (3/4)",
@@ -1348,7 +1387,7 @@
       ]
     },
     {
-      "n": 30,
+      "n": 31,
       "kind": "category",
       "title_zh": "M2 · 微積分（4/4）",
       "title_en": "M2 · Calculus (4/4)",
@@ -1365,7 +1404,7 @@
       ]
     },
     {
-      "n": 31,
+      "n": 32,
       "kind": "category",
       "title_zh": "其他數學工具",
       "title_en": "Other Mathematics Tools",
@@ -1391,7 +1430,7 @@
       ]
     },
     {
-      "n": 32,
+      "n": 33,
       "kind": "qr",
       "qr_owner": "maths-hub-qr-v1",
       "section_id": "other",
@@ -1499,7 +1538,7 @@
       ]
     },
     {
-      "n": 33,
+      "n": 34,
       "kind": "qr",
       "qr_owner": "maths-hub-qr-v1",
       "section_id": "other",
@@ -1607,7 +1646,7 @@
       ]
     },
     {
-      "n": 34,
+      "n": 35,
       "kind": "workflow",
       "title_zh": "按學習目標選工具",
       "title_en": "Choose by learning goal",
@@ -1615,7 +1654,7 @@
       "en": []
     },
     {
-      "n": 35,
+      "n": 36,
       "kind": "practice",
       "title_zh": "教學與自學建議",
       "title_en": "Teaching and self-study",
@@ -1623,7 +1662,7 @@
       "en": []
     },
     {
-      "n": 36,
+      "n": 37,
       "kind": "access",
       "title_zh": "入口、版本與自動更新",
       "title_en": "Access, version and auto-update",
@@ -1631,7 +1670,7 @@
       "en": []
     },
     {
-      "n": 37,
+      "n": 38,
       "kind": "closing",
       "title_zh": "一個入口，貫穿整個中學數學課程",
       "title_en": "One entry point across the curriculum",

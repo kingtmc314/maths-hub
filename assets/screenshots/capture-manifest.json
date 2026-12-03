@@ -1,5 +1,5 @@
 {
-  "run_at": "2026-11-29T05:30:52+00:00",
+  "run_at": "2026-12-03T01:48:38+00:00",
   "captures": [
     {
       "slug": "dse-math-past-papers",
@@ -471,9 +471,9 @@
     },
     {
       "slug": "hub-home",
-      "source_url": "https://kingtmc314.github.io/maths-hub/",
-      "loaded_url": "https://kingtmc314.github.io/maths-hub/?_hub_capture=20261129T052941Z",
-      "captured_at": "2026-11-29T05:30:50+00:00",
+      "source_url": "http://127.0.0.1:8990/",
+      "loaded_url": "http://127.0.0.1:8990/?_hub_capture=20261203T014833Z",
+      "captured_at": "2026-12-03T01:48:38+00:00",
       "status": "ok",
       "http_status": 200,
       "title": "Maths Learning Hub | 數學學習資源中心",
@@ -481,17 +481,17 @@
         1440,
         900
       ],
-      "sha256": "e882c710cd4170ebe53fa52f9fba1f0682e958a5427cd752518c8178892e577b",
-      "previous_sha256": "23040a5bdfc7063b6f9bbbc28dfcb36b349680e5077862232a1ffe45c614982c",
+      "sha256": "4f1f0e449f10edfdab3ef55f4f276008f07d037b329481add4c2dc4a5c96f1fa",
+      "previous_sha256": "e882c710cd4170ebe53fa52f9fba1f0682e958a5427cd752518c8178892e577b",
       "changed": true,
       "cache_disabled": true,
       "service_workers": "blocked"
     },
     {
       "slug": "hub-guide",
-      "source_url": "https://kingtmc314.github.io/maths-hub/guide.html",
-      "loaded_url": "https://kingtmc314.github.io/maths-hub/guide.html?_hub_capture=20261129T052941Z",
-      "captured_at": "2026-11-29T05:30:52+00:00",
+      "source_url": "http://127.0.0.1:8990/guide.html",
+      "loaded_url": "http://127.0.0.1:8990/guide.html?_hub_capture=20261203T014833Z",
+      "captured_at": "2026-12-03T01:48:38+00:00",
       "status": "ok",
       "http_status": 200,
       "title": "使用說明 | Maths Learning Hub",
@@ -499,13 +499,31 @@
         1440,
         900
       ],
-      "sha256": "66962f25b8ea12e69d0bcd624a08306e734db80a464ec71259680022cd7bc7f7",
-      "previous_sha256": "2dad4d300621e2495b3cabe924a03ad06cea37904c7692e0be021b7b260f6c45",
+      "sha256": "5d8c993e240e57e6a849a1ddfa9f386330f78beeea688133448413bfa1883dc7",
+      "previous_sha256": "66962f25b8ea12e69d0bcd624a08306e734db80a464ec71259680022cd7bc7f7",
+      "changed": true,
+      "cache_disabled": true,
+      "service_workers": "blocked"
+    },
+    {
+      "slug": "dualcalc-calculator-workbench",
+      "source_url": "https://mathcalc.kingaihome.org/",
+      "loaded_url": "https://mathcalc.kingaihome.org/?_hub_capture=20261203T014707Z",
+      "captured_at": "2026-12-03T01:47:14+00:00",
+      "status": "ok",
+      "http_status": 200,
+      "title": "DualCalc Studio — Casio fx-50FH II / fx-3650P II",
+      "viewport": [
+        1440,
+        900
+      ],
+      "sha256": "7e8df6bb00fb910a06b51933b88041cdc45a24b3ced9274f12d5bd9bc313e174",
+      "previous_sha256": null,
       "changed": true,
       "cache_disabled": true,
       "service_workers": "blocked"
     }
   ],
-  "successful_this_run": 28,
+  "successful_this_run": 2,
   "failed_this_run": 0
 }
