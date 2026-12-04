@@ -1,8 +1,8 @@
 {
   "manifest": {
-    "version": "a4f4a89dda",
-    "built": "2026-12-03 09:49 (HKT)",
-    "tool_count": 35,
+    "version": "884691c0ad",
+    "built": "2026-12-04 22:35 (HKT)",
+    "tool_count": 36,
     "categories": [
       {
         "id": "resources",
@@ -35,7 +35,7 @@
         "id": "m2",
         "zh": "數學 (M2)",
         "en": "Mathematics (M2)",
-        "count": 10,
+        "count": 11,
         "subs": [
           {
             "zh": "基礎",
@@ -77,10 +77,10 @@
       }
     ],
     "file": "assets/deck/maths-hub-tools-guide.pptx",
-    "slides": 38,
+    "slides": 39,
     "screenshots_updated": "2026-11-29 13:29 (HKT)",
-    "qr_count": 35,
-    "shot_count": 27
+    "qr_count": 36,
+    "shot_count": 28
   },
   "sections": [
     {
@@ -622,6 +622,28 @@
           "qr": "assets/deck/qr/vectors-lab-2f7704242a251246.png"
         },
         {
+          "zh": "圓錐曲線視覺化工作室",
+          "en": "Conic Sections Studio",
+          "desc_zh": "同步探索 3D 雙圓錐切割與 2D 圓錐曲線，連結焦點、準線、離心率及方程式；附 Dandelin 雙球模型、光學反射和極座標，作 M2 代數延伸探究。",
+          "desc_en": "Explore synchronised 3D cone cuts and 2D conics, linking foci, directrices, eccentricity and equations, with Dandelin spheres, optical reflection and polar forms for M2 algebra enrichment.",
+          "url": "https://kingtmc314.github.io/conic-sections-visualizer/",
+          "host": "kingtmc314.github.io/conic-sections-visualizer",
+          "points_zh": [
+            "同步 3D 雙圓錐切割與 2D 曲線：圓、橢圓、拋物線及雙曲線",
+            "Dandelin 雙球、焦點／準線、光學反射及即時方程式",
+            "連續動畫、圖卡匯出及分享；收錄為 M2 代數延伸探索"
+          ],
+          "points_en": [
+            "Synchronised 3D cone cuts and 2D circle, ellipse, parabola and hyperbola",
+            "Dandelin spheres, foci/directrices, optical reflection and live equations",
+            "Cutting animation, image-card export and sharing; M2 algebra enrichment"
+          ],
+          "subcategory_zh": "代數",
+          "subcategory_en": "Algebra",
+          "shot": "assets/screenshots/conic-sections-studio.png",
+          "qr": "assets/deck/qr/conic-sections-studio-9e6a6c854a7a34e8.png"
+        },
+        {
           "zh": "DSE M2 微積分遊戲",
           "en": "DSE M2 Calculus Game",
           "desc_zh": "以遊戲化挑戰鞏固 M2 微積分概念，在互動任務中練習微分、積分及曲線分析。",
@@ -904,10 +926,10 @@
       "title_zh": "Hub 全工具詳細指南",
       "title_en": "A Complete Guide to Every Tool",
       "zh": [
-        "35 個工具 · 4 大類別 · 中英對照"
+        "36 個工具 · 4 大類別 · 中英對照"
       ],
       "en": [
-        "35 tools · 4 categories · bilingual"
+        "36 tools · 4 categories · bilingual"
       ]
     },
     {
@@ -926,13 +948,13 @@
       "zh": [
         "相關學習資源：3 個工具",
         "數學（必修）：14 個工具",
-        "數學 (M2)：10 個工具",
+        "數學 (M2)：11 個工具",
         "其他數學工具：8 個工具"
       ],
       "en": [
         "Related Learning Resources: 3 tools",
         "Mathematics (Core): 14 tools",
-        "Mathematics (M2): 10 tools",
+        "Mathematics (M2): 11 tools",
         "Other Math Tools: 8 tools"
       ]
     },
@@ -1270,8 +1292,8 @@
     {
       "n": 24,
       "kind": "category",
-      "title_zh": "M2 · 代數（1/4）",
-      "title_en": "M2 · Algebra (1/4)",
+      "title_zh": "M2 · 代數（1/5）",
+      "title_en": "M2 · Algebra (1/5)",
       "zh": [
         "線性代數實驗室：加減、純量乘、矩陣乘、轉置及行列式（逐步展開）"
       ],
@@ -1287,8 +1309,8 @@
     {
       "n": 25,
       "kind": "category",
-      "title_zh": "M2 · 代數（2/4）",
-      "title_en": "M2 · Algebra (2/4)",
+      "title_zh": "M2 · 代數（2/5）",
+      "title_en": "M2 · Algebra (2/5)",
       "zh": [
         "聯立方程組：以互動方式建立及求解二元或三元線性方程組，逐步展示消元、代入及解的幾何意義，適合 M2 線性代數基礎學習。"
       ],
@@ -1304,8 +1326,8 @@
     {
       "n": 26,
       "kind": "category",
-      "title_zh": "M2 · 代數（3/4）",
-      "title_en": "M2 · Algebra (3/4)",
+      "title_zh": "M2 · 代數（3/5）",
+      "title_en": "M2 · Algebra (3/5)",
       "zh": [
         "矩陣實驗室：探索矩陣的加減、純量乘法、矩陣乘法、轉置、行列式及逆矩陣，配合逐步計算理解 M2 矩陣運算。"
       ],
@@ -1321,8 +1343,8 @@
     {
       "n": 27,
       "kind": "category",
-      "title_zh": "M2 · 代數（4/4）",
-      "title_en": "M2 · Algebra (4/4)",
+      "title_zh": "M2 · 代數（4/5）",
+      "title_en": "M2 · Algebra (4/5)",
       "zh": [
         "向量實驗室：以圖像及代數表示探索向量的加法、純量乘法、內積及線性組合，連結 M2 向量運算與幾何意義。"
       ],
@@ -1337,6 +1359,23 @@
     },
     {
       "n": 28,
+      "kind": "category",
+      "title_zh": "M2 · 代數（5/5）",
+      "title_en": "M2 · Algebra (5/5)",
+      "zh": [
+        "圓錐曲線視覺化工作室：同步 3D 雙圓錐切割與 2D 曲線：圓、橢圓、拋物線及雙曲線"
+      ],
+      "en": [
+        "Conic Sections Studio: Synchronised 3D cone cuts and 2D circle, ellipse, parabola and hyperbola"
+      ],
+      "section_id": "m2",
+      "subcategory_zh": "代數",
+      "tools": [
+        "https://kingtmc314.github.io/conic-sections-visualizer/"
+      ]
+    },
+    {
+      "n": 29,
       "kind": "category",
       "title_zh": "M2 · 微積分（1/4）",
       "title_en": "M2 · Calculus (1/4)",
@@ -1353,7 +1392,7 @@
       ]
     },
     {
-      "n": 29,
+      "n": 30,
       "kind": "category",
       "title_zh": "M2 · 微積分（2/4）",
       "title_en": "M2 · Calculus (2/4)",
@@ -1370,7 +1409,7 @@
       ]
     },
     {
-      "n": 30,
+      "n": 31,
       "kind": "category",
       "title_zh": "M2 · 微積分（3/4）",
       "title_en": "M2 · Calculus (3/4)",
@@ -1387,7 +1426,7 @@
       ]
     },
     {
-      "n": 31,
+      "n": 32,
       "kind": "category",
       "title_zh": "M2 · 微積分（4/4）",
       "title_en": "M2 · Calculus (4/4)",
@@ -1404,7 +1443,7 @@
       ]
     },
     {
-      "n": 32,
+      "n": 33,
       "kind": "category",
       "title_zh": "其他數學工具",
       "title_en": "Other Mathematics Tools",
@@ -1430,7 +1469,7 @@
       ]
     },
     {
-      "n": 33,
+      "n": 34,
       "kind": "qr",
       "qr_owner": "maths-hub-qr-v1",
       "section_id": "other",
@@ -1538,7 +1577,7 @@
       ]
     },
     {
-      "n": 34,
+      "n": 35,
       "kind": "qr",
       "qr_owner": "maths-hub-qr-v1",
       "section_id": "other",
@@ -1646,7 +1685,7 @@
       ]
     },
     {
-      "n": 35,
+      "n": 36,
       "kind": "workflow",
       "title_zh": "按學習目標選工具",
       "title_en": "Choose by learning goal",
@@ -1654,7 +1693,7 @@
       "en": []
     },
     {
-      "n": 36,
+      "n": 37,
       "kind": "practice",
       "title_zh": "教學與自學建議",
       "title_en": "Teaching and self-study",
@@ -1662,7 +1701,7 @@
       "en": []
     },
     {
-      "n": 37,
+      "n": 38,
       "kind": "access",
       "title_zh": "入口、版本與自動更新",
       "title_en": "Access, version and auto-update",
@@ -1670,7 +1709,7 @@
       "en": []
     },
     {
-      "n": 38,
+      "n": 39,
       "kind": "closing",
       "title_zh": "一個入口，貫穿整個中學數學課程",
       "title_en": "One entry point across the curriculum",

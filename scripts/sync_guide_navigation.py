@@ -67,6 +67,9 @@ def main():
     text = re.sub(r'全部\s*\d+\s*個工具', f'全部 {len(items)} 個工具', text)
     text = re.sub(r'\d+ 個工具的中英對照導覽', f'{len(items)} 個工具的中英對照導覽', text)
     text = re.sub(r'all\s+\d+\s+tools', f'all {len(items)} tools', text)
+    text = re.sub(r'src="(assets/screenshots/[^"?]+\.(?:png|jpg|webp))(?:\?[^" ]*)?"',
+                  lambda match: f'src="{match.group(1)}?v={hashlib.sha256((ROOT / match.group(1)).read_bytes()).hexdigest()[:12]}"',
+                  text)
     GUIDE.write_text(text, encoding='utf-8')
     index = ROOT / 'index.html'
     hub = index.read_text(encoding='utf-8')

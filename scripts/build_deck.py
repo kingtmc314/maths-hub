@@ -199,6 +199,14 @@ DETAIL = {
                "Adjust parameters to connect algebraic form with graph behaviour",
                "Verify trigonometric equations by identity and graph; key identity sin²x + cos²x = 1"],
     },
+    "kingtmc314.github.io/conic-sections-visualizer": {
+        "zh": ["同步 3D 雙圓錐切割與 2D 曲線：圓、橢圓、拋物線及雙曲線",
+               "Dandelin 雙球、焦點／準線、光學反射及即時方程式",
+               "連續動畫、圖卡匯出及分享；收錄為 M2 代數延伸探索"],
+        "en": ["Synchronised 3D cone cuts and 2D circle, ellipse, parabola and hyperbola",
+               "Dandelin spheres, foci/directrices, optical reflection and live equations",
+               "Cutting animation, image-card export and sharing; M2 algebra enrichment"],
+    },
     "miseriescalc.kingaihome.org": {
         "zh": ["輸入上下限及通項，推導 Σf(r) 的封閉式",
                "自動生成數學歸納法完整證明（基底、假設、步驟）",
@@ -615,7 +623,7 @@ GROUP_SLIDES = [
     ("core", "統計", "必修 · 統計與概率", "Core · Statistics & Probability", "由數據描述到計數與模擬，處理不確定性。", "From describing data to counting and simulation — working with uncertainty."),
     ("core", "幾何、空間與度量", "必修 · 幾何、空間與度量", "Core · Geometry, Space & Measurement", "由平面幾何到立體度量，訓練空間想像與證明。", "From plane geometry to 3D mensuration — spatial reasoning and proof."),
     ("m2", "基礎", "M2 · 基礎", "M2 · Foundation", "三角與級數：M2 兩個最常考的基礎課題。", "Trigonometry and series — two foundation topics that dominate M2 papers."),
-    ("m2", "代數", "M2 · 代數", "M2 · Algebra", "矩陣與線性代數，精確值輸出並附逐步推導。", "Matrices and linear algebra with exact values and full derivations."),
+    ("m2", "代數", "M2 · 代數", "M2 · Algebra", "矩陣、線性方程與向量，並以圓錐曲線延伸幾何探究。", "Matrices, systems and vectors, with conic sections for geometric enrichment."),
     ("m2", "微積分", "M2 · 微積分", "M2 · Calculus", "微分、積分與應用，由遊戲複習到完整推導。", "Differentiation, integration and applications — from game revision to full working."),
 ]
 

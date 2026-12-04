@@ -1,7 +1,7 @@
 {
-  "version": "a4f4a89dda",
-  "built": "2026-12-03 09:49 (HKT)",
-  "tool_count": 35,
+  "version": "884691c0ad",
+  "built": "2026-12-04 22:35 (HKT)",
+  "tool_count": 36,
   "categories": [
     {
       "id": "resources",
@@ -34,7 +34,7 @@
       "id": "m2",
       "zh": "數學 (M2)",
       "en": "Mathematics (M2)",
-      "count": 10,
+      "count": 11,
       "subs": [
         {
           "zh": "基礎",
@@ -76,8 +76,8 @@
     }
   ],
   "file": "assets/deck/maths-hub-tools-guide.pptx",
-  "slides": 38,
+  "slides": 39,
   "screenshots_updated": "2026-11-29 13:29 (HKT)",
-  "qr_count": 35,
-  "shot_count": 27
+  "qr_count": 36,
+  "shot_count": 28
 }

@@ -34,18 +34,19 @@
 21. [聯立方程組 / Systems of Equations](#systems-equations)
 22. [矩陣實驗室 / Matrices Lab](#matrices)
 23. [向量實驗室 / Vectors Lab](#vectors)
-24. [DSE M2 微積分遊戲 / DSE M2 Calculus Game](#calcquest)
-25. [微分與曲線描繪 / Differentiation and Curve Sketching](#diff)
-26. [積分：面積與體積 / Integration: Area and Volume](#intav)
-27. [不定積分與定積分 / Indefinite & Definite Integration](#indef)
-28. [Wolfram Alpha / Wolfram Alpha](guide.html#wolfram)
-29. [Symbolab / Symbolab](guide.html#symbolab)
-30. [Desmos / Desmos](guide.html#desmos)
-31. [GeoGebra / GeoGebra](guide.html#geogebra)
-32. [MATLAB / MATLAB](guide.html#matlab)
-33. [Maple / Maple](guide.html#maple)
-34. [Mathway / Mathway](guide.html#mathway)
-35. [gMath / gMath](guide.html#gmath)
+24. [圓錐曲線視覺化工作室 / Conic Sections Studio](#conic-sections)
+25. [DSE M2 微積分遊戲 / DSE M2 Calculus Game](#calcquest)
+26. [微分與曲線描繪 / Differentiation and Curve Sketching](#diff)
+27. [積分：面積與體積 / Integration: Area and Volume](#intav)
+28. [不定積分與定積分 / Indefinite & Definite Integration](#indef)
+29. [Wolfram Alpha / Wolfram Alpha](guide.html#wolfram)
+30. [Symbolab / Symbolab](guide.html#symbolab)
+31. [Desmos / Desmos](guide.html#desmos)
+32. [GeoGebra / GeoGebra](guide.html#geogebra)
+33. [MATLAB / MATLAB](guide.html#matlab)
+34. [Maple / Maple](guide.html#maple)
+35. [Mathway / Mathway](guide.html#mathway)
+36. [gMath / gMath](guide.html#gmath)
 
 - [常見問題 / FAQ](#faq)
 
@@ -89,6 +90,7 @@ Core tools are ordered from junior to senior curriculum topics and grouped into 
 | 數學 (M2) — 代數 | 聯立方程組 | [連結](https://kingtmc314.github.io/linear-algebra-lab/apps/systems-of-equations/) |
 | 數學 (M2) — 代數 | 矩陣實驗室 | [連結](https://kingtmc314.github.io/linear-algebra-lab/apps/matrices/) |
 | 數學 (M2) — 代數 | 向量實驗室 | [連結](https://kingtmc314.github.io/linear-algebra-lab/apps/vector/) |
+| 數學 (M2) — 代數 | 圓錐曲線視覺化工作室 | [連結](https://kingtmc314.github.io/conic-sections-visualizer/) |
 | 數學 (M2) — 微積分 | DSE M2 微積分遊戲 | [連結](https://calcquest.kingaihome.org) |
 | 數學 (M2) — 微積分 | 微分與曲線描繪 | [連結](https://kingtmc314.github.io/curve-analyzer/) |
 | 數學 (M2) — 微積分 | 積分：面積與體積 | [連結](https://kingtmc314.github.io/integcalc-lab/) |
@@ -111,9 +113,9 @@ Analyses 2012–2026 Core Papers 1 & 2 and M2 questions, including score rates, 
 
 [開啟網頁簡報 / Open web deck](deck.html) ｜ [下載 PowerPoint / Download PPTX](assets/deck/maths-hub-tools-guide.pptx)
 
-本簡報以首頁工具卡及功能資料為來源，逐一介紹 Hub 內 **35 個工具** 的定位、特色、主要功能、介面截圖及 **QR Code**，提供中英對照版本。內容涵蓋學習資源、必修代數、統計、幾何／空間／度量、M2 基礎、M2 代數、M2 微積分及其他數學工具。
+本簡報以首頁工具卡及功能資料為來源，逐一介紹 Hub 內 **36 個工具** 的定位、特色、主要功能、介面截圖及 **QR Code**，提供中英對照版本。內容涵蓋學習資源、必修代數、統計、幾何／空間／度量、M2 基礎、M2 代數、M2 微積分及其他數學工具。
 
-This bilingual deck uses the hub's tool cards and detail data as its source. It introduces all **35 tools** with their purpose, distinctive features, key functions, interface screenshots and **QR codes**, covering learning resources, Core algebra, statistics, geometry/space/measurement, M2 foundation, M2 algebra, M2 calculus and other mathematics tools.
+This bilingual deck uses the hub's tool cards and detail data as its source. It introduces all **36 tools** with their purpose, distinctive features, key functions, interface screenshots and **QR codes**, covering learning resources, Core algebra, statistics, geometry/space/measurement, M2 foundation, M2 algebra, M2 calculus and other mathematics tools.
 
 執行 `python scripts/build_deck.py` 時，程序會同步生成使用說明編號、PPTX、各工具 QR Code、網頁版資料及版本 manifest。GitHub Actions 工作流程已準備，但仍待 GitHub workflow 寫入權限，未在遠端啟用；目前更新由建置及推送程序完成。
 
@@ -587,8 +589,72 @@ Explore vector addition, scalar multiplication, dot products, lengths, angles an
 
 $$\mathbf a\cdot\mathbf b=|\mathbf a||\mathbf b|\cos\theta$$
 
+<a id="conic-sections"></a>
+## 24. 圓錐曲線視覺化工作室 / Conic Sections Studio
+
+**連結 / Link：** https://kingtmc314.github.io/conic-sections-visualizer/
+
+**分類 / Category：** M2 代數 · 延伸探索 / M2 Algebra · Enrichment
+
+工具正式介面名為「圓錐曲線 3D + 2D 視覺化工作室」。調整雙圓錐與切割平面的參數，同步比較 3D 截面、2D 曲線、方程式及幾何參數，連結空間幾何與二次代數。
+
+The live Conic Sections Studio synchronises a 3D double-cone section with its 2D curve, equations and geometric parameters. Change the cone and cutting-plane settings to connect spatial geometry with quadratic algebra.
+
+### 功能與用途 / Features and uses
+
+圓、橢圓、拋物線及雙曲線均有預設；另提供單點、單一直線及兩相交直線的退化情形。滑桿控制平面相對水平的傾角 θ、平移高度 d，以及圓錐半頂角 α。可播放連續切割動畫，拖曳 3D 視圖旋轉、縮放，或在 2D 視圖平移、縮放及重設視角。
+
+Presets cover circles, ellipses, parabolas and hyperbolas, plus degenerate points, single lines and intersecting lines. Sliders control plane tilt θ from horizontal, height offset d and cone half-angle α. Play the continuous cutting animation, rotate or zoom in 3D, or pan, zoom and reset in 2D.
+
+切換 Dandelin 雙球、焦點／準線、軸線／漸近線及角度弧，可觀察曲線的幾何定義。Dandelin 球同時與圓錐側面及切割平面相切；在切割平面上的切點對應焦點。適用情形下，球與圓錐的切圓所在平面和切割平面的交線對應準線。
+
+Toggle Dandelin spheres, foci/directrices, axes/asymptotes and angle arcs to explore geometric definitions. A Dandelin sphere touches both the cone and the cutting plane; its point of contact with the cutting plane is a focus. Where applicable, the plane containing its cone-contact circle intersects the cutting plane in a directrix.
+
+「軌跡定義驗證」與「光學反射雷射」模式可比較動點距離及反射性質。光束可選單束、扇形或全向模式；光學情境包括橢圓聚焦、拋物面平行光及雙曲面副鏡反射。天體軌道情境把離心率連結到克卜勒軌道。
+
+Locus-verification and optical-reflection modes explore moving-point distances and reflection properties. Choose a single, fan or omnidirectional beam. Examples include elliptical focusing, parallel light for parabolic reflectors and hyperbolic secondary-mirror reflection. Orbital context connects eccentricity with Keplerian orbits.
+
+### 方程式與概念 / Equations and concepts
+
+可查看直角座標標準式、一般二次式及統一極座標式。以下標準式使用合適座標軸：圓與中心曲線以原點為中心，拋物線頂點在原點；a、b、r 為正數，p 不為零。
+
+View Cartesian standard, general quadratic and unified polar forms. These standard forms use suitable axes: circles and central conics are centred at the origin, and the parabola has its vertex there. a, b and r are positive; p is nonzero.
+
+$$Ax^2+Bxy+Cy^2+Dx+Ey+F=0$$
+
+$$x^2+y^2=r^2$$
+
+$$\frac{x^2}{a^2}+\frac{y^2}{b^2}=1$$
+
+$$y^2=4px$$
+
+$$\frac{x^2}{a^2}-\frac{y^2}{b^2}=1$$
+
+非退化截面中，圓的離心率 e=0，橢圓為 0<e<1，拋物線 e=1，雙曲線 e>1。退化截面必須另行判斷，不能只依離心率分類。以焦點為極點並選定合適極軸時，統一極座標式使用半正焦弦 ℓ：
+
+For nondegenerate sections, eccentricity is e=0 for a circle, 0<e<1 for an ellipse, e=1 for a parabola and e>1 for a hyperbola. Assess degeneracies separately. With a focus as the pole and a suitable polar axis, the unified polar form uses semi-latus rectum ℓ:
+
+$$r=\frac{\ell}{1\pm e\cos\varphi}$$
+
+### 建議操作 / Suggested workflow
+
+1. 先比較四種曲線預設，再每次只改一個滑桿，記錄圖像、離心率及方程式變化。 / Compare the four presets, then change one slider at a time and record the curve, eccentricity and equation.
+2. 讓平面經過頂點，觀察退化情形；不要把退化曲線與一般曲線混為一談。 / Pass the plane through the vertex to explore degeneracy separately from ordinary conics.
+3. 開啟焦點／準線及 Dandelin 模型，切換軌跡與反射模式，用文字描述距離或反射的幾何關係。 / Show foci/directrices and the Dandelin model, switch locus/reflection modes, and explain the geometry in words.
+4. 匯出圖卡或分享設定，再用公式說明觀察；動畫本身不等同正式證明。 / Export an image card or share the settings, then justify observations with equations; animation is not a formal proof.
+
+### 快捷鍵與提醒 / Shortcuts and notes
+
+Space 播放動畫；1–7 選預設；D 切換雙球；L 切換軌跡／光學；R 重設視角；T 切換深色／學術白紙主題。介面「?」開啟操作指南。匯出功能為圖卡，勿當成 PDF 匯出。
+
+Space plays animation; 1–7 choose presets; D toggles spheres; L switches locus/optics; R resets views; T switches dark/academic-paper themes. The interface's ? button opens the quick guide. Export produces image cards, not a verified PDF-export feature.
+
+此工具依使用需要收錄於 M2 代數延伸探索。Dandelin 證明、光學及天體軌道並非在此宣稱為 HKDSE M2 必考內容。3D 模型需支援 WebGL 的瀏覽器。
+
+Included under M2 Algebra as enrichment. This does not assert that Dandelin proofs, optics or orbital contexts are compulsory HKDSE M2 examination content. The 3D model needs a WebGL-capable browser.
+
 <a id="calcquest"></a>
-## 24. DSE M2 微積分遊戲 / DSE M2 Calculus Game
+## 25. DSE M2 微積分遊戲 / DSE M2 Calculus Game
 
 **連結 / Link：** https://calcquest.kingaihome.org
 
@@ -597,7 +663,7 @@ $$\mathbf a\cdot\mathbf b=|\mathbf a||\mathbf b|\cos\theta$$
 Use progressive challenges to review differentiation, integration and curve analysis with instant feedback. After a challenge, revisit the relevant M2 tool for full derivations and visualisations.
 
 <a id="diff"></a>
-## 25. 微分與曲線描繪 / Differentiation and Curve Sketching
+## 26. 微分與曲線描繪 / Differentiation and Curve Sketching
 
 **連結：** https://kingtmc314.github.io/curve-analyzer/
 
@@ -660,7 +726,7 @@ Use progressive challenges to review differentiation, integration and curve anal
 ---
 
 <a id="intav"></a>
-## 26. 積分：面積與體積 / Integration: Area and Volume
+## 27. 積分：面積與體積 / Integration: Area and Volume
 
 **連結：** https://kingtmc314.github.io/integcalc-lab/
 
@@ -710,7 +776,7 @@ Use progressive challenges to review differentiation, integration and curve anal
 ---
 
 <a id="indef"></a>
-## 27. 不定積分與定積分 / Indefinite & Definite Integration
+## 28. 不定積分與定積分 / Indefinite & Definite Integration
 
 **連結：** https://kingtmc314.github.io/integral-calculator-students/
 

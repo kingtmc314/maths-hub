@@ -1,5 +1,5 @@
 {
-  "run_at": "2026-12-03T01:48:38+00:00",
+  "run_at": "2026-12-04T14:33:04+00:00",
   "captures": [
     {
       "slug": "dse-math-past-papers",
@@ -471,9 +471,9 @@
     },
     {
       "slug": "hub-home",
-      "source_url": "http://127.0.0.1:8990/",
-      "loaded_url": "http://127.0.0.1:8990/?_hub_capture=20261203T014833Z",
-      "captured_at": "2026-12-03T01:48:38+00:00",
+      "source_url": "http://127.0.0.1:8774/",
+      "loaded_url": "http://127.0.0.1:8774/?_hub_capture=20261204T143259Z",
+      "captured_at": "2026-12-04T14:33:04+00:00",
       "status": "ok",
       "http_status": 200,
       "title": "Maths Learning Hub | 數學學習資源中心",
@@ -481,17 +481,17 @@
         1440,
         900
       ],
-      "sha256": "4f1f0e449f10edfdab3ef55f4f276008f07d037b329481add4c2dc4a5c96f1fa",
-      "previous_sha256": "e882c710cd4170ebe53fa52f9fba1f0682e958a5427cd752518c8178892e577b",
+      "sha256": "fa325c76ea4741c32355d17ee2bbc0767f4849f1236a9f25a6fc47ffceaf78e7",
+      "previous_sha256": "4f1f0e449f10edfdab3ef55f4f276008f07d037b329481add4c2dc4a5c96f1fa",
       "changed": true,
       "cache_disabled": true,
       "service_workers": "blocked"
     },
     {
       "slug": "hub-guide",
-      "source_url": "http://127.0.0.1:8990/guide.html",
-      "loaded_url": "http://127.0.0.1:8990/guide.html?_hub_capture=20261203T014833Z",
-      "captured_at": "2026-12-03T01:48:38+00:00",
+      "source_url": "http://127.0.0.1:8774/guide.html",
+      "loaded_url": "http://127.0.0.1:8774/guide.html?_hub_capture=20261204T143259Z",
+      "captured_at": "2026-12-04T14:33:04+00:00",
       "status": "ok",
       "http_status": 200,
       "title": "使用說明 | Maths Learning Hub",
@@ -500,8 +500,8 @@
         900
       ],
       "sha256": "5d8c993e240e57e6a849a1ddfa9f386330f78beeea688133448413bfa1883dc7",
-      "previous_sha256": "66962f25b8ea12e69d0bcd624a08306e734db80a464ec71259680022cd7bc7f7",
-      "changed": true,
+      "previous_sha256": "5d8c993e240e57e6a849a1ddfa9f386330f78beeea688133448413bfa1883dc7",
+      "changed": false,
       "cache_disabled": true,
       "service_workers": "blocked"
     },
@@ -518,6 +518,24 @@
         900
       ],
       "sha256": "7e8df6bb00fb910a06b51933b88041cdc45a24b3ced9274f12d5bd9bc313e174",
+      "previous_sha256": null,
+      "changed": true,
+      "cache_disabled": true,
+      "service_workers": "blocked"
+    },
+    {
+      "slug": "conic-sections-studio",
+      "source_url": "https://kingtmc314.github.io/conic-sections-visualizer/",
+      "loaded_url": "https://kingtmc314.github.io/conic-sections-visualizer/?_hub_capture=20261204T142824Z",
+      "captured_at": "2026-12-04T14:28:31+00:00",
+      "status": "ok",
+      "http_status": 200,
+      "title": "圓錐曲線 3D + 2D 視覺化工作室 | Conic Sections Studio Pro",
+      "viewport": [
+        1440,
+        900
+      ],
+      "sha256": "a822aabfcc0b9fd918febdec88599c1c4a5c83381d96d37455b6fb02ca6b72b7",
       "previous_sha256": null,
       "changed": true,
       "cache_disabled": true,
