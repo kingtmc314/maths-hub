@@ -63,6 +63,14 @@ W, H = 13.333, 7.5  # inches, 16:9
 
 # ── curated bilingual detail, keyed by normalised URL ──────────────────────
 DETAIL = {
+    "kingtmc314.github.io/hkdse-training": {
+        "zh": ["15 個必修核心課題、45 個動畫例題；逐步推導與常見失誤提示",
+               "基礎／進階隨機選擇題，即時回饋及可展開的步驟詳解",
+               "15 課題綜合隨機測驗、中英切換及即時練習指標"],
+        "en": ["15 selected Core topics and 45 animated examples, with steps and exam-trap hints",
+               "Foundation/Advanced random MC questions with feedback and expandable solutions",
+               "15-topic mixed random quiz, bilingual interface and live practice indicators"],
+    },
     "mathcalc.kingaihome.org": {
         "zh": ["fx-50FH II／fx-3650P II 雙機按鍵模擬、逐步教學及計算紀錄",
                "分類 Prog 程式庫、語法檢查、P1–P4 管理及容量估算",
@@ -618,7 +626,7 @@ CAT_COLORS = {
     "other": (VIOLET, VIOLET_L),
 }
 GROUP_SLIDES = [
-    ("resources", None, "學習資源", "Learning Resources", "試題分析、學習紀錄與計算機操作，支援溫習與練習。", "Past-paper analysis, learning records and calculator skills support revision."),
+    ("resources", None, "學習資源", "Learning Resources", "試題分析、學習紀錄、計算機操作與動畫題型訓練。", "Paper analysis, learning records, calculator skills and animated topic practice."),
     ("core", "代數", "必修 · 代數", "Core · Algebra", "由函數圖像到線性規劃，建立必修代數的圖像直覺。", "From function graphs to linear programming — building visual intuition for Core algebra."),
     ("core", "統計", "必修 · 統計與概率", "Core · Statistics & Probability", "由數據描述到計數與模擬，處理不確定性。", "From describing data to counting and simulation — working with uncertainty."),
     ("core", "幾何、空間與度量", "必修 · 幾何、空間與度量", "Core · Geometry, Space & Measurement", "由平面幾何到立體度量，訓練空間想像與證明。", "From plane geometry to 3D mensuration — spatial reasoning and proof."),

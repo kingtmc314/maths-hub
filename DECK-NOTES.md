@@ -26,12 +26,14 @@ Purpose: keep the tool-guide deck, QR codes and guide navigation in sync with th
 - MathEagle is listed as 數學飛鷹計劃 / Mathematics Enrichment Scheme. Its public page describes original DSE-style practice and learning records; sign-in is restricted to `@hoyu.edu.hk` school email. The screenshot is of its public home page, not a signed-in account.
 - DualCalc 計算機工作室 / DualCalc Calculator Workbench is a learning resource at `https://mathcalc.kingaihome.org/`. Its public workbench, library, studio, manual and export pages were checked on 2026-12-03. It simulates two Casio models, provides keypad demos, program editing and A4 PDF handbooks. This is a non-official simulator, not certified by CASIO/HKEAA; byte usage is estimated and important results/programs must be checked on a real calculator.
 - 圓錐曲線視覺化工作室 / Conic Sections Studio is under M2 Algebra after Vectors at `https://kingtmc314.github.io/conic-sections-visualizer/`. Checked and captured from its live public 3D/2D interface on 2026-12-04. Covers conic and degenerate-section presets, Dandelin spheres, locus/optical reflection, live equations, animation and image-card export. Labelled enrichment, not a claim that every proof/optical/orbit topic is compulsory HKDSE M2 content; do not claim PDF export.
+- HKDSE 核心題型訓練 / HKDSE Core Topics Training is a learning resource after DualCalc at `https://kingtmc314.github.io/hkdse-training/`, per the user's latest placement instruction. Checked and captured on 2026-12-05: 15 selected Core topics, 45 animated examples, random Foundation/Advanced MC practice, answer feedback and a mixed-topic random quiz. It is not described as complete syllabus coverage, an official timed exam, guaranteed marks or a cloud progress service. Some external practice-solution text can contain raw LaTeX; results and steps should be checked against teaching materials.
 - Feature copy: `DETAIL` dictionary in the generator, keyed by `host/path` for shared GitHub Pages hosts.
 - Regression checks:
   - `python3 scripts/test_guide_and_qr.py`: desktop/mobile guide numbers, bilingual labels, unique cards, category order, full screenshots, QR image loading and horizontal layout.
   - `.venv/bin/python scripts/test_deck_qr.py`: exact QR coverage and a synthetic future-tool case, with repeat-safe directory pagination.
   - `.venv/bin/python scripts/test_deck_categories.py`: original screenshot bytes, aspect ratio, category/QR association, XML/package integrity and optional PDF QR checks.
   - `.venv/bin/python scripts/test_conic.py`: conic bilingual labels, M2 Algebra placement, guide/Markdown links, capture provenance, category page and manifest counts.
+  - `.venv/bin/python scripts/test_hkdse_training.py`: learning-resource placement without a duplicate Core/M2 card, bilingual guide/Markdown data, capture provenance and QR/category counts.
 
 ## PDF delivery
 
