@@ -1,0 +1,52 @@
+/* 視野控制獨立成列，不遮蓋坐標、軌跡或可拖曳的點。 */
+.zoom-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 5px;
+  min-width: 0;
+  padding: 6px 10px;
+  border-bottom: 1px solid #3d4967;
+  background: #1b2743;
+}
+.zoom-label {
+  margin-right: auto;
+  color: #d1dce8;
+  font-size: 12px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+.zoom-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0 8px;
+  border: 1px solid #8193a9;
+  border-radius: 9px;
+  background: #34485f;
+  color: #fff;
+  font-size: 21px;
+  font-weight: 700;
+  line-height: 1;
+  touch-action: manipulation;
+}
+.zoom-button:hover:not(:disabled) { background: #47617c; }
+.zoom-button:disabled { border-color: #5d6c7d; background: #29394c; color: #9caab9; cursor: not-allowed; }
+.zoom-button:focus-visible { outline: 3px solid #ffce51; outline-offset: -4px; }
+.zoom-reset { min-width: 54px; font-size: 12px; }
+.zoom-percent {
+  flex: 0 0 50px;
+  color: #fff;
+  font-size: 12px;
+  font-weight: 750;
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+  white-space: nowrap;
+}
+#canvas { touch-action: none; }
+@media (max-width: 350px) {
+  .zoom-toolbar { gap: 4px; padding: 6px 8px; }
+}

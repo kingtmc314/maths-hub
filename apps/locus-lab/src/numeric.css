@@ -1,0 +1,56 @@
+/* 在 vibrant.css 後載入：緊湊但保留至少 44px 的觸控目標。 */
+#controls .control-row {
+  grid-template-columns: minmax(68px, 1fr) minmax(65px, 1.45fr) minmax(72px, 5.2em);
+  gap: 8px;
+}
+#controls .numeric-input {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  min-height: 44px;
+  padding: 7px 6px;
+  border: 1.5px solid #a99be1;
+  border-radius: 9px;
+  color: #34217f;
+  background: #fff;
+  font-size: 16px;
+  font-weight: 750;
+  line-height: 1.25;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+#controls .numeric-input:hover { border-color: #7049e8; }
+#controls .numeric-input:focus-visible {
+  border-color: #5b37cf;
+  outline: 3px solid #ffb62e;
+  outline-offset: 2px;
+}
+#controls .point-controls { display: grid; gap: 6px; margin: 8px 0 0; }
+#controls .point-row {
+  display: grid;
+  grid-template-columns: minmax(54px, auto) repeat(2, minmax(0, 1fr));
+  align-items: center;
+  gap: 8px;
+  padding: 5px 8px;
+  border: 1px solid #ddd9f0;
+  border-radius: 10px;
+  color: #30375d;
+  background: #faf9ff;
+  font-size: 13px;
+}
+#controls .point-row > strong { white-space: nowrap; font-weight: 750; }
+#controls .point-axis {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: 5px;
+  min-width: 0;
+  color: #5a478e;
+  font-weight: 800;
+}
+#controls .point-axis .numeric-input { padding-right: 3px; padding-left: 3px; }
+@media (max-width: 350px) {
+  #controls .control-row { grid-template-columns: minmax(58px, .9fr) minmax(55px, 1.2fr) minmax(68px, 4.5em); gap: 6px; }
+  #controls .point-row { grid-template-columns: minmax(48px, auto) repeat(2, minmax(0, 1fr)); gap: 5px; padding-right: 5px; padding-left: 5px; }
+  #controls .point-axis { gap: 3px; }
+}

@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <rect width="64" height="64" rx="14" fill="#1c1e1d"/>
+  <rect x="8" y="8" width="48" height="22" rx="4" fill="#c9d2b8"/>
+  <text x="32" y="25" font-family="monospace" font-size="14" font-weight="700" fill="#1c1e1d" text-anchor="middle">2÷2(</text>
+  <circle cx="18" cy="43" r="4" fill="#e85d1f"/>
+  <rect x="27" y="39" width="28" height="8" rx="4" fill="#f4f0e7"/>
+  <rect x="8" y="51" width="48" height="5" rx="2.5" fill="#6b6a60"/>
+</svg>

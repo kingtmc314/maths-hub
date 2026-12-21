@@ -3,1338 +3,177 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Maths Learning Hub | 數學學習資源中心</title>
-  <meta name="description" content="A curated collection of interactive mathematics learning tools for HKDSE students." />
+  <title>Maths Learning Hub | 統一數學知識體系與互動實驗室</title>
+  <meta name="description" content="整合 26 個自家開源互動數學實驗室、常用數學軟件詳解、使用指南與 Awesome Math 國際數學資源體系於單一網頁。" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23141b29'/%3E%3Ctext x='32' y='44' text-anchor='middle' font-family='Georgia,serif' font-size='38' font-weight='700' fill='%23faf8f4'%3E%CE%A3%3C/text%3E%3C/svg%3E" />
 
-  <!-- Google Fonts: Source Serif 4 (headings) + Inter (body) + Noto Serif TC (CJK) -->
+  <!-- Fonts: Source Serif 4 + Noto Serif TC + Inter + Noto Sans TC + JetBrains Mono -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400;1,8..60,600&family=Inter:wght@300;400;500;600;700&family=Noto+Serif+TC:wght@400;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Noto+Sans+TC:wght@400;500;600;700&family=Noto+Serif+TC:wght@600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,600;0,8..60,700;1,8..60,400&display=swap" rel="stylesheet" />
 
   <!-- KaTeX -->
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.10/dist/katex.min.css" />
   <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.10/dist/katex.min.js"></script>
-  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.10/dist/contrib/auto-render.min.js"
-    onload="(function(){
-      var opts = {
-        delimiters: [
-          {left: '$$', right: '$$', display: true},
-          {left: '\\(', right: '\\)', display: false}
-        ],
-        throwOnError: false
-      };
-      document.querySelectorAll('.card-formula, .formula-math').forEach(function(el){
-        renderMathInElement(el, opts);
-      });
-    })();"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.10/dist/contrib/auto-render.min.js"></script>
 
-  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="style.css?v=20261221" />
 </head>
 <body>
-
-  <!-- ── NAVBAR ── -->
-  <nav class="navbar" id="navbar">
-    <div class="nav-inner">
-      <a href="#" class="nav-brand">
-        <div class="brand-logo">
-          <span class="brand-sigma">Σ</span>
-        </div>
-        <div class="brand-text-wrap">
-          <span class="brand-text" data-zh="數學學習資源中心" data-en="Maths Learning Hub">數學學習資源中心</span>
-          <span class="brand-sub">HKDSE Mathematics</span>
-        </div>
-      </a>
-      <div class="nav-right">
-        <a href="#resources" class="nav-link" data-zh="學習資源" data-en="Resources">學習資源</a>
-        <a href="#core" class="nav-link" data-zh="必修" data-en="Core">必修</a>
-        <a href="#m2" class="nav-link" data-zh="M2" data-en="M2">M2</a>
-        <a href="#other" class="nav-link" data-zh="其他工具" data-en="Other Tools">其他工具</a>
-        <a href="deck.html" class="nav-link" data-zh="工具簡報" data-en="Deck">工具簡報</a>
-        <a href="guide.html" class="nav-link" data-zh="使用說明" data-en="Guide">使用說明</a>
-        <button class="lang-toggle" id="langToggle" aria-label="Toggle language">
-          <span id="langLabel">EN</span>
-        </button>
-        <!-- Hamburger (mobile only) -->
-        <button class="hamburger" id="hamburger" aria-label="Open menu" aria-expanded="false">
-          <span class="hamburger-line"></span>
-          <span class="hamburger-line"></span>
-          <span class="hamburger-line"></span>
-        </button>
-      </div>
-    </div>
-  </nav>
-
-  <!-- Mobile drawer menu -->
-  <div class="mobile-menu" id="mobileMenu" role="navigation" aria-label="Mobile navigation">
-    <a href="#resources" class="mobile-nav-link" data-zh="學習資源" data-en="Resources">學習資源</a>
-    <a href="#core" class="mobile-nav-link" data-zh="必修" data-en="Core">必修</a>
-    <a href="#m2" class="mobile-nav-link" data-zh="M2" data-en="M2">M2</a>
-    <a href="#other" class="mobile-nav-link" data-zh="其他工具" data-en="Other Tools">其他工具</a>
-    <a href="deck.html" class="mobile-nav-link" data-zh="工具簡報" data-en="Deck">工具簡報</a>
-    <a href="guide.html" class="mobile-nav-link" data-zh="使用說明" data-en="Guide">使用說明</a>
-    <div class="mobile-lang-row">
-      <span class="mobile-lang-label" data-zh="切換語言" data-en="Switch Language">切換語言</span>
-      <button class="lang-toggle" id="langToggleMobile" aria-label="Toggle language">
-        <span id="langLabelMobile">EN</span>
+  <!-- ── STICKY MASTHEAD ── -->
+  <header class="masthead" id="masthead">
+    <div class="masthead-inner">
+      <button type="button" class="brand-btn" id="brandHomeBtn" aria-label="Maths Learning Hub Home">
+        <span class="brand-mark" aria-hidden="true">Σ</span>
+        <span class="brand-meta">
+          <span class="brand-title" data-i18n-zh="數學學習資源中心" data-i18n-en="Maths Learning Hub">數學學習資源中心</span>
+          <span class="brand-sub" data-i18n-zh="統一知識體系・頁內互動實驗室" data-i18n-en="Unified Atlas &amp; Interactive Labs">統一知識體系・頁內互動實驗室</span>
+        </span>
       </button>
-    </div>
-  </div>
 
-  <!-- ── HERO ── -->
-  <header class="hero">
-    <!-- Decorative math background -->
-    <div class="hero-bg" aria-hidden="true">
-      <div class="hero-bg-dots"></div>
-      <div class="hero-bg-lines"></div>
-    </div>
+      <nav class="mode-tabs" role="tablist" aria-label="Primary Views">
+        <button type="button" role="tab" class="mode-tab active" id="tabAtlas" data-view="atlas" aria-selected="true">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg>
+          <span data-i18n-zh="學科體系目錄" data-i18n-en="Maths Atlas">學科體系目錄</span>
+        </button>
+        <button type="button" role="tab" class="mode-tab" id="tabWorkbench" data-view="workbench" aria-selected="false">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 3v18"/><path d="m14 9 3 3-3 3"/></svg>
+          <span data-i18n-zh="互動實驗工作台" data-i18n-en="Live Workbench">互動實驗工作台</span>
+          <span class="mode-tab-badge" id="wbOpenCount">28</span>
+        </button>
+        <button type="button" role="tab" class="mode-tab" id="tabGuide" data-view="guide" aria-selected="false">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>
+          <span data-i18n-zh="使用指南與簡報" data-i18n-en="Guide &amp; Deck">使用指南與簡報</span>
+        </button>
+      </nav>
 
-    <div class="hero-inner">
-      <div class="hero-content">
-        <div class="hero-badge" data-zh="HKDSE 數學 · 互動學習工具" data-en="HKDSE Mathematics · Interactive Learning Tools">HKDSE 數學 · 互動學習工具</div>
-        <h1 class="hero-title">
-          <span class="hero-title-line1" data-zh="數學學習" data-en="Maths">數學學習</span>
-          <span class="hero-title-line2" data-zh="資源中心" data-en="Learning Hub">資源中心</span>
-        </h1>
-        <p class="hero-desc" data-zh="整合必修及 M2 的互動計算工具，助你深入理解數學概念，掌握解題技巧。" data-en="A curated suite of interactive calculators and visualisers for Core Mathematics and Module 2 (M2).">整合必修及 M2 的互動計算工具，助你深入理解數學概念，掌握解題技巧。</p>
-        <div class="hero-cta">
-          <a href="#core" class="btn-primary" data-zh="瀏覽工具" data-en="Browse Tools">瀏覽工具</a>
-        </div>
-        <div class="hero-stats">
-          <div class="stat-item">
-            <span class="stat-n">37</span>
-            <span class="stat-l" data-zh="互動工具" data-en="Tools">互動工具</span>
-          </div>
-          <div class="stat-sep"></div>
-          <div class="stat-item">
-            <span class="stat-n">2</span>
-            <span class="stat-l" data-zh="科目分類" data-en="Subjects">科目分類</span>
-          </div>
-          <div class="stat-sep"></div>
-          <div class="stat-item">
-            <span class="stat-n">∞</span>
-            <span class="stat-l" data-zh="練習機會" data-en="Practice">練習機會</span>
-          </div>
-        </div>
+      <div class="global-search" id="globalSearchWrap">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+        <input
+          type="search"
+          id="globalSearchInput"
+          autocomplete="off"
+          placeholder="搜尋數學領域、互動實驗室、教材、影片…"
+          data-placeholder-zh="搜尋數學領域、互動實驗室、教材、影片…"
+          data-placeholder-en="Search domains, interactive labs, books, videos…"
+          aria-label="Search all mathematics resources"
+        />
+        <span class="search-kbd" aria-hidden="true">/</span>
+        <button type="button" class="search-clear" id="searchClearBtn" aria-label="Clear search">×</button>
       </div>
 
-      <!-- LaTeX formula showcase panel -->
-      <div class="hero-formula-panel" aria-hidden="true">
-        <div class="formula-card fc-1">
-          <div class="formula-label">Series</div>
-          <div class="formula-math">$$\sum_{r=1}^{n} r = \frac{n(n+1)}{2}$$</div>
-        </div>
-        <div class="formula-card fc-2">
-          <div class="formula-label">Integration</div>
-          <div class="formula-math">$$\int_a^b f(x)\,dx = F(b) - F(a)$$</div>
-        </div>
-        <div class="formula-card fc-3">
-          <div class="formula-label">Eigenvalue</div>
-          <div class="formula-math">$$A\mathbf{x} = \lambda\mathbf{x}$$</div>
-        </div>
-        <div class="formula-card fc-4">
-          <div class="formula-label">Trigonometry</div>
-          <div class="formula-math">$$\frac{a}{\sin A} = \frac{b}{\sin B} = \frac{c}{\sin C}$$</div>
-        </div>
+      <div class="header-actions">
+        <button type="button" class="icon-btn" id="bookmarkFilterBtn" title="我的書籤 / Saved">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z"/></svg>
+          <span class="saved-count" id="savedCountBadge">0</span>
+        </button>
+        <button type="button" class="icon-btn" id="themeToggleBtn" aria-label="Toggle color theme" title="切換淺色／深色主題">
+          <svg id="themeIconSun" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+        </button>
+        <button type="button" class="icon-btn" id="langToggleBtn" aria-label="Switch language">
+          <span id="langToggleLabel">EN</span>
+        </button>
       </div>
     </div>
   </header>
 
-  <!-- ── MAIN CONTENT ── -->
-  <main class="main-content">
-
-    <!-- Learning Resources Section -->
-    <section id="resources" class="subject-section" style="background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 100%); border-top: 1px solid #cffafe;">
-      <div class="section-header">
-        <div class="section-pill resources-pill" data-zh="學習資源" data-en="Learning Resources">學習資源</div>
-        <h2 class="section-title" data-zh="相關學習資源" data-en="Related Learning Resources">相關學習資源</h2>
-        <p class="section-desc" data-zh="互助學習的其他資源平台" data-en="Complementary learning resources to support your studies">互助學習的其他資源平台</p>
+  <!-- ── VIEW 1: UNIFIED ATLAS (Awesome Math Taxonomy + Integrated Interactive Labs) ── -->
+  <section class="view-pane active" id="view-atlas" role="tabpanel" aria-labelledby="tabAtlas">
+    <div class="mobile-domain-strip" id="mobileDomainStrip" aria-label="Mathematics Domains"></div>
+    <div class="atlas-shell">
+      <aside class="domain-rail" id="domainRail" aria-label="Mathematics Domain Taxonomy"></aside>
+      <main class="atlas-main" id="atlasMain"></main>
+    </div>
+    <footer class="site-footer">
+      <div class="footer-inner">
+        <span data-i18n-zh="Maths Learning Hub · 統一數學知識體系與內建互動實驗室（所有非刷題自家工具已直接整合至本網站）" data-i18n-en="Maths Learning Hub · Unified Mathematics Atlas &amp; Bundled Interactive Labs">Maths Learning Hub · 統一數學知識體系與內建互動實驗室（所有非刷題自家工具已直接整合至本網站）</span>
+        <span>
+          <span data-i18n-zh="體系分類參考" data-i18n-en="Taxonomy inspired by">體系分類參考</span>
+          <a href="https://github.com/rossant/awesome-math" target="_blank" rel="noopener">rossant/awesome-math</a>
+          ·
+          <a href="https://github.com/kingtmc314/maths-hub" target="_blank" rel="noopener">kingtmc314/maths-hub</a>
+        </span>
       </div>
-      <div class="cards-grid">
-        <article class="tool-card" style="border: 2px solid #06b6d4;">
-          <div class="card-top">
-            <div class="card-icon-box" style="background: #cffafe; color: #0369a1;">
-              <svg viewBox="0 0 56 56" fill="none" xmlns="http://www.w3.org/2000/svg" width="36" height="36">
-                <path d="M8 16h40v24H8z" stroke="currentColor" stroke-width="2" fill="none"/>
-                <path d="M14 16v-4a2 2 0 0 1 2-2h24a2 2 0 0 1 2 2v4" stroke="currentColor" stroke-width="2" fill="none"/>
-                <line x1="16" y1="24" x2="40" y2="24" stroke="currentColor" stroke-width="1.5" opacity="0.5"/>
-                <line x1="16" y1="32" x2="40" y2="32" stroke="currentColor" stroke-width="1.5" opacity="0.5"/>
-              </svg>
-            </div>
-            <div class="card-tags">
-              <span class="tag resources-tag" data-zh="詳細分析" data-en="Paper Analysis">詳細分析</span>
-              <span class="tag resources-tag" data-zh="2012–2026" data-en="2012–2026">2012–2026</span>
-            </div>
-          </div>
-          <div class="card-body">
-            <h3 class="card-title" data-zh="DSE 數學詳細分析" data-en="DSE Math Past Papers">DSE 數學詳細分析</h3>
-            <p class="card-desc" data-zh="涵蓋 2012–2026 年必修卷一、卷二及 M2 題目的得分率、答案及課題分析；最新年份會自動同步。" data-en="Analysis of all past paper questions (2012–2026) for Core Papers 1 & 2 and M2, including answer rates, solutions, and topic breakdown. The latest year is synchronised automatically.">涵蓋 2012–2026 年必修卷一、卷二及 M2 題目的得分率、答案及課題分析；最新年份會自動同步。</p>
-            <ul class="card-features">
-              <li data-zh="長題目 — 顯示每題得分率" data-en="Long questions — answer rates per question">長題目 — 顯示每題得分率</li>
-              <li data-zh="多項選擇題 — 顯示 ABCD 各選項比率" data-en="MCQ — option distribution (A/B/C/D) and correct answers">多項選擇題 — 顯示 ABCD 各選項比率</li>
-              <li data-zh="延伸部分 (M2) — 顯示每題得分率" data-en="M2 — answer rates per question">延伸部分 (M2) — 顯示每題得分率</li>
-              <li data-zh="新年度資料會自動同步更新" data-en="New years are synchronised automatically">新年度資料會自動同步更新</li>
-            </ul>
-          </div>
-          <div class="card-footer">
-            <a href="https://dsemathshubstat.kingaihome.org" target="_blank" rel="noopener" class="launch-btn" style="background: #06b6d4; color: white;">
-              <span data-zh="開啟資源" data-en="Access Resource">開啟資源</span>
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
-            </a>
-          </div>
-        </article>
-        <article class="tool-card" style="border: 2px solid #6366f1;">
-          <div class="card-top">
-            <div class="card-icon-box" style="background: #cffafe; color: #0369a1;">
-              <svg viewBox="0 0 56 56" fill="none" xmlns="http://www.w3.org/2000/svg" width="36" height="36">
-                <path d="M10 12h15a5 5 0 0 1 5 5v29a10 10 0 0 0-10-5H10V12Zm36 0H35a5 5 0 0 0-5 5v29a10 10 0 0 1 10-5h6V12Z" stroke="currentColor" stroke-width="2"/>
-                <path d="m17 23 4 4 7-8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-              </svg>
-            </div>
-            <div class="card-tags">
-              <span class="tag resources-tag" data-zh="學習紀錄" data-en="Learning Records">學習紀錄</span>
-              <span class="tag resources-tag" data-zh="學校電郵登入" data-en="School Email Login">學校電郵登入</span>
-            </div>
-          </div>
-          <div class="card-body">
-            <h3 class="card-title" data-zh="數學飛鷹計劃" data-en="Mathematics Enrichment Scheme">數學飛鷹計劃</h3>
-            <p class="card-desc" data-zh="MathEagle 數學學習平台：動畫拆解思路、DSE 風格練習、學習計時及成果紀錄；登入只限 @hoyu.edu.hk 學校電郵。" data-en="MathEagle supports animated explanations, DSE-style practice, study time tracking and learning records. Sign-in is restricted to @hoyu.edu.hk school email addresses.">MathEagle 數學學習平台：動畫拆解思路、DSE 風格練習、學習計時及成果紀錄；登入只限 @hoyu.edu.hk 學校電郵。</p>
-            <ul class="card-features">
-              <li data-zh="選定 DSE 課題，先看動畫再練習" data-en="Choose a DSE topic, explore animations, then practise">選定 DSE 課題，先看動畫再練習</li>
-              <li data-zh="紀錄學習成果及反思，可上載照片或 PDF" data-en="Record learning and reflections; upload photos or PDFs">紀錄學習成果及反思，可上載照片或 PDF</li>
-              <li data-zh="老師查看成果及簽署；練習題為原創" data-en="Teacher review and signature; practice questions are original">老師查看成果及簽署；練習題為原創</li>
-            </ul>
-          </div>
-          <div class="card-footer">
-            <a href="https://matheagle.kingaihome.org" target="_blank" rel="noopener" class="launch-btn" style="background: #06b6d4; color: white;">
-              <span data-zh="開啟資源" data-en="Access Resource">開啟資源</span>
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
-            </a>
-          </div>
-        </article>
-        <article class="tool-card" style="border: 2px solid #6366f1;">
-          <div class="card-top">
-            <div class="card-icon-box" style="background: #cffafe; color: #0369a1;">
-              <svg viewBox="0 0 56 56" fill="none" xmlns="http://www.w3.org/2000/svg" width="36" height="36" aria-hidden="true">
-                <rect x="14" y="6" width="28" height="44" rx="4" stroke="currentColor" stroke-width="2"/>
-                <rect x="19" y="12" width="18" height="9" rx="1" stroke="currentColor" stroke-width="1.8"/>
-                <path d="M20 29h2m5 0h2m5 0h2M20 36h2m5 0h2m5 0h2M20 43h2m5 0h2m5 0h2" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
-              </svg>
-            </div>
-            <div class="card-tags">
-              <span class="tag resources-tag" data-zh="計算機教學" data-en="Calculator Skills">計算機教學</span>
-              <span class="tag resources-tag" data-zh="Prog 程式庫" data-en="Prog Library">Prog 程式庫</span>
-            </div>
-          </div>
-          <div class="card-body">
-            <h3 class="card-title" data-zh="DualCalc 計算機工作室" data-en="DualCalc Calculator Workbench">DualCalc 計算機工作室</h3>
-            <p class="card-desc" data-zh="以 Casio fx-50FH II／fx-3650P II 雙機模擬學習按鍵及運算，整合分類程式庫、程式編輯與 PDF 手冊；適合 HKDSE 計算機操作練習。" data-en="Practise calculator skills with Casio fx-50FH II / fx-3650P II simulations, a categorised program library, program editor and PDF handbooks for HKDSE study.">以 Casio fx-50FH II／fx-3650P II 雙機模擬學習按鍵及運算，整合分類程式庫、程式編輯與 PDF 手冊；適合 HKDSE 計算機操作練習。</p>
-            <ul class="card-features">
-              <li data-zh="雙型號按鍵模擬、逐步教學與計算紀錄" data-en="Two-model keypad simulation, guided demos and calculation history">雙型號按鍵模擬、逐步教學與計算紀錄</li>
-              <li data-zh="Prog 程式庫、語法檢查及 P1–P4 容量提示" data-en="Prog library, syntax checking and P1–P4 capacity hints">Prog 程式庫、語法檢查及 P1–P4 容量提示</li>
-              <li data-zh="匯出 A4 程式手冊；非官方模擬器，重要結果須以真機核對" data-en="Export A4 program handbooks; non-official simulator—verify important results on a real calculator">匯出 A4 程式手冊；非官方模擬器，重要結果須以真機核對</li>
-            </ul>
-          </div>
-          <div class="card-footer">
-            <a href="https://mathcalc.kingaihome.org/" target="_blank" rel="noopener" class="launch-btn" style="background: #06b6d4; color: white;">
-              <span data-zh="開啟資源" data-en="Access Resource">開啟資源</span>
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
-            </a>
-          </div>
-        </article>
-        <article class="tool-card" style="border: 2px solid #6366f1;">
-          <div class="card-top">
-            <div class="card-icon-box" style="background: #cffafe; color: #0369a1;">∑</div>
-            <div class="card-tags">
-              <span class="tag resources-tag" data-zh="必修訓練" data-en="Core Practice">必修訓練</span>
-              <span class="tag resources-tag" data-zh="動畫推導" data-en="Animated Steps">動畫推導</span>
-              <span class="tag resources-tag" data-zh="15 課題" data-en="15 Topics">15 課題</span>
-            </div>
-          </div>
-          <div class="card-body">
-            <h3 class="card-title" data-zh="HKDSE 核心題型訓練" data-en="HKDSE Core Topics Training">HKDSE 核心題型訓練</h3>
-            <p class="card-desc" data-zh="以 15 個必修核心課題、45 個動畫例題建立解題思路，再完成基礎／進階隨機練習及跨課題測驗；附中英步驟詳解與常見失誤提示。" data-en="Build Core mathematics skills through 15 selected topics and 45 animated examples, then practise Foundation/Advanced random questions and a mixed-topic quiz with bilingual solutions and exam-trap hints.">以 15 個必修核心課題、45 個動畫例題建立解題思路，再完成基礎／進階隨機練習及跨課題測驗；附中英步驟詳解與常見失誤提示。</p>
-            <ul class="card-features">
-              <li data-zh="45 個例題：逐步播放、重置及視覺化推導" data-en="45 examples with step controls, reset and visual derivations">45 個例題：逐步播放、重置及視覺化推導</li>
-              <li data-zh="隨機選擇題、難度篩選、即時回饋及詳解" data-en="Random MC questions, difficulty filters, feedback and solutions">隨機選擇題、難度篩選、即時回饋及詳解</li>
-              <li data-zh="15 課題綜合測驗、中英切換及練習指標" data-en="15-topic mixed quiz, bilingual interface and practice indicators">15 課題綜合測驗、中英切換及練習指標</li>
-            </ul>
-          </div>
-          <div class="card-footer">
-            <a href="https://kingtmc314.github.io/hkdse-training/" target="_blank" rel="noopener" class="launch-btn" style="background: #06b6d4; color: white;">
-              <span data-zh="開啟資源" data-en="Access Resource">開啟資源</span>
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
-            </a>
-          </div>
-        </article>
-        <article class="tool-card" style="border: 2px solid #6366f1;">
-          <div class="card-top">
-            <div class="card-icon-box" style="background: #eef2ff; color: #3b5bdb;">
-              <svg viewBox="0 0 56 56" fill="none" xmlns="http://www.w3.org/2000/svg" width="36" height="36">
-                <rect x="8" y="12" width="40" height="26" rx="2" stroke="currentColor" stroke-width="2" fill="none"/>
-                <path d="M24 44h8M28 38v6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
-                <path d="M15 20h12M15 26h18M15 32h8" stroke="currentColor" stroke-width="1.6" opacity="0.6" stroke-linecap="round"/>
-                <path d="M36 22l4 4-4 4" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
-              </svg>
-            </div>
-            <div class="card-tags">
-              <span class="tag resources-tag" data-zh="工具總覽" data-en="Tool Guide">工具總覽</span>
-              <span class="tag resources-tag" data-zh="簡報" data-en="Slides">簡報</span>
-            </div>
-          </div>
-          <div class="card-body">
-            <h3 class="card-title" data-zh="全工具詳細指南（簡報）" data-en="Complete Tool Guide (Slides)">全工具詳細指南（簡報）</h3>
-            <p class="card-desc" data-zh="以中英對照簡報逐一介紹全部 37 個工具的功能、特色、介面截圖及 QR Code，可於網頁瀏覽或下載 PowerPoint；由網站工具資料同步生成。" data-en="A bilingual deck introducing all 37 tools with features, screenshots, QR codes and a downloadable PowerPoint, generated from the hub's tool data.">以中英對照簡報逐一介紹全部 37 個工具的功能、特色、介面截圖及 QR Code，可於網頁瀏覽或下載 PowerPoint；由網站工具資料同步生成。</p>
-            <ul class="card-features">
-              <li data-zh="分類、逐項功能、截圖及可掃描 QR Code" data-en="Categories, per-tool features, screenshots and scannable QR codes">分類、逐項功能、截圖及可掃描 QR Code</li>
-              <li data-zh="中英對照，適合教師、學生及家長" data-en="Bilingual, for teachers, students and parents">中英對照，適合教師、學生及家長</li>
-              <li data-zh="建置時同步生成內容、編號及 QR Code" data-en="Content, numbering and QR codes synchronised on build">建置時同步生成內容、編號及 QR Code</li>
-            </ul>
-          </div>
-          <div class="card-footer">
-            <a href="deck.html" class="launch-btn" style="background: #3b5bdb; color: white;">
-              <span data-zh="查看簡報" data-en="View Deck">查看簡報</span>
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
-            </a>
-          </div>
-        </article>
-      </div>
-    </section><!-- end #resources -->
+    </footer>
+  </section>
 
-    <section class="subject-section" id="core">
-      <div class="section-header">
-        <div class="section-pill core-pill" data-zh="必修科目" data-en="Compulsory Subject">必修科目</div>
-        <h2 class="section-title" data-zh="數學（必修）" data-en="Mathematics (Core)">數學（必修）</h2>
-        <p class="section-desc" data-zh="按 HKDSE 課程主題整理：代數、統計，以及幾何、空間與度量" data-en="Organised by HKDSE curriculum strands: Algebra, Statistics, and Geometry, Space & Measurement">按 HKDSE 課程主題整理：代數、統計，以及幾何、空間與度量</p>
-      </div>
-      <!-- Core curriculum strands follow the HKDSE junior/senior learning structure. -->
-      <div class="sub-category core-sub-category">
-        <div class="sub-category-header">
-          <span class="sub-cat-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h16M4 17h16"/><circle cx="7" cy="7" r="1" fill="currentColor"/><circle cx="17" cy="12" r="1" fill="currentColor"/></svg></span>
-          <h3 class="sub-cat-title" data-zh="代數" data-en="Algebra">代數</h3>
-          <span class="sub-cat-count" data-zh="6 個工具" data-en="6 tools">6 個工具</span>
+  <!-- ── VIEW 2: LIVE INTERACTIVE WORKBENCH ── -->
+  <section class="view-pane" id="view-workbench" role="tabpanel" aria-labelledby="tabWorkbench">
+    <div class="workbench-shell" id="workbenchShell">
+      <aside class="wb-rail" id="wbRail" aria-label="Interactive Lab Switcher">
+        <div class="wb-rail-search">
+          <input
+            type="search"
+            id="wbRailFilter"
+            placeholder="篩選互動實驗室…"
+            data-placeholder-zh="篩選互動實驗室…"
+            data-placeholder-en="Filter interactive labs…"
+            aria-label="Filter interactive labs"
+          />
         </div>
-        <div class="cards-grid">
-        <!-- Card: Percentage Lab (M0) -->
-        <article class="tool-card">
-          <div class="card-top"><div class="card-icon-box core-icon"><svg viewBox="0 0 56 56" fill="none" xmlns="http://www.w3.org/2000/svg" width="36" height="36" aria-hidden="true"><circle cx="18" cy="18" r="6" stroke="currentColor" stroke-width="2.2"/><circle cx="39" cy="39" r="6" stroke="currentColor" stroke-width="2.2"/><path d="M42 14 14 42" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></div><div class="card-tags"><span class="tag core-tag" data-zh="M0" data-en="M0">M0</span><span class="tag core-tag" data-zh="百分法" data-en="Percentages">百分法</span></div></div>
-          <div class="card-body"><h3 class="card-title" data-zh="百分法實驗室" data-en="Percentage Lab">百分法實驗室</h3><p class="card-desc" data-zh="以互動情境學習百分數、百分比變化、折扣、利潤及簡單利息，建立由初中至高中必修的數與量基礎。" data-en="Learn percentages, percentage change, discounts, profit and simple interest through interactive contexts, building number foundations from junior to senior secondary mathematics.">以互動情境學習百分數、百分比變化、折扣、利潤及簡單利息，建立由初中至高中必修的數與量基礎。</p><div class="card-formula">$$\text{percentage}=\frac{\text{part}}{\text{whole}}\times100\%$$</div><ul class="card-features"><li data-zh="百分數與百分比變化" data-en="Percentages and percentage change">百分數與百分比變化</li><li data-zh="折扣、利潤及簡單利息" data-en="Discounts, profit and simple interest">折扣、利潤及簡單利息</li><li data-zh="適合 HKDSE M0 基礎數學學習" data-en="Suitable for HKDSE M0 foundational mathematics">適合 HKDSE M0 基礎數學學習</li></ul></div>
-          <div class="card-footer"><a href="https://percentlab.kingaihome.org/" target="_blank" rel="noopener" class="launch-btn core-btn"><span data-zh="開啟工具" data-en="Launch Tool">開啟工具</span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg></a></div>
-        </article>
-        <article class="tool-card">
-          <div class="card-top">
-            <div class="card-icon-box core-icon">
-              <svg viewBox="0 0 56 56" fill="none" xmlns="http://www.w3.org/2000/svg" width="36" height="36">
-                <path d="M9 46V10M9 46h38" stroke="currentColor" stroke-width="1.8" opacity="0.55"/>
-                <path d="M14 35c5-2 7-10 12-10s7 9 12 7 4-10 9-14" stroke="currentColor" stroke-width="2.2" fill="none" stroke-linecap="round"/>
-                <path d="M14 40c5-2 7-10 12-10s7 9 12 7 4-10 9-14" stroke="currentColor" stroke-width="1.8" fill="none" stroke-dasharray="3 3" opacity="0.65"/>
-                <path d="M42 15l5 3-5 3" stroke="currentColor" stroke-width="1.7" fill="none"/>
-              </svg>
-            </div>
-            <div class="card-tags">
-              <span class="tag core-tag" data-zh="M0" data-en="M0">M0</span>
-              <span class="tag core-tag" data-zh="圖像變換" data-en="Graph Transformations">圖像變換</span>
-            </div>
-          </div>
-          <div class="card-body">
-            <h3 class="card-title" data-zh="圖像變換" data-en="Graph Transformations">圖像變換</h3>
-            <p class="card-desc" data-zh="以互動圖像探索函數平移、反射、伸縮及組合變換，直觀掌握 M0 函數圖像的變化規律。" data-en="Explore translations, reflections, stretches and combined transformations interactively to understand how M0 function graphs change.">以互動圖像探索函數平移、反射、伸縮及組合變換，直觀掌握 M0 函數圖像的變化規律。</p>
-            <div class="card-formula">$$y = af\bigl(b(x-h)\bigr)+k$$</div>
-            <ul class="card-features">
-              <li data-zh="水平及垂直平移" data-en="Horizontal and vertical translations">水平及垂直平移</li>
-              <li data-zh="關於坐標軸及原點的反射" data-en="Reflections in axes and the origin">關於坐標軸及原點的反射</li>
-              <li data-zh="水平及垂直伸縮與組合變換" data-en="Horizontal/vertical stretches and combined transformations">水平及垂直伸縮與組合變換</li>
-            </ul>
-          </div>
-          <div class="card-footer">
-            <a href="https://dsegraphtransformation.kingaihome.org" target="_blank" rel="noopener" class="launch-btn core-btn">
-              <span data-zh="開啟工具" data-en="Launch Tool">開啟工具</span>
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
-            </a>
-          </div>
-        </article>
-        <article class="tool-card">
-          <div class="card-top">
-            <div class="card-icon-box core-icon">
-              <svg viewBox="0 0 56 56" fill="none" xmlns="http://www.w3.org/2000/svg" width="36" height="36" aria-hidden="true">
-                <path d="M10 45V11M10 45h36" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
-                <path d="M15 37c5-1 7-20 13-20s8 19 13 20" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
-                <circle cx="28" cy="17" r="2.5" fill="currentColor"/>
-              </svg>
-            </div>
-            <div class="card-tags">
-              <span class="tag core-tag" data-zh="必修" data-en="Core">必修</span>
-              <span class="tag core-tag" data-zh="二次函數" data-en="Quadratics">二次函數</span>
-            </div>
-          </div>
-          <div class="card-body">
-            <h3 class="card-title" data-zh="二次函數實驗室" data-en="Quadratic Functions Lab">二次函數實驗室</h3>
-            <p class="card-desc" data-zh="以互動拋物線研究二次函數的圖像、頂點、對稱軸、根及參數變化，鞏固必修代數概念。" data-en="Investigate parabolas, vertices, axes of symmetry, roots and parameter changes interactively to strengthen Core algebra concepts.">以互動拋物線研究二次函數的圖像、頂點、對稱軸、根及參數變化，鞏固必修代數概念。</p>
-            <div class="card-formula">$$y=ax^2+bx+c$$</div>
-            <ul class="card-features">
-              <li data-zh="觀察 a、b、c 對拋物線的影響" data-en="See how a, b and c change the parabola">觀察 a、b、c 對拋物線的影響</li>
-              <li data-zh="探索頂點、對稱軸及截距" data-en="Explore vertices, axes of symmetry and intercepts">探索頂點、對稱軸及截距</li>
-              <li data-zh="連結代數式與函數圖像" data-en="Connect algebraic forms with graph behaviour">連結代數式與函數圖像</li>
-            </ul>
-          </div>
-          <div class="card-footer">
-            <a href="https://quadraticfunctions.kingaihome.org/" target="_blank" rel="noopener" class="launch-btn core-btn">
-              <span data-zh="開啟工具" data-en="Launch Tool">開啟工具</span>
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
-            </a>
-          </div>
-        </article>
-        <article class="tool-card">
-          <div class="card-top">
-            <div class="card-icon-box core-icon">
-              <svg viewBox="0 0 56 56" fill="none" xmlns="http://www.w3.org/2000/svg" width="36" height="36" aria-hidden="true">
-                <path d="M9 45V11M9 45h38" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
-                <path d="M13 39c7-1 7-22 14-22s7 18 16 5" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
-                <circle cx="27" cy="17" r="2.5" fill="currentColor"/>
-              </svg>
-            </div>
-            <div class="card-tags">
-              <span class="tag core-tag" data-zh="M0" data-en="M0">M0</span>
-              <span class="tag core-tag" data-zh="多項式" data-en="Polynomials">多項式</span>
-            </div>
-          </div>
-          <div class="card-body">
-            <h3 class="card-title" data-zh="多項式動態實驗室" data-en="Polynomial DSE Lab">多項式動態實驗室</h3>
-            <p class="card-desc" data-zh="以互動方式探索多項式的展開、因式分解、根、圖像及係數變化，鞏固 M0 代數概念。" data-en="Explore polynomial expansion, factorisation, roots, graphs and coefficient changes interactively to strengthen M0 algebra concepts.">以互動方式探索多項式的展開、因式分解、根、圖像及係數變化，鞏固 M0 代數概念。</p>
-            <div class="card-formula">$$P(x)=a_nx^n+\cdots+a_1x+a_0$$</div>
-            <ul class="card-features">
-              <li data-zh="探索多項式圖像及根的關係" data-en="Explore the relationship between polynomial graphs and roots">探索多項式圖像及根的關係</li>
-              <li data-zh="理解展開式、因式分解及係數" data-en="Understand expansion, factorisation and coefficients">理解展開式、因式分解及係數</li>
-              <li data-zh="適合 HKDSE M0 多項式題型" data-en="Suitable for HKDSE M0 polynomial problems">適合 HKDSE M0 多項式題型</li>
-            </ul>
-          </div>
-          <div class="card-footer">
-            <a href="https://polynomial-dse.kingaihome.org/" target="_blank" rel="noopener" class="launch-btn core-btn">
-              <span data-zh="開啟工具" data-en="Launch Tool">開啟工具</span>
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
-            </a>
-          </div>
-        </article>
-        <article class="tool-card">
-          <div class="card-top"><div class="card-icon-box core-icon"><svg viewBox="0 0 56 56" fill="none" xmlns="http://www.w3.org/2000/svg" width="36" height="36" aria-hidden="true"><path d="M9 45V11M9 45h38" stroke="currentColor" stroke-width="2"/><path d="M14 36c6-16 10 10 16-7s10 8 14-13" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/><circle cx="30" cy="29" r="2.5" fill="currentColor"/></svg></div><div class="card-tags"><span class="tag core-tag" data-zh="M0" data-en="M0">M0</span><span class="tag core-tag" data-zh="幾何、代數" data-en="Geometry, Algebra">幾何、代數</span></div></div>
-          <div class="card-body"><h3 class="card-title" data-zh="MathFlow｜數學動畫實驗室" data-en="MathFlow | Maths Animation Lab">MathFlow｜數學動畫實驗室</h3><p class="card-desc" data-zh="以動畫及互動視覺化展示幾何與代數概念，幫助理解圖形、方程式及數學關係。" data-en="Use animations and interactive visualisations to explore geometry and algebra, including shapes, equations and mathematical relationships.">以動畫及互動視覺化展示幾何與代數概念，幫助理解圖形、方程式及數學關係。</p><ul class="card-features"><li data-zh="幾何圖形及空間關係" data-en="Geometric shapes and spatial relationships">幾何圖形及空間關係</li><li data-zh="代數式及函數的視覺化" data-en="Visualise algebraic expressions and functions">代數式及函數的視覺化</li><li data-zh="適合 HKDSE M0 探究學習" data-en="Suitable for HKDSE M0 exploratory learning">適合 HKDSE M0 探究學習</li></ul></div>
-          <div class="card-footer"><a href="https://mathflow.kingaihome.org/" target="_blank" rel="noopener" class="launch-btn core-btn"><span data-zh="開啟工具" data-en="Launch Tool">開啟工具</span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg></a></div>
-        </article>
-        <article class="tool-card">
-          <div class="card-top">
-            <div class="card-icon-box core-icon">
-              <svg viewBox="0 0 56 56" fill="none" xmlns="http://www.w3.org/2000/svg" width="36" height="36">
-                <path d="M10 44 24 12l10 22 12-24" stroke="currentColor" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
-                <circle cx="24" cy="12" r="3" fill="currentColor"/><circle cx="34" cy="34" r="3" fill="currentColor"/>
-              </svg>
-            </div>
-            <div class="card-tags">
-              <span class="tag core-tag" data-zh="M0" data-en="M0">M0</span>
-              <span class="tag core-tag" data-zh="線性規劃" data-en="Linear Programming">線性規劃</span>
-            </div>
-          </div>
-          <div class="card-body">
-            <h3 class="card-title" data-zh="線性規劃" data-en="Linear Programming">線性規劃</h3>
-            <p class="card-desc" data-zh="以圖像及互動方式學習線性規劃，建立限制條件、可行域及目標函數，找出最優解。" data-en="Learn linear programming interactively by building constraints, feasible regions and objective functions to find optimal solutions.">以圖像及互動方式學習線性規劃，建立限制條件、可行域及目標函數，找出最優解。</p>
-            <div class="card-formula">$$Z = ax + by \quad\text{subject to constraints}$$</div>
-            <ul class="card-features">
-              <li data-zh="繪畫限制線及可行域" data-en="Plot constraint lines and feasible regions">繪畫限制線及可行域</li>
-              <li data-zh="檢查頂點及最優解" data-en="Check vertices and optimal solutions">檢查頂點及最優解</li>
-              <li data-zh="適合 HKDSE M0 線性規劃題型" data-en="Designed for HKDSE M0 linear programming problems">適合 HKDSE M0 線性規劃題型</li>
-            </ul>
-          </div>
-          <div class="card-footer">
-            <a href="https://dselinearprog.kingaihome.org" target="_blank" rel="noopener" class="launch-btn core-btn">
-              <span data-zh="開啟工具" data-en="Launch Tool">開啟工具</span>
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
-            </a>
-          </div>
-        </article>
-        <!-- Card: Linear Programming -->
+        <div class="wb-rail-groups" id="wbRailGroups"></div>
+      </aside>
 
-        <!-- Card: Graph Transformation (M0) -->
+      <div class="wb-stage" id="wbStage">
+        <div class="wb-topbar">
+          <button type="button" class="icon-btn" id="wbToggleRailBtn" title="切換側欄 / Toggle Sidebar" aria-label="Toggle lab sidebar">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 3v18"/></svg>
+          </button>
 
-        <!-- Card: Quadratic Functions -->
+          <div class="wb-tabs-strip" id="wbTabsStrip" role="tablist" aria-label="Open Interactive Labs"></div>
 
-        <!-- Card: Polynomial DSE (M0) -->
-        <!-- Card: MathFlow (M0) -->
-        </div>
-      </div>
-
-      <div class="sub-category core-sub-category">
-        <div class="sub-category-header">
-          <span class="sub-cat-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19V5M5 19h15"/><path d="M9 16v-4M13 16V8M17 16V5"/></svg></span>
-          <h3 class="sub-cat-title" data-zh="統計" data-en="Statistics">統計</h3>
-          <span class="sub-cat-count" data-zh="3 個工具" data-en="3 tools">3 個工具</span>
-        </div>
-        <div class="cards-grid">
-        <article class="tool-card">
-          <div class="card-top">
-            <div class="card-icon-box core-icon">
-              <svg viewBox="0 0 56 56" fill="none" xmlns="http://www.w3.org/2000/svg" width="36" height="36" aria-hidden="true">
-                <path d="M10 45V11M10 45h36" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
-                <path d="M17 37v-9M27 37V19M37 37V13" stroke="currentColor" stroke-width="5" stroke-linecap="round"/>
-              </svg>
-            </div>
-            <div class="card-tags">
-              <span class="tag core-tag" data-zh="必修" data-en="Core">必修</span>
-              <span class="tag core-tag" data-zh="統計" data-en="Statistics">統計</span>
-            </div>
-          </div>
-          <div class="card-body">
-            <h3 class="card-title" data-zh="StatSpace 統計實驗室" data-en="StatSpace Statistics Lab">StatSpace 統計實驗室</h3>
-            <p class="card-desc" data-zh="以互動圖表探索數據、統計量及分布，將抽象的統計概念轉化為可視化學習體驗。" data-en="Explore data, statistical measures and distributions with interactive charts that turn abstract statistics into a visual learning experience.">以互動圖表探索數據、統計量及分布，將抽象的統計概念轉化為可視化學習體驗。</p>
-            <ul class="card-features">
-              <li data-zh="互動數據及圖表展示" data-en="Interactive data and chart visualisation">互動數據及圖表展示</li>
-              <li data-zh="適合 HKDSE 必修統計課題" data-en="Suitable for HKDSE Core statistics topics">適合 HKDSE 必修統計課題</li>
-              <li data-zh="從圖像理解統計概念" data-en="Understand statistics through visual exploration">從圖像理解統計概念</li>
-            </ul>
-          </div>
-          <div class="card-footer">
-            <a href="https://stats-view-dse.kingaihome.org/" target="_blank" rel="noopener" class="launch-btn core-btn">
-              <span data-zh="開啟工具" data-en="Launch Tool">開啟工具</span>
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+          <div class="wb-stage-actions">
+            <button type="button" class="btn-secondary-sm" id="wbInspectorBtn" title="查看目前工具的使用說明、公式與 QR">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+              <span data-i18n-zh="說明與公式" data-i18n-en="Guide">說明與公式</span>
+            </button>
+            <button type="button" class="icon-btn" id="wbReloadBtn" title="重新載入目前工具 / Reload">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/></svg>
+            </button>
+            <button type="button" class="icon-btn" id="wbFullscreenBtn" title="全螢幕 / Fullscreen">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"/></svg>
+            </button>
+            <a href="#" target="_blank" rel="noopener" class="icon-btn" id="wbExternalLink" title="在新分頁單獨開啟 / Open standalone">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
             </a>
           </div>
-        </article>
-        <article class="tool-card">
-          <div class="card-top">
-            <div class="card-icon-box core-icon">
-              <svg viewBox="0 0 56 56" fill="none" xmlns="http://www.w3.org/2000/svg" width="36" height="36">
-                <circle cx="14" cy="14" r="6" stroke="currentColor" stroke-width="2" fill="none"/>
-                <circle cx="42" cy="14" r="6" stroke="currentColor" stroke-width="2" fill="none"/>
-                <circle cx="28" cy="40" r="6" stroke="currentColor" stroke-width="2" fill="none"/>
-                <line x1="20" y1="14" x2="36" y2="14" stroke="currentColor" stroke-width="1.8" opacity="0.6"/>
-                <line x1="17" y1="19" x2="25" y2="35" stroke="currentColor" stroke-width="1.8" opacity="0.6"/>
-                <line x1="39" y1="19" x2="31" y2="35" stroke="currentColor" stroke-width="1.8" opacity="0.6"/>
-              </svg>
-            </div>
-            <div class="card-tags">
-              <span class="tag core-tag" data-zh="排列" data-en="Permutation">排列</span>
-              <span class="tag core-tag" data-zh="組合" data-en="Combination">組合</span>
-              <span class="tag core-tag" data-zh="概率" data-en="Probability">概率</span>
-            </div>
-          </div>
-          <div class="card-body">
-            <h3 class="card-title" data-zh="排列、組合及概率" data-en="Permutation, Combination &amp; Probability">排列、組合及概率</h3>
-            <p class="card-desc" data-zh="計算排列數、組合數及概率，支援條件概率、互斥事件及獨立事件，逐步顯示解題過程。" data-en="Calculate permutations, combinations and probabilities including conditional probability, mutually exclusive and independent events with step-by-step solutions.">計算排列數、組合數及概率，支援條件概率、互斥事件及獨立事件，逐步顯示解題過程。</p>
-            <div class="card-formula">$$P(A|B) = \frac{P(A \cap B)}{P(B)}$$</div>
-            <ul class="card-features">
-              <li data-zh="排列 P(n,r) · 組合 C(n,r) 計算" data-en="Permutation P(n,r) · Combination C(n,r)">排列 P(n,r) · 組合 C(n,r) 計算</li>
-              <li data-zh="條件概率 · 互斥 · 獨立事件" data-en="Conditional probability · Mutually exclusive · Independent">條件概率 · 互斥 · 獨立事件</li>
-              <li data-zh="逐步解題過程顯示" data-en="Step-by-step solution display">逐步解題過程顯示</li>
-            </ul>
-          </div>
-          <div class="card-footer">
-            <a href="https://kingtmc314.github.io/dse-pc-prob-calculator/" target="_blank" rel="noopener" class="launch-btn core-btn">
-              <span data-zh="開啟工具" data-en="Launch Tool">開啟工具</span>
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
-            </a>
-          </div>
-        </article>
-        <article class="tool-card">
-          <div class="card-top"><div class="card-icon-box core-icon"><svg viewBox="0 0 56 56" fill="none" xmlns="http://www.w3.org/2000/svg" width="36" height="36" aria-hidden="true"><path d="M9 45V11M9 45h38" stroke="currentColor" stroke-width="2"/><path d="M14 37c5-14 9-3 14-15s9 7 14-12" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/><circle cx="28" cy="22" r="2.5" fill="currentColor"/></svg></div><div class="card-tags"><span class="tag core-tag" data-zh="M0" data-en="M0">M0</span><span class="tag core-tag" data-zh="生活化概率" data-en="Real-life Probability">生活化概率</span></div></div>
-          <div class="card-body"><h3 class="card-title" data-zh="生活化概率與期望值模擬器" data-en="Probability &amp; EV Simulator">生活化概率與期望值模擬器</h3><p class="card-desc" data-zh="以生活化情境模擬概率及期望值，將 M0 概率概念連結至日常決策與實際問題。" data-en="Simulate probability and expected value in everyday contexts, connecting M0 probability concepts with real-life decisions and problems.">以生活化情境模擬概率及期望值，將 M0 概率概念連結至日常決策與實際問題。</p><div class="card-formula">$$E(X)=\sum_x xP(X=x)$$</div><ul class="card-features"><li data-zh="生活化概率情境及模擬" data-en="Real-life probability scenarios and simulations">生活化概率情境及模擬</li><li data-zh="理解期望值與結果分布" data-en="Understand expected value and outcome distributions">理解期望值與結果分布</li><li data-zh="適合 HKDSE M0 概率題型" data-en="Suitable for HKDSE M0 probability problems">適合 HKDSE M0 概率題型</li></ul></div>
-          <div class="card-footer"><a href="https://furtherprob.kingaihome.org/" target="_blank" rel="noopener" class="launch-btn core-btn"><span data-zh="開啟工具" data-en="Launch Tool">開啟工具</span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg></a></div>
-        </article>
-        <!-- Card: 排列與組合及概率 -->
-
-        <!-- Card: Statistics Visualiser -->
-        <!-- Card: Further Probability (M0) -->
-        </div>
-      </div>
-
-      <div class="sub-category core-sub-category">
-        <div class="sub-category-header">
-          <span class="sub-cat-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 18 12 4l8 14H4Z"/><path d="M12 4v14M8 11h8"/></svg></span>
-          <h3 class="sub-cat-title" data-zh="幾何、空間與度量" data-en="Geometry, Space & Measurement">幾何、空間與度量</h3>
-          <span class="sub-cat-count" data-zh="5 個工具" data-en="5 tools">5 個工具</span>
-        </div>
-        <div class="cards-grid">
-        <article class="tool-card">
-          <div class="card-top">
-            <div class="card-icon-box core-icon">
-              <svg viewBox="0 0 56 56" fill="none" xmlns="http://www.w3.org/2000/svg" width="36" height="36">
-                <polygon points="28,6 50,42 6,42" stroke="currentColor" stroke-width="2.2" fill="none" stroke-linejoin="round"/>
-                <line x1="28" y1="6" x2="28" y2="42" stroke="currentColor" stroke-width="1.6" stroke-dasharray="4,3" opacity="0.6"/>
-                <line x1="17" y1="24" x2="39" y2="24" stroke="currentColor" stroke-width="1.6" stroke-dasharray="4,3" opacity="0.6"/>
-                <circle cx="28" cy="6" r="2.5" fill="currentColor"/>
-                <circle cx="50" cy="42" r="2.5" fill="currentColor"/>
-                <circle cx="6" cy="42" r="2.5" fill="currentColor"/>
-              </svg>
-            </div>
-            <div class="card-tags">
-              <span class="tag core-tag" data-zh="2D 三角" data-en="2D Trigonometry">2D 三角</span>
-              <span class="tag core-tag" data-zh="3D 立體" data-en="3D Geometry">3D 立體</span>
-            </div>
-          </div>
-          <div class="card-body">
-            <h3 class="card-title" data-zh="三角計算器（2D &amp; 3D）" data-en="Trigonometry Calculator (2D &amp; 3D)">三角計算器（2D &amp; 3D）</h3>
-            <p class="card-desc" data-zh="涵蓋平面及立體三角，輸入邊長與角度，自動計算未知量，以 LaTeX 顯示完整解題步驟。" data-en="Covers both 2D and 3D trigonometry. Input side lengths and angles to solve for unknowns with full LaTeX step-by-step solutions.">涵蓋平面及立體三角，輸入邊長與角度，自動計算未知量，以 LaTeX 顯示完整解題步驟。</p>
-            <!-- KaTeX formula -->
-            <div class="card-formula">$$a^2 = b^2 + c^2 - 2bc\cos A$$</div>
-            <ul class="card-features">
-              <li data-zh="2D 平面三角（正弦 / 餘弦定理）" data-en="2D plane trigonometry (Sine / Cosine Rule)">2D 平面三角（正弦 / 餘弦定理）</li>
-              <li data-zh="3D 立體幾何角度與距離計算" data-en="3D solid geometry angles and distances">3D 立體幾何角度與距離計算</li>
-              <li data-zh="LaTeX 逐步解題 · PDF 匯出" data-en="LaTeX step-by-step · PDF export">LaTeX 逐步解題 · PDF 匯出</li>
-            </ul>
-          </div>
-          <div class="card-footer">
-            <a href="https://dse2d3dtrigo.kingaihome.org" target="_blank" rel="noopener" class="launch-btn core-btn">
-              <span data-zh="開啟工具" data-en="Launch Tool">開啟工具</span>
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
-            </a>
-          </div>
-        </article>
-        <article class="tool-card">
-          <div class="card-top">
-            <div class="card-icon-box core-icon">
-              <svg viewBox="0 0 56 56" fill="none" xmlns="http://www.w3.org/2000/svg" width="36" height="36" aria-hidden="true">
-                <path d="M9 45V11M9 45h38" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
-                <circle cx="28" cy="28" r="13" stroke="currentColor" stroke-width="2" stroke-dasharray="3 3"/>
-                <circle cx="28" cy="28" r="2.8" fill="currentColor"/>
-                <path d="M28 28 42 19M28 28 18 39" stroke="currentColor" stroke-width="1.8" opacity=".7"/>
-              </svg>
-            </div>
-            <div class="card-tags">
-              <span class="tag core-tag" data-zh="M0" data-en="M0">M0</span>
-              <span class="tag core-tag" data-zh="軌跡" data-en="Loci">軌跡</span>
-            </div>
-          </div>
-          <div class="card-body">
-            <h3 class="card-title" data-zh="軌跡實驗室" data-en="Locus Lab">軌跡實驗室</h3>
-            <p class="card-desc" data-zh="以互動圖像探索點的軌跡、距離條件及幾何關係，鞏固 HKDSE M0 幾何與空間概念。" data-en="Explore loci, distance conditions and geometric relationships interactively to strengthen HKDSE M0 geometry and space concepts.">以互動圖像探索點的軌跡、距離條件及幾何關係，鞏固 HKDSE M0 幾何與空間概念。</p>
-            <div class="card-formula">$$d(P,A)=d(P,B)$$</div>
-            <ul class="card-features">
-              <li data-zh="觀察距離及幾何條件形成的軌跡" data-en="Visualise loci formed by distance and geometric conditions">觀察距離及幾何條件形成的軌跡</li>
-              <li data-zh="探索點、線及圓的幾何關係" data-en="Explore geometric relationships between points, lines and circles">探索點、線及圓的幾何關係</li>
-              <li data-zh="適合 HKDSE M0 軌跡題型" data-en="Suitable for HKDSE M0 locus problems">適合 HKDSE M0 軌跡題型</li>
-            </ul>
-          </div>
-          <div class="card-footer">
-            <a href="https://kingtmc314.github.io/locus-lab/" target="_blank" rel="noopener" class="launch-btn core-btn">
-              <span data-zh="開啟工具" data-en="Launch Tool">開啟工具</span>
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
-            </a>
-          </div>
-        </article>
-        <article class="tool-card">
-          <div class="card-top"><div class="card-icon-box core-icon"><svg viewBox="0 0 56 56" fill="none" xmlns="http://www.w3.org/2000/svg" width="36" height="36" aria-hidden="true"><circle cx="28" cy="28" r="17" stroke="currentColor" stroke-width="2"/><circle cx="28" cy="28" r="2.8" fill="currentColor"/><path d="M28 28 43 19M12 39l31-20M28 11v34" stroke="currentColor" stroke-width="1.8" opacity=".7"/></svg></div><div class="card-tags"><span class="tag core-tag" data-zh="M0" data-en="M0">M0</span><span class="tag core-tag" data-zh="圓形幾何" data-en="Circle Geometry">圓形幾何</span></div></div>
-          <div class="card-body"><h3 class="card-title" data-zh="圓的幾何性質" data-en="Circle Geometry Lab">圓的幾何性質</h3><p class="card-desc" data-zh="以互動圖形探索圓心角、圓周角、弦、切線及圓的幾何關係，鞏固 HKDSE M0 幾何概念。" data-en="Explore central and inscribed angles, chords, tangents and circle relationships interactively for HKDSE M0 geometry.">以互動圖形探索圓心角、圓周角、弦、切線及圓的幾何關係，鞏固 HKDSE M0 幾何概念。</p><div class="card-formula">$$\angle AOB=2\angle ACB$$</div><ul class="card-features"><li data-zh="圓心角及圓周角關係" data-en="Central and inscribed angle relationships">圓心角及圓周角關係</li><li data-zh="弦、切線及圓的性質" data-en="Properties of chords, tangents and circles">弦、切線及圓的性質</li><li data-zh="適合 HKDSE M0 圓形幾何題型" data-en="Suitable for HKDSE M0 circle geometry problems">適合 HKDSE M0 圓形幾何題型</li></ul></div>
-          <div class="card-footer"><a href="https://kingtmc314.github.io/circle-geometry/?v=20261125" target="_blank" rel="noopener" class="launch-btn core-btn"><span data-zh="開啟工具" data-en="Launch Tool">開啟工具</span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg></a></div>
-        </article>
-        <article class="tool-card">
-          <div class="card-top">
-            <div class="card-icon-box core-icon">
-              <svg viewBox="0 0 56 56" fill="none" xmlns="http://www.w3.org/2000/svg" width="36" height="36" aria-hidden="true">
-                <path d="M28 7 45 17v20L28 47 11 37V17L28 7Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
-                <path d="M28 7v20m17-10L28 27 11 17m17 10v20" stroke="currentColor" stroke-width="1.8" opacity=".75"/>
-                <path d="M17 12 28 7l11 6" stroke="currentColor" stroke-width="1.8" stroke-dasharray="3 3" opacity=".7"/>
-              </svg>
-            </div>
-            <div class="card-tags">
-              <span class="tag core-tag" data-zh="M0" data-en="M0">M0</span>
-              <span class="tag core-tag" data-zh="度量" data-en="Mensuration">度量</span>
-            </div>
-          </div>
-          <div class="card-body">
-            <h3 class="card-title" data-zh="立體切面實驗室" data-en="Mensuration Net Lab">立體切面實驗室</h3>
-            <p class="card-desc" data-zh="以互動立體圖形及展開圖探索表面積、體積、切面與空間關係，鞏固 HKDSE M0 度量及空間概念。" data-en="Explore surface area, volume, cross-sections and spatial relationships with interactive solids and nets for HKDSE M0 mensuration and space concepts.">以互動立體圖形及展開圖探索表面積、體積、切面與空間關係，鞏固 HKDSE M0 度量及空間概念。</p>
-            <div class="card-formula">$$V=\frac{1}{3}\pi r^2h\qquad A=2\pi r^2+2\pi rh$$</div>
-            <ul class="card-features">
-              <li data-zh="探索立體圖形及展開圖" data-en="Explore solids and their nets">探索立體圖形及展開圖</li>
-              <li data-zh="理解表面積、體積及切面關係" data-en="Understand surface area, volume and cross-sections">理解表面積、體積及切面關係</li>
-              <li data-zh="適合 HKDSE M0 度量題型" data-en="Suitable for HKDSE M0 mensuration problems">適合 HKDSE M0 度量題型</li>
-            </ul>
-          </div>
-          <div class="card-footer">
-            <a href="https://mensuration-net.kingaihome.org/" target="_blank" rel="noopener" class="launch-btn core-btn">
-              <span data-zh="開啟工具" data-en="Launch Tool">開啟工具</span>
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
-            </a>
-          </div>
-        </article>
-        <!-- Card: Deductive Geometry Lab (M0) -->
-        <article class="tool-card">
-          <div class="card-top">
-            <div class="card-icon-box core-icon">
-              <svg viewBox="0 0 56 56" fill="none" xmlns="http://www.w3.org/2000/svg" width="36" height="36" aria-hidden="true">
-                <path d="M9 43 27 10l20 33H9Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
-                <path d="M16 31h24M20 24h12" stroke="currentColor" stroke-width="1.8" opacity=".75"/>
-                <circle cx="27" cy="10" r="2.5" fill="currentColor"/><circle cx="9" cy="43" r="2.5" fill="currentColor"/><circle cx="47" cy="43" r="2.5" fill="currentColor"/>
-              </svg>
-            </div>
-            <div class="card-tags"><span class="tag core-tag" data-zh="M0" data-en="M0">M0</span><span class="tag core-tag" data-zh="演繹幾何" data-en="Deductive Geometry">演繹幾何</span></div>
-          </div>
-          <div class="card-body">
-            <h3 class="card-title" data-zh="演繹幾何實驗室" data-en="Deductive Geometry Lab">演繹幾何實驗室</h3>
-            <p class="card-desc" data-zh="以互動圖形及邏輯推理探索幾何定理、角度關係及證明步驟，將觀察轉化為嚴謹的演繹幾何論證。" data-en="Explore geometric theorems, angle relationships and proof steps through interactive figures and logical reasoning, turning observations into rigorous deductive arguments.">以互動圖形及邏輯推理探索幾何定理、角度關係及證明步驟，將觀察轉化為嚴謹的演繹幾何論證。</p>
-            <div class="card-formula">$$\angle A+\angle B+\angle C=180^\circ$$</div>
-            <ul class="card-features"><li data-zh="互動圖形及幾何性質觀察" data-en="Interactive figures and geometry exploration">互動圖形及幾何性質觀察</li><li data-zh="由已知條件逐步建立證明" data-en="Build proofs step by step from given conditions">由已知條件逐步建立證明</li><li data-zh="適合 HKDSE M0 幾何證明及推理" data-en="Suitable for HKDSE M0 geometric proof and reasoning">適合 HKDSE M0 幾何證明及推理</li></ul>
-          </div>
-          <div class="card-footer"><a href="https://deductivegeo.kingaihome.org" target="_blank" rel="noopener" class="launch-btn core-btn"><span data-zh="開啟工具" data-en="Launch Tool">開啟工具</span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg></a></div>
-        </article>
-        <!-- Card: 3D 立體三角 -->
-        <!-- Card: Locus Lab (M0) -->
-        <!-- Card: Mensuration Net (M0) -->
-        <!-- Card: Circle Geometry Lab (M0) -->
-        </div>
-      </div>
-    </section>
-
-    <!-- ── M2 SECTION ── -->
-    <section class="subject-section" id="m2">
-      <div class="section-header">
-        <div class="section-pill m2-pill" data-zh="延伸部分" data-en="Extended Part">延伸部分</div>
-        <h2 class="section-title" data-zh="數學 (M2)" data-en="Mathematics (M2)">數學 (M2)</h2>
-        <p class="section-desc" data-zh="涵蓋微積分、線性代數、級數等 M2 核心主題的互動工具" data-en="Interactive tools covering calculus, linear algebra, series and other core M2 topics">涵蓋微積分、線性代數、級數等 M2 核心主題的互動工具</p>
-      </div>
-
-      <!-- ── Sub-category: Foundation ── -->
-      <div class="sub-category">
-        <div class="sub-category-header"><span class="sub-cat-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19 12 5l8 14H4Z"/><path d="M8 15h8M12 5v14"/></svg></span><h3 class="sub-cat-title" data-zh="基礎" data-en="Foundation">基礎</h3><span class="sub-cat-count" data-zh="2 個工具" data-en="2 tools">2 個工具</span></div>
-        <div class="cards-grid">
-        <!-- Card: M2 Trig Lab -->
-        <article class="tool-card">
-          <div class="card-top"><div class="card-icon-box m2-icon"><svg viewBox="0 0 56 56" fill="none" xmlns="http://www.w3.org/2000/svg" width="36" height="36" aria-hidden="true"><path d="M8 44h40M12 40 28 10l16 30Z" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/><path d="M28 10v34M18 30h20" stroke="currentColor" stroke-width="1.6" stroke-dasharray="3 3" opacity=".65"/><text x="31" y="27" fill="currentColor" font-size="10" font-family="serif">θ</text></svg></div><div class="card-tags"><span class="tag m2-tag" data-zh="M2" data-en="M2">M2</span><span class="tag m2-tag" data-zh="三角函數" data-en="Trigonometry">三角函數</span></div></div>
-          <div class="card-body"><h3 class="card-title" data-zh="M2 三角實驗室" data-en="M2 Trig Lab">M2 三角實驗室</h3><p class="card-desc" data-zh="以互動圖像探索 M2 三角函數、恆等式、圖像及方程，連結代數表示與週期性變化。" data-en="Explore M2 trigonometric functions, identities, graphs and equations interactively, connecting algebraic representations with periodic behaviour.">以互動圖像探索 M2 三角函數、恆等式、圖像及方程，連結代數表示與週期性變化。</p><div class="card-formula">$$\sin^2x+\cos^2x=1$$</div><ul class="card-features"><li data-zh="三角函數圖像及參數變化" data-en="Trigonometric graphs and parameter changes">三角函數圖像及參數變化</li><li data-zh="三角恆等式及方程" data-en="Trigonometric identities and equations">三角恆等式及方程</li><li data-zh="適合 HKDSE M2 代數學習" data-en="Suitable for HKDSE M2 algebra learning">適合 HKDSE M2 代數學習</li></ul></div>
-          <div class="card-footer"><a href="https://kingtmc314.github.io/m2-trig-lab/" target="_blank" rel="noopener" class="launch-btn m2-btn"><span data-zh="開啟工具" data-en="Launch Tool">開啟工具</span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg></a></div>
-        </article>
-        <!-- Card: Series and Induction Calculator -->
-        <article class="tool-card">
-          <div class="card-top">
-            <div class="card-icon-box m2-icon">
-              <svg viewBox="0 0 56 56" fill="none" xmlns="http://www.w3.org/2000/svg" width="36" height="36">
-                <text x="5" y="38" fill="currentColor" font-size="34" font-family="Georgia, serif" font-weight="bold" opacity="0.9">Σ</text>
-                <text x="30" y="24" fill="currentColor" font-size="11" font-family="serif" opacity="0.8">n</text>
-                <text x="28" y="40" fill="currentColor" font-size="10" font-family="serif" opacity="0.8">r=1</text>
-              </svg>
-            </div>
-            <div class="card-tags">
-              <span class="tag m2-tag" data-zh="級數" data-en="Series">級數</span>
-              <span class="tag m2-tag" data-zh="數學歸納法" data-en="Induction">數學歸納法</span>
-            </div>
-          </div>
-          <div class="card-body">
-            <h3 class="card-title" data-zh="級數與歸納法計算器" data-en="Series and Induction Calculator">級數與歸納法計算器</h3>
-            <p class="card-desc" data-zh="封閉式推導、數學歸納法完整證明生成、數值計算驗證，內建標準公式參考庫。" data-en="Closed-form derivation, full induction proof generation, numerical verification, and built-in formula reference.">封閉式推導、數學歸納法完整證明生成、數值計算驗證，內建標準公式參考庫。</p>
-            <div class="card-formula">$$\sum_{r=1}^{n} r^2 = \frac{n(n+1)(2n+1)}{6}$$</div>
-            <ul class="card-features">
-              <li data-zh="封閉式逐步推導（分拆法）" data-en="Closed-form step-by-step derivation">封閉式逐步推導（分拆法）</li>
-              <li data-zh="完整數學歸納法證明生成" data-en="Full mathematical induction proof">完整數學歸納法證明生成</li>
-              <li data-zh="標準公式速查庫" data-en="Standard formula reference library">標準公式速查庫</li>
-            </ul>
-          </div>
-          <div class="card-footer">
-            <a href="https://miseriescalc.kingaihome.org" target="_blank" rel="noopener" class="launch-btn m2-btn">
-              <span data-zh="開啟工具" data-en="Launch Tool">開啟工具</span>
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
-            </a>
-          </div>
-        </article>
-        </div>
-      </div>
-      <!-- ── Sub-category: Algebra ── -->
-      <div class="sub-category">
-        <div class="sub-category-header">
-          <span class="sub-cat-icon">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M17 17h.01M14 20h6M17 14v6"/></svg>
-          </span>
-          <h3 class="sub-cat-title" data-zh="代數" data-en="Algebra">代數</h3>
-          <span class="sub-cat-count" data-zh="5 個工具" data-en="5 tools">5 個工具</span>
-        </div>
-        <div class="cards-grid">
-
-        <!-- Card: Linear Algebra Lab -->
-        <article class="tool-card">
-          <div class="card-top">
-            <div class="card-icon-box m2-icon">
-              <svg viewBox="0 0 56 56" fill="none" xmlns="http://www.w3.org/2000/svg" width="36" height="36">
-                <rect x="5" y="9" width="20" height="16" rx="2.5" stroke="currentColor" stroke-width="2" fill="none"/>
-                <rect x="31" y="9" width="20" height="16" rx="2.5" stroke="currentColor" stroke-width="2" fill="none"/>
-                <rect x="5" y="31" width="20" height="16" rx="2.5" stroke="currentColor" stroke-width="2" fill="none"/>
-                <rect x="31" y="31" width="20" height="16" rx="2.5" stroke="currentColor" stroke-width="2" fill="none"/>
-                <text x="11" y="21" fill="currentColor" font-size="7" font-family="serif" opacity="0.85">a  b</text>
-                <text x="37" y="21" fill="currentColor" font-size="7" font-family="serif" opacity="0.85">c  d</text>
-              </svg>
-            </div>
-            <div class="card-tags">
-              <span class="tag m2-tag" data-zh="矩陣" data-en="Matrices">矩陣</span>
-              <span class="tag m2-tag" data-zh="特徵值" data-en="Eigenvalues">特徵值</span>
-              <span class="tag m2-tag" data-zh="線性方程" data-en="Linear Equations">線性方程</span>
-            </div>
-          </div>
-          <div class="card-body">
-            <h3 class="card-title" data-zh="線性代數實驗室" data-en="Linear Algebra Lab">線性代數實驗室</h3>
-            <p class="card-desc" data-zh="矩陣運算、行列式、逆矩陣、特徵值分解、對角化及矩陣的 n 次方，所有結果以精確值顯示。" data-en="Matrix operations, determinants, inverse, eigenvalue decomposition, diagonalisation and Aⁿ with exact-value results.">矩陣運算、行列式、逆矩陣、特徵值分解、對角化及矩陣的 n 次方，所有結果以精確值顯示。</p>
-            <div class="card-formula">$$A = P D P^{-1} \implies A^n = P D^n P^{-1}$$</div>
-            <ul class="card-features">
-              <li data-zh="對角化 · 矩陣 n 次方精確值" data-en="Diagonalisation · Exact Aⁿ">對角化 · 矩陣 n 次方精確值</li>
-              <li data-zh="行列式 · 逆矩陣 · 奇異矩陣檢查" data-en="Determinant · Inverse · Singular check">行列式 · 逆矩陣 · 奇異矩陣檢查</li>
-              <li data-zh="2D / 3D 線性變換視覺化" data-en="2D / 3D linear transformation visualisation">2D / 3D 線性變換視覺化</li>
-            </ul>
-          </div>
-          <div class="card-footer">
-            <a href="https://dsem2linearalgebra.kingaihome.org" target="_blank" rel="noopener" class="launch-btn m2-btn">
-              <span data-zh="開啟工具" data-en="Launch Tool">開啟工具</span>
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
-            </a>
-          </div>
-        </article>
-        <!-- Card: Systems of Equations -->
-        <article class="tool-card">
-          <div class="card-top">
-            <div class="card-icon-box m2-icon">
-              <svg viewBox="0 0 56 56" fill="none" xmlns="http://www.w3.org/2000/svg" width="36" height="36" aria-hidden="true">
-                <path d="M8 17h40M8 29h40M8 41h40" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
-                <text x="13" y="14" fill="currentColor" font-size="9" font-family="serif">ax+by</text><text x="30" y="26" fill="currentColor" font-size="9" font-family="serif">= c</text><text x="13" y="38" fill="currentColor" font-size="9" font-family="serif">dx+ey</text>
-              </svg>
-            </div>
-            <div class="card-tags"><span class="tag m2-tag" data-zh="線性方程組" data-en="Systems">線性方程組</span><span class="tag m2-tag" data-zh="高斯消元" data-en="Gaussian Elimination">高斯消元</span></div>
-          </div>
-          <div class="card-body">
-            <h3 class="card-title" data-zh="聯立方程組" data-en="Systems of Equations">聯立方程組</h3>
-            <p class="card-desc" data-zh="以互動方式建立及求解二元或三元線性方程組，逐步展示消元、代入及解的幾何意義，適合 M2 線性代數基礎學習。" data-en="Build and solve systems of two or three linear equations interactively, with step-by-step elimination, substitution and geometric interpretation for M2 linear algebra.">以互動方式建立及求解二元或三元線性方程組，逐步展示消元、代入及解的幾何意義，適合 M2 線性代數基礎學習。</p>
-            <div class="card-formula">$$Ax=b$$</div>
-            <ul class="card-features"><li data-zh="二元及三元線性方程組" data-en="Two- and three-variable systems">二元及三元線性方程組</li><li data-zh="逐步高斯消元及解釋" data-en="Step-by-step Gaussian elimination">逐步高斯消元及解釋</li><li data-zh="唯一解、無解及無限多解" data-en="Unique, no or infinitely many solutions">唯一解、無解及無限多解</li></ul>
-          </div>
-          <div class="card-footer"><a href="https://kingtmc314.github.io/linear-algebra-lab/apps/systems-of-equations/" target="_blank" rel="noopener" class="launch-btn m2-btn"><span data-zh="開啟工具" data-en="Launch Tool">開啟工具</span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg></a></div>
-        </article>
-        <!-- Card: Matrices -->
-        <article class="tool-card">
-          <div class="card-top"><div class="card-icon-box m2-icon">▦</div><div class="card-tags"><span class="tag m2-tag" data-zh="矩陣" data-en="Matrices">矩陣</span><span class="tag m2-tag" data-zh="運算" data-en="Operations">運算</span></div></div>
-          <div class="card-body"><h3 class="card-title" data-zh="矩陣實驗室" data-en="Matrices Lab">矩陣實驗室</h3><p class="card-desc" data-zh="探索矩陣的加減、純量乘法、矩陣乘法、轉置、行列式及逆矩陣，配合逐步計算理解 M2 矩陣運算。" data-en="Explore matrix addition, scalar and matrix multiplication, transpose, determinants and inverses with step-by-step M2 calculations.">探索矩陣的加減、純量乘法、矩陣乘法、轉置、行列式及逆矩陣，配合逐步計算理解 M2 矩陣運算。</p><div class="card-formula">$$\det(AB)=\det(A)\det(B)$$</div><ul class="card-features"><li data-zh="矩陣基本運算及維度檢查" data-en="Basic operations and dimension checks">矩陣基本運算及維度檢查</li><li data-zh="行列式及逆矩陣逐步計算" data-en="Step-by-step determinants and inverses">行列式及逆矩陣逐步計算</li><li data-zh="精確分數及根號輸出" data-en="Exact fractions and surds">精確分數及根號輸出</li></ul></div>
-          <div class="card-footer"><a href="https://kingtmc314.github.io/linear-algebra-lab/apps/matrices/" target="_blank" rel="noopener" class="launch-btn m2-btn"><span data-zh="開啟工具" data-en="Launch Tool">開啟工具</span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg></a></div>
-        </article>
-        <!-- Card: Vectors -->
-        <article class="tool-card">
-          <div class="card-top"><div class="card-icon-box m2-icon">→</div><div class="card-tags"><span class="tag m2-tag" data-zh="向量" data-en="Vectors">向量</span><span class="tag m2-tag" data-zh="幾何" data-en="Geometry">幾何</span></div></div>
-          <div class="card-body"><h3 class="card-title" data-zh="向量實驗室" data-en="Vectors Lab">向量實驗室</h3><p class="card-desc" data-zh="以圖像及代數表示探索向量的加法、純量乘法、內積及線性組合，連結 M2 向量運算與幾何意義。" data-en="Explore vector addition, scalar multiplication, dot products and linear combinations visually and algebraically, connecting M2 operations with geometry.">以圖像及代數表示探索向量的加法、純量乘法、內積及線性組合，連結 M2 向量運算與幾何意義。</p><div class="card-formula">$$\mathbf a\cdot\mathbf b=|\mathbf a||\mathbf b|\cos\theta$$</div><ul class="card-features"><li data-zh="向量圖像及分量表示" data-en="Vector diagrams and component form">向量圖像及分量表示</li><li data-zh="內積、長度及夾角" data-en="Dot products, lengths and angles">內積、長度及夾角</li><li data-zh="線性組合的幾何視覺化" data-en="Geometric linear combinations">線性組合的幾何視覺化</li></ul></div>
-          <div class="card-footer"><a href="https://kingtmc314.github.io/linear-algebra-lab/apps/vector/" target="_blank" rel="noopener" class="launch-btn m2-btn"><span data-zh="開啟工具" data-en="Launch Tool">開啟工具</span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1 2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg></a></div>
-        </article>
-        <!-- Card: Conic Sections Studio -->
-        <article class="tool-card">
-          <div class="card-top">
-            <div class="card-icon-box m2-icon">◯</div>
-            <div class="card-tags">
-              <span class="tag m2-tag" data-zh="圓錐曲線" data-en="Conic Sections">圓錐曲線</span>
-              <span class="tag m2-tag" data-zh="3D／2D" data-en="3D / 2D">3D／2D</span>
-              <span class="tag m2-tag" data-zh="延伸探索" data-en="Enrichment">延伸探索</span>
-            </div>
-          </div>
-          <div class="card-body">
-            <h3 class="card-title" data-zh="圓錐曲線視覺化工作室" data-en="Conic Sections Studio">圓錐曲線視覺化工作室</h3>
-            <p class="card-desc" data-zh="同步探索 3D 雙圓錐切割與 2D 圓錐曲線，連結焦點、準線、離心率及方程式；附 Dandelin 雙球模型、光學反射和極座標，作 M2 代數延伸探究。" data-en="Explore synchronised 3D cone cuts and 2D conics, linking foci, directrices, eccentricity and equations, with Dandelin spheres, optical reflection and polar forms for M2 algebra enrichment.">同步探索 3D 雙圓錐切割與 2D 圓錐曲線，連結焦點、準線、離心率及方程式；附 Dandelin 雙球模型、光學反射和極座標，作 M2 代數延伸探究。</p>
-            <div class="card-formula">$$Ax^2+Bxy+Cy^2+Dx+Ey+F=0$$</div>
-            <ul class="card-features">
-              <li data-zh="圓、橢圓、拋物線、雙曲線及退化截面" data-en="Circle, ellipse, parabola, hyperbola and degenerate sections">圓、橢圓、拋物線、雙曲線及退化截面</li>
-              <li data-zh="Dandelin 雙球、焦點／準線及光學反射" data-en="Dandelin spheres, foci/directrices and optical reflection">Dandelin 雙球、焦點／準線及光學反射</li>
-              <li data-zh="即時方程式、連續切割動畫、圖卡匯出及分享" data-en="Live equations, cutting animation, image-card export and sharing">即時方程式、連續切割動畫、圖卡匯出及分享</li>
-            </ul>
-          </div>
-          <div class="card-footer">
-            <a href="https://kingtmc314.github.io/conic-sections-visualizer/" target="_blank" rel="noopener" class="launch-btn m2-btn">
-              <span data-zh="開啟工具" data-en="Launch Tool">開啟工具</span>
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
-            </a>
-          </div>
-        </article>
-        </div><!-- end .cards-grid algebra -->
-      </div><!-- end .sub-category algebra -->
-
-      <!-- ── Sub-category: Calculus ── -->
-      <div class="sub-category">
-        <div class="sub-category-header">
-          <span class="sub-cat-icon">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M7 16c1-3 3-5 5-5s4 2 5 5"/><circle cx="12" cy="8" r="1.5" fill="currentColor"/></svg>
-          </span>
-          <h3 class="sub-cat-title" data-zh="微積分" data-en="Calculus">微積分</h3>
-          <span class="sub-cat-count" data-zh="4 個工具" data-en="4 tools">4 個工具</span>
-        </div>
-        <div class="cards-grid">
-
-        <!-- Card: DSE M2 Calculus Game -->
-        <article class="tool-card">
-          <div class="card-top">
-            <div class="card-icon-box m2-icon">🎮</div>
-            <div class="card-tags">
-              <span class="tag m2-tag" data-zh="M2 微積分" data-en="M2 Calculus">M2 微積分</span>
-              <span class="tag m2-tag" data-zh="遊戲學習" data-en="Game-based">遊戲學習</span>
-            </div>
-          </div>
-          <div class="card-body">
-            <h3 class="card-title" data-zh="DSE M2 微積分遊戲" data-en="DSE M2 Calculus Game">DSE M2 微積分遊戲</h3>
-            <p class="card-desc" data-zh="以遊戲化挑戰鞏固 M2 微積分概念，在互動任務中練習微分、積分及曲線分析。" data-en="Reinforce M2 calculus through game-based challenges, practising differentiation, integration and curve analysis through interactive tasks.">以遊戲化挑戰鞏固 M2 微積分概念，在互動任務中練習微分、積分及曲線分析。</p>
-            <ul class="card-features">
-              <li data-zh="分階段挑戰及即時回饋" data-en="Progressive challenges with instant feedback">分階段挑戰及即時回饋</li>
-              <li data-zh="涵蓋 M2 微積分核心概念" data-en="Covers core M2 calculus concepts">涵蓋 M2 微積分核心概念</li>
-              <li data-zh="適合課後複習及自我測試" data-en="Suitable for revision and self-testing">適合課後複習及自我測試</li>
-            </ul>
-          </div>
-          <div class="card-footer">
-            <a href="https://calcquest.kingaihome.org" target="_blank" rel="noopener" class="launch-btn m2-btn">
-              <span data-zh="開啟遊戲" data-en="Launch Game">開啟遊戲</span>
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
-            </a>
-          </div>
-        </article>
-
-        <!-- Card: Curve Sketching and Differentiation -->
-        <article class="tool-card">
-          <div class="card-top">
-            <div class="card-icon-box m2-icon">
-              <svg viewBox="0 0 56 56" fill="none" xmlns="http://www.w3.org/2000/svg" width="36" height="36">
-                <line x1="6" y1="44" x2="50" y2="44" stroke="currentColor" stroke-width="1.8" opacity="0.5"/>
-                <line x1="28" y1="6" x2="28" y2="50" stroke="currentColor" stroke-width="1.8" opacity="0.5"/>
-                <path d="M8 40 C14 14 22 34 28 28 C34 22 42 10 50 12" stroke="currentColor" stroke-width="2.5" fill="none" stroke-linecap="round"/>
-                <circle cx="28" cy="28" r="3.5" fill="currentColor"/>
-                <circle cx="18" cy="18" r="2.5" fill="none" stroke="currentColor" stroke-width="1.8"/>
-              </svg>
-            </div>
-            <div class="card-tags">
-              <span class="tag m2-tag" data-zh="微分" data-en="Differentiation">微分</span>
-              <span class="tag m2-tag" data-zh="曲線分析" data-en="Curve Analysis">曲線分析</span>
-            </div>
-          </div>
-          <div class="card-body">
-            <h3 class="card-title" data-zh="微分與曲線描繪" data-en="Differentiation and Curve Sketching">微分與曲線描繪</h3>
-            <p class="card-desc" data-zh="自動計算 f'(x) 和 f''(x)、臨界點、單調性、凹凸性及漸近線，繪製 GeoGebra 風格圖形。" data-en="Auto-compute f'(x) and f''(x), critical points, monotonicity, concavity and asymptotes with GeoGebra-style graphs.">自動計算 f'(x) 和 f''(x)、臨界點、單調性、凹凸性及漸近線，繪製 GeoGebra 風格圖形。</p>
-            <div class="card-formula">$$f''(x) > 0 \Rightarrow \text{concave up}$$</div>
-            <ul class="card-features">
-              <li data-zh="f'(x) / f''(x) 最簡形式分析" data-en="f'(x) / f''(x) in simplest form">f'(x) / f''(x) 最簡形式分析</li>
-              <li data-zh="臨界點（極大、極小、拐點）標記" data-en="Critical points (max, min, inflection)">臨界點（極大、極小、拐點）標記</li>
-              <li data-zh="任意點切線方程計算" data-en="Tangent line equation at any point">任意點切線方程計算</li>
-            </ul>
-          </div>
-          <div class="card-footer">
-            <a href="https://kingtmc314.github.io/curve-analyzer/" target="_blank" rel="noopener" class="launch-btn m2-btn">
-              <span data-zh="開啟工具" data-en="Launch Tool">開啟工具</span>
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
-            </a>
-          </div>
-        </article>
-
-        <!-- Card: Integration -->
-        <article class="tool-card">
-          <div class="card-top">
-            <div class="card-icon-box m2-icon">
-              <svg viewBox="0 0 56 56" fill="none" xmlns="http://www.w3.org/2000/svg" width="36" height="36">
-                <path d="M18 8 Q13 28 18 48" stroke="currentColor" stroke-width="3.5" fill="none" stroke-linecap="round"/>
-                <path d="M24 18 Q32 12 38 28 Q44 44 34 44" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" opacity="0.7"/>
-                <line x1="24" y1="44" x2="34" y2="44" stroke="currentColor" stroke-width="1.5" stroke-dasharray="3,2" opacity="0.5"/>
-                <line x1="24" y1="18" x2="34" y2="18" stroke="currentColor" stroke-width="1.5" stroke-dasharray="3,2" opacity="0.5"/>
-                <text x="40" y="22" fill="currentColor" font-size="11" font-family="serif" opacity="0.8">b</text>
-                <text x="40" y="48" fill="currentColor" font-size="11" font-family="serif" opacity="0.8">a</text>
-              </svg>
-            </div>
-            <div class="card-tags">
-              <span class="tag m2-tag" data-zh="積分" data-en="Integration">積分</span>
-              <span class="tag m2-tag" data-zh="面積" data-en="Area">面積</span>
-              <span class="tag m2-tag" data-zh="體積" data-en="Volume">體積</span>
-            </div>
-          </div>
-          <div class="card-body">
-            <h3 class="card-title" data-zh="積分：面積與體積" data-en="Integration: Area and Volume">積分：面積與體積</h3>
-            <p class="card-desc" data-zh="計算曲線圍成的面積及旋轉體體積，逐步顯示計算過程，精確值輸出，內建預設題目庫。" data-en="Calculate areas bounded by curves and volumes of revolution with step-by-step exact-value solutions and preset questions.">計算曲線圍成的面積及旋轉體體積，逐步顯示計算過程，精確值輸出，內建預設題目庫。</p>
-            <div class="card-formula">$$V = \pi\int_a^b [f(x)]^2\,dx$$</div>
-            <ul class="card-features">
-              <li data-zh="面積 · 旋轉體體積計算" data-en="Area · Volume of revolution">面積 · 旋轉體體積計算</li>
-              <li data-zh="精確值逐步解法顯示" data-en="Exact-value step-by-step solutions">精確值逐步解法顯示</li>
-              <li data-zh="內建預設題目庫練習" data-en="Built-in preset question bank">內建預設題目庫練習</li>
-            </ul>
-          </div>
-          <div class="card-footer">
-            <a href="https://kingtmc314.github.io/integcalc-lab/" target="_blank" rel="noopener" class="launch-btn m2-btn">
-              <span data-zh="開啟工具" data-en="Launch Tool">開啟工具</span>
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
-            </a>
-          </div>
-        </article>
-
-        <!-- Card: Indefinite Integration -->
-        <article class="tool-card">
-          <div class="card-top">
-            <div class="card-icon-box m2-icon">
-              <svg viewBox="0 0 56 56" fill="none" xmlns="http://www.w3.org/2000/svg" width="36" height="36">
-                <path d="M16 8 Q11 28 16 48" stroke="currentColor" stroke-width="3.5" fill="none" stroke-linecap="round"/>
-                <path d="M22 20 Q30 14 36 28 Q42 42 32 46" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" opacity="0.7"/>
-                <text x="37" y="16" fill="currentColor" font-size="12" font-family="serif" opacity="0.9">+C</text>
-              </svg>
-            </div>
-            <div class="card-tags">
-              <span class="tag m2-tag" data-zh="不定積分" data-en="Indefinite Integration">不定積分</span>
-              <span class="tag m2-tag" data-zh="定積分" data-en="Definite Integration">定積分</span>
-              <span class="tag m2-tag" data-zh="反微分" data-en="Anti-differentiation">反微分</span>
-            </div>
-          </div>
-          <div class="card-body">
-            <h3 class="card-title" data-zh="不定積分與定積分" data-en="Indefinite &amp; Definite Integration">不定積分與定積分</h3>
-            <p class="card-desc" data-zh="計算不定積分，逐步顯示反微分過程，支援多種積分技巧，輸出含積分常數 C 的精確答案。" data-en="Compute indefinite integrals with step-by-step anti-differentiation, supporting multiple integration techniques with exact answers including constant C.">計算不定積分，逐步顯示反微分過程，支援多種積分技巧，輸出含積分常數 C 的精確答案。</p>
-            <div class="card-formula">$$\int f(x)\,dx = F(x) + C$$</div>
-            <ul class="card-features">
-              <li data-zh="多種積分技巧（代換、分部等）" data-en="Multiple techniques (substitution, by parts, etc.)">多種積分技巧（代換、分部等）</li>
-              <li data-zh="逐步反微分過程顯示" data-en="Step-by-step anti-differentiation">逐步反微分過程顯示</li>
-              <li data-zh="精確答案含積分常數 C" data-en="Exact answer with integration constant C">精確答案含積分常數 C</li>
-            </ul>
-          </div>
-          <div class="card-footer">
-            <a href="https://kingtmc314.github.io/integral-calculator-students/" target="_blank" rel="noopener" class="launch-btn m2-btn">
-              <span data-zh="開啟工具" data-en="Launch Tool">開啟工具</span>
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
-            </a>
-          </div>
-        </article>
-                </div><!-- end .cards-grid calculus -->
-      </div><!-- end .sub-category calculus -->
-    </section><!-- end #m2 -->
-
-    <!-- Other Math Tools Section -->
-    <section id="other" class="subject-section">
-        <div class="section-header">
-          <div class="section-pill other-pill" data-zh="第三方工具" data-en="Third-Party Tools">第三方工具</div>
-          <h2 class="section-title" data-zh="其他數學工具" data-en="Other Math Tools">其他數學工具</h2>
-          <p class="section-desc" data-zh="第三方數學軟件及線上工具，涵蓋符號計算、繪圖、數值計算等功能。" data-en="Third-party math software and online tools covering symbolic computation, graphing, numerical analysis, etc.">第三方數學軟件及線上工具，涵蓋符號計算、繪圖、數值計算等功能。</p>
         </div>
 
-        <!-- ── Sub-category: Symbolic Computation ── -->
-        <div class="sub-category">
-          <div class="sub-category-header" style="border-left-color:#8b5cf6;">
-            <span class="sub-cat-icon" style="color:#8b5cf6;">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h10M4 17h6"/><circle cx="19" cy="17" r="3"/><path d="m21.5 19.5-1.5-1.5"/></svg>
-            </span>
-            <h3 class="sub-cat-title" data-zh="符號計算 &amp; 方程求解" data-en="Symbolic Computation &amp; Equation Solving">符號計算 &amp; 方程求解</h3>
-            <span class="sub-cat-count" data-zh="2 個工具" data-en="2 tools">2 個工具</span>
+        <div class="wb-body" id="wbBody">
+          <div class="wb-frames-wrap" id="wbFramesWrap">
+            <div class="wb-welcome" id="wbWelcome">
+              <h2 data-i18n-zh="頁內互動數學實驗工作台" data-i18n-en="In-Page Interactive Maths Workbench">頁內互動數學實驗工作台</h2>
+              <p data-i18n-zh="所有 26 個自家開發互動實驗室已直接打包進本網站，並整合 Desmos 與 GeoGebra。從左側按學科選擇，或點擊下方常用工具立即開始，可同時開啟多個分頁無縫切換。" data-i18n-en="All 26 self-built interactive labs are bundled directly inside this site alongside Desmos and GeoGebra. Pick any lab from the domain rail or quick-launch below—multiple labs stay live in tabs.">所有 26 個自家開發互動實驗室已直接打包進本網站，並整合 Desmos 與 GeoGebra。從左側按學科選擇，或點擊下方常用工具立即開始，可同時開啟多個分頁無縫切換。</p>
+              <div class="wb-welcome-chips" id="wbQuickLaunchChips"></div>
+            </div>
           </div>
-          <div class="cards-grid">
 
-            <!-- Card: Wolfram Alpha -->
-            <article class="tool-card">
-              <div class="card-top">
-                <div class="card-icon-box other-icon">
-                  <svg viewBox="0 0 56 56" fill="none" xmlns="http://www.w3.org/2000/svg" width="36" height="36">
-                    <text x="6" y="40" fill="currentColor" font-size="28" font-family="Georgia, serif" font-weight="bold" opacity="0.9">W</text>
-                    <text x="33" y="24" fill="currentColor" font-size="11" font-family="serif" opacity="0.75">α</text>
-                  </svg>
-                </div>
-                <div class="card-tags">
-                  <span class="tag other-tag" data-zh="線上工具" data-en="Online Tool">線上工具</span>
-                  <span class="tag other-tag" data-zh="符號計算" data-en="Symbolic">符號計算</span>
-                </div>
-              </div>
-              <div class="card-body">
-                <h3 class="card-title" data-zh="Wolfram Alpha" data-en="Wolfram Alpha">Wolfram Alpha</h3>
-                <p class="card-desc" data-zh="通用計算引擎，支援方程求解、積分、微分、線性代數、統計等多個領域，自然語言輸入。" data-en="Universal computational engine supporting equation solving, integration, differentiation, linear algebra, statistics and more with natural language input.">通用計算引擎，支援方程求解、積分、微分、線性代數、統計等多個領域，自然語言輸入。</p>
-                <div class="card-formula">$$f(x) = ax^2 + bx + c \Rightarrow x = \frac{-b \pm \sqrt{b^2-4ac}}{2a}$$</div>
-                <ul class="card-features">
-                  <li data-zh="自然語言輸入，涵蓋多個學科" data-en="Natural language input across multiple disciplines">自然語言輸入，涵蓋多個學科</li>
-                  <li data-zh="逐步解答（付費版完整）" data-en="Step-by-step solutions (full in Pro)">逐步解答（付費版完整）</li>
-                  <li data-zh="自動生成函數圖像及數據圖表" data-en="Auto-generates function plots and data charts">自動生成函數圖像及數據圖表</li>
-                </ul>
-              </div>
-              <div class="card-footer">
-                <a href="https://www.wolframalpha.com" target="_blank" rel="noopener" class="launch-btn other-btn">
-                  <span data-zh="開啟工具" data-en="Launch Tool">開啟工具</span>
-                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
-                </a>
-              </div>
-            </article>
-
-            <!-- Card: Symbolab -->
-            <article class="tool-card">
-              <div class="card-top">
-                <div class="card-icon-box other-icon">
-                  <svg viewBox="0 0 56 56" fill="none" xmlns="http://www.w3.org/2000/svg" width="36" height="36">
-                    <text x="4" y="38" fill="currentColor" font-size="28" font-family="Georgia, serif" font-weight="bold" opacity="0.9">S</text>
-                    <path d="M32 16 Q44 12 44 22 Q44 30 34 30 Q44 30 44 40 Q44 50 32 46" stroke="currentColor" stroke-width="2.5" fill="none" stroke-linecap="round"/>
-                  </svg>
-                </div>
-                <div class="card-tags">
-                  <span class="tag other-tag" data-zh="線上工具" data-en="Online Tool">線上工具</span>
-                  <span class="tag other-tag" data-zh="逐步解答" data-en="Step-by-step">逐步解答</span>
-                </div>
-              </div>
-              <div class="card-body">
-                <h3 class="card-title" data-zh="Symbolab" data-en="Symbolab">Symbolab</h3>
-                <p class="card-desc" data-zh="專為學生設計的數學問題求解器，提供詳細逐步解答，涵蓋代數、微積分、矩陣、統計等。" data-en="Math problem solver designed for students with detailed step-by-step solutions covering algebra, calculus, matrices, statistics and more.">專為學生設計的數學問題求解器，提供詳細逐步解答，涵蓋代數、微積分、矩陣、統計等。</p>
-                <div class="card-formula">$$\int x^n \, dx = \frac{x^{n+1}}{n+1} + C$$</div>
-                <ul class="card-features">
-                  <li data-zh="每步均有詳細說明，適合學習" data-en="Detailed explanation for every step, ideal for learning">每步均有詳細說明，適合學習</li>
-                  <li data-zh="內建公式庫及數學符號鍵盤" data-en="Built-in formula library and math symbol keyboard">內建公式庫及數學符號鍵盤</li>
-                  <li data-zh="自動繪製函數圖像" data-en="Automatically plots function graphs">自動繪製函數圖像</li>
-                </ul>
-              </div>
-              <div class="card-footer">
-                <a href="https://www.symbolab.com" target="_blank" rel="noopener" class="launch-btn other-btn">
-                  <span data-zh="開啟工具" data-en="Launch Tool">開啟工具</span>
-                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
-                </a>
-              </div>
-            </article>
-
-          </div><!-- end .cards-grid symbolic -->
-        </div><!-- end .sub-category symbolic -->
-
-        <!-- ── Sub-category: Graphing & Geometry ── -->
-        <div class="sub-category">
-          <div class="sub-category-header" style="border-left-color:#8b5cf6;">
-            <span class="sub-cat-icon" style="color:#8b5cf6;">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
-            </span>
-            <h3 class="sub-cat-title" data-zh="繪圖 &amp; 幾何可視化" data-en="Graphing &amp; Geometry Visualization">繪圖 &amp; 幾何可視化</h3>
-            <span class="sub-cat-count" data-zh="2 個工具" data-en="2 tools">2 個工具</span>
-          </div>
-          <div class="cards-grid">
-
-            <!-- Card: Desmos -->
-            <article class="tool-card">
-              <div class="card-top">
-                <div class="card-icon-box other-icon">
-                  <svg viewBox="0 0 56 56" fill="none" xmlns="http://www.w3.org/2000/svg" width="36" height="36">
-                    <line x1="8" y1="48" x2="48" y2="48" stroke="currentColor" stroke-width="2" opacity="0.4"/>
-                    <line x1="8" y1="8" x2="8" y2="48" stroke="currentColor" stroke-width="2" opacity="0.4"/>
-                    <path d="M8 40 Q18 10 28 28 Q38 46 48 14" stroke="currentColor" stroke-width="2.5" fill="none" stroke-linecap="round"/>
-                  </svg>
-                </div>
-                <div class="card-tags">
-                  <span class="tag other-tag" data-zh="免費" data-en="Free">免費</span>
-                  <span class="tag other-tag" data-zh="繪圖" data-en="Graphing">繪圖</span>
-                </div>
-              </div>
-              <div class="card-body">
-                <h3 class="card-title" data-zh="Desmos" data-en="Desmos">Desmos</h3>
-                <p class="card-desc" data-zh="免費線上圖形計算器，支援函數繪圖、動態滑桿、不等式、極座標等，介面直觀易用。" data-en="Free online graphing calculator supporting function graphing, dynamic sliders, inequalities, polar coordinates, with an intuitive interface.">免費線上圖形計算器，支援函數繪圖、動態滑桿、不等式、極座標等，介面直觀易用。</p>
-                <div class="card-formula">$$y = a\sin(bx + c) + d$$</div>
-                <ul class="card-features">
-                  <li data-zh="動態滑桿，實時觀察圖形變化" data-en="Dynamic sliders to observe graph changes in real time">動態滑桿，實時觀察圖形變化</li>
-                  <li data-zh="多條函數同時顯示，顏色區分" data-en="Multiple functions simultaneously with color coding">多條函數同時顯示，顏色區分</li>
-                  <li data-zh="可生成連結分享或嵌入網頁" data-en="Generate shareable links or embed in webpages">可生成連結分享或嵌入網頁</li>
-                </ul>
-              </div>
-              <div class="card-footer">
-                <a href="https://www.desmos.com/calculator" target="_blank" rel="noopener" class="launch-btn other-btn">
-                  <span data-zh="開啟工具" data-en="Launch Tool">開啟工具</span>
-                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
-                </a>
-              </div>
-            </article>
-
-            <!-- Card: GeoGebra -->
-            <article class="tool-card">
-              <div class="card-top">
-                <div class="card-icon-box other-icon">
-                  <svg viewBox="0 0 56 56" fill="none" xmlns="http://www.w3.org/2000/svg" width="36" height="36">
-                    <circle cx="28" cy="28" r="20" stroke="currentColor" stroke-width="2" fill="none"/>
-                    <line x1="8" y1="28" x2="48" y2="28" stroke="currentColor" stroke-width="1.5" opacity="0.5"/>
-                    <line x1="28" y1="8" x2="28" y2="48" stroke="currentColor" stroke-width="1.5" opacity="0.5"/>
-                    <circle cx="28" cy="14" r="3" fill="currentColor" opacity="0.8"/>
-                    <circle cx="42" cy="28" r="3" fill="currentColor" opacity="0.8"/>
-                  </svg>
-                </div>
-                <div class="card-tags">
-                  <span class="tag other-tag" data-zh="免費" data-en="Free">免費</span>
-                  <span class="tag other-tag" data-zh="幾何" data-en="Geometry">幾何</span>
-                </div>
-              </div>
-              <div class="card-body">
-                <h3 class="card-title" data-zh="GeoGebra" data-en="GeoGebra">GeoGebra</h3>
-                <p class="card-desc" data-zh="動態數學軟件，集幾何、代數、統計和微積分於一身，支援 2D/3D 幾何構造及互動探索。" data-en="Dynamic mathematics software combining geometry, algebra, statistics and calculus, supporting 2D/3D geometric constructions and interactive exploration.">動態數學軟件，集幾何、代數、統計和微積分於一身，支援 2D/3D 幾何構造及互動探索。</p>
-                <div class="card-formula">$$\vec{AB} \cdot \vec{CD} = |\vec{AB}||\vec{CD}|\cos\theta$$</div>
-                <ul class="card-features">
-                  <li data-zh="2D/3D 幾何構造，支援精確作圖" data-en="2D/3D geometric construction with precise drawing">2D/3D 幾何構造，支援精確作圖</li>
-                  <li data-zh="CAS 符號代數計算" data-en="CAS symbolic algebra computation">CAS 符號代數計算</li>
-                  <li data-zh="可下載桌面版及手機 App，離線使用" data-en="Desktop and mobile apps available for offline use">可下載桌面版及手機 App，離線使用</li>
-                </ul>
-              </div>
-              <div class="card-footer">
-                <a href="https://www.geogebra.org" target="_blank" rel="noopener" class="launch-btn other-btn">
-                  <span data-zh="開啟工具" data-en="Launch Tool">開啟工具</span>
-                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
-                </a>
-              </div>
-            </article>
-
-          </div><!-- end .cards-grid graphing -->
-        </div><!-- end .sub-category graphing -->
-
-        <!-- ── Sub-category: Numerical Computing ── -->
-        <div class="sub-category">
-          <div class="sub-category-header" style="border-left-color:#8b5cf6;">
-            <span class="sub-cat-icon" style="color:#8b5cf6;">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
-            </span>
-            <h3 class="sub-cat-title" data-zh="數值計算 &amp; 編程" data-en="Numerical Computing &amp; Programming">數值計算 &amp; 編程</h3>
-            <span class="sub-cat-count" data-zh="2 個工具" data-en="2 tools">2 個工具</span>
-          </div>
-          <div class="cards-grid">
-
-            <!-- Card: MATLAB -->
-            <article class="tool-card">
-              <div class="card-top">
-                <div class="card-icon-box other-icon">
-                  <svg viewBox="0 0 56 56" fill="none" xmlns="http://www.w3.org/2000/svg" width="36" height="36">
-                    <rect x="5" y="9" width="20" height="16" rx="2.5" stroke="currentColor" stroke-width="2" fill="none"/>
-                    <rect x="31" y="9" width="20" height="16" rx="2.5" stroke="currentColor" stroke-width="2" fill="none"/>
-                    <rect x="5" y="31" width="20" height="16" rx="2.5" stroke="currentColor" stroke-width="2" fill="none"/>
-                    <rect x="31" y="31" width="20" height="16" rx="2.5" stroke="currentColor" stroke-width="2" fill="none"/>
-                    <text x="9" y="22" fill="currentColor" font-size="8" font-family="monospace" opacity="0.85">A*B</text>
-                    <text x="33" y="22" fill="currentColor" font-size="8" font-family="monospace" opacity="0.85">inv</text>
-                    <text x="9" y="43" fill="currentColor" font-size="8" font-family="monospace" opacity="0.85">eig</text>
-                    <text x="33" y="43" fill="currentColor" font-size="8" font-family="monospace" opacity="0.85">det</text>
-                  </svg>
-                </div>
-                <div class="card-tags">
-                  <span class="tag other-tag" data-zh="軟件" data-en="Software">軟件</span>
-                  <span class="tag other-tag" data-zh="數值計算" data-en="Numerical">數值計算</span>
-                </div>
-              </div>
-              <div class="card-body">
-                <h3 class="card-title" data-zh="MATLAB" data-en="MATLAB">MATLAB</h3>
-                <p class="card-desc" data-zh="數值計算軟件，廣泛用於工程及科學研究。支援矩陣運算、數值分析、數據可視化及程式設計。" data-en="Numerical computing software widely used in engineering and scientific research. Supports matrix operations, numerical analysis, data visualization and programming.">數值計算軟件，廣泛用於工程及科學研究。支援矩陣運算、數值分析、數據可視化及程式設計。</p>
-                <div class="card-formula">$$A\mathbf{x} = \mathbf{b} \Rightarrow \mathbf{x} = A^{-1}\mathbf{b}$$</div>
-                <ul class="card-features">
-                  <li data-zh="原生矩陣語法（A*B, inv(A), eig(A)）" data-en="Native matrix syntax (A*B, inv(A), eig(A))">原生矩陣語法（A*B, inv(A), eig(A)）</li>
-                  <li data-zh="數值積分、微分方程、優化" data-en="Numerical integration, differential equations, optimization">數值積分、微分方程、優化</li>
-                  <li data-zh="MATLAB Online 可在瀏覽器使用" data-en="MATLAB Online available in browser">MATLAB Online 可在瀏覽器使用</li>
-                </ul>
-              </div>
-              <div class="card-footer">
-                <a href="https://www.mathworks.com/products/matlab.html" target="_blank" rel="noopener" class="launch-btn other-btn">
-                  <span data-zh="了解更多" data-en="Learn More">了解更多</span>
-                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
-                </a>
-              </div>
-            </article>
-
-            <!-- Card: Maple -->
-            <article class="tool-card">
-              <div class="card-top">
-                <div class="card-icon-box other-icon">
-                  <svg viewBox="0 0 56 56" fill="none" xmlns="http://www.w3.org/2000/svg" width="36" height="36">
-                    <path d="M28 8 L20 20 L10 18 L16 28 L8 38 L20 34 L28 48 L36 34 L48 38 L40 28 L46 18 L36 20 Z" stroke="currentColor" stroke-width="2" fill="none" stroke-linejoin="round"/>
-                    <circle cx="28" cy="28" r="4" fill="currentColor" opacity="0.7"/>
-                  </svg>
-                </div>
-                <div class="card-tags">
-                  <span class="tag other-tag" data-zh="軟件" data-en="Software">軟件</span>
-                  <span class="tag other-tag" data-zh="符號計算" data-en="Symbolic">符號計算</span>
-                </div>
-              </div>
-              <div class="card-body">
-                <h3 class="card-title" data-zh="Maple" data-en="Maple">Maple</h3>
-                <p class="card-desc" data-zh="符號計算系統，結合精確符號運算與數值計算，支援進階微積分、線性代數及文檔製作。" data-en="Symbolic computation system combining exact symbolic operations with numerical computation, supporting advanced calculus, linear algebra and documentation.">符號計算系統，結合精確符號運算與數值計算，支援進階微積分、線性代數及文檔製作。</p>
-                <div class="card-formula">$$\frac{d}{dx}\left[\int_a^x f(t)\,dt\right] = f(x)$$</div>
-                <ul class="card-features">
-                  <li data-zh="精確輸出分數、根號，不使用近似值" data-en="Exact output of fractions and surds, no approximations">精確輸出分數、根號，不使用近似值</li>
-                  <li data-zh="同一文檔混合文字、公式、圖形" data-en="Mix text, formulas and graphs in one document">同一文檔混合文字、公式、圖形</li>
-                  <li data-zh="Maple Learn 免費版可在瀏覽器使用" data-en="Maple Learn free version available in browser">Maple Learn 免費版可在瀏覽器使用</li>
-                </ul>
-              </div>
-              <div class="card-footer">
-                <a href="https://www.maplesoft.com/products/maple/" target="_blank" rel="noopener" class="launch-btn other-btn">
-                  <span data-zh="了解更多" data-en="Learn More">了解更多</span>
-                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
-                </a>
-              </div>
-            </article>
-
-          </div><!-- end .cards-grid numerical -->
-        </div><!-- end .sub-category numerical -->
-
-        <!-- ── Sub-category: AI-Assisted ── -->
-        <div class="sub-category">
-          <div class="sub-category-header" style="border-left-color:#8b5cf6;">
-            <span class="sub-cat-icon" style="color:#8b5cf6;">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a2 2 0 0 1 2 2c0 .74-.4 1.39-1 1.73V7h1a7 7 0 0 1 7 7h1a1 1 0 0 1 1 1v3a1 1 0 0 1-1 1h-1v1a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-1H2a1 1 0 0 1-1-1v-3a1 1 0 0 1 1-1h1a7 7 0 0 1 7-7h1V5.73c-.6-.34-1-.99-1-1.73a2 2 0 0 1 2-2z"/></svg>
-            </span>
-            <h3 class="sub-cat-title" data-zh="AI 輔助求解" data-en="AI-Assisted Solving">AI 輔助求解</h3>
-            <span class="sub-cat-count" data-zh="2 個工具" data-en="2 tools">2 個工具</span>
-          </div>
-          <div class="cards-grid">
-
-            <!-- Card: Mathway -->
-            <article class="tool-card">
-              <div class="card-top">
-                <div class="card-icon-box other-icon">
-                  <svg viewBox="0 0 56 56" fill="none" xmlns="http://www.w3.org/2000/svg" width="36" height="36">
-                    <rect x="6" y="10" width="44" height="30" rx="4" stroke="currentColor" stroke-width="2" fill="none"/>
-                    <text x="12" y="30" fill="currentColor" font-size="16" font-family="Georgia, serif" font-weight="bold" opacity="0.9">M</text>
-                    <circle cx="38" cy="25" r="8" stroke="currentColor" stroke-width="1.8" fill="none" opacity="0.7"/>
-                    <path d="M34 25 Q36 21 38 25 Q40 29 42 25" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round"/>
-                    <line x1="20" y1="46" x2="36" y2="46" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
-                  </svg>
-                </div>
-                <div class="card-tags">
-                  <span class="tag other-tag" data-zh="線上工具" data-en="Online Tool">線上工具</span>
-                  <span class="tag other-tag" data-zh="AI 求解" data-en="AI Solving">AI 求解</span>
-                </div>
-              </div>
-              <div class="card-body">
-                <h3 class="card-title" data-zh="Mathway" data-en="Mathway">Mathway</h3>
-                <p class="card-desc" data-zh="AI 數學求解器，支援代數、幾何、三角、微積分、統計等多科目，介面簡潔，適合快速查詢。" data-en="AI math solver supporting algebra, geometry, trigonometry, calculus, statistics and more with a clean interface ideal for quick lookups.">AI 數學求解器，支援代數、幾何、三角、微積分、統計等多科目，介面簡潔，適合快速查詢。</p>
-                <div class="card-formula">$$P(A|B) = \frac{P(A \cap B)}{P(B)}$$</div>
-                <ul class="card-features">
-                  <li data-zh="涵蓋 HKDSE 數學必修及 M2 所有範疇" data-en="Covers all HKDSE Core and M2 topics">涵蓋 HKDSE 數學必修及 M2 所有範疇</li>
-                  <li data-zh="手機 App 可拍攝題目自動識別" data-en="Mobile app can photograph problems for auto-recognition">手機 App 可拍攝題目自動識別</li>
-                  <li data-zh="逐步解答（付費版完整）" data-en="Step-by-step solutions (full in paid version)">逐步解答（付費版完整）</li>
-                </ul>
-              </div>
-              <div class="card-footer">
-                <a href="https://www.mathway.com" target="_blank" rel="noopener" class="launch-btn other-btn">
-                  <span data-zh="開啟工具" data-en="Launch Tool">開啟工具</span>
-                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
-                </a>
-              </div>
-            </article>
-
-            <!-- Card: gMath -->
-            <article class="tool-card">
-              <div class="card-top">
-                <div class="card-icon-box other-icon">
-                  <svg viewBox="0 0 56 56" fill="none" xmlns="http://www.w3.org/2000/svg" width="36" height="36">
-                    <path d="M12 40 Q16 20 22 28 Q26 34 30 18 Q34 6 40 24" stroke="currentColor" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
-                    <circle cx="40" cy="24" r="3" fill="currentColor" opacity="0.8"/>
-                    <line x1="8" y1="46" x2="48" y2="46" stroke="currentColor" stroke-width="1.5" opacity="0.4"/>
-                  </svg>
-                </div>
-                <div class="card-tags">
-                  <span class="tag other-tag" data-zh="免費" data-en="Free">免費</span>
-                  <span class="tag other-tag" data-zh="互動課件" data-en="Interactive">互動課件</span>
-                </div>
-              </div>
-              <div class="card-body">
-                <h3 class="card-title" data-zh="gMath" data-en="gMath">gMath</h3>
-                <p class="card-desc" data-zh="以 GeoGebra 製作的互動數學課件庫，涵蓋香港中學數學課程（初中至高中），由本地教師設計，供學生及教師免費使用。" data-en="Interactive GeoGebra-based math applet library covering the Hong Kong secondary school curriculum (S1–S6), designed by local teachers and freely available to students and educators.">以 GeoGebra 製作的互動數學課件庫，涵蓋香港中學數學課程（初中至高中），由本地教師設計，供學生及教師免費使用。</p>
-                <div class="card-formula">$$y = f(x) \xrightarrow{\text{GeoGebra}} \text{互動圖像}$$</div>
-                <ul class="card-features">
-                  <li data-zh="涵蓋初中至高中全科，分類清晰" data-en="Covers all secondary math topics from S1 to S6, well-organised">涵蓋初中至高中全科，分類清晰</li>
-                  <li data-zh="互動 GeoGebra 課件，可即時拖曳探索" data-en="Interactive GeoGebra applets with real-time drag-to-explore">互動 GeoGebra 課件，可即時拖曳探索</li>
-                  <li data-zh="附有工作紙下載，中英雙語版本" data-en="Worksheets available for download in bilingual (Chinese/English) versions">附有工作紙下載，中英雙語版本</li>
-                </ul>
-              </div>
-              <div class="card-footer">
-                <a href="https://www.gmath.hk" target="_blank" rel="noopener" class="launch-btn other-btn">
-                  <span data-zh="開啟工具" data-en="Launch Tool">開啟工具</span>
-                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
-                </a>
-              </div>
-            </article>
-
-          </div><!-- end .cards-grid ai -->
-                </div><!-- end .sub-category ai -->
-    </section><!-- end #other -->
-  </main>
-  <!-- ── FOOTER ── -->
-  <footer class="site-footer">
-    <div class="footer-inner">
-      <div class="footer-left">
-        <div class="footer-brand">
-          <span class="brand-sigma small-sigma">Σ</span>
-          <span data-zh="數學學習資源中心" data-en="Maths Learning Hub">數學學習資源中心</span>
+          <aside class="wb-inspector" id="wbInspector" aria-label="Tool Guide Inspector"></aside>
         </div>
-        <p class="footer-note" data-zh="為 HKDSE 學生而設的互動數學工具集" data-en="Interactive mathematics tools for HKDSE students">為 HKDSE 學生而設的互動數學工具集</p>
       </div>
     </div>
-  </footer>
+  </section>
 
-  <script src="script.js?v=738ec1766f57"></script>
+  <!-- ── VIEW 3: UNIFIED GUIDE, DECK, COMPARISON & FAQ ── -->
+  <section class="view-pane" id="view-guide" role="tabpanel" aria-labelledby="tabGuide">
+    <div class="guide-shell" id="guideShell"></div>
+  </section>
+
+  <!-- ── SLIDE-OVER RESOURCE INSPECTOR DRAWER ── -->
+  <div class="drawer-backdrop" id="drawerBackdrop"></div>
+  <aside class="detail-drawer" id="detailDrawer" role="dialog" aria-modal="true" aria-labelledby="drawerTitle">
+    <div class="drawer-head">
+      <div>
+        <h2 id="drawerTitle"></h2>
+        <div class="lab-card-sub" id="drawerSub" style="margin-top:2px"></div>
+      </div>
+      <button type="button" class="icon-btn" id="drawerCloseBtn" aria-label="Close details">×</button>
+    </div>
+    <div class="drawer-body" id="drawerBody"></div>
+    <div class="drawer-actions" id="drawerActions"></div>
+  </aside>
+
+  <script src="data/catalog.js?v=20261221"></script>
+  <script src="app.js?v=20261221"></script>
 </body>
 </html>

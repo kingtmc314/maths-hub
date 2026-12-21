@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="zh-Hant-HK">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#122337">
+<title>軌跡實驗室 Locus Lab | HKDSE 數學</title>
+<style>/*__CSS__*/</style>
+<style>/*__ZOOM_CSS__*/</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="brand"><span class="brand-icon" aria-hidden="true"><svg width="27" height="27" viewBox="0 0 27 27" fill="none"><circle cx="13.5" cy="13.5" r="9" stroke="currentColor" stroke-width="1.5" stroke-dasharray="3 2"/><circle cx="19.9" cy="7.1" r="3" fill="currentColor"/><path d="M4 22.8h19M13.5 4v19" stroke="currentColor" stroke-width="1" opacity=".55"/></svg></span><div><strong data-i18n data-zh="軌跡實驗室" data-en="Locus Lab">軌跡實驗室</strong><span>LOCUS LAB</span></div></div>
+  <div class="header-actions"><div class="header-right"><span data-i18n data-zh="HKDSE 數學" data-en="HKDSE Mathematics">HKDSE 數學</span><i></i><span><span data-i18n data-zh="必修部分" data-en="Compulsory Part">必修部分</span> <b data-i18n data-zh="＋ 延伸" data-en="＋ Extension">＋ 延伸</b></span></div><label class="language-switch" for="languageSelect"><span data-i18n data-zh="語言" data-en="Language">語言</span><select id="languageSelect" aria-label="選擇語言" data-i18n-aria-zh="選擇語言" data-i18n-aria-en="Choose language"><option value="zh" data-i18n data-zh="繁體中文" data-en="Chinese (Traditional)">繁體中文</option><option value="en" data-i18n data-zh="English" data-en="English">English</option></select></label></div>
+</header>
+<main class="app-layout">
+  <section class="visual-column" aria-label="互動直角坐標系" data-i18n-aria-zh="互動直角坐標系" data-i18n-aria-en="Interactive Cartesian coordinate plane">
+    <div class="visual-heading"><div><div class="eyebrow light">INTERACTIVE COORDINATE PLANE</div><h1><span class="heading-primary" data-i18n data-zh="直角坐標系" data-en="Cartesian plane">直角坐標系</span> <span data-i18n data-zh="動態畫布" data-en="Interactive canvas">動態畫布</span></h1></div><div class="case-chip"><span class="chip-dot"></span><span id="caseCounter">01 / 07</span></div></div>
+    <div class="canvas-card">
+      <div class="canvas-head"><div><span class="live-dot"></span><span data-i18n data-zh="互動畫布" data-en="Interactive canvas">互動畫布</span> <span class="canvas-sub">COORDINATE PLANE</span></div><span id="statusTag">自動播放中</span></div>
+      <div class="zoom-toolbar" role="group" aria-label="畫布視野控制" data-i18n-aria-zh="畫布視野控制" data-i18n-aria-en="Canvas view controls"><span class="zoom-label" data-i18n data-zh="視野" data-en="View">視野</span><button class="zoom-button" id="zoomOut" type="button" aria-label="縮小視野" title="縮小視野" data-i18n-aria-zh="縮小視野" data-i18n-aria-en="Zoom out" data-i18n-title-zh="縮小視野" data-i18n-title-en="Zoom out">−</button><output class="zoom-percent" id="zoomPercent" aria-label="目前縮放比例" aria-live="polite" data-i18n-aria-zh="目前縮放比例" data-i18n-aria-en="Current zoom level">100%</output><button class="zoom-button" id="zoomIn" type="button" aria-label="放大視野" title="放大視野" data-i18n-aria-zh="放大視野" data-i18n-aria-en="Zoom in" data-i18n-title-zh="放大視野" data-i18n-title-en="Zoom in">＋</button><button class="zoom-button zoom-reset" id="zoomReset" type="button" aria-label="重設視野，回到 100% 並以原點居中" title="重設視野" data-i18n-aria-zh="重設視野，回到 100% 並以原點居中" data-i18n-aria-en="Reset view to 100% and centre on the origin" data-i18n-title-zh="重設視野" data-i18n-title-en="Reset view" data-i18n data-zh="重設" data-en="Reset">重設</button></div>
+      <div class="canvas-wrap"><canvas id="canvas" tabindex="0" aria-label="直角坐標系畫布。可以拖動動點 P 及定點，拖曳空白處平移視野。" data-i18n-aria-zh="直角坐標系畫布。可以拖動動點 P 及定點，拖曳空白處平移視野。" data-i18n-aria-en="Cartesian plane canvas. Drag the moving point P or a fixed point; drag a blank area to pan the view." data-i18n data-zh="你的瀏覽器不支援 HTML5 Canvas。" data-en="Your browser does not support HTML5 Canvas.">你的瀏覽器不支援 HTML5 Canvas。</canvas><div class="canvas-tip" id="canvasTip"><span data-i18n data-zh="拖曳" data-en="Drag">拖曳</span> <b>P</b> <span data-i18n data-zh="或定點；拖曳空白處平移視野" data-en="or a fixed point; drag a blank area to pan">或定點；拖曳空白處平移視野</span></div></div>
+      <div class="canvas-foot"><div class="legend"><span><i class="legend-dot p-dot"></i><span data-i18n data-zh="動點 P" data-en="Moving point P">動點 P</span></span><span><i class="legend-dot fixed-dot"></i><span data-i18n data-zh="定點／定線" data-en="Fixed point / line">定點／定線</span></span><span><i class="legend-line"></i><span data-i18n data-zh="軌跡" data-en="Locus">軌跡</span></span></div><div id="pointCoords" class="point-coords">P (0, 0)</div></div>
+    </div>
+    <div class="playbar"><div class="play-group"><button class="play-button" id="playBtn" type="button"><span id="playIcon" aria-hidden="true">Ⅱ</span><span id="playText">暫停</span></button><button class="icon-button" id="clearBtn" type="button" title="清除殘影" data-i18n-title-zh="清除殘影" data-i18n-title-en="Clear trail"><span aria-hidden="true">↺</span> <span data-i18n data-zh="清除殘影" data-en="Clear trail">清除殘影</span></button></div><div class="switches"><label class="switch-label"><input type="checkbox" id="gridToggle" checked><span class="switch"></span><span data-i18n data-zh="坐標網格" data-en="Coordinate grid">坐標網格</span></label><label class="switch-label"><input type="checkbox" id="locusToggle" checked><span class="switch"></span><span data-i18n data-zh="完整軌跡" data-en="Full locus">完整軌跡</span></label></div></div>
+    <div class="visual-note"><span class="note-icon" aria-hidden="true">✳</span><span data-i18n data-zh="拖曳定點改變條件；動點會自動貼合軌跡。動態量度以 ≈ 顯示近似值，推導方程採用精確值。" data-en="Drag a fixed point to change the conditions; the moving point stays on the locus. Live measurements marked ≈ are approximate; the derived equations use exact values.">拖曳定點改變條件；動點會自動貼合軌跡。動態量度以 ≈ 顯示近似值，推導方程採用精確值。</span></div>
+  </section>
+  <aside class="panel" aria-label="條件選擇器、控制面板與代數推導" data-i18n-aria-zh="條件選擇器、控制面板與代數推導" data-i18n-aria-en="Locus selector, controls and algebraic working">
+    <div class="panel-inner">
+      <section class="panel-section chooser">
+        <div class="section-label"><span>01</span> <span data-i18n data-zh="選擇軌跡條件" data-en="Choose a locus condition">選擇軌跡條件</span> <small>LOCUS CASE</small></div>
+        <div class="select-wrap"><select id="caseSelect" aria-label="選擇軌跡條件" data-i18n-aria-zh="選擇軌跡條件" data-i18n-aria-en="Choose a locus condition"></select><span aria-hidden="true">⌄</span></div>
+        <div class="case-intro"><div class="case-kicker" id="caseKicker">CASE 01</div><h2 id="caseTitle"></h2><p id="caseDescription"></p><div class="condition-line" id="conditionFormula"></div></div>
+      </section>
+      <section class="panel-section"><div class="section-label"><span>02</span> <span data-i18n data-zh="調整幾何條件" data-en="Adjust the geometry">調整幾何條件</span> <small>CONTROLS</small></div><div id="controls"></div><p class="control-help" id="controlHelp"></p><div class="inline-warning" id="warning" role="status" hidden></div></section>
+      <section class="panel-section measurements"><div class="section-label"><span>03</span> <span data-i18n data-zh="即時數值" data-en="Live measurements">即時數值</span> <small>LIVE MEASUREMENTS</small><span class="live-pill"><i></i> LIVE</span></div><div class="measure-grid" id="measurements"></div></section>
+      <section class="panel-section quiz-section"><div class="quiz-copy"><div><span class="quiz-icon" aria-hidden="true">?</span><div><strong data-i18n data-zh="課堂小測試" data-en="Classroom quiz">課堂小測試</strong><p data-i18n data-zh="隨機出題，先猜形狀及方程。" data-en="Generate a random question and predict its shape and equation.">隨機出題，先猜形狀及方程。</p></div></div><span class="quiz-tag">TRY IT</span></div><div class="quiz-actions"><button id="quizBtn" class="quiz-btn" type="button"><span aria-hidden="true">↻</span> &nbsp; <span data-i18n data-zh="隨機出題" data-en="Random question">隨機出題</span></button><button id="revealBtn" class="reveal-btn" type="button">顯示答案與圖像驗證 <span>↗</span></button></div><p id="quizHint" class="quiz-hint" hidden>答案及完整軌跡已隱藏。請先根據條件思考，再揭曉答案。</p></section>
+      <section class="panel-section solution-section" id="solutionSection"><div class="section-label"><span>04</span> <span data-i18n data-zh="代數方程與幾何描述" data-en="Algebraic equation and geometric description">代數方程與幾何描述</span> <small>WORKING</small></div><div id="solution"></div></section>
+      <div class="panel-footer">HKDSE MATHEMATICS <span>·</span> <span class="footer-copy" data-i18n data-zh="由條件出發，理解軌跡" data-en="Understand loci through their conditions">由條件出發，理解軌跡</span></div>
+    </div>
+  </aside>
+</main>
+<script>/*__GEOMETRY__*/
+/*__APP__*/</script>
+</body>
+</html>

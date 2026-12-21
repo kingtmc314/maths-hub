@@ -1,0 +1,39 @@
+/* Language selection remains visible and usable at every viewport width. */
+.header-actions { display: flex; align-items: center; justify-content: flex-end; gap: 14px; min-width: 0; }
+.language-switch { display: inline-flex; flex: none; align-items: center; gap: 7px; color: #4b417e; font-size: 12px; font-weight: 750; }
+.language-switch select { width: 118px; min-height: 38px; padding: 6px 7px; border: 1.5px solid #bcb1ee; border-radius: 10px; background: #fff; color: #302365; font-size: 12px; font-weight: 750; }
+/* Restore the normal style to the nested translated heading. */
+.header-right > span:last-child > span { padding: 0; border-radius: 0; background: transparent; color: inherit; }
+.visual-heading h1 .heading-primary { color: inherit; font-weight: 700; }
+.icon-button span[data-i18n] { font-size: inherit; }
+.panel-footer .footer-copy { margin: 0; color: inherit; }
+
+/* Allow longer English labels to wrap instead of widening a card. */
+#controls .point-row > strong { min-width: 0; white-space: normal; overflow-wrap: anywhere; }
+.line-title label, .zoom-label, .language-switch { min-width: 0; }
+.section-label, .visual-heading h1, .visual-note, .quiz-copy, .panel-footer { overflow-wrap: anywhere; }
+
+@media (min-width: 1000px) and (min-height: 600px) {
+  .language-switch select { min-height: 34px; }
+  /* Two narrow line cards cannot comfortably contain English labels and inputs. */
+  html[lang="en"] #controls:has(.line-box + .line-box) { grid-template-columns: minmax(0, 1fr); }
+  html[lang="en"] #controls:has(.line-box + .line-box) .control-row { grid-template-columns: minmax(0, 1fr) minmax(60px, 1.35fr) minmax(60px, 4.5em); }
+}
+@media (min-width: 1300px) and (min-height: 600px) {
+  /* At wider desktop sizes both lines fit alongside the canvas and working. */
+  html[lang="en"] #controls:has(.line-box + .line-box) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  html[lang="en"] #controls:has(.line-box + .line-box) .control-row { grid-template-columns: minmax(55px, .8fr) minmax(40px, 1.2fr) minmax(55px, 4em); }
+  html[lang="en"] #controls:has(.line-box + .line-box) .line-title { flex-wrap: wrap; }
+}
+@media (max-width: 760px) {
+  .header-right { display: none; }
+  .header-actions { flex: none; }
+  .language-switch select { min-height: 44px; }
+}
+@media (max-width: 430px) {
+  .language-switch > span { display: none; }
+  .language-switch select { width: 108px; }
+  .quiz-actions { flex-wrap: wrap; }
+  .quiz-actions button { flex-basis: min(100%, 145px); }
+  #controls .point-row { grid-template-columns: minmax(0, .85fr) repeat(2, minmax(0, 1fr)); }
+}

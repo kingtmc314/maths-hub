@@ -1,0 +1,2318 @@
+<!DOCTYPE html>
+<html lang="zh-Hant" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>圓錐曲線 3D + 2D 視覺化工作室 | Conic Sections Studio Pro</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-canvas: #060911;
+      --bg-panel: rgba(13, 19, 34, 0.82);
+      --bg-subpanel: rgba(15, 23, 42, 0.65);
+      --bg-hud: rgba(9, 13, 24, 0.84);
+      --border-hairline: rgba(148, 163, 184, 0.16);
+      --border-specular: rgba(255, 255, 255, 0.08);
+      --text-primary: #f1f5f9;
+      --text-secondary: #94a3b8;
+      --text-muted: #64748b;
+      --slider-track: #1e293b;
+      --accent-glow: rgba(56, 189, 248, 0.09);
+    }
+
+    html[data-theme="light"] {
+      --bg-canvas: #f4f6fa;
+      --bg-panel: rgba(255, 255, 255, 0.88);
+      --bg-subpanel: rgba(241, 245, 249, 0.85);
+      --bg-hud: rgba(255, 255, 255, 0.90);
+      --border-hairline: rgba(15, 23, 42, 0.12);
+      --border-specular: rgba(15, 23, 42, 0.06);
+      --text-primary: #0f172a;
+      --text-secondary: #475569;
+      --text-muted: #64748b;
+      --slider-track: #cbd5e1;
+      --accent-glow: rgba(14, 165, 233, 0.06);
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background-color: var(--bg-canvas);
+      background-image:
+        radial-gradient(circle at 12% 10%, var(--accent-glow), transparent 38%),
+        radial-gradient(circle at 88% 85%, rgba(139, 92, 246, 0.07), transparent 38%);
+      color: var(--text-primary);
+      font-family: 'Inter', 'Noto Sans TC', sans-serif;
+      overflow-x: hidden;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    .font-mono-math { font-family: 'JetBrains Mono', monospace; }
+
+    .studio-panel {
+      background: var(--bg-panel);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid var(--border-hairline);
+      box-shadow: inset 0 1px 0 0 var(--border-specular), 0 10px 30px -10px rgba(0, 0, 0, 0.25);
+      transition: background-color 0.25s ease, border-color 0.25s ease;
+    }
+
+    .studio-subpanel {
+      background: var(--bg-subpanel);
+      border: 1px solid var(--border-hairline);
+      transition: background-color 0.25s ease, border-color 0.25s ease;
+    }
+
+    .hud-glass {
+      background: var(--bg-hud);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid var(--border-hairline);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
+    }
+
+    .text-main { color: var(--text-primary); }
+    .text-sub { color: var(--text-secondary); }
+    .text-dim { color: var(--text-muted); }
+
+    /* 精密滑桿設計 */
+    input[type="range"] {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 5px;
+      background: var(--slider-track);
+      border-radius: 999px;
+      outline: none;
+      cursor: pointer;
+    }
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      background: #0ea5e9;
+      border: 2px solid #ffffff;
+      box-shadow: 0 0 10px rgba(14, 165, 233, 0.65);
+      transition: transform 0.14s ease, background-color 0.2s ease;
+    }
+    input[type="range"]::-webkit-slider-thumb:hover {
+      transform: scale(1.2);
+      background: #38bdf8;
+    }
+
+    canvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+      touch-action: none;
+    }
+
+    .kbd-tag {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10px;
+      padding: 1px 5px;
+      border-radius: 4px;
+      border: 1px solid var(--border-hairline);
+      background: var(--bg-subpanel);
+      color: var(--text-secondary);
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- Toast 通知訊息框 -->
+  <div id="toastBox" class="fixed top-16 right-4 z-50 pointer-events-none opacity-0 translate-y-2 transition-all duration-300">
+    <div class="hud-glass px-4 py-2.5 rounded-xl text-xs sm:text-sm font-medium flex items-center gap-2.5 text-main border-sky-400/50">
+      <span class="w-2 h-2 rounded-full bg-sky-400 animate-ping"></span>
+      <span id="toastText">已完成操作</span>
+    </div>
+  </div>
+
+  <!-- 快速指南與快捷鍵 Modal -->
+  <div id="helpModal" class="hidden fixed inset-0 z-50 bg-slate-950/70 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="studio-panel max-w-lg w-full rounded-2xl p-5 sm:p-6 space-y-4">
+      <div class="flex items-center justify-between border-b border-slate-700/30 pb-3">
+        <div>
+          <h3 class="text-base font-bold text-main">操作指南與鍵盤快捷鍵 | Quick Guide</h3>
+          <p class="text-xs text-sub">圓錐曲線 3D + 2D 互動視覺化工作室</p>
+        </div>
+        <button id="btnCloseHelp" class="w-8 h-8 rounded-xl studio-subpanel flex items-center justify-center text-sub hover:text-main font-bold">✕</button>
+      </div>
+
+      <div class="space-y-3 text-xs text-sub leading-relaxed">
+        <div class="studio-subpanel p-3 rounded-xl space-y-1.5">
+          <div class="font-semibold text-main">🔬 核心教學功能亮點</div>
+          <p>• <strong class="text-amber-400">Dandelin 雙球證明</strong>：在 3D 雙圓錐內顯示與圓錐側面及切割平面同時相切的球體，切點即為焦點 <span class="font-mono-math">F₁, F₂</span>，切圓所在平面與切割平面交線即為準線。</p>
+          <p>• <strong class="text-rose-400">光學反射雷射 (Ray Tracing)</strong>：模擬橢圓迴音廊聚焦、拋物面探照燈平行光，以及雙曲面天文望遠鏡副鏡反射。</p>
+          <p>• <strong class="text-sky-400">統一極座標與天體軌道</strong>：以單一方程 <span class="font-mono-math">r = ℓ / (1 ± e cos φ)</span> 呈現不同離心率 <span class="font-mono-math">e</span> 對應的克卜勒軌道。</p>
+        </div>
+
+        <div class="grid grid-cols-2 gap-2 pt-1">
+          <div class="flex items-center justify-between studio-subpanel px-3 py-2 rounded-lg">
+            <span>連續切割動畫</span><span class="kbd-tag">Space</span>
+          </div>
+          <div class="flex items-center justify-between studio-subpanel px-3 py-2 rounded-lg">
+            <span>切換曲線預設</span><span class="kbd-tag">1 ~ 7</span>
+          </div>
+          <div class="flex items-center justify-between studio-subpanel px-3 py-2 rounded-lg">
+            <span>Dandelin 雙球開關</span><span class="kbd-tag">D</span>
+          </div>
+          <div class="flex items-center justify-between studio-subpanel px-3 py-2 rounded-lg">
+            <span>軌跡 / 光學模式切換</span><span class="kbd-tag">L</span>
+          </div>
+          <div class="flex items-center justify-between studio-subpanel px-3 py-2 rounded-lg">
+            <span>重設 3D 與 2D 視角</span><span class="kbd-tag">R</span>
+          </div>
+          <div class="flex items-center justify-between studio-subpanel px-3 py-2 rounded-lg">
+            <span>深色 / 學術白紙主題</span><span class="kbd-tag">T</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 頂部旗艦導覽列 -->
+  <header class="border-b border-slate-800/40 bg-slate-950/60 backdrop-blur-xl sticky top-0 z-30" style="background: var(--bg-panel); border-color: var(--border-hairline);">
+    <div class="max-w-[1640px] mx-auto px-4 py-2.5 flex flex-wrap items-center justify-between gap-2.5">
+      <!-- 品牌識別 -->
+      <div class="flex items-center gap-3">
+        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-sky-500 via-blue-600 to-indigo-600 flex items-center justify-center shadow-lg shadow-sky-500/25 shrink-0">
+          <svg class="w-5 h-5 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <path d="M12 3L4 20h16L12 3z" />
+            <ellipse cx="12" cy="14" rx="5.5" ry="2" stroke="#7dd3fc" />
+          </svg>
+        </div>
+        <div>
+          <div class="flex items-center gap-2">
+            <h1 class="text-sm sm:text-base font-bold tracking-tight text-main">
+              圓錐曲線 3D + 2D 視覺化工作室
+            </h1>
+            <span class="hidden md:inline-block text-[11px] font-mono-math font-medium px-2 py-0.5 rounded-full studio-subpanel text-sub">
+              Conic Sections Studio
+            </span>
+          </div>
+          <p class="text-[11px] text-sub hidden sm:block">
+            Dandelin 雙球幾何證明 • 光學反射雷射追蹤 • 統一極座標與天體軌道
+          </p>
+        </div>
+      </div>
+
+      <!-- 右側狀態徽章與功能動作群組 -->
+      <div class="flex items-center gap-2 flex-wrap">
+        <!-- 當前圓錐曲線動態徽章 -->
+        <div id="conicBadge" class="px-3 py-1.5 rounded-xl border text-xs sm:text-sm font-bold flex items-center gap-2 transition-all duration-300 bg-sky-500/15 border-sky-400/40 text-sky-400">
+          <span id="conicDot" class="w-2.5 h-2.5 rounded-full bg-sky-400 animate-pulse"></span>
+          <span id="conicTitle">圓形 Circle</span>
+          <span id="conicEccBadge" class="font-mono-math text-xs opacity-90 ml-0.5">e = 0.00</span>
+        </div>
+
+        <!-- 連續切割動畫按鈕 -->
+        <button id="btnMorphAnim" title="快捷鍵: Space" class="px-3 py-1.5 rounded-xl text-xs sm:text-sm font-semibold flex items-center gap-1.5 transition-all bg-indigo-600 hover:bg-indigo-500 text-white shadow-lg shadow-indigo-600/25 active:scale-95">
+          <svg id="iconMorphPlay" class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20"><path d="M6.3 2.841A1.5 1.5 0 004 4.11V15.89a1.5 1.5 0 002.3 1.269l9.344-5.89a1.5 1.5 0 000-2.538L6.3 2.84z"/></svg>
+          <svg id="iconMorphPause" class="w-4 h-4 hidden" fill="currentColor" viewBox="0 0 20 20"><path d="M5.75 3a.75.75 0 00-.75.75v12.5c0 .414.336.75.75.75h1.5a.75.75 0 00.75-.75V3.75A.75.75 0 007.25 3h-1.5zM12.75 3a.75.75 0 00-.75.75v12.5c0 .414.336.75.75.75h1.5a.75.75 0 00.75-.75V3.75a.75.75 0 00-.75-.75h-1.5z"/></svg>
+          <span id="textMorphBtn">連續切割動畫</span>
+        </button>
+
+        <!-- 深色 / 學術白紙主題切換 -->
+        <button id="btnThemeToggle" title="切換 Studio Dark / Academic Paper 投影模式 (快捷鍵: T)" class="px-2.5 py-1.5 rounded-xl text-xs font-medium studio-subpanel hover:border-sky-400/50 text-main flex items-center gap-1.5 transition active:scale-95">
+          <span id="themeIcon">☀️</span>
+          <span id="themeLabel" class="hidden md:inline">學術白紙</span>
+        </button>
+
+        <!-- 匯出高畫質 PNG -->
+        <button id="btnExportPng" title="匯出 2x Retina 雙畫面教學圖卡 PNG" class="px-2.5 py-1.5 rounded-xl text-xs font-medium studio-subpanel hover:border-emerald-400/50 text-main flex items-center gap-1.5 transition active:scale-95">
+          <svg class="w-3.5 h-3.5 text-emerald-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
+          <span class="hidden sm:inline">匯出圖卡</span>
+        </button>
+
+        <!-- 複製分享連結 -->
+        <button id="btnShareLink" title="複製當前參數永久網址" class="px-2.5 py-1.5 rounded-xl text-xs font-medium studio-subpanel hover:border-sky-400/50 text-main flex items-center gap-1.5 transition active:scale-95">
+          <svg class="w-3.5 h-3.5 text-sky-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1"/></svg>
+          <span class="hidden sm:inline">分享連結</span>
+        </button>
+
+        <!-- 說明與快捷鍵按鈕 -->
+        <button id="btnOpenHelp" title="操作指南與快捷鍵" class="w-8 h-8 rounded-xl studio-subpanel hover:border-sky-400/50 text-sub hover:text-main text-xs font-bold flex items-center justify-center transition">
+          ?
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- 主要工作區 -->
+  <main class="flex-1 max-w-[1640px] w-full mx-auto p-3 sm:p-4 flex flex-col gap-3.5">
+
+    <!-- 頂部曲線預設列與疊加圖層開關 -->
+    <section class="studio-panel rounded-2xl p-2.5 sm:px-3.5 flex flex-wrap items-center justify-between gap-2.5">
+      <div class="flex items-center gap-1.5 sm:gap-2 flex-wrap">
+        <span class="text-xs font-semibold text-sub px-1">曲線預設：</span>
+        <button data-preset="circle" class="preset-btn px-2.5 sm:px-3 py-1.5 rounded-xl text-xs font-medium studio-subpanel hover:border-sky-400/60 text-main transition-all flex items-center gap-1.5">
+          <span class="w-2 h-2 rounded-full bg-sky-400"></span>
+          圓形 Circle <span class="kbd-tag hidden sm:inline">1</span>
+        </button>
+        <button data-preset="ellipse" class="preset-btn px-2.5 sm:px-3 py-1.5 rounded-xl text-xs font-medium studio-subpanel hover:border-emerald-400/60 text-main transition-all flex items-center gap-1.5">
+          <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+          橢圓 Ellipse <span class="kbd-tag hidden sm:inline">2</span>
+        </button>
+        <button data-preset="parabola" class="preset-btn px-2.5 sm:px-3 py-1.5 rounded-xl text-xs font-medium studio-subpanel hover:border-amber-400/60 text-main transition-all flex items-center gap-1.5">
+          <span class="w-2 h-2 rounded-full bg-amber-400"></span>
+          拋物線 Parabola <span class="kbd-tag hidden sm:inline">3</span>
+        </button>
+        <button data-preset="hyperbola" class="preset-btn px-2.5 sm:px-3 py-1.5 rounded-xl text-xs font-medium studio-subpanel hover:border-rose-400/60 text-main transition-all flex items-center gap-1.5">
+          <span class="w-2 h-2 rounded-full bg-rose-400"></span>
+          雙曲線 Hyperbola <span class="kbd-tag hidden sm:inline">4</span>
+        </button>
+
+        <!-- 退化情形下拉選單 -->
+        <div class="relative inline-block">
+          <button id="btnDegenerateMenu" class="preset-btn px-2.5 sm:px-3 py-1.5 rounded-xl text-xs font-medium studio-subpanel hover:border-purple-400/60 text-main transition-all flex items-center gap-1.5">
+            <span class="w-2 h-2 rounded-full bg-purple-400"></span>
+            退化情形 Degenerate ▾
+          </button>
+          <div id="degenerateDropdown" class="hidden absolute left-0 mt-1.5 w-60 rounded-xl hud-glass shadow-2xl p-1.5 z-40">
+            <button data-preset="deg_point" class="w-full text-left px-3 py-2 rounded-lg text-xs hover:bg-purple-500/20 text-main transition flex justify-between items-center">
+              <span>• 單一點 Point <span class="text-dim">(d=0)</span></span>
+              <span class="kbd-tag">5</span>
+            </button>
+            <button data-preset="deg_line" class="w-full text-left px-3 py-2 rounded-lg text-xs hover:bg-purple-500/20 text-main transition flex justify-between items-center">
+              <span>╱ 單一直線 Single Line <span class="text-dim">(θ=90°-α)</span></span>
+              <span class="kbd-tag">6</span>
+            </button>
+            <button data-preset="deg_lines" class="w-full text-left px-3 py-2 rounded-lg text-xs hover:bg-purple-500/20 text-main transition flex justify-between items-center">
+              <span>✕ 兩相交直線 Intersecting</span>
+              <span class="kbd-tag">7</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 幾何圖層開關群組 -->
+      <div class="flex items-center gap-2.5 sm:gap-3.5 text-xs text-sub flex-wrap px-1">
+        <label class="flex items-center gap-1.5 cursor-pointer select-none px-2.5 py-1 rounded-lg bg-amber-500/10 border border-amber-400/35 text-amber-400 font-medium" title="快捷鍵: D">
+          <input type="checkbox" id="chkDandelin" checked class="accent-amber-400 w-3.5 h-3.5 rounded">
+          <span>Dandelin 雙球證明</span>
+        </label>
+        <label class="flex items-center gap-1.5 cursor-pointer select-none">
+          <input type="checkbox" id="chkAngleArc" checked class="accent-sky-400 w-3.5 h-3.5 rounded">
+          <span>3D 角度弧</span>
+        </label>
+        <label class="flex items-center gap-1.5 cursor-pointer select-none">
+          <input type="checkbox" id="chkFoci" checked class="accent-sky-400 w-3.5 h-3.5 rounded">
+          <span>焦點 / 準線</span>
+        </label>
+        <label class="flex items-center gap-1.5 cursor-pointer select-none">
+          <input type="checkbox" id="chkAxes" checked class="accent-sky-400 w-3.5 h-3.5 rounded">
+          <span>軸線 / 漸近線</span>
+        </label>
+      </div>
+    </section>
+
+    <!-- 雙視窗主舞台：左側 3D 雙圓錐切割 + 右側 2D 座標/光學/極座標舞台 -->
+    <section class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+      
+      <!-- 左側：3D 雙圓錐、切割平面與 Dandelin 雙球 -->
+      <div class="studio-panel rounded-2xl overflow-hidden flex flex-col relative h-[410px] sm:h-[470px] lg:h-[530px]">
+        <!-- 視窗頂部列 -->
+        <div class="px-4 py-2.5 border-b flex items-center justify-between z-10 gap-2" style="border-color: var(--border-hairline);">
+          <div class="flex items-center gap-2 min-w-0">
+            <span class="px-2 py-0.5 rounded-md bg-sky-500/20 text-sky-400 font-mono-math text-xs font-bold shrink-0">3D VIEW</span>
+            <h2 class="text-xs sm:text-sm font-semibold text-main truncate">雙圓錐切割與 Dandelin 雙球模型</h2>
+          </div>
+          <div class="flex items-center gap-1.5 shrink-0">
+            <button id="btnZoomIn3D" title="放大 3D" class="w-7 h-7 rounded-lg studio-subpanel hover:border-sky-400/50 text-main text-sm font-bold flex items-center justify-center">+</button>
+            <button id="btnZoomOut3D" title="縮小 3D" class="w-7 h-7 rounded-lg studio-subpanel hover:border-sky-400/50 text-main text-sm font-bold flex items-center justify-center">−</button>
+            <button id="btnResetCam3D" title="重設視角 (快捷鍵: R)" class="px-2.5 h-7 rounded-lg studio-subpanel hover:border-sky-400/50 text-sub hover:text-main text-xs">重設視角</button>
+          </div>
+        </div>
+
+        <div class="relative flex-1 w-full h-full">
+          <canvas id="canvas3D"></canvas>
+
+          <!-- 左下 Liquid-Glass 角度與 Dandelin 幾何說明 HUD -->
+          <div class="absolute bottom-3 left-3 pointer-events-none hud-glass rounded-xl px-3.5 py-2.5 text-xs space-y-1 max-w-[82%]">
+            <div class="flex items-center justify-between gap-5">
+              <span class="text-sub">圓錐母線傾角 (90°−α):</span>
+              <span id="hudGenAngle" class="font-mono-math font-semibold text-main">60.0°</span>
+            </div>
+            <div class="flex items-center justify-between gap-5">
+              <span class="text-sub">切割平面傾角 (θ):</span>
+              <span id="hudPlaneAngle" class="font-mono-math font-semibold text-sky-400">0.0°</span>
+            </div>
+            <div class="text-[11px] text-amber-400 pt-1 border-t" style="border-color: var(--border-hairline);" id="hudDandelinInfo">
+              Dandelin 球體：切於圓錐之切圓與切割平面之焦點 F
+            </div>
+          </div>
+
+          <div class="hidden sm:block absolute bottom-3 right-3 pointer-events-none text-[11px] text-dim hud-glass px-2.5 py-1 rounded-lg">
+            拖曳慣性旋轉 • 滾輪縮放
+          </div>
+        </div>
+      </div>
+
+      <!-- 右側：2D 座標投影（軌跡定義驗證 / 光學反射雷射 / 極座標雷達網格） -->
+      <div class="studio-panel rounded-2xl overflow-hidden flex flex-col relative h-[410px] sm:h-[470px] lg:h-[530px]">
+        <!-- 視窗頂部模式切換與縮放控制 -->
+        <div class="px-3 sm:px-4 py-2 border-b flex flex-wrap items-center justify-between z-10 gap-2" style="border-color: var(--border-hairline);">
+          <div class="flex items-center gap-1 studio-subpanel p-1 rounded-xl">
+            <button id="modeLocusBtn" class="px-2.5 py-1 rounded-lg text-xs font-semibold bg-emerald-500/20 text-emerald-400 border border-emerald-400/40 transition">
+              📐 軌跡定義驗證
+            </button>
+            <button id="modeOpticsBtn" title="快捷鍵: L" class="px-2.5 py-1 rounded-lg text-xs font-semibold text-sub hover:text-main transition">
+              🔦 光學反射雷射
+            </button>
+          </div>
+
+          <div class="flex items-center gap-1.5">
+            <button id="btnToggleAnim2D" class="px-2.5 py-1 rounded-lg studio-subpanel hover:border-sky-400/50 text-xs text-main transition">
+              ⏸ 暫停
+            </button>
+            <button id="btnFit2D" title="自動縮放至最佳視野" class="px-2 py-1 rounded-lg studio-subpanel hover:border-sky-400/50 text-xs text-sub hover:text-main transition">
+              適應視野
+            </button>
+            <button id="btnZoomIn2D" title="放大 2D" class="w-7 h-7 rounded-lg studio-subpanel hover:border-sky-400/50 text-main text-sm font-bold flex items-center justify-center">+</button>
+            <button id="btnZoomOut2D" title="縮小 2D" class="w-7 h-7 rounded-lg studio-subpanel hover:border-sky-400/50 text-main text-sm font-bold flex items-center justify-center">−</button>
+          </div>
+        </div>
+
+        <div class="relative flex-1 w-full h-full">
+          <canvas id="canvas2D"></canvas>
+
+          <!-- 光學反射模式浮動控制條 -->
+          <div id="opticsSubControl" class="hidden absolute top-3 left-3 right-3 sm:right-auto hud-glass border-rose-500/35 rounded-xl px-3 py-2 text-xs flex flex-wrap items-center gap-3 z-10">
+            <div class="flex items-center gap-1.5">
+              <span class="text-main font-medium">光束模式：</span>
+              <select id="selectRayCount" class="studio-subpanel rounded-lg px-2 py-0.5 text-main font-mono-math outline-none">
+                <option value="1">單束掃描 + 法線/反射角 (1)</option>
+                <option value="5" selected>扇形雷射光束 (5)</option>
+                <option value="11">全向光束 (11)</option>
+              </select>
+            </div>
+            <label id="wrapParabolaParallel" class="hidden flex items-center gap-1.5 cursor-pointer text-amber-400 font-medium">
+              <input type="checkbox" id="chkIncomingParallel" class="accent-amber-400">
+              <span>平行光入射聚光模式</span>
+            </label>
+          </div>
+
+          <!-- 右上天體軌道力學徽章（當切換至統一極座標模式時顯示） -->
+          <div id="orbitalBadge" class="hidden absolute top-3 right-3 pointer-events-none hud-glass rounded-xl px-3 py-2 text-xs space-y-0.5">
+            <div class="text-[10px] uppercase tracking-wider text-sky-400 font-bold">Keplerian Orbital Context</div>
+            <div id="orbitalText" class="font-semibold text-main">圓形封閉軌道 (Circular Orbit, e = 0)</div>
+          </div>
+
+          <!-- 左下即時幾何不變量 / 光學反射數據 HUD -->
+          <div id="locusHud" class="absolute bottom-3 left-3 right-3 sm:right-auto pointer-events-none hud-glass rounded-xl px-3.5 py-2.5 text-xs">
+            <div class="font-semibold text-main mb-1 flex items-center gap-1.5">
+              <span id="hud2DDot" class="w-2 h-2 rounded-full bg-amber-400"></span>
+              <span id="locusRuleTitle">圓的定義：動點到圓心距離為定值</span>
+            </div>
+            <div id="locusLiveCalc" class="font-mono-math text-amber-400 text-xs sm:text-sm font-medium">
+              r = |PF| = 0.87
+            </div>
+          </div>
+
+          <div class="hidden sm:block absolute bottom-3 right-3 pointer-events-none text-[11px] text-dim hud-glass px-2.5 py-1 rounded-lg">
+            拖曳平移 • 滾輪縮放
+          </div>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- 底部精密控制台與即時方程式檢視器 -->
+    <section class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+      
+      <!-- 參數控制區 (6 欄) -->
+      <div class="lg:col-span-6 studio-panel rounded-2xl p-4 sm:p-5 flex flex-col justify-between gap-4">
+        <div class="flex items-center justify-between">
+          <h3 class="text-sm font-bold text-main flex items-center gap-2">
+            <svg class="w-4 h-4 text-sky-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 6V4m0 2a2 2 0 100 4m0-4a2 2 0 110 4m-6 8a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4m6 6v10m6-2a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4"/></svg>
+            空間切割幾何參數 (Cutting Plane Parameters)
+          </h3>
+          <span class="text-xs text-sub">即時同步 3D 與 2D</span>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3.5">
+          <!-- 切割平面傾角 θ -->
+          <div class="studio-subpanel p-3.5 rounded-xl flex flex-col gap-2">
+            <div class="flex justify-between items-center">
+              <label for="sliderTheta" class="text-xs font-medium text-sub">平面傾角 (θ)</label>
+              <span id="valTheta" class="font-mono-math text-sm font-bold text-sky-400">0.0°</span>
+            </div>
+            <input type="range" id="sliderTheta" min="0" max="88" step="0.5" value="0" />
+            <div class="flex justify-between text-[10px] text-dim font-mono-math">
+              <span>0° 水平</span>
+              <span>45°</span>
+              <span>88° 陡峭</span>
+            </div>
+          </div>
+
+          <!-- 平面高度平移 d -->
+          <div class="studio-subpanel p-3.5 rounded-xl flex flex-col gap-2">
+            <div class="flex justify-between items-center">
+              <label for="sliderOffset" class="text-xs font-medium text-sub">平面高度平移 (d)</label>
+              <span id="valOffset" class="font-mono-math text-sm font-bold text-emerald-400">1.50</span>
+            </div>
+            <input type="range" id="sliderOffset" min="-2.5" max="2.5" step="0.05" value="1.5" />
+            <div class="flex justify-between text-[10px] text-dim font-mono-math">
+              <span>-2.5 下錐</span>
+              <span>0 頂點</span>
+              <span>+2.5 上錐</span>
+            </div>
+          </div>
+
+          <!-- 圓錐半頂角 α -->
+          <div class="studio-subpanel p-3.5 rounded-xl flex flex-col gap-2">
+            <div class="flex justify-between items-center">
+              <label for="sliderAlpha" class="text-xs font-medium text-sub">圓錐半頂角 (α)</label>
+              <span id="valAlpha" class="font-mono-math text-sm font-bold text-amber-400">30.0°</span>
+            </div>
+            <input type="range" id="sliderAlpha" min="15" max="55" step="0.5" value="30" />
+            <div class="flex justify-between text-[10px] text-dim font-mono-math">
+              <span>15° 尖銳</span>
+              <span>30°</span>
+              <span>55° 寬扁</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 動畫速率與數學定理提示 -->
+        <div class="flex flex-wrap items-center justify-between gap-3 pt-2 border-t text-xs" style="border-color: var(--border-hairline);">
+          <div class="flex items-center gap-2">
+            <span class="text-sub">動畫速率：</span>
+            <input type="range" id="sliderSpeed" min="0.2" max="2.5" step="0.1" value="1.0" class="w-28" />
+            <span id="valSpeed" class="font-mono-math text-main font-semibold">1.0x</span>
+          </div>
+          <div class="text-sub">
+            離心率定理：<span class="font-mono-math text-sky-400 font-semibold">e = sin(θ) / cos(α)</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- 即時方程式檢視器（標準式 / 一般二次式 / 統一極座標式）(6 欄) -->
+      <div class="lg:col-span-6 studio-panel rounded-2xl p-4 sm:p-5 flex flex-col justify-between gap-3">
+        <div class="flex items-center justify-between gap-2 flex-wrap">
+          <h3 class="text-sm font-bold text-main flex items-center gap-2">
+            <svg class="w-4 h-4 text-emerald-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z"/></svg>
+            即時方程式與代數不變量
+          </h3>
+
+          <!-- 三種方程式表示法切換器 -->
+          <div class="flex items-center gap-1 studio-subpanel p-1 rounded-xl text-xs">
+            <button id="eqModeCartesian" class="px-2.5 py-1 rounded-lg font-semibold bg-sky-500/20 text-sky-400 border border-sky-400/40 transition">
+              標準方程式
+            </button>
+            <button id="eqModeGeneral" class="px-2.5 py-1 rounded-lg font-semibold text-sub hover:text-main transition">
+              一般二次式
+            </button>
+            <button id="eqModePolar" class="px-2.5 py-1 rounded-lg font-semibold text-sub hover:text-main transition">
+              統一極座標式
+            </button>
+          </div>
+        </div>
+
+        <!-- 方程式主顯示框 -->
+        <div class="studio-subpanel rounded-xl p-3.5 text-center">
+          <div id="formulaSubtitle" class="text-[11px] text-sub mb-1">2D 截面直角座標標準方程式 (Cartesian Standard Form)</div>
+          <div id="formulaDisplay" class="font-mono-math text-base sm:text-lg font-bold text-sky-400 tracking-wide overflow-x-auto">
+            x² + y² = 0.87²
+          </div>
+        </div>
+
+        <!-- 四格核心幾何參數 -->
+        <div class="grid grid-cols-4 gap-2 text-center">
+          <div class="studio-subpanel rounded-xl p-2">
+            <div class="text-[11px] text-sub">離心率 (e)</div>
+            <div id="paramE" class="font-mono-math text-sm font-bold text-main mt-0.5">0.000</div>
+          </div>
+          <div class="studio-subpanel rounded-xl p-2">
+            <div class="text-[11px] text-sub" id="labelParamA">半徑 (r)</div>
+            <div id="paramA" class="font-mono-math text-sm font-bold text-sky-400 mt-0.5">0.87</div>
+          </div>
+          <div class="studio-subpanel rounded-xl p-2">
+            <div class="text-[11px] text-sub" id="labelParamB">半通徑 (ℓ)</div>
+            <div id="paramB" class="font-mono-math text-sm font-bold text-emerald-400 mt-0.5">0.87</div>
+          </div>
+          <div class="studio-subpanel rounded-xl p-2">
+            <div class="text-[11px] text-sub" id="labelParamC">焦距 (c)</div>
+            <div id="paramC" class="font-mono-math text-sm font-bold text-amber-400 mt-0.5">0.00</div>
+          </div>
+        </div>
+
+        <p id="conicDescText" class="text-xs text-sub leading-relaxed">
+          切割平面與圓錐中心軸完全垂直（θ = 0°），交線為圓形，離心率 e = 0。
+        </p>
+      </div>
+
+    </section>
+  </main>
+
+  <script>
+    /**
+     * 圓錐曲線 3D + 2D 旗艦視覺化工作室 (Conic Sections Studio Pro)
+     * ---------------------------------------------------------------
+     * - 零外部建置依賴，單檔直接部署於 GitHub Pages
+     * - 支援 Studio Dark / Academic Paper Light 雙主題
+     * - 3D 雙圓錐慣性軌道相機、立體漸層雙圓錐、空間角度弧線、Dandelin 雙球幾何證明
+     * - 2D 自適應網格、極座標雷達網格、光學反射雷射（含法線與入射/反射角標註）、軌跡不變量即時驗證
+     * - 標準方程式 / 一般二次方程式 (Ax² + Cy² + Dx + F = 0) / 統一極座標方程式即時轉換
+     */
+
+    // ==========================================
+    // 1. 應用程式狀態 (Application State)
+    // ==========================================
+    const state = {
+      theme: 'dark',     // 'dark' | 'light'
+      thetaDeg: 0,       // 切割平面傾角 (0° ~ 88°)
+      offsetD: 1.5,      // 平面 z 軸截距 (-2.5 ~ 2.5)
+      alphaDeg: 30,      // 圓錐半頂角 (15° ~ 55°)
+      coneHeight: 3.35,  // 3D 圓錐單側高度
+
+      // 動畫與互動模式
+      isMorphing: false,
+      morphTime: 0,
+      animSpeed: 1.0,
+      pointParamT: 0.65,
+      isAnim2DPaused: false,
+      mode2D: 'locus',         // 'locus' | 'optics'
+      eqMode: 'cartesian',     // 'cartesian' | 'general' | 'polar'
+      rayCount: 5,
+      incomingParallel: false,
+
+      // 顯示圖層開關
+      showDandelin: true,
+      showAngleArc: true,
+      showFoci: true,
+      showAxes: true,
+
+      // 3D 慣性軌道相機 (Target + Current 實現平滑阻尼)
+      camYaw: -0.68,
+      camPitch: 0.34,
+      camZoom: 1.0,
+      targetYaw: -0.68,
+      targetPitch: 0.34,
+      targetZoom: 1.0,
+      isDragging3D: false,
+      lastX3D: 0,
+      lastY3D: 0,
+
+      // 2D 畫布縮放與平移
+      zoom2D: 1.0,
+      panX2D: 0,
+      panY2D: 0,
+      isDragging2D: false,
+      lastX2D: 0,
+      lastY2D: 0
+    };
+
+    const CONIC_THEMES = {
+      circle: {
+        name: '圓形 Circle',
+        colorDark: '#38bdf8',
+        colorLight: '#0284c7',
+        glow: 'rgba(56, 189, 248, 0.5)',
+        badgeClass: 'bg-sky-500/15 border-sky-400/40 text-sky-400',
+        dotClass: 'bg-sky-400'
+      },
+      ellipse: {
+        name: '橢圓 Ellipse',
+        colorDark: '#34d399',
+        colorLight: '#059669',
+        glow: 'rgba(52, 211, 153, 0.5)',
+        badgeClass: 'bg-emerald-500/15 border-emerald-400/40 text-emerald-400',
+        dotClass: 'bg-emerald-400'
+      },
+      parabola: {
+        name: '拋物線 Parabola',
+        colorDark: '#fbbf24',
+        colorLight: '#d97706',
+        glow: 'rgba(251, 191, 36, 0.5)',
+        badgeClass: 'bg-amber-500/15 border-amber-400/40 text-amber-400',
+        dotClass: 'bg-amber-400'
+      },
+      hyperbola: {
+        name: '雙曲線 Hyperbola',
+        colorDark: '#fb7185',
+        colorLight: '#e11d48',
+        glow: 'rgba(251, 113, 133, 0.5)',
+        badgeClass: 'bg-rose-500/15 border-rose-400/40 text-rose-400',
+        dotClass: 'bg-rose-400'
+      },
+      degenerate: {
+        name: '退化情形 Degenerate',
+        colorDark: '#c084fc',
+        colorLight: '#7c3aed',
+        glow: 'rgba(192, 132, 252, 0.5)',
+        badgeClass: 'bg-purple-500/15 border-purple-400/40 text-purple-400',
+        dotClass: 'bg-purple-400'
+      }
+    };
+
+    function getThemeColor(themeObj) {
+      return state.theme === 'dark' ? themeObj.colorDark : themeObj.colorLight;
+    }
+
+    // ==========================================
+    // 2. 精確圓錐截面與 Dandelin 雙球幾何求解器
+    // ==========================================
+    function computeConicGeometry() {
+      const alpha = (state.alphaDeg * Math.PI) / 180;
+      const theta = (state.thetaDeg * Math.PI) / 180;
+      const d = state.offsetD;
+
+      const sinA = Math.sin(alpha);
+      const cosA = Math.cos(alpha);
+      const tanA = Math.tan(alpha);
+      const sinT = Math.sin(theta);
+      const cosT = Math.cos(theta);
+      const tanT = Math.tan(theta);
+
+      const e = sinT / cosA;
+      const genAngleDeg = 90 - state.alphaDeg;
+      const epsAngle = 0.35;
+      const epsOffset = 0.04;
+
+      const isDegenerate = Math.abs(d) < epsOffset;
+      let type = 'ellipse';
+      let subType = '';
+
+      if (isDegenerate) {
+        type = 'degenerate';
+        if (Math.abs(state.thetaDeg - genAngleDeg) <= epsAngle) subType = 'line';
+        else if (state.thetaDeg < genAngleDeg) subType = 'point';
+        else subType = 'lines';
+      } else {
+        if (state.thetaDeg < 0.25) type = 'circle';
+        else if (Math.abs(state.thetaDeg - genAngleDeg) <= epsAngle) type = 'parabola';
+        else if (state.thetaDeg < genAngleDeg) type = 'ellipse';
+        else type = 'hyperbola';
+      }
+
+      const K = cosT * cosT - sinT * sinT * tanA * tanA;
+      let a = 0, b = 0, c = 0, p = 0, semiLatus = 0, focusDirectrixDist = Infinity;
+
+      if (type === 'circle' || type === 'ellipse') {
+        const safeK = Math.max(K, 1e-4);
+        const rhs = (d * d * tanA * tanA * cosT * cosT) / safeK;
+        a = Math.sqrt(Math.max(rhs / safeK, 0));
+        b = Math.sqrt(Math.max(rhs, 0));
+        c = Math.sqrt(Math.max(a * a - b * b, 0));
+        semiLatus = a > 1e-5 ? (b * b) / a : 0;
+        focusDirectrixDist = e > 1e-4 ? semiLatus / e : Infinity;
+      } else if (type === 'parabola') {
+        p = Math.max(Math.abs(d * sinT * tanA * tanA) / 2, 0.08);
+        a = p;
+        b = 2 * p;
+        c = p;
+        semiLatus = 2 * p;
+        focusDirectrixDist = 2 * p;
+      } else if (type === 'hyperbola') {
+        const negK = Math.max(-K, 1e-4);
+        const rhs = (d * d * tanA * tanA * cosT * cosT) / negK;
+        a = Math.sqrt(Math.max(rhs / negK, 0.02));
+        b = Math.sqrt(Math.max(rhs, 0.02));
+        c = Math.sqrt(a * a + b * b);
+        semiLatus = (b * b) / a;
+        focusDirectrixDist = semiLatus / e;
+      } else if (type === 'degenerate' && subType === 'lines') {
+        const negK = Math.max(-K, 1e-4);
+        a = Math.sqrt(negK);
+        b = tanA * sinT;
+      }
+
+      // 求解 3D Dandelin 內切球體
+      const dandelinSpheres = [];
+      if (!isDegenerate) {
+        const denom1 = cosT + sinA;
+        const denom2 = cosT - sinA;
+
+        if (Math.abs(denom1) > 1e-4) {
+          const zs1 = (d * cosT) / denom1;
+          const rs1 = Math.abs(zs1) * sinA;
+          const sign1 = (d - zs1) >= 0 ? 1 : -1;
+          const fx1 = -sign1 * rs1 * sinT;
+          const fz1 = zs1 + sign1 * rs1 * cosT;
+          const zRing1 = zs1 * cosA * cosA;
+          const rRing1 = Math.abs(zRing1) * tanA;
+          if (rs1 > 0.04 && Math.abs(zs1) < state.coneHeight * 1.18) {
+            dandelinSpheres.push({ zs: zs1, rs: rs1, fx: fx1, fy: 0, fz: fz1, zRing: zRing1, rRing: rRing1, label: 'F₁' });
+          }
+        }
+
+        if (type !== 'parabola' && Math.abs(denom2) > 0.04) {
+          const zs2 = (d * cosT) / denom2;
+          const rs2 = Math.abs(zs2) * sinA;
+          const sign2 = (d - zs2) >= 0 ? 1 : -1;
+          const fx2 = -sign2 * rs2 * sinT;
+          const fz2 = zs2 + sign2 * rs2 * cosT;
+          const zRing2 = zs2 * cosA * cosA;
+          const rRing2 = Math.abs(zRing2) * tanA;
+          if (rs2 > 0.04 && Math.abs(zs2) < state.coneHeight * 1.38) {
+            dandelinSpheres.push({ zs: zs2, rs: rs2, fx: fx2, fy: 0, fz: fz2, zRing: zRing2, rRing: rRing2, label: 'F₂' });
+          }
+        }
+      }
+
+      return {
+        type, subType, e, alpha, theta, d,
+        sinA, cosA, tanA, sinT, cosT, tanT,
+        genAngleDeg, a, b, c, p, semiLatus, focusDirectrixDist,
+        dandelinSpheres
+      };
+    }
+
+    // ==========================================
+    // 3. 3D 透視投影與高精度雙圓錐渲染引擎
+    // ==========================================
+    const canvas3D = document.getElementById('canvas3D');
+    const ctx3D = canvas3D.getContext('2d');
+
+    function project3D(x, y, z, width, height) {
+      const cosY = Math.cos(state.camYaw);
+      const sinY = Math.sin(state.camYaw);
+      const x1 = x * cosY - y * sinY;
+      const y1 = x * sinY + y * cosY;
+      const z1 = z;
+
+      const cosP = Math.cos(state.camPitch);
+      const sinP = Math.sin(state.camPitch);
+      const y2 = y1 * cosP - z1 * sinP;
+      const z2 = y1 * sinP + z1 * cosP;
+
+      const fov = 8.6;
+      const depth = fov + y2;
+      const scale = (Math.min(width, height) * 0.215 * state.camZoom) * (fov / Math.max(depth, 1.5));
+
+      return {
+        sx: width * 0.5 + x1 * scale,
+        sy: height * 0.52 - z2 * scale,
+        depth: y2,
+        scale
+      };
+    }
+
+    function render3D(geom) {
+      const rect = canvas3D.parentElement.getBoundingClientRect();
+      const dpr = window.devicePixelRatio || 1;
+      if (canvas3D.width !== Math.floor(rect.width * dpr) || canvas3D.height !== Math.floor(rect.height * dpr)) {
+        canvas3D.width = Math.floor(rect.width * dpr);
+        canvas3D.height = Math.floor(rect.height * dpr);
+      }
+
+      const w = rect.width;
+      const h = rect.height;
+      const isDark = state.theme === 'dark';
+      ctx3D.save();
+      ctx3D.scale(dpr, dpr);
+      ctx3D.clearRect(0, 0, w, h);
+
+      const H = state.coneHeight;
+      const R = H * geom.tanA;
+      const theme = CONIC_THEMES[geom.type];
+      const curveColor = getThemeColor(theme);
+
+      // 1. 空間基準地板網格
+      ctx3D.strokeStyle = isDark ? 'rgba(148, 163, 184, 0.08)' : 'rgba(15, 23, 42, 0.07)';
+      ctx3D.lineWidth = 1;
+      for (let g = -3; g <= 3; g += 1) {
+        const p1 = project3D(g, -3, -H, w, h);
+        const p2 = project3D(g, 3, -H, w, h);
+        ctx3D.beginPath(); ctx3D.moveTo(p1.sx, p1.sy); ctx3D.lineTo(p2.sx, p2.sy); ctx3D.stroke();
+
+        const p3 = project3D(-3, g, -H, w, h);
+        const p4 = project3D(3, g, -H, w, h);
+        ctx3D.beginPath(); ctx3D.moveTo(p3.sx, p3.sy); ctx3D.lineTo(p4.sx, p4.sy); ctx3D.stroke();
+      }
+
+      // 2. 雙圓錐半透明立體表面著色（左右輪廓三角形填充）
+      const viewAngle = state.camYaw + Math.PI / 2;
+      const apex = project3D(0, 0, 0, w, h);
+      const angL = viewAngle - Math.PI / 2;
+      const angR = viewAngle + Math.PI / 2;
+
+      const topL = project3D(R * Math.cos(angL), R * Math.sin(angL), H, w, h);
+      const topR = project3D(R * Math.cos(angR), R * Math.sin(angR), H, w, h);
+      const botL = project3D(-R * Math.cos(angL), -R * Math.sin(angL), -H, w, h);
+      const botR = project3D(-R * Math.cos(angR), -R * Math.sin(angR), -H, w, h);
+
+      const coneFill = isDark ? 'rgba(148, 163, 184, 0.06)' : 'rgba(15, 23, 42, 0.045)';
+      ctx3D.fillStyle = coneFill;
+      ctx3D.beginPath(); ctx3D.moveTo(apex.sx, apex.sy); ctx3D.lineTo(topL.sx, topL.sy); ctx3D.lineTo(topR.sx, topR.sy); ctx3D.closePath(); ctx3D.fill();
+      ctx3D.beginPath(); ctx3D.moveTo(apex.sx, apex.sy); ctx3D.lineTo(botL.sx, botL.sy); ctx3D.lineTo(botR.sx, botR.sy); ctx3D.closePath(); ctx3D.fill();
+
+      // 3. 圓錐緯度圓環與母線
+      const segs = 56;
+      [-H, -H * 0.5, H * 0.5, H].forEach((zr, idx) => {
+        const rr = Math.abs(zr) * geom.tanA;
+        ctx3D.beginPath();
+        for (let i = 0; i <= segs; i++) {
+          const ang = (i / segs) * Math.PI * 2;
+          const pt = project3D(rr * Math.cos(ang), rr * Math.sin(ang), zr, w, h);
+          if (i === 0) ctx3D.moveTo(pt.sx, pt.sy);
+          else ctx3D.lineTo(pt.sx, pt.sy);
+        }
+        ctx3D.strokeStyle = (idx === 0 || idx === 3)
+          ? (isDark ? 'rgba(148, 163, 184, 0.36)' : 'rgba(15, 23, 42, 0.28)')
+          : (isDark ? 'rgba(148, 163, 184, 0.13)' : 'rgba(15, 23, 42, 0.10)');
+        ctx3D.lineWidth = (idx === 0 || idx === 3) ? 1.4 : 1;
+        ctx3D.stroke();
+      });
+
+      const genCount = 16;
+      for (let i = 0; i < genCount; i++) {
+        const ang = (i / genCount) * Math.PI * 2;
+        const pT = project3D(R * Math.cos(ang), R * Math.sin(ang), H, w, h);
+        const pB = project3D(-R * Math.cos(ang), -R * Math.sin(ang), -H, w, h);
+        ctx3D.beginPath(); ctx3D.moveTo(pT.sx, pT.sy); ctx3D.lineTo(pB.sx, pB.sy);
+        ctx3D.strokeStyle = isDark ? 'rgba(148, 163, 184, 0.14)' : 'rgba(15, 23, 42, 0.10)';
+        ctx3D.lineWidth = 1;
+        ctx3D.stroke();
+      }
+
+      // 高光輪廓外母線
+      ctx3D.strokeStyle = isDark ? 'rgba(226, 232, 240, 0.45)' : 'rgba(15, 23, 42, 0.38)';
+      ctx3D.lineWidth = 1.6;
+      ctx3D.beginPath(); ctx3D.moveTo(topL.sx, topL.sy); ctx3D.lineTo(botL.sx, botL.sy); ctx3D.stroke();
+      ctx3D.beginPath(); ctx3D.moveTo(topR.sx, topR.sy); ctx3D.lineTo(botR.sx, botR.sy); ctx3D.stroke();
+
+      // 4. 中心軸與頂點
+      const axisTop = project3D(0, 0, H * 1.15, w, h);
+      const axisBot = project3D(0, 0, -H * 1.15, w, h);
+      ctx3D.save();
+      ctx3D.setLineDash([4, 4]);
+      ctx3D.beginPath(); ctx3D.moveTo(axisBot.sx, axisBot.sy); ctx3D.lineTo(axisTop.sx, axisTop.sy);
+      ctx3D.strokeStyle = isDark ? 'rgba(56, 189, 248, 0.42)' : 'rgba(2, 132, 199, 0.42)';
+      ctx3D.lineWidth = 1.2;
+      ctx3D.stroke();
+      ctx3D.restore();
+
+      ctx3D.beginPath();
+      ctx3D.arc(apex.sx, apex.sy, 4, 0, Math.PI * 2);
+      ctx3D.fillStyle = isDark ? '#f8fafc' : '#0f172a';
+      ctx3D.fill();
+
+      // 5. 切割平面（含表面細格線）
+      const planeHalfU = 3.25;
+      const planeHalfV = 2.85;
+      let uShift = 0;
+      if (geom.sinT > 0.15) {
+        uShift = Math.max(-2.2, Math.min(2.2, -geom.d / geom.sinT));
+        if (state.thetaDeg > 65) uShift *= 0.65;
+      }
+
+      const cornersUV = [
+        [uShift - planeHalfU, -planeHalfV],
+        [uShift + planeHalfU, -planeHalfV],
+        [uShift + planeHalfU, planeHalfV],
+        [uShift - planeHalfU, planeHalfV]
+      ];
+      const planePts = cornersUV.map(([u, v]) =>
+        project3D(u * geom.cosT, v, geom.d + u * geom.sinT, w, h)
+      );
+
+      ctx3D.beginPath();
+      planePts.forEach((pt, idx) => {
+        if (idx === 0) ctx3D.moveTo(pt.sx, pt.sy);
+        else ctx3D.lineTo(pt.sx, pt.sy);
+      });
+      ctx3D.closePath();
+      ctx3D.fillStyle = theme.glow.replace('0.5', isDark ? '0.13' : '0.11');
+      ctx3D.fill();
+      ctx3D.strokeStyle = curveColor;
+      ctx3D.globalAlpha = 0.55;
+      ctx3D.lineWidth = 1.5;
+      ctx3D.stroke();
+      ctx3D.globalAlpha = 1.0;
+
+      // 6. 3D 傾角對比弧線 (θ vs 90°-α)
+      if (state.showAngleArc) {
+        draw3DAngleComparison(geom, w, h, isDark, curveColor);
+      }
+
+      // 7. Dandelin 雙球模型
+      if (state.showDandelin && geom.dandelinSpheres.length > 0) {
+        drawDandelinSpheres3D(geom, w, h, isDark);
+      }
+
+      // 8. 高亮截面交線
+      draw3DIntersectionCurve(geom, H, w, h, curveColor);
+
+      ctx3D.restore();
+    }
+
+    function draw3DAngleComparison(geom, w, h, isDark, curveColor) {
+      // 在 XZ 平面右側 (x > 0, y = 0) 繪製參考水平線與傾角 θ 弧線
+      const originX = 1.65;
+      const originZ = -geom.tanA * originX; // 位於下圓錐右側母線上
+      const arcR = 0.72;
+      const pO = project3D(originX, 0, originZ, w, h);
+      const pH = project3D(originX + arcR * 1.25, 0, originZ, w, h);
+
+      ctx3D.save();
+      ctx3D.setLineDash([3, 3]);
+      ctx3D.strokeStyle = isDark ? 'rgba(148, 163, 184, 0.5)' : 'rgba(71, 85, 105, 0.55)';
+      ctx3D.lineWidth = 1.1;
+      ctx3D.beginPath(); ctx3D.moveTo(pO.sx, pO.sy); ctx3D.lineTo(pH.sx, pH.sy); ctx3D.stroke();
+
+      // 平面平行方向線段
+      const pT = project3D(originX + arcR * 1.25 * geom.cosT, 0, originZ + arcR * 1.25 * geom.sinT, w, h);
+      ctx3D.setLineDash([]);
+      ctx3D.strokeStyle = curveColor;
+      ctx3D.beginPath(); ctx3D.moveTo(pO.sx, pO.sy); ctx3D.lineTo(pT.sx, pT.sy); ctx3D.stroke();
+
+      // 角度弧線
+      if (geom.theta > 0.03) {
+        ctx3D.beginPath();
+        const steps = 20;
+        for (let i = 0; i <= steps; i++) {
+          const a = (i / steps) * geom.theta;
+          const pt = project3D(originX + arcR * Math.cos(a), 0, originZ + arcR * Math.sin(a), w, h);
+          if (i === 0) ctx3D.moveTo(pt.sx, pt.sy);
+          else ctx3D.lineTo(pt.sx, pt.sy);
+        }
+        ctx3D.stroke();
+        ctx3D.fillStyle = curveColor;
+        ctx3D.font = 'bold 11px "JetBrains Mono", monospace';
+        ctx3D.fillText(`θ=${state.thetaDeg.toFixed(0)}°`, pT.sx + 4, pT.sy);
+      }
+      ctx3D.restore();
+    }
+
+    function drawDandelinSpheres3D(geom, w, h, isDark) {
+      ctx3D.save();
+
+      geom.dandelinSpheres.forEach((sph, idx) => {
+        const centerProj = project3D(0, 0, sph.zs, w, h);
+        const radiusPx = sph.rs * centerProj.scale;
+
+        const grad = ctx3D.createRadialGradient(
+          centerProj.sx - radiusPx * 0.3,
+          centerProj.sy - radiusPx * 0.3,
+          radiusPx * 0.08,
+          centerProj.sx,
+          centerProj.sy,
+          radiusPx
+        );
+        const baseRgb = idx === 0
+          ? (isDark ? '251, 191, 36' : '217, 119, 6')
+          : (isDark ? '56, 189, 248' : '2, 132, 199');
+        grad.addColorStop(0, `rgba(${baseRgb}, 0.34)`);
+        grad.addColorStop(0.72, `rgba(${baseRgb}, 0.14)`);
+        grad.addColorStop(1, `rgba(${baseRgb}, 0.04)`);
+
+        ctx3D.beginPath();
+        ctx3D.arc(centerProj.sx, centerProj.sy, radiusPx, 0, Math.PI * 2);
+        ctx3D.fillStyle = grad;
+        ctx3D.fill();
+        ctx3D.strokeStyle = `rgba(${baseRgb}, 0.6)`;
+        ctx3D.lineWidth = 1.3;
+        ctx3D.stroke();
+
+        // 緯線環
+        [-0.45, 0, 0.45].forEach(lat => {
+          const zLat = sph.zs + lat * sph.rs;
+          const rLat = sph.rs * Math.sqrt(Math.max(0, 1 - lat * lat));
+          ctx3D.beginPath();
+          for (let i = 0; i <= 36; i++) {
+            const a = (i / 36) * Math.PI * 2;
+            const pt = project3D(rLat * Math.cos(a), rLat * Math.sin(a), zLat, w, h);
+            if (i === 0) ctx3D.moveTo(pt.sx, pt.sy);
+            else ctx3D.lineTo(pt.sx, pt.sy);
+          }
+          ctx3D.strokeStyle = `rgba(${baseRgb}, 0.2)`;
+          ctx3D.lineWidth = 0.9;
+          ctx3D.stroke();
+        });
+
+        // 切圓 (Tangent Circle)
+        if (Math.abs(sph.zRing) <= state.coneHeight) {
+          ctx3D.beginPath();
+          for (let i = 0; i <= 48; i++) {
+            const a = (i / 48) * Math.PI * 2;
+            const pt = project3D(sph.rRing * Math.cos(a), sph.rRing * Math.sin(a), sph.zRing, w, h);
+            if (i === 0) ctx3D.moveTo(pt.sx, pt.sy);
+            else ctx3D.lineTo(pt.sx, pt.sy);
+          }
+          ctx3D.strokeStyle = `rgba(${baseRgb}, 0.95)`;
+          ctx3D.lineWidth = 2.0;
+          ctx3D.stroke();
+
+          // 3D 準線交線
+          if (geom.sinT > 0.06) {
+            const uDir = (sph.zRing - geom.d) / geom.sinT;
+            const xDir = uDir * geom.cosT;
+            const zDir = sph.zRing;
+            if (Math.abs(uDir) < 3.4) {
+              const d1 = project3D(xDir, -2.5, zDir, w, h);
+              const d2 = project3D(xDir, 2.5, zDir, w, h);
+              ctx3D.save();
+              ctx3D.setLineDash([4, 4]);
+              ctx3D.strokeStyle = isDark ? '#c084fc' : '#7c3aed';
+              ctx3D.lineWidth = 1.6;
+              ctx3D.beginPath(); ctx3D.moveTo(d1.sx, d1.sy); ctx3D.lineTo(d2.sx, d2.sy); ctx3D.stroke();
+              ctx3D.restore();
+            }
+          }
+        }
+
+        // 切點焦點 F1 / F2
+        const focusProj = project3D(sph.fx, sph.fy, sph.fz, w, h);
+        ctx3D.beginPath();
+        ctx3D.arc(focusProj.sx, focusProj.sy, 5, 0, Math.PI * 2);
+        ctx3D.fillStyle = idx === 0 ? '#fbbf24' : '#38bdf8';
+        ctx3D.fill();
+        ctx3D.strokeStyle = isDark ? '#0f172a' : '#ffffff';
+        ctx3D.lineWidth = 1.4;
+        ctx3D.stroke();
+
+        ctx3D.fillStyle = isDark ? '#ffffff' : '#0f172a';
+        ctx3D.font = 'bold 11px "JetBrains Mono", monospace';
+        const tag = geom.type === 'circle' ? 'F' : (geom.type === 'parabola' ? 'F' : sph.label);
+        ctx3D.fillText(tag, focusProj.sx + 7, focusProj.sy - 6);
+      });
+
+      ctx3D.restore();
+    }
+
+    function draw3DIntersectionCurve(geom, H, w, h, curveColor) {
+      ctx3D.save();
+      ctx3D.strokeStyle = curveColor;
+      ctx3D.shadowColor = curveColor;
+      ctx3D.shadowBlur = state.theme === 'dark' ? 12 : 4;
+      ctx3D.lineWidth = 3.3;
+
+      const cotA = 1 / geom.tanA;
+      const steps = 240;
+
+      [1, -1].forEach(nappe => {
+        let drawing = false;
+        ctx3D.beginPath();
+        for (let i = 0; i <= steps; i++) {
+          const phi = (i / steps) * Math.PI * 2;
+          const denom = nappe * cotA - Math.cos(phi) * geom.tanT;
+          if (Math.abs(denom) < 1e-4) { drawing = false; continue; }
+
+          const r = geom.d / denom;
+          const z = nappe * r * cotA;
+          if (r >= 0 && Math.abs(z) <= H) {
+            const pt = project3D(r * Math.cos(phi), r * Math.sin(phi), z, w, h);
+            if (!drawing) { ctx3D.moveTo(pt.sx, pt.sy); drawing = true; }
+            else ctx3D.lineTo(pt.sx, pt.sy);
+          } else {
+            drawing = false;
+          }
+        }
+        ctx3D.stroke();
+      });
+
+      if (geom.type === 'degenerate') {
+        const apex = project3D(0, 0, 0, w, h);
+        if (geom.subType === 'point') {
+          ctx3D.beginPath(); ctx3D.arc(apex.sx, apex.sy, 6.5, 0, Math.PI * 2); ctx3D.fillStyle = curveColor; ctx3D.fill();
+        } else if (geom.subType === 'line') {
+          const rMax = H * geom.tanA;
+          const p1 = project3D(-rMax, 0, -H, w, h);
+          const p2 = project3D(rMax, 0, H, w, h);
+          ctx3D.beginPath(); ctx3D.moveTo(p1.sx, p1.sy); ctx3D.lineTo(p2.sx, p2.sy); ctx3D.stroke();
+        } else if (geom.subType === 'lines') {
+          const sinPhi = Math.sqrt(Math.max(0, 1 - Math.pow(1 / (geom.tanA * geom.tanT), 2)));
+          const cosPhi = 1 / (geom.tanA * geom.tanT);
+          const rMax = H * geom.tanA;
+          [-1, 1].forEach(s => {
+            const p1 = project3D(-rMax * cosPhi, -s * rMax * sinPhi, -H, w, h);
+            const p2 = project3D(rMax * cosPhi, s * rMax * sinPhi, H, w, h);
+            ctx3D.beginPath(); ctx3D.moveTo(p1.sx, p1.sy); ctx3D.lineTo(p2.sx, p2.sy); ctx3D.stroke();
+          });
+        }
+      }
+      ctx3D.restore();
+    }
+
+    // ==========================================
+    // 4. 2D 座標平面、光學反射與極座標渲染引擎
+    // ==========================================
+    const canvas2D = document.getElementById('canvas2D');
+    const ctx2D = canvas2D.getContext('2d');
+
+    function render2D(geom) {
+      const rect = canvas2D.parentElement.getBoundingClientRect();
+      const dpr = window.devicePixelRatio || 1;
+      if (canvas2D.width !== Math.floor(rect.width * dpr) || canvas2D.height !== Math.floor(rect.height * dpr)) {
+        canvas2D.width = Math.floor(rect.width * dpr);
+        canvas2D.height = Math.floor(rect.height * dpr);
+      }
+
+      const w = rect.width;
+      const h = rect.height;
+      const isDark = state.theme === 'dark';
+      ctx2D.save();
+      ctx2D.scale(dpr, dpr);
+      ctx2D.clearRect(0, 0, w, h);
+
+      const theme = CONIC_THEMES[geom.type];
+      const curveColor = getThemeColor(theme);
+
+      let maxExtent = 3.2;
+      if (geom.type === 'circle' || geom.type === 'ellipse') {
+        maxExtent = Math.max(2.6, Math.min(6.5, geom.a * 1.45));
+      } else if (geom.type === 'parabola') {
+        maxExtent = Math.max(3.0, Math.min(6.0, geom.p * 4.5));
+      } else if (geom.type === 'hyperbola') {
+        maxExtent = Math.max(3.2, Math.min(7.0, geom.c * 1.65));
+      }
+
+      const basePxPerUnit = Math.min(w, h) / (maxExtent * 2.1);
+      const pxPerUnit = basePxPerUnit * state.zoom2D;
+      const cx = w * 0.5 + state.panX2D;
+      const cy = h * 0.5 + state.panY2D;
+      const viewRadiusUnits = Math.max(w, h) / pxPerUnit;
+
+      const toScreen = (x, y) => ({
+        sx: cx + x * pxPerUnit,
+        sy: cy - y * pxPerUnit
+      });
+
+      // 1. 依據是否處於「統一極座標式」決定網格樣式（極座標雷達同心圓 vs 笛卡兒方格）
+      if (state.eqMode === 'polar') {
+        draw2DPolarRadarGrid(geom, toScreen, pxPerUnit, viewRadiusUnits, isDark);
+      } else {
+        draw2DGrid(w, h, cx, cy, pxPerUnit, isDark);
+      }
+
+      // 2. 輔助幾何線（漸近線、長短軸、準線）
+      if (state.showAxes) {
+        draw2DAxesAndAsymptotes(geom, toScreen, viewRadiusUnits, isDark);
+      }
+      if (state.showFoci) {
+        draw2DDirectrix(geom, toScreen, viewRadiusUnits, isDark);
+      }
+
+      // 3. 2D 圓錐曲線主體
+      draw2DCurve(geom, toScreen, viewRadiusUnits, curveColor, isDark);
+
+      // 4. 焦點與頂點
+      if (state.showFoci) {
+        draw2DFociAndVertices(geom, toScreen, isDark);
+      }
+
+      // 5. 互動模式渲染
+      if (state.mode2D === 'optics') {
+        draw2DOpticalRayTracing(geom, toScreen, viewRadiusUnits, curveColor, isDark);
+      } else {
+        draw2DLocusAndPolar(geom, toScreen, viewRadiusUnits, curveColor, isDark);
+      }
+
+      ctx2D.restore();
+    }
+
+    function draw2DGrid(w, h, cx, cy, pxPerUnit, isDark) {
+      const step = pxPerUnit < 28 ? 2 : (pxPerUnit > 110 ? 0.5 : 1);
+      ctx2D.strokeStyle = isDark ? 'rgba(148, 163, 184, 0.08)' : 'rgba(15, 23, 42, 0.07)';
+      ctx2D.lineWidth = 1;
+
+      const leftUnit = Math.floor(-cx / (pxPerUnit * step)) - 1;
+      const rightUnit = Math.ceil((w - cx) / (pxPerUnit * step)) + 1;
+      const topUnit = Math.floor(-cy / (pxPerUnit * step)) - 1;
+      const botUnit = Math.ceil((h - cy) / (pxPerUnit * step)) + 1;
+
+      for (let i = leftUnit; i <= rightUnit; i++) {
+        const x = cx + i * step * pxPerUnit;
+        ctx2D.beginPath(); ctx2D.moveTo(x, 0); ctx2D.lineTo(x, h); ctx2D.stroke();
+      }
+      for (let j = topUnit; j <= botUnit; j++) {
+        const y = cy + j * step * pxPerUnit;
+        ctx2D.beginPath(); ctx2D.moveTo(0, y); ctx2D.lineTo(w, y); ctx2D.stroke();
+      }
+
+      ctx2D.strokeStyle = isDark ? 'rgba(148, 163, 184, 0.35)' : 'rgba(15, 23, 42, 0.32)';
+      ctx2D.lineWidth = 1.4;
+      ctx2D.beginPath();
+      ctx2D.moveTo(0, cy); ctx2D.lineTo(w, cy);
+      ctx2D.moveTo(cx, 0); ctx2D.lineTo(cx, h);
+      ctx2D.stroke();
+
+      ctx2D.fillStyle = isDark ? '#64748b' : '#475569';
+      ctx2D.font = '11px "JetBrains Mono", monospace';
+      ctx2D.fillText('x', w - 16, Math.max(14, Math.min(h - 8, cy - 6)));
+      ctx2D.fillText('y', Math.max(8, Math.min(w - 16, cx + 8)), 16);
+    }
+
+    function draw2DPolarRadarGrid(geom, toScreen, pxPerUnit, viewRadiusUnits, isDark) {
+      // 極點位於主焦點處
+      let poleX = 0;
+      if (geom.type === 'ellipse' || geom.type === 'hyperbola') poleX = geom.c;
+      else if (geom.type === 'parabola') poleX = geom.p;
+
+      const polePt = toScreen(poleX, 0);
+      ctx2D.save();
+      ctx2D.strokeStyle = isDark ? 'rgba(56, 189, 248, 0.14)' : 'rgba(2, 132, 199, 0.14)';
+      ctx2D.lineWidth = 1;
+
+      const maxR = Math.ceil(viewRadiusUnits * 1.6);
+      for (let r = 1; r <= maxR; r++) {
+        ctx2D.beginPath();
+        ctx2D.arc(polePt.sx, polePt.sy, r * pxPerUnit, 0, Math.PI * 2);
+        ctx2D.stroke();
+      }
+
+      // 每 30° 輻射線
+      for (let deg = 0; deg < 360; deg += 30) {
+        const rad = (deg * Math.PI) / 180;
+        const endPt = toScreen(poleX + maxR * Math.cos(rad), maxR * Math.sin(rad));
+        ctx2D.beginPath();
+        ctx2D.moveTo(polePt.sx, polePt.sy);
+        ctx2D.lineTo(endPt.sx, endPt.sy);
+        ctx2D.stroke();
+      }
+      ctx2D.restore();
+    }
+
+    function draw2DAxesAndAsymptotes(geom, toScreen, viewRadiusUnits, isDark) {
+      ctx2D.save();
+      if (geom.type === 'hyperbola' && geom.a > 0) {
+        const slope = geom.b / geom.a;
+        const xEnd = viewRadiusUnits * 1.4;
+        [-1, 1].forEach(sign => {
+          const p1 = toScreen(-xEnd, -sign * slope * xEnd);
+          const p2 = toScreen(xEnd, sign * slope * xEnd);
+          ctx2D.setLineDash([5, 5]);
+          ctx2D.strokeStyle = isDark ? 'rgba(251, 113, 133, 0.45)' : 'rgba(225, 29, 72, 0.45)';
+          ctx2D.lineWidth = 1.3;
+          ctx2D.beginPath(); ctx2D.moveTo(p1.sx, p1.sy); ctx2D.lineTo(p2.sx, p2.sy); ctx2D.stroke();
+        });
+      } else if (geom.type === 'ellipse') {
+        const pLeft = toScreen(-geom.a, 0);
+        const pRight = toScreen(geom.a, 0);
+        const pTop = toScreen(0, geom.b);
+        const pBot = toScreen(0, -geom.b);
+        ctx2D.setLineDash([3, 4]);
+        ctx2D.strokeStyle = isDark ? 'rgba(52, 211, 153, 0.35)' : 'rgba(5, 150, 105, 0.35)';
+        ctx2D.lineWidth = 1.2;
+        ctx2D.beginPath();
+        ctx2D.moveTo(pLeft.sx, pLeft.sy); ctx2D.lineTo(pRight.sx, pRight.sy);
+        ctx2D.moveTo(pTop.sx, pTop.sy); ctx2D.lineTo(pBot.sx, pBot.sy);
+        ctx2D.stroke();
+      }
+      ctx2D.restore();
+    }
+
+    function draw2DDirectrix(geom, toScreen, viewRadiusUnits, isDark) {
+      ctx2D.save();
+      ctx2D.setLineDash([6, 4]);
+      const dirColor = isDark ? 'rgba(192, 132, 252, 0.6)' : 'rgba(124, 58, 237, 0.6)';
+      ctx2D.strokeStyle = dirColor;
+      ctx2D.lineWidth = 1.4;
+      ctx2D.fillStyle = isDark ? '#c084fc' : '#7c3aed';
+      ctx2D.font = '11px "JetBrains Mono", monospace';
+
+      if (geom.type === 'parabola') {
+        const dx = -geom.p;
+        const p1 = toScreen(dx, -viewRadiusUnits * 1.4);
+        const p2 = toScreen(dx, viewRadiusUnits * 1.4);
+        ctx2D.beginPath(); ctx2D.moveTo(p1.sx, p1.sy); ctx2D.lineTo(p2.sx, p2.sy); ctx2D.stroke();
+        ctx2D.fillText(`準線 x=${dx.toFixed(2)}`, p2.sx + 6, 48);
+      } else if ((geom.type === 'ellipse' || geom.type === 'hyperbola') && geom.e > 0.05) {
+        const dirX = geom.a / geom.e;
+        if (dirX < viewRadiusUnits * 1.6) {
+          [-1, 1].forEach(sign => {
+            const p1 = toScreen(sign * dirX, -viewRadiusUnits * 1.4);
+            const p2 = toScreen(sign * dirX, viewRadiusUnits * 1.4);
+            ctx2D.beginPath(); ctx2D.moveTo(p1.sx, p1.sy); ctx2D.lineTo(p2.sx, p2.sy); ctx2D.stroke();
+          });
+        }
+      }
+      ctx2D.restore();
+    }
+
+    function draw2DCurve(geom, toScreen, viewRadiusUnits, curveColor, isDark) {
+      ctx2D.save();
+      ctx2D.strokeStyle = curveColor;
+      ctx2D.shadowColor = curveColor;
+      ctx2D.shadowBlur = isDark ? 10 : 3;
+      ctx2D.lineWidth = 3.1;
+
+      if (geom.type === 'circle' || geom.type === 'ellipse') {
+        ctx2D.beginPath();
+        const steps = 180;
+        for (let i = 0; i <= steps; i++) {
+          const t = (i / steps) * Math.PI * 2;
+          const pt = toScreen(geom.a * Math.cos(t), geom.b * Math.sin(t));
+          if (i === 0) ctx2D.moveTo(pt.sx, pt.sy);
+          else ctx2D.lineTo(pt.sx, pt.sy);
+        }
+        ctx2D.closePath();
+        ctx2D.stroke();
+      } else if (geom.type === 'parabola') {
+        const yMax = viewRadiusUnits * 1.4;
+        const steps = 180;
+        ctx2D.beginPath();
+        for (let i = 0; i <= steps; i++) {
+          const y = -yMax + (i / steps) * (2 * yMax);
+          const x = (y * y) / (4 * geom.p);
+          const pt = toScreen(x, y);
+          if (i === 0) ctx2D.moveTo(pt.sx, pt.sy);
+          else ctx2D.lineTo(pt.sx, pt.sy);
+        }
+        ctx2D.stroke();
+      } else if (geom.type === 'hyperbola') {
+        const tMax = Math.asinh((viewRadiusUnits * 1.4) / Math.max(geom.b, 0.1));
+        const steps = 150;
+        [-1, 1].forEach(branch => {
+          ctx2D.beginPath();
+          for (let i = 0; i <= steps; i++) {
+            const t = -tMax + (i / steps) * (2 * tMax);
+            const pt = toScreen(branch * geom.a * Math.cosh(t), geom.b * Math.sinh(t));
+            if (i === 0) ctx2D.moveTo(pt.sx, pt.sy);
+            else ctx2D.lineTo(pt.sx, pt.sy);
+          }
+          ctx2D.stroke();
+        });
+      } else if (geom.type === 'degenerate') {
+        if (geom.subType === 'point') {
+          const pt = toScreen(0, 0);
+          ctx2D.beginPath(); ctx2D.arc(pt.sx, pt.sy, 6.5, 0, Math.PI * 2); ctx2D.fillStyle = curveColor; ctx2D.fill();
+        } else if (geom.subType === 'line') {
+          const p1 = toScreen(-viewRadiusUnits * 1.4, 0);
+          const p2 = toScreen(viewRadiusUnits * 1.4, 0);
+          ctx2D.beginPath(); ctx2D.moveTo(p1.sx, p1.sy); ctx2D.lineTo(p2.sx, p2.sy); ctx2D.stroke();
+        } else if (geom.subType === 'lines') {
+          const slope = geom.b / Math.max(geom.a, 0.05);
+          const xEnd = viewRadiusUnits * 1.4;
+          [-1, 1].forEach(s => {
+            const p1 = toScreen(-xEnd, -s * slope * xEnd);
+            const p2 = toScreen(xEnd, s * slope * xEnd);
+            ctx2D.beginPath(); ctx2D.moveTo(p1.sx, p1.sy); ctx2D.lineTo(p2.sx, p2.sy); ctx2D.stroke();
+          });
+        }
+      }
+      ctx2D.restore();
+    }
+
+    function draw2DFociAndVertices(geom, toScreen, isDark) {
+      ctx2D.save();
+      ctx2D.font = 'bold 11px "JetBrains Mono", monospace';
+
+      const drawDot = (x, y, color, label, offsetY = -8) => {
+        const pt = toScreen(x, y);
+        ctx2D.beginPath();
+        ctx2D.arc(pt.sx, pt.sy, 4.5, 0, Math.PI * 2);
+        ctx2D.fillStyle = color;
+        ctx2D.fill();
+        ctx2D.strokeStyle = isDark ? '#0f172a' : '#ffffff';
+        ctx2D.lineWidth = 1.4;
+        ctx2D.stroke();
+
+        ctx2D.fillStyle = color;
+        ctx2D.fillText(label, pt.sx + 6, pt.sy + offsetY);
+      };
+
+      const focusColor = isDark ? '#fbbf24' : '#d97706';
+      const vertexColor = isDark ? '#94a3b8' : '#475569';
+
+      if (geom.type === 'circle') {
+        drawDot(0, 0, isDark ? '#38bdf8' : '#0284c7', 'F (極點)');
+      } else if (geom.type === 'ellipse') {
+        drawDot(-geom.c, 0, focusColor, 'F₁');
+        drawDot(geom.c, 0, focusColor, 'F₂');
+        drawDot(-geom.a, 0, vertexColor, 'V₁', 14);
+        drawDot(geom.a, 0, vertexColor, 'V₂', 14);
+      } else if (geom.type === 'parabola') {
+        drawDot(geom.p, 0, focusColor, `F(${geom.p.toFixed(2)},0)`);
+        drawDot(0, 0, vertexColor, 'V(0,0)', 14);
+      } else if (geom.type === 'hyperbola') {
+        drawDot(-geom.c, 0, focusColor, 'F₁');
+        drawDot(geom.c, 0, focusColor, 'F₂');
+        drawDot(-geom.a, 0, vertexColor, 'V₁', 14);
+        drawDot(geom.a, 0, vertexColor, 'V₂', 14);
+      }
+      ctx2D.restore();
+    }
+
+    function draw2DLocusAndPolar(geom, toScreen, viewRadiusUnits, curveColor, isDark) {
+      const titleEl = document.getElementById('locusRuleTitle');
+      const calcEl = document.getElementById('locusLiveCalc');
+      document.getElementById('hud2DDot').className = 'w-2 h-2 rounded-full bg-amber-400';
+
+      if (geom.type === 'degenerate') {
+        titleEl.textContent = '退化圓錐曲線：切割平面恰好通過圓錐頂點 (d = 0)';
+        calcEl.textContent = geom.subType === 'point'
+          ? '交集僅為圓錐頂點 (0, 0)'
+          : geom.subType === 'line'
+            ? '平面與圓錐相切於單一母線'
+            : '平面切過上下兩錐形成兩相交直線';
+        return;
+      }
+
+      const t = state.pointParamT;
+      let px = 0, py = 0;
+
+      ctx2D.save();
+      ctx2D.setLineDash([4, 4]);
+      ctx2D.lineWidth = 1.8;
+
+      if (geom.type === 'circle') {
+        px = geom.a * Math.cos(t);
+        py = geom.a * Math.sin(t);
+        const pPt = toScreen(px, py);
+        const fPt = toScreen(0, 0);
+
+        ctx2D.strokeStyle = isDark ? '#fbbf24' : '#d97706';
+        ctx2D.beginPath(); ctx2D.moveTo(fPt.sx, fPt.sy); ctx2D.lineTo(pPt.sx, pPt.sy); ctx2D.stroke();
+
+        if (state.eqMode === 'polar') {
+          const deg = (((t * 180) / Math.PI) % 360 + 360) % 360;
+          titleEl.textContent = '統一極座標向量：極點位於圓心 F(0, 0)，離心率 e = 0';
+          calcEl.textContent = `φ = ${deg.toFixed(0)}°  ⇒  r(φ) = ℓ = ${geom.a.toFixed(2)}`;
+        } else {
+          titleEl.textContent = '圓的軌跡定義：動點 P 到圓心距離 r 為定值';
+          calcEl.textContent = `|PF| = r = ${geom.a.toFixed(2)}`;
+        }
+      } else if (geom.type === 'ellipse') {
+        px = geom.a * Math.cos(t);
+        py = geom.b * Math.sin(t);
+        const pPt = toScreen(px, py);
+        const f1Pt = toScreen(-geom.c, 0);
+        const f2Pt = toScreen(geom.c, 0);
+
+        ctx2D.strokeStyle = isDark ? '#38bdf8' : '#0284c7';
+        ctx2D.beginPath(); ctx2D.moveTo(f1Pt.sx, f1Pt.sy); ctx2D.lineTo(pPt.sx, pPt.sy); ctx2D.stroke();
+
+        ctx2D.strokeStyle = isDark ? '#fbbf24' : '#d97706';
+        ctx2D.beginPath(); ctx2D.moveTo(f2Pt.sx, f2Pt.sy); ctx2D.lineTo(pPt.sx, pPt.sy); ctx2D.stroke();
+
+        const d1 = Math.hypot(px + geom.c, py);
+        const d2 = Math.hypot(px - geom.c, py);
+
+        if (state.eqMode === 'polar') {
+          const phi = Math.atan2(py, px - geom.c);
+          const deg = (((phi * 180) / Math.PI) % 360 + 360) % 360;
+          titleEl.textContent = '統一極座標式（以右焦點 F₂ 為極點）：r = ℓ / (1 + e cos φ)';
+          calcEl.textContent = `φ = ${deg.toFixed(0)}°  ⇒  r = ${geom.semiLatus.toFixed(2)} / (1 + ${geom.e.toFixed(2)} cos φ) = ${d2.toFixed(2)}`;
+        } else {
+          titleEl.textContent = '橢圓軌跡定義：|PF₁| + |PF₂| = 2a (不變量)';
+          calcEl.textContent = `${d1.toFixed(2)} + ${d2.toFixed(2)} = ${(d1 + d2).toFixed(2)} (2a = ${(2 * geom.a).toFixed(2)})`;
+        }
+      } else if (geom.type === 'parabola') {
+        const yRange = Math.min(viewRadiusUnits * 0.85, 2.6 * Math.sqrt(geom.p));
+        py = Math.sin(t) * yRange;
+        px = (py * py) / (4 * geom.p);
+
+        const pPt = toScreen(px, py);
+        const fPt = toScreen(geom.p, 0);
+        const dPt = toScreen(-geom.p, py);
+
+        ctx2D.strokeStyle = isDark ? '#fbbf24' : '#d97706';
+        ctx2D.beginPath(); ctx2D.moveTo(fPt.sx, fPt.sy); ctx2D.lineTo(pPt.sx, pPt.sy); ctx2D.stroke();
+
+        ctx2D.strokeStyle = isDark ? '#c084fc' : '#7c3aed';
+        ctx2D.beginPath(); ctx2D.moveTo(dPt.sx, dPt.sy); ctx2D.lineTo(pPt.sx, pPt.sy); ctx2D.stroke();
+
+        ctx2D.setLineDash([]);
+        ctx2D.beginPath(); ctx2D.arc(dPt.sx, dPt.sy, 4, 0, Math.PI * 2); ctx2D.fillStyle = isDark ? '#c084fc' : '#7c3aed'; ctx2D.fill();
+
+        const pf = Math.hypot(px - geom.p, py);
+        const pd = Math.abs(px + geom.p);
+        if (state.eqMode === 'polar') {
+          const phi = Math.atan2(py, px - geom.p);
+          const deg = (((phi * 180) / Math.PI) % 360 + 360) % 360;
+          titleEl.textContent = '統一極座標式（以焦點 F 為極點，e = 1）：r = 2p / (1 − cos φ)';
+          calcEl.textContent = `φ = ${deg.toFixed(0)}°  ⇒  r = |PF| = ${pf.toFixed(2)}`;
+        } else {
+          titleEl.textContent = '拋物線軌跡定義：到焦點距離 |PF| = 到準線距離 |PD|';
+          calcEl.textContent = `|PF| = ${pf.toFixed(2)}  |  |PD| = ${pd.toFixed(2)}  (e = 1.00)`;
+        }
+      } else if (geom.type === 'hyperbola') {
+        const uMax = Math.min(1.35, Math.asinh((viewRadiusUnits * 0.85) / Math.max(geom.b, 0.1)));
+        const u = Math.sin(t) * uMax;
+        px = geom.a * Math.cosh(u);
+        py = geom.b * Math.sinh(u);
+
+        const pPt = toScreen(px, py);
+        const f1Pt = toScreen(-geom.c, 0);
+        const f2Pt = toScreen(geom.c, 0);
+
+        ctx2D.strokeStyle = isDark ? '#38bdf8' : '#0284c7';
+        ctx2D.beginPath(); ctx2D.moveTo(f1Pt.sx, f1Pt.sy); ctx2D.lineTo(pPt.sx, pPt.sy); ctx2D.stroke();
+
+        ctx2D.strokeStyle = isDark ? '#fbbf24' : '#d97706';
+        ctx2D.beginPath(); ctx2D.moveTo(f2Pt.sx, f2Pt.sy); ctx2D.lineTo(pPt.sx, pPt.sy); ctx2D.stroke();
+
+        const d1 = Math.hypot(px + geom.c, py);
+        const d2 = Math.hypot(px - geom.c, py);
+        if (state.eqMode === 'polar') {
+          const phi = Math.atan2(py, px - geom.c);
+          const deg = (((phi * 180) / Math.PI) % 360 + 360) % 360;
+          titleEl.textContent = '統一極座標式（以右焦點 F₂ 為極點，e > 1）：r = ℓ / (1 + e cos φ)';
+          calcEl.textContent = `φ = ${deg.toFixed(0)}°  ⇒  r = |PF₂| = ${d2.toFixed(2)}`;
+        } else {
+          titleEl.textContent = '雙曲線軌跡定義：| |PF₁| − |PF₂| | = 2a (不變量)';
+          calcEl.textContent = `|${d1.toFixed(2)} − ${d2.toFixed(2)}| = ${Math.abs(d1 - d2).toFixed(2)} (2a = ${(2 * geom.a).toFixed(2)})`;
+        }
+      }
+
+      const pScreen = toScreen(px, py);
+      ctx2D.setLineDash([]);
+      ctx2D.beginPath();
+      ctx2D.arc(pScreen.sx, pScreen.sy, 6.5, 0, Math.PI * 2);
+      ctx2D.fillStyle = isDark ? '#ffffff' : '#0f172a';
+      ctx2D.fill();
+      ctx2D.strokeStyle = curveColor;
+      ctx2D.lineWidth = 2.5;
+      ctx2D.stroke();
+
+      ctx2D.fillStyle = isDark ? '#ffffff' : '#0f172a';
+      ctx2D.font = 'bold 12px "JetBrains Mono", monospace';
+      ctx2D.fillText('P', pScreen.sx + 9, pScreen.sy - 8);
+      ctx2D.restore();
+    }
+
+    function draw2DOpticalRayTracing(geom, toScreen, viewRadiusUnits, curveColor, isDark) {
+      const titleEl = document.getElementById('locusRuleTitle');
+      const calcEl = document.getElementById('locusLiveCalc');
+      document.getElementById('hud2DDot').className = 'w-2 h-2 rounded-full bg-rose-400 animate-ping';
+
+      if (geom.type === 'degenerate') {
+        titleEl.textContent = '光學反射模擬：請選擇非退化曲線（圓、橢圓、拋物線或雙曲線）';
+        calcEl.textContent = '退化曲線無封閉或光滑反射曲面';
+        return;
+      }
+
+      ctx2D.save();
+      const count = state.rayCount;
+      const sweepOffset = state.pointParamT * 0.85;
+      const farDist = viewRadiusUnits * 2.4;
+
+      const drawLaserRay = (x1, y1, x2, y2, color, alpha = 0.88, drawPulse = true) => {
+        const p1 = toScreen(x1, y1);
+        const p2 = toScreen(x2, y2);
+        ctx2D.strokeStyle = color;
+        ctx2D.globalAlpha = alpha;
+        ctx2D.lineWidth = count === 1 ? 2.6 : 1.7;
+        ctx2D.beginPath();
+        ctx2D.moveTo(p1.sx, p1.sy);
+        ctx2D.lineTo(p2.sx, p2.sy);
+        ctx2D.stroke();
+
+        if (drawPulse) {
+          const pulseFrac = (state.pointParamT * 0.65) % 1;
+          const px = x1 + (x2 - x1) * pulseFrac;
+          const py = y1 + (y2 - y1) * pulseFrac;
+          const pp = toScreen(px, py);
+          ctx2D.globalAlpha = 1;
+          ctx2D.fillStyle = isDark ? '#ffffff' : '#0f172a';
+          ctx2D.beginPath();
+          ctx2D.arc(pp.sx, pp.sy, 3.2, 0, Math.PI * 2);
+          ctx2D.fill();
+        }
+        ctx2D.globalAlpha = 1;
+      };
+
+      const drawNormalAtHit = (hx, hy, nx, ny) => {
+        if (count !== 1) return;
+        const pHit = toScreen(hx, hy);
+        const pNorm = toScreen(hx + nx * 0.75, hy + ny * 0.75);
+        const pTan1 = toScreen(hx - ny * 0.85, hy + nx * 0.85);
+        const pTan2 = toScreen(hx + ny * 0.85, hy - nx * 0.85);
+
+        ctx2D.save();
+        ctx2D.setLineDash([3, 3]);
+        ctx2D.strokeStyle = isDark ? 'rgba(148, 163, 184, 0.8)' : 'rgba(71, 85, 105, 0.8)';
+        ctx2D.lineWidth = 1.3;
+        ctx2D.beginPath(); ctx2D.moveTo(pTan1.sx, pTan1.sy); ctx2D.lineTo(pTan2.sx, pTan2.sy); ctx2D.stroke();
+        ctx2D.strokeStyle = '#38bdf8';
+        ctx2D.beginPath(); ctx2D.moveTo(pHit.sx, pHit.sy); ctx2D.lineTo(pNorm.sx, pNorm.sy); ctx2D.stroke();
+        ctx2D.fillStyle = '#38bdf8';
+        ctx2D.font = 'bold 10px "JetBrains Mono", monospace';
+        ctx2D.fillText('法線 N', pNorm.sx + 4, pNorm.sy);
+        ctx2D.restore();
+      };
+
+      if (geom.type === 'circle') {
+        titleEl.textContent = '圓形光學性質：從圓心發射的光線垂直射向圓周並原路反射回圓心';
+        calcEl.textContent = '入射角 θᵢ = 0°  ⇒  反射角 θᵣ = 0° (原路返回)';
+
+        for (let i = 0; i < count; i++) {
+          const ang = sweepOffset + (i / count) * Math.PI * 2;
+          const hx = geom.a * Math.cos(ang);
+          const hy = geom.a * Math.sin(ang);
+          drawLaserRay(0, 0, hx, hy, isDark ? '#38bdf8' : '#0284c7', 0.85, true);
+          drawNormalAtHit(hx, hy, -Math.cos(ang), -Math.sin(ang));
+        }
+      } else if (geom.type === 'ellipse') {
+        titleEl.textContent = '橢圓迴音廊效應 (Whispering Gallery)：由 F₁ 發射的光線必定精準匯聚於 F₂';
+        calcEl.textContent = '∠F₁PN = ∠F₂PN  ⇒  所有 F₁ 光束 100% 聚焦於 F₂';
+
+        const f1x = -geom.c, f2x = geom.c;
+        for (let i = 0; i < count; i++) {
+          const tParam = sweepOffset + (i / count) * Math.PI * 2;
+          const hx = geom.a * Math.cos(tParam);
+          const hy = geom.b * Math.sin(tParam);
+
+          let nx = -hx / (geom.a * geom.a);
+          let ny = -hy / (geom.b * geom.b);
+          const nLen = Math.hypot(nx, ny);
+          nx /= nLen; ny /= nLen;
+
+          drawLaserRay(f1x, 0, hx, hy, isDark ? '#fbbf24' : '#d97706', 0.85, true);
+          drawLaserRay(hx, hy, f2x, 0, isDark ? '#34d399' : '#059669', 0.85, true);
+          drawNormalAtHit(hx, hy, nx, ny);
+        }
+      } else if (geom.type === 'parabola') {
+        const fx = geom.p;
+        if (state.incomingParallel) {
+          titleEl.textContent = '拋物面天線／太陽能聚光原理：平行主軸入射光線全部匯聚於焦點 F';
+          calcEl.textContent = '平行光束 (y = y₀)  ⇒  經拋物面反射後精準聚焦於 F';
+        } else {
+          titleEl.textContent = '拋物面探照燈／車頭燈原理：從焦點 F 發射的光線反射後變為平行光束';
+          calcEl.textContent = '點光源 F  ⇒  經拋物面反射後成為平行光 (∠i = ∠r)';
+        }
+
+        const ySpan = Math.min(viewRadiusUnits * 0.85, 2.5 * Math.sqrt(geom.p));
+        for (let i = 0; i < count; i++) {
+          const frac = count === 1
+            ? Math.sin(sweepOffset)
+            : -0.9 + (i / (count - 1)) * 1.8 + Math.sin(sweepOffset) * 0.12;
+          const hy = frac * ySpan;
+          const hx = (hy * hy) / (4 * geom.p);
+
+          let nx = 2 * geom.p;
+          let ny = -hy;
+          const nLen = Math.hypot(nx, ny);
+          nx /= nLen; ny /= nLen;
+
+          if (state.incomingParallel) {
+            drawLaserRay(hx + farDist, hy, hx, hy, isDark ? '#38bdf8' : '#0284c7', 0.85, true);
+            drawLaserRay(hx, hy, fx, 0, isDark ? '#fbbf24' : '#d97706', 0.9, true);
+          } else {
+            drawLaserRay(fx, 0, hx, hy, isDark ? '#fbbf24' : '#d97706', 0.85, true);
+            drawLaserRay(hx, hy, hx + farDist, hy, isDark ? '#38bdf8' : '#0284c7', 0.9, true);
+          }
+          drawNormalAtHit(hx, hy, nx, ny);
+        }
+      } else if (geom.type === 'hyperbola') {
+        titleEl.textContent = '雙曲面天文望遠鏡原理 (Cassegrain)：瞄準焦點 F₁ 的入射光反射後精準指向焦點 F₂';
+        calcEl.textContent = '虛擬瞄準 F₁ (虛線)  ⇒  於雙曲線右支反射後匯聚於實焦點 F₂';
+
+        const f1x = -geom.c, f2x = geom.c;
+        const uSpan = Math.min(1.15, Math.asinh((viewRadiusUnits * 0.8) / Math.max(geom.b, 0.1)));
+
+        for (let i = 0; i < count; i++) {
+          const frac = count === 1
+            ? Math.sin(sweepOffset)
+            : -0.85 + (i / (count - 1)) * 1.7 + Math.sin(sweepOffset) * 0.1;
+          const u = frac * uSpan;
+          const hx = geom.a * Math.cosh(u);
+          const hy = geom.b * Math.sinh(u);
+
+          let nx = hx / (geom.a * geom.a);
+          let ny = -hy / (geom.b * geom.b);
+          const nLen = Math.hypot(nx, ny);
+          nx /= nLen; ny /= nLen;
+
+          const dx = hx - f1x;
+          const dy = hy;
+          const dLen = Math.hypot(dx, dy);
+          const startX = hx + (dx / dLen) * farDist;
+          const startY = hy + (dy / dLen) * farDist;
+
+          ctx2D.save();
+          ctx2D.setLineDash([3, 3]);
+          drawLaserRay(hx, hy, f1x, 0, isDark ? 'rgba(148, 163, 184, 0.45)' : 'rgba(71, 85, 105, 0.45)', 0.5, false);
+          ctx2D.restore();
+
+          drawLaserRay(startX, startY, hx, hy, isDark ? '#fb7185' : '#e11d48', 0.85, true);
+          drawLaserRay(hx, hy, f2x, 0, isDark ? '#fbbf24' : '#d97706', 0.9, true);
+          drawNormalAtHit(hx, hy, nx, ny);
+        }
+      }
+
+      ctx2D.restore();
+    }
+
+    // ==========================================
+    // 5. 更新 UI 與即時三模式方程式
+    // ==========================================
+    function updateUI(geom) {
+      const theme = CONIC_THEMES[geom.type];
+
+      const badge = document.getElementById('conicBadge');
+      badge.className = `px-3 py-1.5 rounded-xl border text-xs sm:text-sm font-bold flex items-center gap-2 transition-all duration-300 ${theme.badgeClass}`;
+      document.getElementById('conicDot').className = `w-2.5 h-2.5 rounded-full animate-pulse ${theme.dotClass}`;
+      document.getElementById('conicTitle').textContent = theme.name;
+      document.getElementById('conicEccBadge').textContent = `e = ${geom.e.toFixed(2)}`;
+
+      document.getElementById('hudGenAngle').textContent = `${geom.genAngleDeg.toFixed(1)}°`;
+      document.getElementById('hudPlaneAngle').textContent = `${state.thetaDeg.toFixed(1)}°`;
+
+      let dandelinMsg = '';
+      if (!state.showDandelin) {
+        dandelinMsg = '已隱藏 Dandelin 球體（按快捷鍵 D 或勾選上方開啟 3D 證明）';
+      } else if (geom.type === 'degenerate') {
+        dandelinMsg = '退化情形 (d = 0)：球體半徑縮為 0，退化為圓錐頂點';
+      } else if (geom.type === 'parabola') {
+        dandelinMsg = '拋物線僅有 1 顆 Dandelin 切球，切點為焦點 F，切圓平面交線即準線';
+      } else {
+        dandelinMsg = '上下 2 顆 Dandelin 切球分別相切切割平面於焦點 F₁、F₂';
+      }
+      document.getElementById('hudDandelinInfo').textContent = dandelinMsg;
+
+      document.getElementById('valTheta').textContent = `${state.thetaDeg.toFixed(1)}°`;
+      document.getElementById('valOffset').textContent = state.offsetD.toFixed(2);
+      document.getElementById('valAlpha').textContent = `${state.alphaDeg.toFixed(1)}°`;
+      document.getElementById('valSpeed').textContent = `${state.animSpeed.toFixed(1)}x`;
+
+      // 光學子控制列
+      const opticsSub = document.getElementById('opticsSubControl');
+      const wrapParallel = document.getElementById('wrapParabolaParallel');
+      if (state.mode2D === 'optics') {
+        opticsSub.classList.remove('hidden');
+        if (geom.type === 'parabola') wrapParallel.classList.remove('hidden');
+        else wrapParallel.classList.add('hidden');
+      } else {
+        opticsSub.classList.add('hidden');
+      }
+
+      // 天體軌道力學徽章（極座標模式顯示）
+      const orbitalBadge = document.getElementById('orbitalBadge');
+      const orbitalText = document.getElementById('orbitalText');
+      if (state.eqMode === 'polar') {
+        orbitalBadge.classList.remove('hidden');
+        if (geom.type === 'circle') orbitalText.textContent = '圓形封閉軌道 (Circular Orbit, e = 0)';
+        else if (geom.type === 'ellipse') orbitalText.textContent = `橢圓行星軌道 (Elliptical Orbit, e = ${geom.e.toFixed(2)})`;
+        else if (geom.type === 'parabola') orbitalText.textContent = '拋物線逃逸軌跡 (Escape Trajectory, e = 1)';
+        else if (geom.type === 'hyperbola') orbitalText.textContent = `雙曲線星際掠過 (Hyperbolic Flyby, e = ${geom.e.toFixed(2)})`;
+        else orbitalText.textContent = '退化中心奇異點 (Degenerate Singularity)';
+      } else {
+        orbitalBadge.classList.add('hidden');
+      }
+
+      // 方程式顯示與參數格子
+      const formulaEl = document.getElementById('formulaDisplay');
+      const formulaSubEl = document.getElementById('formulaSubtitle');
+      const descEl = document.getElementById('conicDescText');
+      document.getElementById('paramE').textContent = geom.e.toFixed(3);
+
+      if (state.eqMode === 'polar') {
+        formulaSubEl.textContent = '統一極座標方程式 (Unified Polar Form: r = ℓ / (1 ± e cos φ))';
+        document.getElementById('labelParamA').textContent = '半通徑 (ℓ)';
+        document.getElementById('labelParamB').textContent = '離心率 (e)';
+        document.getElementById('labelParamC').textContent = '焦準距 (d₀)';
+
+        if (geom.type === 'degenerate') {
+          formulaEl.textContent = 'r = 0  (極點退化情形)';
+          document.getElementById('paramA').textContent = '0.00';
+          document.getElementById('paramB').textContent = geom.e.toFixed(2);
+          document.getElementById('paramC').textContent = '0.00';
+          descEl.textContent = '極座標統一式下，當半通徑 ℓ → 0 時，曲線收縮退化為通過極點的點或直線。';
+        } else if (geom.type === 'circle') {
+          formulaEl.textContent = `r(φ) = ${geom.semiLatus.toFixed(2)} / (1 + 0·cos φ) = ${geom.a.toFixed(2)}`;
+          document.getElementById('paramA').textContent = geom.semiLatus.toFixed(2);
+          document.getElementById('paramB').textContent = '0.00';
+          document.getElementById('paramC').textContent = '∞';
+          descEl.textContent = '統一極座標式下，圓形為 e = 0 之特例，極徑 r(φ) 恆等於半通徑 ℓ。';
+        } else if (geom.type === 'ellipse') {
+          formulaEl.textContent = `r(φ) = ${geom.semiLatus.toFixed(2)} / (1 + ${geom.e.toFixed(2)} cos φ)`;
+          document.getElementById('paramA').textContent = geom.semiLatus.toFixed(2);
+          document.getElementById('paramB').textContent = geom.e.toFixed(2);
+          document.getElementById('paramC').textContent = geom.focusDirectrixDist.toFixed(2);
+          descEl.textContent = '克卜勒第一定律形式：天體繞焦點極點運行，當 0 < e < 1 時形成封閉橢圓軌道。';
+        } else if (geom.type === 'parabola') {
+          formulaEl.textContent = `r(φ) = ${geom.semiLatus.toFixed(2)} / (1 − 1.00 cos φ)`;
+          document.getElementById('paramA').textContent = geom.semiLatus.toFixed(2);
+          document.getElementById('paramB').textContent = '1.00';
+          document.getElementById('paramC').textContent = geom.focusDirectrixDist.toFixed(2);
+          descEl.textContent = '當離心率恰好達到臨界值 e = 1，天體達到第二宇宙速度（逃逸速度），軌道為拋物線。';
+        } else {
+          formulaEl.textContent = `r(φ) = ${geom.semiLatus.toFixed(2)} / (1 + ${geom.e.toFixed(2)} cos φ)`;
+          document.getElementById('paramA').textContent = geom.semiLatus.toFixed(2);
+          document.getElementById('paramB').textContent = geom.e.toFixed(2);
+          document.getElementById('paramC').textContent = geom.focusDirectrixDist.toFixed(2);
+          descEl.textContent = '當 e > 1（星際彗星或重力彈弓軌道），同一條極座標方程式自然延伸為雙曲線。';
+        }
+      } else if (state.eqMode === 'general') {
+        formulaSubEl.textContent = '一般二次方程式 (General Second-Degree Equation: Ax² + Bxy + Cy² + Dx + Ey + F = 0)';
+        document.getElementById('labelParamA').textContent = '判別式 Δ';
+        document.getElementById('labelParamB').textContent = '半通徑 (ℓ)';
+        document.getElementById('labelParamC').textContent = '焦距 (c)';
+
+        if (geom.type === 'circle') {
+          const r2 = (geom.a * geom.a).toFixed(2);
+          formulaEl.textContent = `1.00x² + 1.00y² − ${r2} = 0`;
+          document.getElementById('paramA').textContent = 'B²−4AC < 0';
+          document.getElementById('paramB').textContent = geom.semiLatus.toFixed(2);
+          document.getElementById('paramC').textContent = '0.00';
+          descEl.textContent = '一般二次式中當 A = C ≠ 0 且 B = 0 時，判別式 B² − 4AC < 0，代表圓形。';
+        } else if (geom.type === 'ellipse') {
+          const A = (1 / (geom.a * geom.a)).toFixed(2);
+          const C = (1 / (geom.b * geom.b)).toFixed(2);
+          formulaEl.textContent = `${A}x² + ${C}y² − 1.00 = 0`;
+          document.getElementById('paramA').textContent = (-4 * parseFloat(A) * parseFloat(C)).toFixed(2);
+          document.getElementById('paramB').textContent = geom.semiLatus.toFixed(2);
+          document.getElementById('paramC').textContent = geom.c.toFixed(2);
+          descEl.textContent = '判別式 B² − 4AC < 0 且 A ≠ C（同號），曲線封閉為橢圓。';
+        } else if (geom.type === 'parabola') {
+          const D = (-4 * geom.p).toFixed(2);
+          formulaEl.textContent = `1.00y² ${D}x = 0`;
+          document.getElementById('paramA').textContent = '0.00';
+          document.getElementById('paramB').textContent = geom.semiLatus.toFixed(2);
+          document.getElementById('paramC').textContent = geom.p.toFixed(2);
+          descEl.textContent = '判別式 B² − 4AC = 0，二次項僅單一方向，形成拋物線。';
+        } else if (geom.type === 'hyperbola') {
+          const A = (1 / (geom.a * geom.a)).toFixed(2);
+          const C = (1 / (geom.b * geom.b)).toFixed(2);
+          formulaEl.textContent = `${A}x² − ${C}y² − 1.00 = 0`;
+          document.getElementById('paramA').textContent = `+${(4 * parseFloat(A) * parseFloat(C)).toFixed(2)}`;
+          document.getElementById('paramB').textContent = geom.semiLatus.toFixed(2);
+          document.getElementById('paramC').textContent = geom.c.toFixed(2);
+          descEl.textContent = '判別式 B² − 4AC > 0（x² 與 y² 係數異號），形成雙曲線。';
+        } else {
+          formulaEl.textContent = geom.subType === 'point'
+            ? 'x² + y² = 0  (退化點)'
+            : geom.subType === 'line'
+              ? 'y² = 0  (退化重疊直線)'
+              : `${(geom.b / Math.max(geom.a, 0.05)).toFixed(2)}²x² − y² = 0`;
+          document.getElementById('paramA').textContent = '退化 Δ=0';
+          document.getElementById('paramB').textContent = '0.00';
+          document.getElementById('paramC').textContent = '0.00';
+          descEl.textContent = '當切割平面通過圓錐頂點，一般二次方程式可因式分解為一次式乘積（退化圓錐曲線）。';
+        }
+      } else {
+        // 標準方程式 (Cartesian Standard Form)
+        formulaSubEl.textContent = '2D 截面直角座標標準方程式 (Cartesian Standard Form)';
+        if (geom.type === 'circle') {
+          formulaEl.textContent = `x² + y² = ${geom.a.toFixed(2)}²`;
+          document.getElementById('labelParamA').textContent = '半徑 (r)';
+          document.getElementById('labelParamB').textContent = '半通徑 (ℓ)';
+          document.getElementById('labelParamC').textContent = '焦距 (c)';
+          document.getElementById('paramA').textContent = geom.a.toFixed(2);
+          document.getElementById('paramB').textContent = geom.semiLatus.toFixed(2);
+          document.getElementById('paramC').textContent = '0.00';
+          descEl.textContent = '切割平面與圓錐中心軸完全垂直（θ = 0°），交線為圓形，離心率 e = 0。';
+        } else if (geom.type === 'ellipse') {
+          formulaEl.textContent = `x²/${geom.a.toFixed(2)}² + y²/${geom.b.toFixed(2)}² = 1`;
+          document.getElementById('labelParamA').textContent = '長半軸 (a)';
+          document.getElementById('labelParamB').textContent = '短半軸 (b)';
+          document.getElementById('labelParamC').textContent = '半焦距 (c)';
+          document.getElementById('paramA').textContent = geom.a.toFixed(2);
+          document.getElementById('paramB').textContent = geom.b.toFixed(2);
+          document.getElementById('paramC').textContent = geom.c.toFixed(2);
+          descEl.textContent = '平面只切過單側圓錐的所有母線（0 < e < 1），截面封閉成橢圓，滿足 c² = a² − b²。';
+        } else if (geom.type === 'parabola') {
+          formulaEl.textContent = `y² = 4(${geom.p.toFixed(2)})x = ${(4 * geom.p).toFixed(2)}x`;
+          document.getElementById('labelParamA').textContent = '焦距 (p)';
+          document.getElementById('labelParamB').textContent = '正焦弦 (4p)';
+          document.getElementById('labelParamC').textContent = '準線 (x)';
+          document.getElementById('paramA').textContent = geom.p.toFixed(2);
+          document.getElementById('paramB').textContent = (4 * geom.p).toFixed(2);
+          document.getElementById('paramC').textContent = (-geom.p).toFixed(2);
+          descEl.textContent = '平面傾角恰等於圓錐母線傾角（θ = 90° − α），與母線平行，離心率恆為 e = 1。';
+        } else if (geom.type === 'hyperbola') {
+          formulaEl.textContent = `x²/${geom.a.toFixed(2)}² − y²/${geom.b.toFixed(2)}² = 1`;
+          document.getElementById('labelParamA').textContent = '實半軸 (a)';
+          document.getElementById('labelParamB').textContent = '虛半軸 (b)';
+          document.getElementById('labelParamC').textContent = '半焦距 (c)';
+          document.getElementById('paramA').textContent = geom.a.toFixed(2);
+          document.getElementById('paramB').textContent = geom.b.toFixed(2);
+          document.getElementById('paramC').textContent = geom.c.toFixed(2);
+          descEl.textContent = '平面比母線更陡峭（e > 1），同時切過上下兩個圓錐面，形成雙曲線，滿足 c² = a² + b²。';
+        } else {
+          document.getElementById('labelParamA').textContent = '平面高度 (d)';
+          document.getElementById('labelParamB').textContent = '平面傾角 (θ)';
+          document.getElementById('labelParamC').textContent = '半頂角 (α)';
+          document.getElementById('paramA').textContent = '0.00';
+          document.getElementById('paramB').textContent = `${state.thetaDeg.toFixed(1)}°`;
+          document.getElementById('paramC').textContent = `${state.alphaDeg.toFixed(1)}°`;
+
+          if (geom.subType === 'point') {
+            formulaEl.textContent = 'x² + y² = 0  ⇒  (0, 0)';
+            descEl.textContent = '退化橢圓/圓形：平面僅在圓錐頂點處與圓錐相交，截面退化為單一點。';
+          } else if (geom.subType === 'line') {
+            formulaEl.textContent = 'y² = 0  ⇒  y = 0 (重疊直線)';
+            descEl.textContent = '退化拋物線：平面通過頂點且與圓錐母線相切，截面退化為一條母線。';
+          } else {
+            const slope = (geom.b / Math.max(geom.a, 0.05)).toFixed(2);
+            formulaEl.textContent = `y = ±${slope}x`;
+            descEl.textContent = '退化雙曲線：平面通過圓錐頂點並切入上下兩錐，截面退化為兩條相交直線（即漸近線）。';
+          }
+        }
+      }
+    }
+
+    // ==========================================
+    // 6. 主題切換、高畫質圖卡匯出、URL 分享與快捷鍵
+    // ==========================================
+    let toastTimer = null;
+    function showToast(msg) {
+      const box = document.getElementById('toastBox');
+      document.getElementById('toastText').textContent = msg;
+      box.classList.remove('opacity-0', 'translate-y-2');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        box.classList.add('opacity-0', 'translate-y-2');
+      }, 2800);
+    }
+
+    function setTheme(newTheme) {
+      state.theme = newTheme;
+      document.documentElement.setAttribute('data-theme', newTheme);
+      document.getElementById('themeIcon').textContent = newTheme === 'dark' ? '☀️' : '🌙';
+      document.getElementById('themeLabel').textContent = newTheme === 'dark' ? '學術白紙' : '深色實驗室';
+    }
+
+    document.getElementById('btnThemeToggle').addEventListener('click', () => {
+      setTheme(state.theme === 'dark' ? 'light' : 'dark');
+      showToast(state.theme === 'light' ? '已切換至「學術白紙」高對比投影模式' : '已切換至「Studio Dark」深色模式');
+    });
+
+    // 匯出 2x Retina 雙畫面教學圖卡 PNG
+    document.getElementById('btnExportPng').addEventListener('click', () => {
+      try {
+        const exportCanvas = document.createElement('canvas');
+        const w3 = canvas3D.width;
+        const h3 = canvas3D.height;
+        const w2 = canvas2D.width;
+        const h2 = canvas2D.height;
+        const pad = 36;
+        const headerH = 92;
+        const isDark = state.theme === 'dark';
+
+        exportCanvas.width = w3 + w2 + pad * 3;
+        exportCanvas.height = Math.max(h3, h2) + headerH + pad * 2;
+        const eCtx = exportCanvas.getContext('2d');
+
+        eCtx.fillStyle = isDark ? '#060911' : '#ffffff';
+        eCtx.fillRect(0, 0, exportCanvas.width, exportCanvas.height);
+
+        const titleStr = document.getElementById('conicTitle').textContent;
+        const eccStr = document.getElementById('conicEccBadge').textContent;
+        const eqStr = document.getElementById('formulaDisplay').textContent;
+
+        eCtx.fillStyle = isDark ? '#f8fafc' : '#0f172a';
+        eCtx.font = 'bold 28px "Inter", "Noto Sans TC", sans-serif';
+        eCtx.fillText(`圓錐曲線視覺化工作室 — ${titleStr} (${eccStr})`, pad, 46);
+
+        eCtx.fillStyle = isDark ? '#38bdf8' : '#0284c7';
+        eCtx.font = 'bold 21px "JetBrains Mono", monospace';
+        eCtx.fillText(`${eqStr}   |   θ = ${state.thetaDeg.toFixed(1)}°, d = ${state.offsetD.toFixed(2)}, α = ${state.alphaDeg.toFixed(1)}°`, pad, 78);
+
+        eCtx.strokeStyle = isDark ? '#1e293b' : '#cbd5e1';
+        eCtx.lineWidth = 2;
+        eCtx.strokeRect(pad, headerH + pad / 2, w3, h3);
+        eCtx.drawImage(canvas3D, pad, headerH + pad / 2);
+
+        eCtx.strokeRect(pad * 2 + w3, headerH + pad / 2, w2, h2);
+        eCtx.drawImage(canvas2D, pad * 2 + w3, headerH + pad / 2);
+
+        const link = document.createElement('a');
+        link.download = `conic-studio-${state.thetaDeg.toFixed(0)}deg.png`;
+        link.href = exportCanvas.toDataURL('image/png');
+        link.click();
+        showToast('已匯出高畫質 3D + 2D 教學圖卡 PNG！');
+      } catch (err) {
+        showToast('匯出圖片失敗，請稍後再試');
+      }
+    });
+
+    // 複製永久參數分享連結
+    document.getElementById('btnShareLink').addEventListener('click', () => {
+      const params = new URLSearchParams();
+      params.set('theta', state.thetaDeg.toFixed(1));
+      params.set('d', state.offsetD.toFixed(2));
+      params.set('alpha', state.alphaDeg.toFixed(1));
+      params.set('m2d', state.mode2D);
+      params.set('eq', state.eqMode);
+      params.set('dan', state.showDandelin ? '1' : '0');
+      params.set('theme', state.theme);
+
+      const shareUrl = `${window.location.origin}${window.location.pathname}?${params.toString()}`;
+      window.history.replaceState(null, '', `?${params.toString()}`);
+
+      const tempInput = document.createElement('input');
+      tempInput.value = shareUrl;
+      document.body.appendChild(tempInput);
+      tempInput.select();
+      document.execCommand('copy');
+      document.body.removeChild(tempInput);
+
+      showToast('已複製當前參數永久網址至剪貼簿！');
+    });
+
+    function loadStateFromURL() {
+      const params = new URLSearchParams(window.location.search);
+      if (params.has('theta')) state.thetaDeg = Math.max(0, Math.min(88, parseFloat(params.get('theta')) || 0));
+      if (params.has('d')) state.offsetD = Math.max(-2.5, Math.min(2.5, parseFloat(params.get('d')) || 1.5));
+      if (params.has('alpha')) state.alphaDeg = Math.max(15, Math.min(55, parseFloat(params.get('alpha')) || 30));
+      if (params.get('m2d') === 'optics') set2DMode('optics');
+      if (['cartesian', 'general', 'polar'].includes(params.get('eq'))) setEqMode(params.get('eq'));
+      if (params.has('dan')) {
+        state.showDandelin = params.get('dan') !== '0';
+        document.getElementById('chkDandelin').checked = state.showDandelin;
+      }
+      if (params.get('theme') === 'light') setTheme('light');
+    }
+
+    // ==========================================
+    // 7. 事件監聽與鍵盤快捷鍵
+    // ==========================================
+    const sliderTheta = document.getElementById('sliderTheta');
+    const sliderOffset = document.getElementById('sliderOffset');
+    const sliderAlpha = document.getElementById('sliderAlpha');
+    const sliderSpeed = document.getElementById('sliderSpeed');
+
+    function syncSlidersFromState() {
+      sliderTheta.value = state.thetaDeg;
+      sliderOffset.value = state.offsetD;
+      sliderAlpha.value = state.alphaDeg;
+    }
+
+    sliderTheta.addEventListener('input', (e) => { stopMorphing(); state.thetaDeg = parseFloat(e.target.value); });
+    sliderOffset.addEventListener('input', (e) => { stopMorphing(); state.offsetD = parseFloat(e.target.value); });
+    sliderAlpha.addEventListener('input', (e) => { state.alphaDeg = parseFloat(e.target.value); });
+    sliderSpeed.addEventListener('input', (e) => { state.animSpeed = parseFloat(e.target.value); });
+
+    const btnMorphAnim = document.getElementById('btnMorphAnim');
+    function startMorphing() {
+      state.isMorphing = true;
+      document.getElementById('iconMorphPlay').classList.add('hidden');
+      document.getElementById('iconMorphPause').classList.remove('hidden');
+      document.getElementById('textMorphBtn').textContent = '暫停切割動畫';
+      btnMorphAnim.classList.replace('bg-indigo-600', 'bg-amber-600');
+      btnMorphAnim.classList.replace('hover:bg-indigo-500', 'hover:bg-amber-500');
+    }
+    function stopMorphing() {
+      if (!state.isMorphing) return;
+      state.isMorphing = false;
+      document.getElementById('iconMorphPlay').classList.remove('hidden');
+      document.getElementById('iconMorphPause').classList.add('hidden');
+      document.getElementById('textMorphBtn').textContent = '連續切割動畫';
+      btnMorphAnim.classList.replace('bg-amber-600', 'bg-indigo-600');
+      btnMorphAnim.classList.replace('hover:bg-amber-500', 'hover:bg-indigo-500');
+    }
+    btnMorphAnim.addEventListener('click', () => {
+      if (state.isMorphing) stopMorphing();
+      else {
+        if (Math.abs(state.offsetD) < 0.2) state.offsetD = 1.4;
+        startMorphing();
+      }
+    });
+
+    function applyPreset(preset) {
+      stopMorphing();
+      const genAngle = 90 - state.alphaDeg;
+      document.getElementById('degenerateDropdown').classList.add('hidden');
+
+      if (preset === 'circle') { state.thetaDeg = 0; state.offsetD = 1.5; }
+      else if (preset === 'ellipse') { state.thetaDeg = Math.round(genAngle * 0.55 * 2) / 2; state.offsetD = 1.5; }
+      else if (preset === 'parabola') { state.thetaDeg = genAngle; state.offsetD = 1.35; }
+      else if (preset === 'hyperbola') { state.thetaDeg = Math.min(86, Math.round((genAngle + (90 - genAngle) * 0.65) * 2) / 2); state.offsetD = 0.85; }
+      else if (preset === 'deg_point') { state.thetaDeg = 15; state.offsetD = 0; }
+      else if (preset === 'deg_line') { state.thetaDeg = genAngle; state.offsetD = 0; }
+      else if (preset === 'deg_lines') { state.thetaDeg = 82; state.offsetD = 0; }
+
+      state.zoom2D = 1.0; state.panX2D = 0; state.panY2D = 0;
+      syncSlidersFromState();
+    }
+
+    document.querySelectorAll('[data-preset]').forEach(btn => {
+      btn.addEventListener('click', () => applyPreset(btn.getAttribute('data-preset')));
+    });
+
+    const btnDegMenu = document.getElementById('btnDegenerateMenu');
+    const degDropdown = document.getElementById('degenerateDropdown');
+    btnDegMenu.addEventListener('click', (e) => { e.stopPropagation(); degDropdown.classList.toggle('hidden'); });
+    document.addEventListener('click', () => degDropdown.classList.add('hidden'));
+
+    document.getElementById('chkDandelin').addEventListener('change', (e) => state.showDandelin = e.target.checked);
+    document.getElementById('chkAngleArc').addEventListener('change', (e) => state.showAngleArc = e.target.checked);
+    document.getElementById('chkFoci').addEventListener('change', (e) => state.showFoci = e.target.checked);
+    document.getElementById('chkAxes').addEventListener('change', (e) => state.showAxes = e.target.checked);
+
+    const modeLocusBtn = document.getElementById('modeLocusBtn');
+    const modeOpticsBtn = document.getElementById('modeOpticsBtn');
+    function set2DMode(mode) {
+      state.mode2D = mode;
+      if (mode === 'locus') {
+        modeLocusBtn.className = 'px-2.5 py-1 rounded-lg text-xs font-semibold bg-emerald-500/20 text-emerald-400 border border-emerald-400/40 transition';
+        modeOpticsBtn.className = 'px-2.5 py-1 rounded-lg text-xs font-semibold text-sub hover:text-main transition';
+      } else {
+        modeOpticsBtn.className = 'px-2.5 py-1 rounded-lg text-xs font-semibold bg-rose-500/20 text-rose-400 border border-rose-400/40 transition';
+        modeLocusBtn.className = 'px-2.5 py-1 rounded-lg text-xs font-semibold text-sub hover:text-main transition';
+      }
+    }
+    modeLocusBtn.addEventListener('click', () => set2DMode('locus'));
+    modeOpticsBtn.addEventListener('click', () => set2DMode('optics'));
+
+    const eqModeCartesian = document.getElementById('eqModeCartesian');
+    const eqModeGeneral = document.getElementById('eqModeGeneral');
+    const eqModePolar = document.getElementById('eqModePolar');
+    function setEqMode(mode) {
+      state.eqMode = mode;
+      const inactive = 'px-2.5 py-1 rounded-lg font-semibold text-sub hover:text-main transition';
+      eqModeCartesian.className = inactive;
+      eqModeGeneral.className = inactive;
+      eqModePolar.className = inactive;
+
+      if (mode === 'cartesian') {
+        eqModeCartesian.className = 'px-2.5 py-1 rounded-lg font-semibold bg-sky-500/20 text-sky-400 border border-sky-400/40 transition';
+      } else if (mode === 'general') {
+        eqModeGeneral.className = 'px-2.5 py-1 rounded-lg font-semibold bg-emerald-500/20 text-emerald-400 border border-emerald-400/40 transition';
+      } else {
+        eqModePolar.className = 'px-2.5 py-1 rounded-lg font-semibold bg-amber-500/20 text-amber-400 border border-amber-400/40 transition';
+      }
+    }
+    eqModeCartesian.addEventListener('click', () => setEqMode('cartesian'));
+    eqModeGeneral.addEventListener('click', () => setEqMode('general'));
+    eqModePolar.addEventListener('click', () => setEqMode('polar'));
+
+    document.getElementById('selectRayCount').addEventListener('change', (e) => state.rayCount = parseInt(e.target.value, 10));
+    document.getElementById('chkIncomingParallel').addEventListener('change', (e) => state.incomingParallel = e.target.checked);
+
+    const btnToggleAnim2D = document.getElementById('btnToggleAnim2D');
+    btnToggleAnim2D.addEventListener('click', () => {
+      state.isAnim2DPaused = !state.isAnim2DPaused;
+      btnToggleAnim2D.textContent = state.isAnim2DPaused ? '▶ 繼續' : '⏸ 暫停';
+    });
+
+    document.getElementById('btnZoomIn2D').addEventListener('click', () => state.zoom2D = Math.min(4.0, state.zoom2D * 1.22));
+    document.getElementById('btnZoomOut2D').addEventListener('click', () => state.zoom2D = Math.max(0.35, state.zoom2D / 1.22));
+    document.getElementById('btnFit2D').addEventListener('click', () => { state.zoom2D = 1.0; state.panX2D = 0; state.panY2D = 0; });
+
+    canvas2D.addEventListener('pointerdown', (e) => {
+      state.isDragging2D = true;
+      state.lastX2D = e.clientX;
+      state.lastY2D = e.clientY;
+      canvas2D.setPointerCapture(e.pointerId);
+    });
+    canvas2D.addEventListener('pointermove', (e) => {
+      if (!state.isDragging2D) return;
+      state.panX2D += e.clientX - state.lastX2D;
+      state.panY2D += e.clientY - state.lastY2D;
+      state.lastX2D = e.clientX;
+      state.lastY2D = e.clientY;
+    });
+    canvas2D.addEventListener('pointerup', (e) => {
+      state.isDragging2D = false;
+      canvas2D.releasePointerCapture(e.pointerId);
+    });
+    canvas2D.addEventListener('wheel', (e) => {
+      e.preventDefault();
+      const factor = e.deltaY < 0 ? 1.12 : 0.89;
+      state.zoom2D = Math.max(0.35, Math.min(4.0, state.zoom2D * factor));
+    }, { passive: false });
+
+    // 3D 慣性軌道控制
+    canvas3D.addEventListener('pointerdown', (e) => {
+      state.isDragging3D = true;
+      state.lastX3D = e.clientX;
+      state.lastY3D = e.clientY;
+      canvas3D.setPointerCapture(e.pointerId);
+    });
+    canvas3D.addEventListener('pointermove', (e) => {
+      if (!state.isDragging3D) return;
+      state.targetYaw += (e.clientX - state.lastX3D) * 0.0085;
+      state.targetPitch = Math.max(-1.2, Math.min(1.2, state.targetPitch + (e.clientY - state.lastY3D) * 0.0085));
+      state.lastX3D = e.clientX;
+      state.lastY3D = e.clientY;
+    });
+    canvas3D.addEventListener('pointerup', (e) => {
+      state.isDragging3D = false;
+      canvas3D.releasePointerCapture(e.pointerId);
+    });
+    canvas3D.addEventListener('wheel', (e) => {
+      e.preventDefault();
+      state.targetZoom = Math.max(0.55, Math.min(2.1, state.targetZoom - e.deltaY * 0.001));
+    }, { passive: false });
+
+    function resetAllViews() {
+      state.targetYaw = -0.68;
+      state.targetPitch = 0.34;
+      state.targetZoom = 1.0;
+      state.zoom2D = 1.0;
+      state.panX2D = 0;
+      state.panY2D = 0;
+    }
+
+    document.getElementById('btnZoomIn3D').addEventListener('click', () => state.targetZoom = Math.min(2.1, state.targetZoom + 0.16));
+    document.getElementById('btnZoomOut3D').addEventListener('click', () => state.targetZoom = Math.max(0.55, state.targetZoom - 0.16));
+    document.getElementById('btnResetCam3D').addEventListener('click', resetAllViews);
+
+    // 說明視窗與鍵盤快捷鍵
+    const helpModal = document.getElementById('helpModal');
+    document.getElementById('btnOpenHelp').addEventListener('click', () => helpModal.classList.remove('hidden'));
+    document.getElementById('btnCloseHelp').addEventListener('click', () => helpModal.classList.add('hidden'));
+    helpModal.addEventListener('click', (e) => { if (e.target === helpModal) helpModal.classList.add('hidden'); });
+
+    window.addEventListener('keydown', (e) => {
+      if (['INPUT', 'SELECT', 'TEXTAREA'].includes(document.activeElement.tagName)) return;
+      if (e.code === 'Space') {
+        e.preventDefault();
+        btnMorphAnim.click();
+      } else if (e.key === '1') applyPreset('circle');
+      else if (e.key === '2') applyPreset('ellipse');
+      else if (e.key === '3') applyPreset('parabola');
+      else if (e.key === '4') applyPreset('hyperbola');
+      else if (e.key === '5') applyPreset('deg_point');
+      else if (e.key === '6') applyPreset('deg_line');
+      else if (e.key === '7') applyPreset('deg_lines');
+      else if (e.key.toLowerCase() === 'd') {
+        const chk = document.getElementById('chkDandelin');
+        chk.checked = !chk.checked;
+        state.showDandelin = chk.checked;
+      } else if (e.key.toLowerCase() === 'l') {
+        set2DMode(state.mode2D === 'locus' ? 'optics' : 'locus');
+      } else if (e.key.toLowerCase() === 'r') {
+        resetAllViews();
+        showToast('已重設 3D 與 2D 視角');
+      } else if (e.key.toLowerCase() === 't') {
+        document.getElementById('btnThemeToggle').click();
+      } else if (e.key === 'Escape') {
+        helpModal.classList.add('hidden');
+      }
+    });
+
+    // 主動畫迴圈
+    let lastTimestamp = 0;
+    function animateLoop(timestamp) {
+      if (!lastTimestamp) lastTimestamp = timestamp;
+      const dt = Math.min((timestamp - lastTimestamp) / 1000, 0.05);
+      lastTimestamp = timestamp;
+
+      // 3D 相機平滑阻尼插值 (Smooth Damping)
+      const damp = 1 - Math.pow(0.001, dt);
+      state.camYaw += (state.targetYaw - state.camYaw) * damp;
+      state.camPitch += (state.targetPitch - state.camPitch) * damp;
+      state.camZoom += (state.targetZoom - state.camZoom) * damp;
+
+      if (state.isMorphing) {
+        state.morphTime += dt * state.animSpeed * 0.55;
+        const wave = (1 - Math.cos(state.morphTime)) * 0.5;
+        state.thetaDeg = Math.round((wave * 85) * 10) / 10;
+        state.offsetD = 1.55 - wave * 0.75;
+        syncSlidersFromState();
+      }
+
+      if (!state.isAnim2DPaused) {
+        state.pointParamT += dt * state.animSpeed * 1.15;
+      }
+
+      const geom = computeConicGeometry();
+      updateUI(geom);
+      render3D(geom);
+      render2D(geom);
+
+      requestAnimationFrame(animateLoop);
+    }
+
+    window.onload = function () {
+      loadStateFromURL();
+      syncSlidersFromState();
+      requestAnimationFrame(animateLoop);
+    };
+  </script>
+</body>
+</html>
