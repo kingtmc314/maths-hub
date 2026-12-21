@@ -254,13 +254,15 @@ button:disabled { opacity: 0.45; cursor: not-allowed; }
 .pl-p-bar button {
   flex: 1;
   height: 29px;
+  padding: 0 5px;
   border: 1px solid var(--line);
   border-radius: 7px;
   background: var(--surface);
-  font-size: 12px;
+  font-size: 11.5px;
   font-weight: 700;
+  white-space: nowrap;
 }
-.pl-p-bar button.play { flex: 1.5; background: var(--indigo); color: #fff; border-color: var(--indigo); }
+.pl-p-bar button.play { flex: 1.45; background: var(--indigo); color: #fff; border-color: var(--indigo); }
 .pl-p-prog { height: 4px; background: var(--line); border-radius: 99px; overflow: hidden; }
 .pl-p-prog span { display: block; height: 100%; background: var(--indigo); transition: width 0.2s; }
 
@@ -283,6 +285,7 @@ button:disabled { opacity: 0.45; cursor: not-allowed; }
   padding: 6px 8px;
   overflow-x: auto;
 }
+.pl-sc-formulas .katex { font-size: 0.88em; }
 .pl-math-line .katex-display { margin: 3px 0; }
 .pl-tip-box {
   background: var(--indigo-soft);
@@ -310,86 +313,358 @@ button:disabled { opacity: 0.45; cursor: not-allowed; }
 .pl-pill.green { background: var(--green-soft); color: var(--green); }
 .pl-pill.amber { background: var(--amber-soft); color: var(--amber); }
 
-/* Long Division Board */
+/* Long Division 2-Zone Textbook Visual Studio */
+.pl-studio-right {
+  padding: 0;
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+  gap: 8px;
+}
 .pl-summary-bar {
   flex: 0 0 auto;
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   gap: 8px 14px;
-  padding: 7px 10px;
-  background: var(--soft);
+  padding: 7px 12px;
+  background: var(--surface);
   border: 1px solid var(--line);
-  border-radius: 9px;
+  border-radius: 11px;
+  box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
 }
 .pl-sum-item { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; }
-.pl-sum-item .lbl { font-size: 10.5px; font-weight: 800; padding: 2px 6px; border-radius: 5px; color: #fff; }
+.pl-sum-item .lbl { font-size: 10.5px; font-weight: 800; padding: 2px 7px; border-radius: 6px; color: #fff; }
 .pl-sum-item .lbl.indigo { background: var(--indigo); }
 .pl-sum-item .lbl.green { background: var(--green); }
 .pl-sum-item .lbl.amber { background: var(--amber); }
 .pl-sum-id { margin-left: auto; font-size: 12.5px; color: var(--muted); overflow-x: auto; }
 
-.pl-board-scroll {
+.pl-visual-split {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-rows: minmax(0, 1.15fr) minmax(0, 0.92fr);
+  gap: 9px;
+}
+
+/* Upper Panel: High-Contrast Animated Long-Division Chalkboard */
+.pl-chalkboard {
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  background:
+    radial-gradient(rgba(148, 163, 184, 0.11) 1px, transparent 1px),
+    linear-gradient(155deg, #0f172a 0%, #15213a 58%, #1a2845 100%);
+  background-size: 18px 18px, 100% 100%;
+  border: 1px solid #2b3c5e;
+  border-radius: 13px;
+  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.16), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  color: #f1f5f9;
+  overflow: hidden;
+}
+.pl-cb-head {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 7px 12px 6px;
+  border-bottom: 1px solid rgba(148, 163, 184, 0.16);
+  background: rgba(15, 23, 42, 0.42);
+}
+.pl-cb-legend {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  font-size: 11px;
+  font-weight: 700;
+  color: #cbd5e1;
+}
+.pl-leg-dot { display: inline-flex; align-items: center; gap: 5px; }
+.pl-leg-dot i { width: 8px; height: 8px; border-radius: 99px; display: inline-block; }
+.pl-leg-dot.q i { background: #34d399; box-shadow: 0 0 6px #34d399; }
+.pl-leg-dot.d i { background: #818cf8; box-shadow: 0 0 6px #818cf8; }
+.pl-leg-dot.p i { background: #f8fafc; }
+.pl-leg-dot.r i { background: #fbbf24; box-shadow: 0 0 6px #fbbf24; }
+
+.pl-cb-controls { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
+.pl-cb-toggle {
+  height: 24px;
+  padding: 0 10px;
+  border-radius: 99px;
+  border: 1px solid rgba(148, 163, 184, 0.32);
+  background: rgba(30, 41, 59, 0.72);
+  color: #cbd5e1;
+  font-size: 11px;
+  font-weight: 700;
+  transition: all 0.15s;
+}
+.pl-cb-toggle:hover { border-color: #38bdf8; color: #fff; }
+.pl-cb-toggle.active {
+  background: rgba(16, 185, 129, 0.22);
+  border-color: #34d399;
+  color: #6ee7b7;
+}
+
+.pl-cb-pills {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 5px 12px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  border-bottom: 1px solid rgba(148, 163, 184, 0.12);
+  background: rgba(15, 23, 42, 0.24);
+}
+.pl-cb-pills::-webkit-scrollbar { display: none; }
+.pl-step-pill {
+  flex: 0 0 auto;
+  min-width: 24px;
+  height: 20px;
+  padding: 0 7px;
+  border-radius: 99px;
+  border: 1px solid rgba(148, 163, 184, 0.25);
+  background: rgba(30, 41, 59, 0.55);
+  color: #94a3b8;
+  font-size: 10.5px;
+  font-weight: 750;
+  transition: all 0.15s;
+}
+.pl-step-pill:hover { border-color: #818cf8; color: #e2e8f0; }
+.pl-step-pill.done {
+  background: rgba(16, 185, 129, 0.16);
+  border-color: rgba(52, 211, 153, 0.45);
+  color: #6ee7b7;
+}
+.pl-step-pill.active {
+  background: #4f46e5;
+  border-color: #818cf8;
+  color: #fff;
+  box-shadow: 0 0 10px rgba(99, 102, 241, 0.5);
+}
+
+.pl-cb-body {
   flex: 1;
   min-height: 0;
   overflow: auto;
-  padding: 10px;
-  background: #fafcff;
-  border: 1px solid var(--line);
-  border-radius: 10px;
+  padding: 12px 18px 14px;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
 }
+
 .ld-board {
   display: grid;
-  grid-template-columns: minmax(96px, auto) repeat(var(--ld-cols, 4), minmax(76px, 1fr));
-  gap: 4px;
+  grid-template-columns: minmax(98px, auto) repeat(var(--ld-cols, 4), minmax(88px, 128px));
+  gap: 4px 6px;
   align-items: center;
   min-width: max-content;
+  margin: auto 0;
 }
 .ld-row-lbl {
   font-size: 11px;
   font-weight: 800;
   text-align: right;
   padding-right: 10px;
-  color: var(--muted);
+  color: #94a3b8;
   white-space: nowrap;
+  letter-spacing: 0.2px;
 }
-.ld-row-lbl.lbl-q { color: var(--indigo); }
-.ld-row-lbl.lbl-prod { color: var(--amber); }
-.ld-row-lbl.lbl-flip { color: var(--coral); }
-.ld-row-lbl.lbl-merge { color: var(--green); }
-.ld-row-lbl.lbl-pull { color: var(--sky); }
+.ld-row-lbl.lbl-q { color: #34d399; }
+.ld-row-lbl.lbl-prod { color: #fb923c; }
+.ld-row-lbl.lbl-flip { color: #fb7185; }
+.ld-row-lbl.lbl-merge { color: #6ee7b7; }
+.ld-row-lbl.lbl-pull { color: #38bdf8; }
+.ld-row-lbl.lbl-rem { color: #fbbf24; }
+.ld-row-lbl.lbl-rem-zero { color: #34d399; }
+.ld-row-lbl.is-ghost { opacity: 0.34; }
 
 .ld-divisor {
   text-align: right;
-  padding: 7px 12px 7px 8px;
-  border-right: 2.5px solid var(--ink);
-  font-size: 14px;
+  padding: 7px 14px 7px 12px;
+  border-right: 2.5px solid #cbd5e1;
+  font-size: 15px;
   font-weight: 700;
-  background: var(--purple-soft);
-  border-radius: 7px 0 0 7px;
+  color: #a5b4fc;
+  background: rgba(99, 102, 241, 0.16);
+  border-radius: 8px 0 10px 8px;
   white-space: nowrap;
+  transition: box-shadow 0.2s, background 0.2s;
 }
+.ld-divisor.is-hl-div {
+  background: rgba(99, 102, 241, 0.3);
+  box-shadow: 0 0 0 1.5px #818cf8;
+}
+
 .ld-cell {
-  min-height: 36px;
-  padding: 5px 8px;
+  min-height: 32px;
+  padding: 4px 8px;
   border-radius: 7px;
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 14px;
-  transition: background 0.18s, transform 0.18s;
+  font-size: 14.5px;
+  color: #f8fafc;
+  transition: background 0.18s, transform 0.18s, opacity 0.18s;
 }
-.ld-quotient { background: var(--indigo-soft); border-bottom: 2.5px solid var(--ink); border-radius: 7px 7px 0 0; }
-.ld-quotient.is-new { background: #c7d2fe; transform: scale(1.04); font-weight: 800; }
-.ld-dividend { background: var(--surface); border-top: 2.5px solid var(--ink); }
-.ld-work { background: var(--soft); }
-.ld-prod { background: var(--amber-soft); border-bottom: 1.5px solid var(--amber); }
-.ld-flip { background: var(--coral-soft); border-bottom: 1.5px dashed var(--coral); }
-.ld-merge { background: var(--green-soft); font-weight: 700; }
-.ld-pull { background: var(--sky-soft); }
-.ld-cell.is-zero { opacity: 0.45; }
-.ld-cell.is-hl { box-shadow: 0 0 0 2px var(--indigo); }
-.ld-cell.is-pull { box-shadow: 0 0 0 2px var(--sky); }
+.ld-cell.is-empty { background: transparent !important; border-color: transparent !important; box-shadow: none !important; }
+.ld-cell.is-ghost { opacity: 0.28; }
+.ld-cell.is-zero { opacity: 0.48; }
+.ld-cell.is-ghost.is-zero { opacity: 0.2; }
+
+.ld-quotient {
+  color: #34d399;
+  background: rgba(16, 185, 129, 0.13);
+  border-bottom: 2.5px solid #cbd5e1;
+  border-radius: 7px 7px 0 0;
+  font-weight: 700;
+}
+.ld-quotient.is-empty {
+  background: rgba(16, 185, 129, 0.04) !important;
+  border-bottom: 2.5px solid #cbd5e1 !important;
+}
+.ld-quotient.is-new {
+  background: rgba(16, 185, 129, 0.32);
+  box-shadow: 0 0 0 2px #34d399, 0 0 14px rgba(52, 211, 153, 0.38);
+  transform: scale(1.04);
+}
+.ld-dividend {
+  color: #f8fafc;
+  background: rgba(248, 250, 252, 0.08);
+  border-top: 2.5px solid #cbd5e1;
+  border-radius: 0 0 7px 7px;
+  font-weight: 600;
+}
+.ld-dividend.is-zero {
+  color: #94a3b8;
+  background: rgba(148, 163, 184, 0.07);
+  border-bottom: 1px dashed rgba(148, 163, 184, 0.35);
+}
+.ld-prod {
+  color: #fdba74;
+  background: rgba(249, 115, 22, 0.14);
+  border-bottom: 1.5px solid rgba(251, 146, 60, 0.72);
+  border-radius: 6px 6px 0 0;
+}
+.ld-flip {
+  color: #fda4af;
+  background: rgba(244, 63, 94, 0.18);
+  border-bottom: 1.5px dashed #fb7185;
+}
+.ld-merge {
+  color: #6ee7b7;
+  background: rgba(16, 185, 129, 0.14);
+  font-weight: 700;
+}
+.ld-pull {
+  color: #e2e8f0;
+  background: rgba(56, 189, 248, 0.11);
+}
+.ld-rem {
+  color: #fde68a;
+  background: rgba(245, 158, 11, 0.22);
+  border: 1.5px solid rgba(251, 191, 36, 0.72);
+  font-weight: 800;
+  box-shadow: 0 0 12px rgba(245, 158, 11, 0.2);
+}
+.ld-rem-zero {
+  color: #6ee7b7;
+  background: rgba(16, 185, 129, 0.22);
+  border: 1.5px solid rgba(52, 211, 153, 0.72);
+  font-weight: 800;
+  box-shadow: 0 0 12px rgba(16, 185, 129, 0.24);
+}
+.ld-cell.is-active-row:not(.is-empty) {
+  box-shadow: 0 0 0 1.5px rgba(56, 189, 248, 0.75);
+}
+.ld-cell.is-hl {
+  box-shadow: 0 0 0 2px #38bdf8, 0 0 12px rgba(56, 189, 248, 0.42) !important;
+  background: rgba(56, 189, 248, 0.22);
+}
+.ld-cell.is-pull {
+  box-shadow: 0 0 0 2px #38bdf8 !important;
+  color: #7dd3fc;
+  background: rgba(56, 189, 248, 0.24);
+}
+
+/* Lower Panel: Live Interactive Polynomial Curve Graph */
+.pl-graph-card {
+  min-height: 0;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 13px;
+  box-shadow: 0 3px 12px rgba(15, 23, 42, 0.05);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+.pl-gc-head {
+  flex: 0 0 auto;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+  padding: 6px 12px;
+  background: linear-gradient(90deg, #f8faff 0%, #ffffff 100%);
+  border-bottom: 1px solid var(--line);
+}
+.pl-gc-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 12.5px;
+  color: var(--ink);
+}
+.pl-gc-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 99px;
+  background: var(--indigo);
+  box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.16);
+}
+.pl-gc-eq {
+  font-size: 12.5px;
+  color: var(--indigo);
+  background: var(--indigo-soft);
+  padding: 1px 8px;
+  border-radius: 99px;
+}
+.pl-gc-legend {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--muted);
+}
+.pl-gleg { display: inline-flex; align-items: center; gap: 4px; }
+.pl-gleg i { width: 8px; height: 8px; border-radius: 99px; display: inline-block; }
+.pl-gleg.root i { background: #10b981; }
+.pl-gleg.rem i { background: #d97706; }
+
+.pl-gc-verdict { margin-left: auto; }
+.pl-verdict-pill {
+  display: inline-flex;
+  align-items: center;
+  font-size: 11px;
+  font-weight: 800;
+  padding: 2px 9px;
+  border-radius: 99px;
+  white-space: nowrap;
+}
+.pl-verdict-pill.factor { background: #ecfdf5; color: #047857; border: 1px solid #6ee7b7; }
+.pl-verdict-pill.rem { background: #fffbeb; color: #b45309; border: 1px solid #fcd34d; }
+
+.pl-gc-stage {
+  flex: 1;
+  min-height: 0;
+  padding: 5px 8px 6px;
+  position: relative;
+}
+.pl-curve-svg { display: block; width: 100%; height: 100%; }
 
 /* Module 02 Theorem Split */
 .th-slider-box {
@@ -475,13 +750,25 @@ button:disabled { opacity: 0.45; cursor: not-allowed; }
 
 /* Responsive Breakpoints: iPad 1024x768 & Mobile */
 @media (max-width: 1180px) {
-  .pl-studio { grid-template-columns: 280px minmax(0, 1fr); gap: 8px; padding: 8px 10px; }
+  .pl-studio { grid-template-columns: 278px minmax(0, 1fr); gap: 8px; padding: 8px 10px; }
+  .pl-left { padding: 9px 10px; gap: 6px; }
+  .pl-chip { font-size: 11px; padding: 3px 7px; }
+  .pl-field input { height: 29px; font-size: 12.5px; }
+  .pl-primary-btn { height: 30px; font-size: 12px; }
+  .pl-tip-box, .pl-warn-box { padding: 6px 8px; font-size: 11.5px; }
+  .pl-visual-split { grid-template-rows: minmax(0, 1.16fr) minmax(0, 0.88fr); gap: 7px; }
+  .pl-cb-body { padding: 8px 10px 10px; }
+  .ld-board { grid-template-columns: minmax(80px, auto) repeat(var(--ld-cols, 4), minmax(72px, 108px)); gap: 3px 5px; }
+  .ld-cell { min-height: 27px; font-size: 13px; padding: 3px 6px; }
+  .ld-divisor { font-size: 13.5px; padding: 5px 10px; }
+  .pl-gc-legend { display: none; }
   .th-right-split { grid-template-columns: 1fr; grid-template-rows: minmax(210px, 46%) minmax(0, 1fr); }
 }
 @media (max-width: 767px) {
   .pl-topbar { height: auto; flex-wrap: wrap; padding: 6px 10px; }
   .pl-nav { order: 3; width: 100%; }
   .pl-studio { grid-template-columns: 1fr; padding: 8px; }
+  .pl-visual-split { grid-template-rows: auto 240px; }
   .th-right-split { grid-template-rows: 260px auto; }
   .uk-insights { grid-template-columns: 1fr; }
   .pl-badge { display: none; }
@@ -15577,6 +15864,123 @@ button:disabled { opacity: 0.45; cursor: not-allowed; }
     );
     return steps;
   }
+  function niceStep(span, target = 6) {
+    if (!Number.isFinite(span) || span <= 0) return 1;
+    const rough = span / target;
+    const scale = 10 ** Math.floor(Math.log10(rough));
+    const m = rough / scale;
+    return (m <= 1 ? 1 : m <= 2 ? 2 : m <= 5 ? 5 : 10) * scale;
+  }
+  function fmtNum(v, digits = 3) {
+    if (!Number.isFinite(v)) return "0";
+    if (Math.abs(v) < 1e-9) return "0";
+    const rounded = Math.round(v * 100) / 100;
+    if (Math.abs(v - rounded) < 1e-5) return String(Number(rounded.toFixed(2)));
+    return String(Number(v.toPrecision(digits)));
+  }
+  function evalDerivFloat(poly, x) {
+    let dy = 0;
+    for (let i = poly.length - 1; i >= 1; i -= 1) {
+      dy = dy * x + i * numeric(poly[i]);
+    }
+    return dy;
+  }
+  function findRealRoots(poly, xmin, xmax, extraXs = []) {
+    const deg = degree(poly);
+    if (deg <= 0) return [];
+    const roots = [];
+    const addRoot = (r) => {
+      if (!Number.isFinite(r) || r < xmin - 1e-5 || r > xmax + 1e-5) return;
+      const clamped = Math.abs(r) < 1e-7 ? 0 : r;
+      if (roots.some((ex) => Math.abs(ex - clamped) < 1e-3)) return;
+      roots.push(clamped);
+    };
+    for (const cx of extraXs) {
+      if (Number.isFinite(cx) && Math.abs(evalPolyFloat(poly, cx)) < 1e-7) {
+        addRoot(cx);
+      }
+    }
+    const N = 480;
+    const dx = (xmax - xmin) / N;
+    let prevX = xmin;
+    let prevY = evalPolyFloat(poly, prevX);
+    if (Math.abs(prevY) < 1e-7) addRoot(prevX);
+    for (let i = 1; i <= N; i += 1) {
+      const x = xmin + dx * i;
+      const y = evalPolyFloat(poly, x);
+      if (Math.abs(y) < 1e-7) {
+        addRoot(x);
+      } else if (prevY < 0 && y > 0 || prevY > 0 && y < 0) {
+        let lo = prevX, hi = x, ylo = prevY;
+        for (let it = 0; it < 36; it += 1) {
+          const mid = 0.5 * (lo + hi);
+          const ym = evalPolyFloat(poly, mid);
+          if (Math.abs(ym) < 1e-12) {
+            lo = hi = mid;
+            break;
+          }
+          if (ylo < 0 && ym < 0 || ylo > 0 && ym > 0) {
+            lo = mid;
+            ylo = ym;
+          } else hi = mid;
+        }
+        addRoot(0.5 * (lo + hi));
+      } else {
+        const dPrev = evalDerivFloat(poly, prevX);
+        const dCurr = evalDerivFloat(poly, x);
+        if (dPrev < 0 && dCurr > 0 || dPrev > 0 && dCurr < 0) {
+          let lo = prevX, hi = x, dlo = dPrev;
+          for (let it = 0; it < 28; it += 1) {
+            const mid = 0.5 * (lo + hi);
+            const dm = evalDerivFloat(poly, mid);
+            if (dlo < 0 && dm < 0 || dlo > 0 && dm > 0) {
+              lo = mid;
+              dlo = dm;
+            } else hi = mid;
+          }
+          const cand = 0.5 * (lo + hi);
+          if (Math.abs(evalPolyFloat(poly, cand)) < 1e-4) addRoot(cand);
+        }
+      }
+      prevX = x;
+      prevY = y;
+    }
+    roots.sort((a, b) => a - b);
+    return roots;
+  }
+  function getDivisorHighlight(D2, P) {
+    const dDeg = degree(D2);
+    if (dDeg === 1) {
+      const c = div(neg(D2[0]), D2[1]);
+      const val = evalPoly(P, c).result;
+      return {
+        kind: "linear",
+        c,
+        cNum: numeric(c),
+        rVal: val,
+        rNum: numeric(val),
+        isFactor: isZero(val),
+        points: [{ x: c, y: val, xNum: numeric(c), yNum: numeric(val) }]
+      };
+    }
+    if (dDeg === 2) {
+      const fac = factorQuadraticOverQ(D2);
+      const pts = [];
+      if (fac && fac.kind === "distinct") {
+        const y1 = evalPoly(P, fac.r1).result;
+        const y2 = evalPoly(P, fac.r2).result;
+        pts.push(
+          { x: fac.r1, y: y1, xNum: numeric(fac.r1), yNum: numeric(y1) },
+          { x: fac.r2, y: y2, xNum: numeric(fac.r2), yNum: numeric(y2) }
+        );
+      } else if (fac && fac.kind === "repeated") {
+        const y1 = evalPoly(P, fac.r1).result;
+        pts.push({ x: fac.r1, y: y1, xNum: numeric(fac.r1), yNum: numeric(y1) });
+      }
+      return { kind: "quadratic", points: pts, isFactor: false };
+    }
+    return { kind: "other", points: [], isFactor: false };
+  }
   function mount(root, api) {
     const esc = (v) => api.escape(String(v));
     const math3 = (tex, display = false) => api.math(tex, display);
@@ -15597,15 +16001,46 @@ button:disabled { opacity: 0.45; cursor: not-allowed; }
             <label for="ld-d">${esc(t2("\u9664\u5F0F D(x)", "Divisor D(x)"))}</label>
             <input id="ld-d" name="d" type="text" value="${esc(PRESETS[0].d)}" autocomplete="off" spellcheck="false" />
           </div>
-          <button type="submit" class="pl-primary-btn">${esc(t2("\u751F\u6210\u9577\u9664\u6CD5\u6B65\u9A5F", "Generate Steps"))}</button>
+          <button type="submit" class="pl-primary-btn">${esc(t2("\u751F\u6210\u9577\u9664\u6CD5\u6B65\u9A5F\u8207\u5716\u50CF", "Generate Division & Graph"))}</button>
         </form>
         <div class="pl-error" role="alert" hidden></div>
         <div class="pl-player-box"></div>
         <div class="pl-step-card"></div>
       </aside>
-      <section class="pl-right">
+      <section class="pl-right pl-studio-right">
         <div class="pl-summary-bar"></div>
-        <div class="pl-board-scroll"></div>
+        <div class="pl-visual-split">
+          <div class="pl-chalkboard">
+            <div class="pl-cb-head">
+              <div class="pl-cb-legend">
+                <span class="pl-leg-dot q"><i></i>${esc(t2("\u5546\u5F0F Q(x)", "Quotient Q"))}</span>
+                <span class="pl-leg-dot d"><i></i>${esc(t2("\u9664\u5F0F D(x)", "Divisor D"))}</span>
+                <span class="pl-leg-dot p"><i></i>${esc(t2("\u88AB\u9664\u5F0F P(x)", "Dividend P"))}</span>
+                <span class="pl-leg-dot r"><i></i>${esc(t2("\u9918\u5F0F R(x)", "Remainder R"))}</span>
+              </div>
+              <div class="pl-cb-controls">
+                <button type="button" class="pl-cb-toggle active" data-toggle-preview>${esc(t2("\u5B8C\u6574\u9810\u89BD", "Full Preview"))}</button>
+              </div>
+            </div>
+            <div class="pl-cb-pills"></div>
+            <div class="pl-cb-body"></div>
+          </div>
+          <div class="pl-graph-card">
+            <div class="pl-gc-head">
+              <div class="pl-gc-title">
+                <span class="pl-gc-dot"></span>
+                <strong>${esc(t2("\u5BE6\u6642\u591A\u9805\u5F0F\u51FD\u6578\u5716\u50CF", "Live Polynomial Curve"))}</strong>
+                <span class="pl-gc-eq"></span>
+              </div>
+              <div class="pl-gc-legend">
+                <span class="pl-gleg root"><i></i>${esc(t2("\u5BE6\u6839 (x \u622A\u8DDD)", "Real Roots"))}</span>
+                <span class="pl-gleg rem"><i></i>${esc(t2("\u9918\u5F0F\u9EDE (c, P(c)=R)", "Remainder Pt"))}</span>
+              </div>
+              <div class="pl-gc-verdict"></div>
+            </div>
+            <div class="pl-gc-stage"></div>
+          </div>
+        </div>
       </section>
     </div>`;
     const form = root.querySelector(".pl-form");
@@ -15615,8 +16050,17 @@ button:disabled { opacity: 0.45; cursor: not-allowed; }
     const playerBox = root.querySelector(".pl-player-box");
     const stepCard = root.querySelector(".pl-step-card");
     const summaryBar = root.querySelector(".pl-summary-bar");
-    const boardScroll = root.querySelector(".pl-board-scroll");
+    const cbPills = root.querySelector(".pl-cb-pills");
+    const cbBody = root.querySelector(".pl-cb-body");
+    const previewBtn = root.querySelector("[data-toggle-preview]");
+    const gcEq = root.querySelector(".pl-gc-eq");
+    const gcVerdict = root.querySelector(".pl-gc-verdict");
+    const gcStage = root.querySelector(".pl-gc-stage");
     let player = null;
+    let fullPreview = true;
+    let currentAllSteps = [];
+    let currentStepIdx = 0;
+    let graphState = null;
     function renderCells(values, hi, lo, step, kind, opts = {}) {
       const { termTex } = makeMathFormat(step.variable);
       let first = true;
@@ -15625,6 +16069,8 @@ button:disabled { opacity: 0.45; cursor: not-allowed; }
         const visible = power <= hi && power >= lo;
         let content = "";
         let cls = `ld-cell ld-${kind}`;
+        if (opts.ghost) cls += " is-ghost";
+        if (opts.activeRow) cls += " is-active-row";
         if (visible) {
           const val = values[power];
           content = math3(termTex(val, power, first, true));
@@ -15633,78 +16079,368 @@ button:disabled { opacity: 0.45; cursor: not-allowed; }
           if (opts.highlight === power) cls += " is-hl";
           if (opts.flip) cls += " is-flip";
           if (opts.pull === power) cls += " is-pull";
+        } else {
+          cls += " is-empty";
         }
         html += `<div class="${cls}">${content}</div>`;
       }
       return html;
     }
-    function renderQuotient(step) {
+    function renderQuotient(step, lastStep) {
       const { termTex } = makeMathFormat(step.variable);
+      const sourceStep = fullPreview ? lastStep : step;
       let first = true;
       let html = "";
       for (let power = step.n; power >= 0; power -= 1) {
         let content = "";
         let cls = "ld-cell ld-quotient";
-        if (step.known.includes(power + step.d)) {
+        const isKnownNow = step.known.includes(power + step.d);
+        const isKnownFinal = sourceStep.known.includes(power + step.d);
+        if (isKnownNow) {
           content = math3(termTex(step.q[power], power, first, true));
           first = false;
           if (isZero(step.q[power])) cls += " is-zero";
           if (step.kind === "choose" && step.qPower === power) cls += " is-new";
-        } else if (step.kind === "done" && degree(step.q) < 0 && power === 0) {
+        } else if (fullPreview && isKnownFinal) {
+          content = math3(termTex(lastStep.q[power], power, first, true));
+          first = false;
+          cls += " is-ghost";
+          if (isZero(lastStep.q[power])) cls += " is-zero";
+        } else if ((step.kind === "done" || fullPreview) && degree(lastStep.q) < 0 && power === 0) {
           content = math3("0");
+          if (step.kind !== "done") cls += " is-ghost";
+        } else {
+          cls += " is-empty";
         }
         html += `<div class="${cls}">${content}</div>`;
       }
       return html;
     }
-    function renderBoard(step) {
-      const { termTex, divisorHighlightTex } = makeMathFormat(step.variable);
+    function divisorChalkTex(D2, variable, highlightLead) {
+      const { termTex } = makeMathFormat(variable);
+      const d = degree(D2);
+      if (d < 0) return "0";
+      const lead = termTex(D2[d], d, true);
+      let tail = "";
+      for (let i = d - 1; i >= 0; i -= 1) {
+        if (!isZero(D2[i])) tail += termTex(D2[i], i, false);
+      }
+      return highlightLead ? `\\color{#38bdf8}{${lead}}${tail}` : `${lead}${tail}`;
+    }
+    function renderBoard(step, lastStep) {
+      const { termTex } = makeMathFormat(step.variable);
       const cols = step.n + 1;
+      const isDone = step.kind === "done";
+      const activeRoundIdx = step.records.length - 1;
+      const recordsToRender = fullPreview ? lastStep.records : step.records;
+      const remDeg = degree(lastStep.remainder);
+      const isExactFactor = remDeg < 0;
       let html = `<div class="ld-board" style="--ld-cols:${cols}">
-      <div class="ld-row-lbl lbl-q">${esc(t2("\u5546\u5F0F Q", "Quotient"))}</div>${renderQuotient(step)}
-      <div class="ld-divisor">${math3(divisorHighlightTex(step.D, step.kind === "choose"))}</div>`;
+      <div class="ld-row-lbl lbl-q">${esc(t2("\u5546\u5F0F Q", "Quotient"))}</div>${renderQuotient(step, lastStep)}
+      <div class="ld-divisor${step.kind === "choose" ? " is-hl-div" : ""}">${math3(divisorChalkTex(step.D, step.variable, step.kind === "choose"))}</div>`;
       for (let p = step.n; p >= 0; p -= 1) {
         const cls = ["ld-cell", "ld-dividend"];
         if (p === step.n) cls.push("is-first");
         if (isZero(step.P[p])) cls.push("is-zero");
+        if (step.kind === "prepare") cls.push("is-active-row");
+        if (step.kind === "choose" && activeRoundIdx === 0 && step.leadP === p) cls.push("is-hl");
         html += `<div class="${cls.join(" ")}">${math3(termTex(step.P[p], p, p === step.n, true))}</div>`;
       }
-      step.records.forEach((rec, idx) => {
-        const isCurr = idx === step.records.length - 1;
-        html += `<div class="ld-row-lbl lbl-work">${esc(t2(`\u7B2C ${idx + 1} \u8F2A`, `Round ${idx + 1}`))}</div>`;
-        html += renderCells(rec.work, rec.p, rec.lo, step, "work", { highlight: isCurr && step.kind === "choose" ? rec.p : null });
-        if (rec.shown > 0) {
-          html += `<div class="ld-row-lbl lbl-prod">${esc(t2("\u2212(\u4E58\u7A4D)", "\u2212(Prod)"))}</div>`;
-          html += renderCells(rec.product, rec.p, rec.lo, step, "prod", { highlight: isCurr && step.kind === "product" ? rec.p : null });
-        }
-        if (!rec.skip && ["flip", "merge", "pull"].includes(rec.phase)) {
-          html += `<div class="ld-row-lbl lbl-flip">${esc(t2("\u8B8A\u865F\u5F8C", "Flipped"))}</div>`;
-          html += renderCells(rec.product.map(neg), rec.p, rec.lo, step, "flip", { flip: isCurr && step.kind === "flip" });
-        }
-        if (rec.after) {
-          html += `<div class="ld-row-lbl lbl-merge">${esc(t2("\u5408\u4F75", "Sum"))}</div>`;
-          html += renderCells(rec.after, rec.p, rec.lo, step, "merge");
-        }
-        if (rec.brought) {
-          html += `<div class="ld-row-lbl lbl-pull">${esc(t2("\u62C9\u4E0B", "Down"))}</div>`;
-          html += renderCells(rec.brought, rec.p - 1, rec.nextPower, step, "pull", { pull: isCurr && step.kind === "pull" ? rec.nextPower : null });
-        }
-      });
+      if (recordsToRender.length === 0) {
+        const ghostRem = !isDone && fullPreview;
+        html += `<div class="ld-row-lbl lbl-rem${ghostRem ? " is-ghost" : ""}">${esc(t2("\u9918\u5F0F R", "Remainder"))}</div>`;
+        html += renderCells(lastStep.remainder, step.n, 0, step, isExactFactor ? "rem-zero" : "rem", { ghost: ghostRem, activeRow: isDone });
+      } else {
+        recordsToRender.forEach((finalRec, idx) => {
+          const liveRec = step.records[idx] || null;
+          const isCurrRound = !isDone && idx === activeRoundIdx;
+          const isFutureRound = !liveRec;
+          const rec = liveRec || finalRec;
+          const isFinalRound = idx === recordsToRender.length - 1;
+          if (!rec.skip) {
+            const showProdNow = liveRec && liveRec.shown > 0;
+            const showProd = showProdNow || fullPreview;
+            if (showProd) {
+              const ghostProd = !showProdNow;
+              const prodRec = showProdNow ? liveRec : finalRec;
+              const activeProd = isCurrRound && step.kind === "product";
+              html += `<div class="ld-row-lbl lbl-prod${ghostProd ? " is-ghost" : ""}">${esc(t2("\u2212(\u4E58\u7A4D)", "\u2212(Prod)"))}</div>`;
+              html += renderCells(prodRec.product, prodRec.p, prodRec.lo, step, "prod", {
+                ghost: ghostProd,
+                activeRow: activeProd,
+                highlight: activeProd ? prodRec.p : null
+              });
+            }
+            if (isCurrRound && step.kind === "flip") {
+              html += `<div class="ld-row-lbl lbl-flip">${esc(t2("\u8B8A\u865F\u5F8C", "Flipped"))}</div>`;
+              html += renderCells(liveRec.product.map(neg), liveRec.p, liveRec.lo, step, "flip", {
+                flip: true,
+                activeRow: true
+              });
+            }
+          }
+          const hasLiveBrought = liveRec && liveRec.brought;
+          const hasLiveAfter = liveRec && liveRec.after;
+          const hasFinalBrought = finalRec.brought;
+          const hasFinalAfter = finalRec.after;
+          if (isFinalRound && finalRec.nextPower < 0) {
+            const showRemNow = isDone || hasLiveAfter;
+            if (showRemNow || fullPreview) {
+              const ghostRem = !showRemNow;
+              const remVals = hasLiveAfter ? liveRec.after : lastStep.remainder;
+              const remKind = isExactFactor ? "rem-zero" : "rem";
+              const remLo = Math.max(0, finalRec.lo);
+              const remHi = Math.max(remLo, Math.min(step.n, finalRec.p - 1));
+              html += `<div class="ld-row-lbl ${isExactFactor ? "lbl-rem-zero" : "lbl-rem"}${ghostRem ? " is-ghost" : ""}">${esc(isExactFactor ? t2("\u9918\u5F0F = 0", "Rem = 0") : t2("\u9918\u5F0F R", "Remainder"))}</div>`;
+              html += renderCells(remVals, remHi, remLo, step, remKind, {
+                ghost: ghostRem,
+                activeRow: isDone || isCurrRound && step.kind === "merge"
+              });
+            }
+          } else if (hasLiveBrought || fullPreview && hasFinalBrought) {
+            const ghostPull = !hasLiveBrought;
+            const rowVals = hasLiveBrought ? liveRec.brought : finalRec.brought;
+            const nextRoundChoose = !isDone && activeRoundIdx === idx + 1 && step.kind === "choose";
+            const activePull = isCurrRound && step.kind === "pull";
+            html += `<div class="ld-row-lbl lbl-pull${ghostPull ? " is-ghost" : ""}">${esc(t2(`\u7B2C ${idx + 2} \u8F2A`, `Round ${idx + 2}`))}</div>`;
+            html += renderCells(rowVals, finalRec.p - 1, finalRec.nextPower, step, "pull", {
+              ghost: ghostPull,
+              activeRow: activePull,
+              pull: activePull ? finalRec.nextPower : null,
+              highlight: nextRoundChoose ? step.leadP : null
+            });
+          } else if (hasLiveAfter) {
+            html += `<div class="ld-row-lbl lbl-merge">${esc(t2("\u5408\u4F75", "Combine"))}</div>`;
+            html += renderCells(liveRec.after, liveRec.p, liveRec.lo, step, "merge", {
+              activeRow: isCurrRound && step.kind === "merge"
+            });
+          } else if (isFutureRound && fullPreview && hasFinalAfter) {
+            html += `<div class="ld-row-lbl lbl-merge is-ghost">${esc(t2("\u5408\u4F75", "Combine"))}</div>`;
+            html += renderCells(finalRec.after, finalRec.p, finalRec.lo, step, "merge", { ghost: true });
+          }
+        });
+      }
       return html + "</div>";
     }
+    function renderPills(all, activeIdx) {
+      cbPills.innerHTML = all.map((st, i) => {
+        const stateCls = i === activeIdx ? "active" : i < activeIdx ? "done" : "";
+        const shortLbl = st.kind === "prepare" ? t2("\u6E96\u5099", "Prep") : st.kind === "done" ? t2("\u5B8C\u6210", "Done") : `${i + 1}`;
+        return `<button type="button" class="pl-step-pill ${stateCls}" data-go-step="${i}" title="${esc(st.tag + " \xB7 " + st.title)}">${esc(shortLbl)}</button>`;
+      }).join("");
+    }
+    function renderCurveGraph(lastStep) {
+      const P = lastStep.P;
+      const D2 = lastStep.D;
+      const R = lastStep.remainder;
+      const variable = lastStep.variable;
+      const fmt = makeMathFormat(variable);
+      const hl = getDivisorHighlight(D2, P);
+      gcEq.innerHTML = math3(`y = ${fmt.polyTex(P)}`);
+      if (hl.kind === "linear") {
+        const cStr = ratText(hl.c);
+        const rStr = ratText(hl.rVal);
+        gcVerdict.innerHTML = hl.isFactor ? `<span class="pl-verdict-pill factor">\u2605 P(${esc(cStr)}) = 0 \u21D2 (${esc(fmt.polyTex(D2).replace(/\\left|\\right/g, ""))}) ${esc(t2("\u662F\u56E0\u5F0F\uFF01", "is a Factor!"))}</span>` : `<span class="pl-verdict-pill rem">P(${esc(cStr)}) = ${esc(rStr)} = R \u2260 0</span>`;
+      } else {
+        const exact = degree(R) < 0;
+        gcVerdict.innerHTML = exact ? `<span class="pl-verdict-pill factor">\u2605 R(${esc(variable)}) = 0 (${esc(t2("\u6574\u9664\u56E0\u5F0F", "Exact Factor"))})</span>` : `<span class="pl-verdict-pill rem">${esc(t2("\u9918\u5F0F\u66F2\u7DDA y = R(x)", "Remainder y = R(x)"))}</span>`;
+      }
+      const rect = gcStage.getBoundingClientRect();
+      const W = Math.max(460, Math.round(rect.width || 680));
+      const H = Math.max(165, Math.round(rect.height || 225));
+      const L = 46, Rpad = 16, T2 = 14, B = 24;
+      const pw = W - L - Rpad;
+      const ph = H - T2 - B;
+      const hlXs = hl.points.map((pt) => pt.xNum);
+      const hlYs = hl.points.map((pt) => pt.yNum);
+      const roughSpan = Math.max(4.5, ...hlXs.map((x) => Math.abs(x) + 1.8));
+      const roughRoots = findRealRoots(P, -Math.max(8, roughSpan), Math.max(8, roughSpan), hlXs);
+      const keyXs = [...hlXs, ...roughRoots.filter((r) => Math.abs(r) <= 10)];
+      const xExtent = Math.min(10, Math.max(4.2, ...keyXs.map((x) => Math.abs(x) + 1.4)));
+      const xmin = -xExtent;
+      const xmax = xExtent;
+      const samples = [];
+      const SAMPLES = 240;
+      for (let i = 0; i <= SAMPLES; i += 1) {
+        const x = xmin + (xmax - xmin) * i / SAMPLES;
+        samples.push({ x, y: evalPolyFloat(P, x) });
+      }
+      const sortedY = samples.map((s) => s.y).sort((a, b) => a - b);
+      const pLow = sortedY[Math.floor(sortedY.length * 0.08)];
+      const pHigh = sortedY[Math.floor(sortedY.length * 0.92)];
+      let ymin = Math.min(0, ...hlYs, pLow);
+      let ymax = Math.max(0, ...hlYs, pHigh);
+      const spanY = ymax - ymin;
+      if (spanY < 1e-6) {
+        ymin -= 4;
+        ymax += 4;
+      } else {
+        ymin -= spanY * 0.16;
+        ymax += spanY * 0.18;
+      }
+      const sx = (x) => L + (x - xmin) / (xmax - xmin) * pw;
+      const sy = (y) => T2 + (ymax - y) / (ymax - ymin) * ph;
+      const clampY = (y) => Math.max(T2 - 60, Math.min(H - B + 60, sy(y)));
+      const xStep = niceStep(xmax - xmin, 7);
+      const yStep = niceStep(ymax - ymin, 4);
+      let grid = "";
+      for (let x = Math.ceil(xmin / xStep) * xStep; x <= xmax + 1e-9; x += xStep) {
+        const X = sx(x);
+        grid += `<line x1="${X.toFixed(1)}" y1="${T2}" x2="${X.toFixed(1)}" y2="${H - B}" stroke="#e2e8f0" stroke-width="1" stroke-dasharray="3 3"/>`;
+        if (Math.abs(x) > 1e-9) {
+          grid += `<text x="${X.toFixed(1)}" y="${H - B + 14}" text-anchor="middle" fill="#64748b" font-size="10" font-weight="600">${esc(fmtNum(x))}</text>`;
+        }
+      }
+      for (let y = Math.ceil(ymin / yStep) * yStep; y <= ymax + 1e-9; y += yStep) {
+        const Y = sy(y);
+        grid += `<line x1="${L}" y1="${Y.toFixed(1)}" x2="${W - Rpad}" y2="${Y.toFixed(1)}" stroke="#e2e8f0" stroke-width="1" stroke-dasharray="3 3"/>`;
+        grid += `<text x="${L - 7}" y="${(Y + 3.5).toFixed(1)}" text-anchor="end" fill="#64748b" font-size="10" font-weight="600">${esc(fmtNum(y))}</text>`;
+      }
+      const zeroX = sx(0);
+      const zeroY = sy(0);
+      const curvePts = samples.map((s) => `${sx(s.x).toFixed(1)},${clampY(s.y).toFixed(1)}`);
+      const curveD = `M${curvePts.join(" L")}`;
+      const areaD = `M${sx(samples[0].x).toFixed(1)},${zeroY.toFixed(1)} L${curvePts.join(" L")} L${sx(samples[samples.length - 1].x).toFixed(1)},${zeroY.toFixed(1)} Z`;
+      let remLineSvg = "";
+      if (hl.kind === "quadratic" && degree(R) >= 0) {
+        const rPts = [];
+        for (let i = 0; i <= 60; i += 1) {
+          const x = xmin + (xmax - xmin) * i / 60;
+          rPts.push(`${sx(x).toFixed(1)},${clampY(evalPolyFloat(R, x)).toFixed(1)}`);
+        }
+        remLineSvg = `<path d="M${rPts.join(" L")}" fill="none" stroke="#d97706" stroke-width="2" stroke-dasharray="6 4"/>`;
+      }
+      const visibleRoots = findRealRoots(P, xmin + 0.05, xmax - 0.05, hlXs);
+      const usedLabelBoxes = [];
+      const placeLabel = (px, py, boxW, boxH, preferAbove = true) => {
+        const candidates = preferAbove ? [
+          { x: px, y: py - 18 },
+          { x: px, y: py + 22 },
+          { x: px + boxW * 0.55, y: py - 14 },
+          { x: px - boxW * 0.55, y: py - 14 }
+        ] : [
+          { x: px, y: py + 22 },
+          { x: px, y: py - 18 },
+          { x: px + boxW * 0.55, y: py + 16 },
+          { x: px - boxW * 0.55, y: py + 16 }
+        ];
+        for (const cand of candidates) {
+          const cx2 = Math.max(L + boxW / 2 + 4, Math.min(W - Rpad - boxW / 2 - 4, cand.x));
+          const cy2 = Math.max(T2 + boxH / 2 + 4, Math.min(H - B - boxH / 2 - 4, cand.y));
+          if (cx2 + boxW / 2 > W - 125 && cy2 + boxH / 2 > H - 46) continue;
+          const collides = usedLabelBoxes.some(
+            (b) => Math.abs(cx2 - b.cx) < (boxW + b.w) / 2 + 4 && Math.abs(cy2 - b.cy) < (boxH + b.h) / 2 + 3
+          );
+          if (!collides) {
+            usedLabelBoxes.push({ cx: cx2, cy: cy2, w: boxW, h: boxH });
+            return { cx: cx2, cy: cy2 };
+          }
+        }
+        const cx = Math.max(L + boxW / 2 + 4, Math.min(W - Rpad - boxW / 2 - 4, px));
+        const cy = Math.max(T2 + boxH / 2 + 4, Math.min(H - B - boxH / 2 - 4, py - 18));
+        usedLabelBoxes.push({ cx, cy, w: boxW, h: boxH });
+        return { cx, cy };
+      };
+      let remMarkersSvg = "";
+      for (const pt of hl.points) {
+        const px = sx(pt.xNum);
+        const py = sy(pt.yNum);
+        if (px < L - 2 || px > W - Rpad + 2) continue;
+        const isZeroPt = isZero(pt.y);
+        const col = isZeroPt ? "#059669" : "#d97706";
+        const bg = isZeroPt ? "#ecfdf5" : "#fffbeb";
+        const cStr = ratText(pt.x);
+        const yStr = ratText(pt.y);
+        const labelTxt = isZeroPt ? `(${cStr}, 0) \u2605 P(${cStr})=0` : `(${cStr}, P(${cStr})=${yStr})`;
+        const boxW = Math.max(82, labelTxt.length * 6.5 + 16);
+        const pos = placeLabel(px, py, boxW, 20, pt.yNum >= 0);
+        remMarkersSvg += `
+        <line x1="${px.toFixed(1)}" y1="${zeroY.toFixed(1)}" x2="${px.toFixed(1)}" y2="${py.toFixed(1)}" stroke="${col}" stroke-width="2" stroke-dasharray="5 3"/>
+        ${!isZeroPt ? `<line x1="${zeroX.toFixed(1)}" y1="${py.toFixed(1)}" x2="${px.toFixed(1)}" y2="${py.toFixed(1)}" stroke="${col}" stroke-width="1.2" stroke-dasharray="3 3" opacity="0.65"/>` : ""}
+        <circle cx="${px.toFixed(1)}" cy="${zeroY.toFixed(1)}" r="3.8" fill="${col}"/>
+        <circle cx="${px.toFixed(1)}" cy="${py.toFixed(1)}" r="10.5" fill="${col}" opacity="0.22"/>
+        <circle cx="${px.toFixed(1)}" cy="${py.toFixed(1)}" r="5.5" fill="${col}" stroke="#ffffff" stroke-width="2"/>
+        <g transform="translate(${pos.cx.toFixed(1)}, ${pos.cy.toFixed(1)})">
+          <rect x="${(-boxW / 2).toFixed(1)}" y="-10" width="${boxW.toFixed(1)}" height="20" rx="6" fill="${bg}" stroke="${col}" stroke-width="1.3"/>
+          <text x="0" y="3.5" text-anchor="middle" fill="${col}" font-size="10.5" font-weight="800">${esc(labelTxt)}</text>
+        </g>`;
+      }
+      let rootMarkersSvg = "";
+      for (const r of visibleRoots) {
+        const alreadyMarked = hl.points.some((pt) => isZero(pt.y) && Math.abs(pt.xNum - r) < 0.01);
+        if (alreadyMarked) continue;
+        const px = sx(r);
+        const labelTxt = `(${fmtNum(r)}, 0)`;
+        const boxW = Math.max(54, labelTxt.length * 6.5 + 12);
+        const pos = placeLabel(px, zeroY, boxW, 18, false);
+        rootMarkersSvg += `
+        <circle cx="${px.toFixed(1)}" cy="${zeroY.toFixed(1)}" r="8.5" fill="#10b981" opacity="0.22"/>
+        <circle cx="${px.toFixed(1)}" cy="${zeroY.toFixed(1)}" r="4.5" fill="#10b981" stroke="#ffffff" stroke-width="1.8"/>
+        <g transform="translate(${pos.cx.toFixed(1)}, ${pos.cy.toFixed(1)})">
+          <rect x="${(-boxW / 2).toFixed(1)}" y="-9" width="${boxW.toFixed(1)}" height="18" rx="5" fill="#ecfdf5" stroke="#10b981" stroke-width="1.1"/>
+          <text x="0" y="3" text-anchor="middle" fill="#047857" font-size="10" font-weight="750">${esc(labelTxt)}</text>
+        </g>`;
+      }
+      const y0 = evalPolyFloat(P, 0);
+      let yIntSvg = "";
+      if (y0 >= ymin && y0 <= ymax && Math.abs(y0) > 1e-6) {
+        const py0 = sy(y0);
+        yIntSvg = `<circle cx="${zeroX.toFixed(1)}" cy="${py0.toFixed(1)}" r="3.5" fill="#6366f1" stroke="#fff" stroke-width="1.5"/>`;
+      }
+      gcStage.innerHTML = `
+      <svg class="pl-curve-svg" viewBox="0 0 ${W} ${H}" width="100%" height="100%" role="img" aria-label="Polynomial Curve Graph">
+        <defs>
+          <clipPath id="pl-gc-clip"><rect x="${L}" y="${T2}" width="${pw}" height="${ph}" rx="6"/></clipPath>
+          <linearGradient id="pl-curve-fill" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#6366f1" stop-opacity="0.16"/>
+            <stop offset="100%" stop-color="#6366f1" stop-opacity="0.01"/>
+          </linearGradient>
+        </defs>
+        <rect x="${L}" y="${T2}" width="${pw}" height="${ph}" rx="6" fill="#f8faff" stroke="#dbe3ee"/>
+        ${grid}
+        <g clip-path="url(#pl-gc-clip)">
+          <line x1="${L}" y1="${zeroY.toFixed(1)}" x2="${W - Rpad}" y2="${zeroY.toFixed(1)}" stroke="#64748b" stroke-width="1.5"/>
+          <line x1="${zeroX.toFixed(1)}" y1="${T2}" x2="${zeroX.toFixed(1)}" y2="${H - B}" stroke="#64748b" stroke-width="1.5"/>
+          <path d="${areaD}" fill="url(#pl-curve-fill)"/>
+          <path d="${curveD}" fill="none" stroke="#4f46e5" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+          ${remLineSvg}
+          ${yIntSvg}
+          ${rootMarkersSvg}
+          ${remMarkersSvg}
+          <g class="pl-hover-group" style="display:none">
+            <line class="pl-hover-v" y1="${T2}" y2="${H - B}" stroke="#6366f1" stroke-width="1.1" stroke-dasharray="3 3"/>
+            <circle class="pl-hover-pt" r="4.5" fill="#4f46e5" stroke="#fff" stroke-width="2"/>
+          </g>
+        </g>
+        <text x="${W - Rpad - 6}" y="${Math.max(T2 + 14, Math.min(H - B - 6, zeroY - 6)).toFixed(1)}" text-anchor="end" fill="#334155" font-size="11.5" font-weight="800" font-style="italic">${esc(variable)}</text>
+        <text x="${Math.max(L + 8, Math.min(W - Rpad - 36, zeroX + 7)).toFixed(1)}" y="${T2 + 13}" fill="#334155" font-size="11" font-weight="800">P(${esc(variable)})</text>
+        <g class="pl-hover-badge" style="display:none" transform="translate(${L + 8}, ${T2 + 8})">
+          <rect width="128" height="20" rx="5" fill="rgba(15,23,42,0.88)"/>
+          <text class="pl-hover-txt" x="64" y="13.5" text-anchor="middle" fill="#f8fafc" font-size="10.5" font-weight="700"></text>
+        </g>
+      </svg>`;
+      graphState = { P, variable, W, H, L, Rpad, T: T2, B, pw, ph, xmin, xmax, ymin, ymax, sx, sy };
+    }
     function renderStep(step, index, all) {
+      currentAllSteps = all;
+      currentStepIdx = index;
       const last = all[all.length - 1];
       const fmt = makeMathFormat(step.variable);
+      const exactFactor = degree(last.remainder) < 0;
       summaryBar.innerHTML = `
-      <div class="pl-sum-item"><span class="lbl indigo">${esc(t2("\u5546\u5F0F Q", "Quotient"))}</span>${math3(`Q(${fmt.sym}) = ${fmt.polyTex(last.q)}`)}</div>
-      <div class="pl-sum-item"><span class="lbl ${degree(last.remainder) < 0 ? "green" : "amber"}">${esc(t2("\u9918\u5F0F R", "Remainder"))}</span>${math3(`R(${fmt.sym}) = ${fmt.polyTex(last.remainder)}`)}</div>
+      <div class="pl-sum-item"><span class="lbl green">${esc(t2("\u5546\u5F0F Q", "Quotient"))}</span>${math3(`Q(${fmt.sym}) = ${fmt.polyTex(last.q)}`)}</div>
+      <div class="pl-sum-item"><span class="lbl ${exactFactor ? "green" : "amber"}">${esc(t2("\u9918\u5F0F R", "Remainder"))}</span>${math3(`R(${fmt.sym}) = ${fmt.polyTex(last.remainder)}`)}</div>
       <div class="pl-sum-id">${math3(fmt.identityTex(last.P, last.D, last.q, last.remainder))}</div>`;
       stepCard.innerHTML = `
       <div class="pl-sc-head"><span class="pl-sc-tag">${esc(step.tag)}</span><strong>${esc(step.title)}</strong></div>
       <div class="pl-sc-formulas">${step.formulas.map((f) => `<div class="pl-math-line">${math3(f, true)}</div>`).join("")}</div>
       <div class="pl-tip-box"><strong>${esc(t2("\u8981\u9EDE", "Key Idea"))}\uFF1A</strong>${esc(step.focus)}</div>
       <div class="pl-warn-box"><strong>${esc(t2("\u6613\u932F\u63D0\u9192", "Watch Out"))}\uFF1A</strong>${esc(step.mistake)}</div>`;
-      boardScroll.innerHTML = renderBoard(step);
+      previewBtn.classList.toggle("active", fullPreview);
+      previewBtn.textContent = fullPreview ? t2("\u5B8C\u6574\u9810\u89BD \u2713", "Full Preview \u2713") : t2("\u9010\u6B65\u5C55\u958B", "Step Reveal");
+      renderPills(all, index);
+      cbBody.innerHTML = renderBoard(step, last);
+      renderCurveGraph(last);
     }
     function run() {
       errBox.hidden = true;
@@ -15718,7 +16454,7 @@ button:disabled { opacity: 0.45; cursor: not-allowed; }
         const variable = degree(pRes.poly) > 0 ? pRes.variable : dRes.variable;
         const steps = makeLongSteps(pRes.poly, dRes.poly, variable, api.lang);
         if (player) player.destroy();
-        player = api.createPlayer(playerBox, renderStep, steps);
+        player = api.createPlayer(playerBox, renderStep, steps, { initialIndex: steps.length - 1 });
       } catch (e) {
         errBox.textContent = e.message;
         errBox.hidden = false;
@@ -15729,22 +16465,90 @@ button:disabled { opacity: 0.45; cursor: not-allowed; }
       run();
     };
     const onClick = (e) => {
-      const btn = e.target.closest("[data-preset]");
-      if (!btn) return;
-      const idx = Number(btn.dataset.preset);
-      const pr = PRESETS[idx];
-      if (!pr) return;
-      root.querySelectorAll("[data-preset]").forEach((b, i) => b.classList.toggle("active", i === idx));
-      pInput.value = pr.p;
-      dInput.value = pr.d;
-      run();
+      const presetBtn = e.target.closest("[data-preset]");
+      if (presetBtn) {
+        const idx = Number(presetBtn.dataset.preset);
+        const pr = PRESETS[idx];
+        if (!pr) return;
+        root.querySelectorAll("[data-preset]").forEach((b, i) => b.classList.toggle("active", i === idx));
+        pInput.value = pr.p;
+        dInput.value = pr.d;
+        run();
+        return;
+      }
+      const stepPill = e.target.closest("[data-go-step]");
+      if (stepPill && player) {
+        player.go(Number(stepPill.dataset.goStep));
+        return;
+      }
+      if (e.target.closest("[data-toggle-preview]")) {
+        fullPreview = !fullPreview;
+        if (currentAllSteps.length) {
+          renderStep(currentAllSteps[currentStepIdx], currentStepIdx, currentAllSteps);
+        }
+      }
     };
+    const onPointerMove = (e) => {
+      if (!graphState) return;
+      const svg = gcStage.querySelector(".pl-curve-svg");
+      if (!svg) return;
+      const rect = svg.getBoundingClientRect();
+      const { P, variable, W, H, L, Rpad, T: T2, B, pw, xmin, xmax, ymin, ymax, sy } = graphState;
+      const mx = (e.clientX - rect.left) / rect.width * W;
+      const my = (e.clientY - rect.top) / rect.height * H;
+      const hg = svg.querySelector(".pl-hover-group");
+      const hb = svg.querySelector(".pl-hover-badge");
+      if (mx < L || mx > W - Rpad || my < T2 || my > H - B) {
+        if (hg) hg.style.display = "none";
+        if (hb) hb.style.display = "none";
+        return;
+      }
+      const xVal = xmin + (mx - L) / pw * (xmax - xmin);
+      const yVal = evalPolyFloat(P, xVal);
+      if (!Number.isFinite(yVal)) return;
+      const py = sy(yVal);
+      const hv = svg.querySelector(".pl-hover-v");
+      const hp = svg.querySelector(".pl-hover-pt");
+      const ht = svg.querySelector(".pl-hover-txt");
+      if (hv) {
+        hv.setAttribute("x1", mx.toFixed(1));
+        hv.setAttribute("x2", mx.toFixed(1));
+      }
+      if (hp) {
+        hp.setAttribute("cx", mx.toFixed(1));
+        hp.setAttribute("cy", py.toFixed(1));
+        hp.style.display = yVal >= ymin && yVal <= ymax ? "" : "none";
+      }
+      if (ht) ht.textContent = `${variable} = ${fmtNum(xVal, 3)}, P = ${fmtNum(yVal, 3)}`;
+      if (hg) hg.style.display = "";
+      if (hb) hb.style.display = "";
+    };
+    const onPointerLeave = () => {
+      const svg = gcStage.querySelector(".pl-curve-svg");
+      if (!svg) return;
+      const hg = svg.querySelector(".pl-hover-group");
+      const hb = svg.querySelector(".pl-hover-badge");
+      if (hg) hg.style.display = "none";
+      if (hb) hb.style.display = "none";
+    };
+    let ro = null;
+    if (typeof ResizeObserver !== "undefined") {
+      ro = new ResizeObserver(() => {
+        if (currentAllSteps.length) renderCurveGraph(currentAllSteps[currentAllSteps.length - 1]);
+      });
+      ro.observe(gcStage);
+    }
     form.addEventListener("submit", onSubmit);
     root.addEventListener("click", onClick);
+    gcStage.addEventListener("pointermove", onPointerMove);
+    gcStage.addEventListener("pointerleave", onPointerLeave);
     run();
     return () => {
       form.removeEventListener("submit", onSubmit);
       root.removeEventListener("click", onClick);
+      gcStage.removeEventListener("pointermove", onPointerMove);
+      gcStage.removeEventListener("pointerleave", onPointerLeave);
+      if (ro) ro.disconnect();
       if (player) player.destroy();
     };
   }
@@ -15897,7 +16701,7 @@ button:disabled { opacity: 0.45; cursor: not-allowed; }
     }
     return { kind: "quadratic", P, D: D2, Q, R, variable, isFactor, points, steps };
   }
-  function niceStep(span, target = 5) {
+  function niceStep2(span, target = 5) {
     if (!Number.isFinite(span) || span <= 0) return 1;
     const rough = span / target;
     const scale = 10 ** Math.floor(Math.log10(rough));
@@ -15928,8 +16732,8 @@ button:disabled { opacity: 0.45; cursor: not-allowed; }
     ymax += pad2;
     const sx = (x) => L + (x - xmin) / (xmax - xmin) * pw;
     const sy = (y) => T2 + (ymax - y) / (ymax - ymin) * ph;
-    const xStep = niceStep(xmax - xmin, 6);
-    const yStep = niceStep(ymax - ymin, 5);
+    const xStep = niceStep2(xmax - xmin, 6);
+    const yStep = niceStep2(ymax - ymin, 5);
     const fmtN = (v) => Math.abs(v) < 1e-10 ? "0" : String(Number(v.toPrecision(4)));
     let grid = "";
     for (let x = Math.ceil(xmin / xStep) * xStep; x <= xmax + 1e-9; x += xStep) {
@@ -16533,9 +17337,10 @@ button:disabled { opacity: 0.45; cursor: not-allowed; }
   })();
   var t = (zh, en) => lang === "en" ? en : zh;
   var speedPreference = "normal";
-  function createPlayer(host, renderStep, initialSteps) {
+  function createPlayer(host, renderStep, initialSteps, opts = {}) {
     let steps = Array.isArray(initialSteps) ? initialSteps : [];
-    let index = 0, timer = null, playing = false, destroyed = false, speed = speedPreference;
+    let index = typeof opts.initialIndex === "number" ? Math.max(0, Math.min(steps.length - 1, opts.initialIndex)) : 0;
+    let timer = null, playing = false, destroyed = false, speed = speedPreference;
     host.innerHTML = `
     <div class="pl-player">
       <div class="pl-p-top">
@@ -16720,7 +17525,6 @@ button:disabled { opacity: 0.45; cursor: not-allowed; }
   });
   renderShell();
 })();
-</script>
-<script src="../../data/topic-resources.js"></script>
-<script src="../../shared/awesome-drawer.js" data-tool-slug="polynomial-lab"></script>
+</script>  <script src="../../data/topic-resources.js"></script>
+  <script src="../../shared/awesome-drawer.js" data-tool-slug="polynomial-lab"></script>
 </body></html>

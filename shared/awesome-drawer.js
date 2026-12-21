@@ -75,31 +75,32 @@
       *, *::before, *::after { box-sizing: border-box; }
       .fab {
         position: fixed;
-        right: 14px;
-        bottom: 14px;
+        right: 10px;
+        bottom: 10px;
         z-index: 2147483000;
         display: inline-flex;
         align-items: center;
-        gap: 7px;
-        padding: 8px 13px;
+        gap: 5px;
+        padding: 5px 10px;
         border-radius: 999px;
         border: 1px solid rgba(20, 27, 41, 0.16);
-        background: rgba(255, 255, 255, 0.94);
+        background: rgba(255, 255, 255, 0.86);
         backdrop-filter: blur(10px);
         color: #141b29;
-        font-size: 12.5px;
+        font-size: 11.5px;
         font-weight: 600;
-        box-shadow: 0 6px 20px rgba(20, 27, 41, 0.14);
+        box-shadow: 0 4px 14px rgba(20, 27, 41, 0.12);
         cursor: pointer;
-        transition: transform .16s ease, box-shadow .16s ease, background .16s ease;
+        opacity: 0.88;
+        transition: transform .16s ease, box-shadow .16s ease, background .16s ease, opacity .16s ease;
       }
-      .fab:hover { transform: translateY(-1px); box-shadow: 0 10px 26px rgba(20, 27, 41, 0.2); background: #fff; }
+      .fab:hover { opacity: 1; transform: translateY(-1px); box-shadow: 0 8px 22px rgba(20, 27, 41, 0.2); background: #fff; }
       .fab-badge {
         background: #0f766e;
         color: #fff;
-        font-size: 11px;
+        font-size: 10px;
         font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-        padding: 1px 6px;
+        padding: 1px 5px;
         border-radius: 999px;
       }
       .backdrop {

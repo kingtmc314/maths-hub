@@ -868,9 +868,11 @@
     iframe.src = tool.launchUrl;
     iframe.title = t(tool.zh, tool.en);
     iframe.setAttribute("allow", "fullscreen; clipboard-read; clipboard-write");
-    iframe.addEventListener("load", () => {
-      loader.remove();
-    });
+    const clearLoader = () => {
+      if (loader.parentNode) loader.remove();
+    };
+    iframe.addEventListener("load", clearLoader);
+    setTimeout(clearLoader, 6000);
 
     slot.appendChild(loader);
     slot.appendChild(iframe);
@@ -945,20 +947,31 @@
   function renderWorkbenchInspector() {
     const tool = state.activeTabId ? RESOURCE_BY_ID.get(state.activeTabId) : null;
     if (!tool) {
-      dom.wbInspector.innerHTML = `<p style="color:var(--ink-muted);font-size:.84rem">${t("開啟任意互動實驗室後，此處會顯示對應的使用說明、數學公式與 Awesome Math 延伸資源。", "Open any interactive lab to view its usage guide, formulas and topic-matched Awesome Math resources here.")}</p>`;
+      dom.wbInspector.innerHTML = `
+        <div class="wb-insp-head">
+          <span style="font-size:.82rem;font-weight:700;color:var(--ink)">${t("實驗室說明", "Lab Guide")}</span>
+          <button type="button" class="wb-insp-close" data-wb-close-inspector title="${t("關閉說明", "Close inspector")}" aria-label="${t("關閉說明", "Close inspector")}">×</button>
+        </div>
+        <div class="wb-insp-scroll">
+          <p style="color:var(--ink-muted);font-size:.84rem">${t("開啟任意互動實驗室後，此處會顯示對應的使用說明、數學公式與 Awesome Math 延伸資源。", "Open any interactive lab to view its usage guide, formulas and topic-matched Awesome Math resources here.")}</p>
+        </div>`;
       return;
     }
 
     const matchedAm = getMatchedAwesomeForTool(tool);
     let html = `
-      <div class="wb-insp-tabs" role="tablist">
-        <button type="button" class="wb-insp-tab ${state.wbInspectorTab === "guide" ? "active" : ""}" data-wb-insp-tab="guide">
-          📖 ${t("說明與公式", "Guide & Formula")}
-        </button>
-        <button type="button" class="wb-insp-tab ${state.wbInspectorTab === "awesome" ? "active" : ""}" data-wb-insp-tab="awesome">
-          📚 ${t("延伸教材", "Awesome Math")} (${matchedAm.length})
-        </button>
+      <div class="wb-insp-head">
+        <div class="wb-insp-tabs" role="tablist">
+          <button type="button" class="wb-insp-tab ${state.wbInspectorTab === "guide" ? "active" : ""}" data-wb-insp-tab="guide">
+            📖 ${t("說明與公式", "Guide & Formula")}
+          </button>
+          <button type="button" class="wb-insp-tab ${state.wbInspectorTab === "awesome" ? "active" : ""}" data-wb-insp-tab="awesome">
+            📚 ${t("延伸教材", "Awesome Math")} (${matchedAm.length})
+          </button>
+        </div>
+        <button type="button" class="wb-insp-close" data-wb-close-inspector title="${t("關閉說明並返回實驗室", "Close & return to lab")}" aria-label="${t("關閉說明", "Close inspector")}">×</button>
       </div>
+      <div class="wb-insp-scroll">
     `;
 
     if (state.wbInspectorTab === "guide") {
@@ -1021,7 +1034,9 @@
       `;
     }
 
+    html += `</div>`;
     dom.wbInspector.innerHTML = html;
+    dom.wbInspector.scrollTop = 0;
     applyGuideBilingual(dom.wbInspector);
 
     const amInput = document.getElementById("wbAmSearchInput");
@@ -1044,12 +1059,13 @@
     const desc = t(tool.desc_zh, tool.desc_en);
     const points = state.lang === "en" ? tool.points_en : tool.points_zh;
     const domObj = DOMAIN_BY_ID.get(tool.domain);
+    const isBundled = tool.origin === "bundled";
 
     let html = `
       <div style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px">
         ${renderTrackBadge(tool)}
         ${domObj ? `<span class="badge badge-domain">${esc(t(domObj.zh, domObj.en))}</span>` : ""}
-        ${tool.origin === "bundled" ? `<span class="badge badge-lab">${t("已整合內建", "Bundled Locally")}</span>` : ""}
+        ${isBundled ? `<span class="badge badge-lab">${t("GitHub 頁內整合", "GitHub Built-in Lab")}</span>` : ""}
         ${tool.origin === "external-practice" ? `<span class="badge badge-ext-practice">${t("原址練習平台", "Original Practice Site")}</span>` : ""}
       </div>
       <h3 style="font-family:var(--font-serif);font-size:1.15rem;margin:0 0 6px">${esc(title)}</h3>
@@ -1073,10 +1089,9 @@
       }
       html += `
         <div style="min-width:0;font-size:.78rem;color:var(--ink-secondary)">
-          <strong style="display:block;color:var(--ink);margin-bottom:3px">${t("快速存取與來源", "Quick Access &amp; Source")}</strong>
+          <strong style="display:block;color:var(--ink);margin-bottom:3px">${t("GitHub Pages 整合存取", "GitHub Pages Direct Access")}</strong>
           ${tool.localPath ? `<div>${t("內建路徑：", "Local App: ")}<code>${esc(tool.localPath)}</code></div>` : ""}
-          ${tool.repo ? `<div>GitHub: <a href="https://github.com/${esc(tool.repo)}" target="_blank" rel="noopener" style="color:var(--accent)">${esc(tool.repo)}</a></div>` : ""}
-          <div>${t("原站網址：", "Original URL: ")}<a href="${esc(tool.url)}" target="_blank" rel="noopener" style="color:var(--accent);word-break:break-all">${esc(tool.host || tool.url)}</a></div>
+          <div>${isBundled ? t("GitHub 連結：", "GitHub URL: ") : t("網站連結：", "URL: ")}<a href="${esc(isBundled ? tool.launchUrl : tool.url)}" target="_blank" rel="noopener" style="color:var(--accent);word-break:break-all">${esc(tool.host || tool.url)}</a></div>
         </div>
       </div>`;
     }
@@ -1487,6 +1502,14 @@
       if (wbTrackBtn) {
         state.wbTrack = wbTrackBtn.dataset.wbTrack;
         renderWorkbenchRail();
+        return;
+      }
+
+      const closeInspBtn = e.target.closest("[data-wb-close-inspector]");
+      if (closeInspBtn) {
+        state.wbInspectorOpen = false;
+        dom.wbBody.classList.remove("inspector-open");
+        dom.wbInspectorBtn.classList.remove("active");
         return;
       }
 

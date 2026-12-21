@@ -14,20 +14,22 @@
 <style>
 :root {
   color-scheme: light;
-  --bg: #f3f6f4;
+  --bg: #eef2f7;
   --paper: #ffffff;
-  --subtle: #f7faf8;
-  --ink: #122624;
-  --muted: #546965;
-  --faint: #7d928e;
-  --border: #dce6e1;
-  --border-strong: #c2d4cc;
-  --teal: #0f766e;
-  --teal-dark: #0b5b54;
-  --teal-soft: #e6f6f3;
+  --subtle: #f5f8fc;
+  --ink: #0f172a;
+  --muted: #475569;
+  --faint: #64748b;
+  --border: #dbe3ee;
+  --border-strong: #c2cfe0;
+  --teal: #0d9488;
+  --teal-dark: #0f766e;
+  --teal-soft: #e6faf6;
+  --indigo: #4f46e5;
+  --indigo-soft: #eef2ff;
   --amber: #d97706;
   --amber-soft: #fef3c7;
-  --coral: #c2410c;
+  --coral: #ea580c;
   --coral-soft: #ffedd5;
   --blue: #2563eb;
   --blue-soft: #eff6ff;
@@ -35,41 +37,60 @@
   --violet-soft: #f5f3ff;
   --emerald: #059669;
   --emerald-soft: #ecfdf5;
-  --canvas: #fbfdfc;
-  --grid: #e8f0ec;
-  --line: #1e3a37;
-  --shadow-sm: 0 1px 2px rgba(16, 40, 36, 0.05);
-  --shadow-md: 0 8px 24px rgba(16, 40, 36, 0.08);
+  /* Luminous deep-navy studio canvas tokens (Locus Lab inspired) */
+  --stage-bg: #0b1224;
+  --stage-bar: #111b33;
+  --stage-border: #1e2d4f;
+  --stage-ink: #f1f5f9;
+  --stage-muted: #94a3b8;
+  --canvas: #0b1224;
+  --grid: rgba(148, 163, 184, 0.085);
+  --grid-major: rgba(148, 163, 184, 0.16);
+  --line: #e2e8f0;
+  --c-circle: #38bdf8;
+  --c-teal: #2dd4bf;
+  --c-coral: #fb923c;
+  --c-amber: #fbbf24;
+  --c-blue: #60a5fa;
+  --c-violet: #c084fc;
+  --c-emerald: #34d399;
+  --c-rose: #fb7185;
+  --c-aux: #818cf8;
+  --shadow-sm: 0 2px 6px rgba(15, 23, 42, 0.06);
+  --shadow-md: 0 10px 28px rgba(15, 23, 42, 0.12);
   --radius: 14px;
 }
 :root[data-theme="dark"] {
   color-scheme: dark;
-  --bg: #0b1414;
-  --paper: #121f1f;
-  --subtle: #172727;
-  --ink: #eef7f5;
-  --muted: #9eb7b2;
-  --faint: #74918b;
-  --border: #243838;
-  --border-strong: #324f4e;
+  --bg: #060b16;
+  --paper: #0f172a;
+  --subtle: #152036;
+  --ink: #f1f5f9;
+  --muted: #94a3b8;
+  --faint: #64748b;
+  --border: #1e293b;
+  --border-strong: #334155;
   --teal: #2dd4bf;
   --teal-dark: #5eead4;
-  --teal-soft: #13312e;
+  --teal-soft: rgba(45, 212, 191, 0.14);
+  --indigo: #818cf8;
+  --indigo-soft: rgba(99, 102, 241, 0.16);
   --amber: #fbbf24;
-  --amber-soft: #3a2c12;
+  --amber-soft: rgba(251, 191, 36, 0.16);
   --coral: #fb923c;
-  --coral-soft: #3b2214;
+  --coral-soft: rgba(251, 146, 60, 0.16);
   --blue: #60a5fa;
-  --blue-soft: #16263d;
-  --violet: #a78bfa;
-  --violet-soft: #261c3d;
+  --blue-soft: rgba(96, 165, 250, 0.16);
+  --violet: #c084fc;
+  --violet-soft: rgba(192, 132, 252, 0.16);
   --emerald: #34d399;
-  --emerald-soft: #103326;
-  --canvas: #0e1919;
-  --grid: #1b2c2c;
-  --line: #dff2ef;
-  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.25);
-  --shadow-md: 0 10px 28px rgba(0, 0, 0, 0.35);
+  --emerald-soft: rgba(52, 211, 153, 0.15);
+  --stage-bg: #070d1b;
+  --stage-bar: #0c1428;
+  --stage-border: #1b2847;
+  --canvas: #070d1b;
+  --shadow-sm: 0 2px 6px rgba(0, 0, 0, 0.35);
+  --shadow-md: 0 12px 32px rgba(0, 0, 0, 0.45);
 }
 
 * { box-sizing: border-box; }
@@ -113,6 +134,7 @@ button:focus-visible, select:focus-visible, input:focus-visible {
   justify-content: space-between;
   gap: 10px;
   z-index: 20;
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
 }
 .brand {
   display: flex;
@@ -121,19 +143,19 @@ button:focus-visible, select:focus-visible, input:focus-visible {
   min-width: 0;
 }
 .brand-mark {
-  width: 30px;
-  height: 30px;
-  border-radius: 9px;
-  background: linear-gradient(135deg, var(--teal), #0d9488);
+  width: 32px;
+  height: 32px;
+  border-radius: 10px;
+  background: linear-gradient(135deg, #0ea5e9, #4f46e5);
   color: #fff;
   display: grid;
   place-items: center;
-  flex: 0 0 30px;
-  box-shadow: 0 2px 8px rgba(15, 118, 110, 0.28);
+  flex: 0 0 32px;
+  box-shadow: 0 3px 10px rgba(79, 70, 229, 0.32);
 }
 .brand-mark svg { width: 19px; height: 19px; }
 .brand-title {
-  font-size: 14px;
+  font-size: 14.5px;
   font-weight: 800;
   letter-spacing: -0.02em;
   white-space: nowrap;
@@ -142,11 +164,11 @@ button:focus-visible, select:focus-visible, input:focus-visible {
   font-size: 10px;
   font-weight: 800;
   letter-spacing: 0.06em;
-  padding: 2px 7px;
+  padding: 2px 8px;
   border-radius: 99px;
-  background: var(--teal-soft);
-  color: var(--teal-dark);
-  border: 1px solid var(--border);
+  background: var(--indigo-soft);
+  color: var(--indigo);
+  border: 1px solid rgba(79, 70, 229, 0.22);
   white-space: nowrap;
 }
 
@@ -155,8 +177,8 @@ button:focus-visible, select:focus-visible, input:focus-visible {
   background: var(--subtle);
   border: 1px solid var(--border);
   border-radius: 10px;
-  padding: 2px;
-  gap: 2px;
+  padding: 3px;
+  gap: 3px;
 }
 .mode-btn {
   border: 0;
@@ -164,16 +186,16 @@ button:focus-visible, select:focus-visible, input:focus-visible {
   color: var(--muted);
   font-size: 12px;
   font-weight: 700;
-  padding: 5px 12px;
-  border-radius: 8px;
+  padding: 5px 13px;
+  border-radius: 7px;
   transition: 0.15s ease;
   white-space: nowrap;
 }
 .mode-btn:hover { color: var(--ink); }
 .mode-btn.active {
-  background: var(--paper);
-  color: var(--teal-dark);
-  box-shadow: var(--shadow-sm);
+  background: linear-gradient(135deg, #0f766e, #0ea5e9);
+  color: #ffffff;
+  box-shadow: 0 2px 8px rgba(14, 165, 233, 0.28);
 }
 
 .nav-actions {
@@ -198,13 +220,12 @@ button:focus-visible, select:focus-visible, input:focus-visible {
   border-radius: 6px;
 }
 .lang-btn.active {
-  background: var(--teal);
+  background: var(--indigo);
   color: #fff;
 }
-:root[data-theme="dark"] .lang-btn.active { color: #0b1414; }
 .icon-btn {
   height: 30px;
-  padding: 0 9px;
+  padding: 0 10px;
   border-radius: 8px;
   border: 1px solid var(--border);
   background: var(--paper);
@@ -217,9 +238,9 @@ button:focus-visible, select:focus-visible, input:focus-visible {
   transition: 0.15s;
 }
 .icon-btn:hover {
-  border-color: var(--teal);
-  color: var(--teal-dark);
-  background: var(--teal-soft);
+  border-color: var(--indigo);
+  color: var(--indigo);
+  background: var(--indigo-soft);
 }
 .icon-btn svg { width: 14px; height: 14px; }
 
@@ -228,12 +249,12 @@ button:focus-visible, select:focus-visible, input:focus-visible {
   flex: 1;
   min-height: 0;
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 396px;
+  grid-template-columns: minmax(0, 1fr) 402px;
   gap: 10px;
   padding: 10px;
 }
 @media (max-width: 1140px) and (min-width: 768px) {
-  .studio-body { grid-template-columns: minmax(0, 1fr) 356px; gap: 8px; padding: 8px; }
+  .studio-body { grid-template-columns: minmax(0, 1fr) 364px; gap: 8px; padding: 8px; }
 }
 @media (max-width: 767px) {
   .topbar { height: auto; flex-wrap: wrap; padding: 8px 10px; }
@@ -242,12 +263,12 @@ button:focus-visible, select:focus-visible, input:focus-visible {
   .stage-card { min-height: 400px; }
 }
 
-/* Left Interactive Canvas Stage */
+/* Left Interactive Luminous Deep-Navy Canvas Stage */
 .stage-card {
-  background: var(--paper);
-  border: 1px solid var(--border);
+  background: var(--stage-bg);
+  border: 1px solid var(--stage-border);
   border-radius: var(--radius);
-  box-shadow: var(--shadow-sm);
+  box-shadow: 0 12px 32px rgba(7, 13, 27, 0.24), inset 0 1px 0 rgba(255, 255, 255, 0.06);
   display: flex;
   flex-direction: column;
   min-height: 0;
@@ -261,34 +282,38 @@ button:focus-visible, select:focus-visible, input:focus-visible {
   align-items: center;
   justify-content: space-between;
   gap: 8px;
-  padding: 7px 12px;
-  border-bottom: 1px solid var(--border);
-  background: var(--subtle);
+  padding: 8px 14px;
+  border-bottom: 1px solid var(--stage-border);
+  background: linear-gradient(180deg, #131f3b, var(--stage-bar));
+  color: var(--stage-ink);
   flex-wrap: wrap;
 }
 .stage-title-wrap {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 9px;
   min-width: 0;
 }
 .stage-pill {
-  font-size: 10px;
+  font-size: 10.5px;
   font-weight: 800;
   letter-spacing: 0.04em;
-  padding: 2px 8px;
+  padding: 3px 9px;
   border-radius: 99px;
-  background: var(--teal-soft);
-  color: var(--teal-dark);
+  background: rgba(56, 189, 248, 0.16);
+  color: #7dd3fc;
+  border: 1px solid rgba(56, 189, 248, 0.34);
   white-space: nowrap;
 }
 .stage-title {
-  font-size: 13.5px;
+  font-size: 14px;
   font-weight: 800;
   margin: 0;
+  color: #f8fafc;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
+  letter-spacing: -0.01em;
 }
 .stage-tools {
   display: flex;
@@ -299,26 +324,32 @@ button:focus-visible, select:focus-visible, input:focus-visible {
   display: inline-flex;
   align-items: center;
   gap: 5px;
-  height: 26px;
-  padding: 0 9px;
+  height: 27px;
+  padding: 0 10px;
   border-radius: 99px;
-  border: 1px solid var(--border);
-  background: var(--paper);
+  border: 1px solid rgba(148, 163, 184, 0.28);
+  background: rgba(15, 23, 42, 0.65);
   font-size: 11px;
   font-weight: 700;
-  color: var(--muted);
+  color: #cbd5e1;
   transition: 0.15s;
 }
-.chip-toggle:hover { border-color: var(--teal); color: var(--ink); }
+.chip-toggle:hover {
+  border-color: #38bdf8;
+  color: #ffffff;
+  background: rgba(56, 189, 248, 0.16);
+}
 .chip-toggle.on {
-  background: var(--teal-soft);
-  border-color: var(--teal);
-  color: var(--teal-dark);
+  background: rgba(45, 212, 191, 0.22);
+  border-color: #2dd4bf;
+  color: #5eead4;
+  box-shadow: 0 0 12px rgba(45, 212, 191, 0.25);
 }
 .chip-toggle.quiz-on {
-  background: var(--amber-soft);
-  border-color: var(--amber);
-  color: var(--coral);
+  background: rgba(251, 191, 36, 0.22);
+  border-color: #fbbf24;
+  color: #fde68a;
+  box-shadow: 0 0 12px rgba(251, 191, 36, 0.25);
 }
 
 .canvas-wrap {
@@ -339,27 +370,29 @@ button:focus-visible, select:focus-visible, input:focus-visible {
 .canvas-status-badge {
   position: absolute;
   top: 10px;
-  left: 10px;
-  max-width: calc(100% - 20px);
-  padding: 5px 10px;
-  border-radius: 9px;
+  left: 12px;
+  max-width: calc(100% - 24px);
+  padding: 6px 12px;
+  border-radius: 10px;
   font-size: 11.5px;
   font-weight: 700;
-  background: var(--emerald-soft);
-  color: var(--emerald);
-  border: 1px solid rgba(5, 150, 105, 0.28);
-  box-shadow: var(--shadow-sm);
+  background: rgba(6, 78, 59, 0.72);
+  color: #6ee7b7;
+  border: 1px solid rgba(52, 211, 153, 0.42);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.3);
   pointer-events: none;
 }
 .canvas-status-badge.warn {
-  background: var(--coral-soft);
-  color: var(--coral);
-  border-color: rgba(194, 65, 12, 0.3);
+  background: rgba(124, 45, 18, 0.78);
+  color: #fdba74;
+  border-color: rgba(251, 146, 60, 0.5);
 }
 .canvas-status-badge.info {
-  background: var(--blue-soft);
-  color: var(--blue);
-  border-color: rgba(37, 99, 235, 0.26);
+  background: rgba(30, 58, 138, 0.78);
+  color: #93c5fd;
+  border-color: rgba(96, 165, 250, 0.48);
 }
 
 .stage-footer {
@@ -368,11 +401,11 @@ button:focus-visible, select:focus-visible, input:focus-visible {
   align-items: center;
   justify-content: space-between;
   gap: 10px;
-  padding: 6px 12px;
-  border-top: 1px solid var(--border);
-  background: var(--subtle);
+  padding: 7px 14px;
+  border-top: 1px solid var(--stage-border);
+  background: var(--stage-bar);
   font-size: 11px;
-  color: var(--muted);
+  color: var(--stage-muted);
 }
 .stage-hint {
   white-space: nowrap;
@@ -382,15 +415,16 @@ button:focus-visible, select:focus-visible, input:focus-visible {
 .legend {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 12px;
   flex-shrink: 0;
 }
 .legend-item {
   display: inline-flex;
   align-items: center;
-  gap: 4px;
+  gap: 5px;
   font-weight: 600;
   font-size: 10.5px;
+  color: #cbd5e1;
 }
 .dot {
   width: 8px;
@@ -398,9 +432,9 @@ button:focus-visible, select:focus-visible, input:focus-visible {
   border-radius: 50%;
   display: inline-block;
 }
-.dot-teal { background: var(--teal); }
-.dot-coral { background: var(--coral); }
-.dot-blue { background: var(--blue); }
+.dot-teal { background: var(--c-teal); box-shadow: 0 0 6px var(--c-teal); }
+.dot-coral { background: var(--c-coral); box-shadow: 0 0 6px var(--c-coral); }
+.dot-blue { background: var(--c-blue); box-shadow: 0 0 6px var(--c-blue); }
 
 /* Right Inspector Panel */
 .inspector {
@@ -416,44 +450,45 @@ button:focus-visible, select:focus-visible, input:focus-visible {
 }
 .inspector-top {
   flex: 0 0 auto;
-  padding: 10px 12px 8px;
+  padding: 10px 12px 9px;
   border-bottom: 1px solid var(--border);
   background: var(--subtle);
 }
 .group-pills {
   display: flex;
   flex-wrap: wrap;
-  gap: 4px;
-  margin-bottom: 7px;
+  gap: 5px;
+  margin-bottom: 8px;
 }
 .group-pill {
   border: 1px solid var(--border);
   background: var(--paper);
   color: var(--muted);
-  border-radius: 7px;
-  padding: 3px 8px;
+  border-radius: 8px;
+  padding: 3.5px 9px;
   font-size: 11px;
   font-weight: 700;
   transition: 0.14s;
 }
-.group-pill:hover { border-color: var(--teal); color: var(--ink); }
+.group-pill:hover { border-color: var(--indigo); color: var(--indigo); background: var(--indigo-soft); }
 .group-pill.active {
-  background: var(--teal);
-  border-color: var(--teal);
-  color: #fff;
+  background: linear-gradient(135deg, #0f766e, #0284c7);
+  border-color: transparent;
+  color: #ffffff;
+  box-shadow: 0 2px 7px rgba(2, 132, 199, 0.28);
 }
-:root[data-theme="dark"] .group-pill.active { color: #0b1414; }
 
 .theorem-select {
   width: 100%;
-  height: 34px;
-  border-radius: 8px;
+  height: 35px;
+  border-radius: 9px;
   border: 1px solid var(--border-strong);
   background: var(--paper);
   padding: 0 10px;
   font-size: 12.5px;
   font-weight: 700;
   color: var(--ink);
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
 }
 
 .sub-tabs {
@@ -466,7 +501,7 @@ button:focus-visible, select:focus-visible, input:focus-visible {
 .sub-tabs.two-col { grid-template-columns: repeat(2, 1fr); }
 .sub-tab {
   border: 0;
-  border-bottom: 2px solid transparent;
+  border-bottom: 2.5px solid transparent;
   background: transparent;
   padding: 8px 6px;
   font-size: 12px;
@@ -485,7 +520,7 @@ button:focus-visible, select:focus-visible, input:focus-visible {
   flex: 1;
   min-height: 0;
   overflow-y: auto;
-  padding: 12px;
+  padding: 12px 12px 58px;
   display: flex;
   flex-direction: column;
   gap: 10px;
@@ -495,11 +530,12 @@ button:focus-visible, select:focus-visible, input:focus-visible {
 
 /* Formula & Metric Cards */
 .formula-card {
-  background: linear-gradient(135deg, var(--teal-soft), var(--paper));
-  border: 1px solid var(--border-strong);
+  background: linear-gradient(135deg, var(--teal-soft), var(--indigo-soft));
+  border: 1px solid rgba(13, 148, 136, 0.28);
   border-left: 4px solid var(--teal);
-  border-radius: 10px;
-  padding: 10px 12px;
+  border-radius: 11px;
+  padding: 11px 13px;
+  box-shadow: 0 2px 8px rgba(13, 148, 136, 0.07);
 }
 .formula-label {
   font-size: 10px;
@@ -513,30 +549,32 @@ button:focus-visible, select:focus-visible, input:focus-visible {
   align-items: center;
 }
 .formula-tex {
-  font-size: 15px;
+  font-size: 15.5px;
   color: var(--ink);
   overflow-x: auto;
   padding: 2px 0;
 }
-.formula-tex .katex { font-size: 1.08em; }
+.formula-tex .katex { font-size: 1.1em; }
 
 .metrics-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 6px;
+  gap: 7px;
 }
 .metric-box {
   background: var(--subtle);
   border: 1px solid var(--border);
-  border-left: 3px solid var(--teal);
-  border-radius: 8px;
-  padding: 7px 9px;
+  border-left: 3.5px solid var(--teal);
+  border-radius: 9px;
+  padding: 8px 10px;
   min-width: 0;
+  transition: transform 0.12s ease, border-color 0.12s ease;
 }
-.metric-box.accent-coral { border-left-color: var(--coral); }
-.metric-box.accent-blue { border-left-color: var(--blue); }
-.metric-box.accent-violet { border-left-color: var(--violet); }
-.metric-box.accent-emerald { border-left-color: var(--emerald); }
+.metric-box.accent-coral { border-left-color: var(--coral); background: linear-gradient(135deg, var(--coral-soft), var(--paper) 65%); }
+.metric-box.accent-blue { border-left-color: var(--blue); background: linear-gradient(135deg, var(--blue-soft), var(--paper) 65%); }
+.metric-box.accent-violet { border-left-color: var(--violet); background: linear-gradient(135deg, var(--violet-soft), var(--paper) 65%); }
+.metric-box.accent-emerald { border-left-color: var(--emerald); background: linear-gradient(135deg, var(--emerald-soft), var(--paper) 65%); }
+.metric-box.accent-teal { border-left-color: var(--teal); background: linear-gradient(135deg, var(--teal-soft), var(--paper) 65%); }
 .metric-box.span-2 { grid-column: 1 / -1; }
 .metric-label {
   font-size: 10.5px;
@@ -548,8 +586,8 @@ button:focus-visible, select:focus-visible, input:focus-visible {
 }
 .metric-value {
   font-family: "JetBrains Mono", monospace;
-  font-size: 15px;
-  font-weight: 700;
+  font-size: 15.5px;
+  font-weight: 800;
   color: var(--ink);
   margin-top: 2px;
 }
@@ -561,11 +599,11 @@ button:focus-visible, select:focus-visible, input:focus-visible {
   gap: 5px;
 }
 .preset-btn {
-  border: 1px solid var(--border);
+  border: 1px solid var(--border-strong);
   background: var(--paper);
   color: var(--ink);
-  border-radius: 7px;
-  padding: 5px 9px;
+  border-radius: 8px;
+  padding: 5px 10px;
   font-size: 11px;
   font-weight: 700;
   transition: 0.14s;
@@ -579,31 +617,31 @@ button:focus-visible, select:focus-visible, input:focus-visible {
 .reveal-btn {
   width: 100%;
   border: 0;
-  border-radius: 9px;
-  padding: 9px 12px;
-  background: var(--teal);
+  border-radius: 10px;
+  padding: 10px 12px;
+  background: linear-gradient(135deg, #0f766e, #0284c7);
   color: #fff;
   font-size: 12.5px;
   font-weight: 800;
+  box-shadow: 0 3px 10px rgba(2, 132, 199, 0.25);
 }
-:root[data-theme="dark"] .reveal-btn { color: #0b1414; }
 .reveal-btn:disabled { opacity: 0.45; cursor: not-allowed; }
 
 .callout {
-  border-radius: 10px;
-  padding: 9px 11px;
+  border-radius: 11px;
+  padding: 10px 12px;
   border: 1px solid var(--border);
   background: var(--subtle);
   font-size: 12px;
   line-height: 1.55;
 }
 .callout.tip {
-  background: var(--blue-soft);
-  border-color: rgba(37, 99, 235, 0.22);
+  background: var(--indigo-soft);
+  border-color: rgba(79, 70, 229, 0.22);
 }
 .callout.pitfall {
   background: var(--coral-soft);
-  border-color: rgba(194, 65, 12, 0.24);
+  border-color: rgba(234, 88, 12, 0.26);
 }
 .callout-head {
   font-size: 11px;
@@ -615,18 +653,19 @@ button:focus-visible, select:focus-visible, input:focus-visible {
   align-items: center;
   gap: 5px;
 }
-.callout.tip .callout-head { color: var(--blue); }
+.callout.tip .callout-head { color: var(--indigo); }
 .callout.pitfall .callout-head { color: var(--coral); }
 .dse-code {
   display: inline-block;
   font-family: "JetBrains Mono", monospace;
   font-size: 11px;
   font-weight: 700;
-  padding: 2px 7px;
+  padding: 3px 8px;
   border-radius: 6px;
   background: var(--teal-soft);
   color: var(--teal-dark);
-  margin-top: 4px;
+  margin-top: 5px;
+  border: 1px solid rgba(13, 148, 136, 0.22);
 }
 
 /* Theorem Reference List */
@@ -641,7 +680,7 @@ button:focus-visible, select:focus-visible, input:focus-visible {
   width: 100%;
 }
 .ref-item:hover { border-color: var(--teal); background: var(--teal-soft); }
-.ref-item.active { border-color: var(--teal); box-shadow: inset 3px 0 0 var(--teal); background: var(--teal-soft); }
+.ref-item.active { border-color: var(--teal); box-shadow: inset 3.5px 0 0 var(--teal); background: var(--teal-soft); }
 .ref-item-title { font-size: 12px; font-weight: 800; color: var(--ink); }
 .ref-item-tex { font-size: 12px; margin-top: 3px; color: var(--teal-dark); overflow-x: auto; }
 
@@ -663,6 +702,7 @@ button:focus-visible, select:focus-visible, input:focus-visible {
   display: flex;
   flex-direction: column;
   gap: 3px;
+  min-width: 0;
 }
 .field label {
   font-size: 11px;
@@ -670,8 +710,8 @@ button:focus-visible, select:focus-visible, input:focus-visible {
   color: var(--muted);
 }
 .field input[type="number"], .field select {
-  height: 32px;
-  border-radius: 7px;
+  height: 33px;
+  border-radius: 8px;
   border: 1px solid var(--border-strong);
   background: var(--paper);
   padding: 0 8px;
@@ -680,6 +720,7 @@ button:focus-visible, select:focus-visible, input:focus-visible {
   font-weight: 600;
   color: var(--ink);
   width: 100%;
+  min-width: 0;
 }
 .field input[type="number"]:disabled {
   background: var(--teal-soft);
@@ -696,17 +737,17 @@ button:focus-visible, select:focus-visible, input:focus-visible {
   display: flex;
   gap: 8px;
   align-items: flex-start;
-  background: var(--subtle);
+  background: var(--paper);
   border: 1px solid var(--border);
-  border-radius: 8px;
-  padding: 7px 9px;
+  border-radius: 9px;
+  padding: 8px 10px;
   font-size: 12px;
 }
 .step-num {
-  flex: 0 0 20px;
-  height: 20px;
+  flex: 0 0 21px;
+  height: 21px;
   border-radius: 50%;
-  background: var(--teal);
+  background: linear-gradient(135deg, #0f766e, #0284c7);
   color: #fff;
   display: grid;
   place-items: center;
@@ -714,7 +755,6 @@ button:focus-visible, select:focus-visible, input:focus-visible {
   font-weight: 800;
   margin-top: 1px;
 }
-:root[data-theme="dark"] .step-num { color: #0b1414; }
 .step-body { min-width: 0; flex: 1; overflow-x: auto; }
 .step-caption { font-size: 11px; font-weight: 700; color: var(--muted); margin-bottom: 2px; }
 
@@ -1508,12 +1548,28 @@ function createScene() {
     s.status = Z('✓ OM ⊥ AB ⇒ AM = MB，且 r² = OM² + AM²', '✓ OM ⊥ AB ⇒ AM = MB, and r² = OM² + AM²');
     s.draw = () => {
       drawCircle(O, r);
-      if (state.aux) { drawSeg(O, A, 'aux'); drawSeg(O, B, 'aux'); }
-      drawSeg(A, B, 'main', 3);
-      drawSeg(O, M0, 'teal', 2.8);
+      // Subtle right-triangle symmetry shading (△OMA & △OMB)
+      ctx.save();
+      ctx.beginPath(); ctx.moveTo(O.x, O.y); ctx.lineTo(M0.x, M0.y); ctx.lineTo(A.x, A.y); ctx.closePath();
+      ctx.fillStyle = 'rgba(45, 212, 191, 0.12)'; ctx.fill();
+      ctx.beginPath(); ctx.moveTo(O.x, O.y); ctx.lineTo(M0.x, M0.y); ctx.lineTo(B.x, B.y); ctx.closePath();
+      ctx.fillStyle = 'rgba(96, 165, 250, 0.10)'; ctx.fill();
+      ctx.restore();
+      if (state.aux) {
+        drawSeg(O, A, 'violet', 2.2); drawSeg(O, B, 'violet', 2.2);
+        drawMidLabel(mid(O, A), `r=${fmt(r / SCALE)}`, 'violet');
+      } else {
+        drawSeg(O, A, 'aux', 1.4); drawSeg(O, B, 'aux', 1.4);
+      }
+      drawSeg(A, B, 'main', 3.4);
+      drawSeg(O, M0, 'teal', 3.0);
       drawRightMark(M0, A, O, 'coral');
       drawTick(mid(A, M0), sub(B, A), 'teal', 1);
       drawTick(mid(M0, B), sub(B, A), 'teal', 1);
+      const chordNorm = unit(perp(sub(B, A)));
+      const outDir = dot(chordNorm, sub(M0, O)) >= 0 ? chordNorm : mul(chordNorm, -1);
+      drawMidLabel(add(mid(A, M0), mul(outDir, 14)), `AM=${fmt(am / SCALE)}`, 'teal');
+      drawMidLabel(add(mid(M0, B), mul(outDir, 14)), `MB=${fmt(mb / SCALE)}`, 'teal');
       drawTiny(M0, 'M');
       drawSeg(O, P.R, 'aux');
       drawHandle('R', P.R, 'radius'); drawHandle('A', A); drawHandle('B', B); drawHandle('O', O, 'centre');
@@ -1914,10 +1970,38 @@ function getColors() {
   const cs = getComputedStyle(document.documentElement);
   const g = k => cs.getPropertyValue(k).trim();
   return {
-    main: g('--line'), teal: g('--teal'), coral: g('--coral'), blue: g('--blue'),
-    violet: g('--violet'), emerald: g('--emerald'), aux: g('--faint'),
-    grid: g('--grid'), paper: g('--canvas'), ink: g('--ink'), fill: g('--paper'), border: g('--border')
+    main: g('--line') || '#e2e8f0',
+    circle: g('--c-circle') || '#38bdf8',
+    teal: g('--c-teal') || '#2dd4bf',
+    coral: g('--c-coral') || '#fb923c',
+    amber: g('--c-amber') || '#fbbf24',
+    blue: g('--c-blue') || '#60a5fa',
+    violet: g('--c-violet') || '#c084fc',
+    emerald: g('--c-emerald') || '#34d399',
+    rose: g('--c-rose') || '#fb7185',
+    aux: g('--c-aux') || '#818cf8',
+    grid: g('--grid') || 'rgba(148,163,184,0.085)',
+    gridMajor: g('--grid-major') || 'rgba(148,163,184,0.16)',
+    paper: g('--canvas') || '#0b1224',
+    ink: '#f8fafc',
+    fill: '#0f172a',
+    border: g('--stage-border') || '#1e2d4f'
   };
+}
+const RGBA_MAP = {
+  teal: '45, 212, 191',
+  coral: '251, 146, 60',
+  amber: '251, 191, 36',
+  blue: '96, 165, 250',
+  violet: '192, 132, 252',
+  emerald: '52, 211, 153',
+  rose: '251, 113, 133',
+  circle: '56, 189, 248',
+  main: '226, 232, 240',
+  aux: '129, 140, 248'
+};
+function kindRgba(kind, alpha) {
+  return `rgba(${RGBA_MAP[kind] || '56, 189, 248'}, ${alpha})`;
 }
 let col = getColors(), labelScale = 1, viewRect = { ox: 0, oy: 0, sx: 1, sy: 1 };
 
@@ -1933,95 +2017,252 @@ function setupCanvas() {
   viewRect = { ox, oy, scale, dpr, cw, ch, cssW: rect.width, cssH: rect.height };
   labelScale = clamp(540 / Math.min(rect.width, rect.height * 4 / 3), 0.92, 1.35);
   ctx.setTransform(1, 0, 0, 1, 0, 0);
-  ctx.fillStyle = col.paper;
+  // Deep luminous blueprint studio backdrop
+  const bgGrad = ctx.createRadialGradient(cw * 0.5, ch * 0.48, 20, cw * 0.5, ch * 0.5, Math.max(cw, ch) * 0.72);
+  bgGrad.addColorStop(0, '#132140');
+  bgGrad.addColorStop(0.55, col.paper);
+  bgGrad.addColorStop(1, '#070c19');
+  ctx.fillStyle = bgGrad;
   ctx.fillRect(0, 0, cw, ch);
   ctx.setTransform(scale, 0, 0, scale, ox, oy);
 }
 
 function drawGridBg() {
   ctx.save();
+  // Fine blueprint grid
   ctx.strokeStyle = col.grid;
   ctx.lineWidth = 1;
-  for (let x = -200; x <= W + 200; x += 40) { ctx.beginPath(); ctx.moveTo(x, -200); ctx.lineTo(x, H + 200); ctx.stroke(); }
-  for (let y = -200; y <= H + 200; y += 40) { ctx.beginPath(); ctx.moveTo(-200, y); ctx.lineTo(W + 200, y); ctx.stroke(); }
+  for (let x = -240; x <= W + 240; x += 40) {
+    ctx.beginPath(); ctx.moveTo(x, -240); ctx.lineTo(x, H + 240); ctx.stroke();
+  }
+  for (let y = -240; y <= H + 240; y += 40) {
+    ctx.beginPath(); ctx.moveTo(-240, y); ctx.lineTo(W + 240, y); ctx.stroke();
+  }
+  // Major grid lines every 160px
+  ctx.strokeStyle = col.gridMajor;
+  ctx.lineWidth = 1;
+  for (let x = -160; x <= W + 160; x += 160) {
+    ctx.beginPath(); ctx.moveTo(x, -240); ctx.lineTo(x, H + 240); ctx.stroke();
+  }
+  for (let y = -160; y <= H + 160; y += 160) {
+    ctx.beginPath(); ctx.moveTo(-240, y); ctx.lineTo(W + 240, y); ctx.stroke();
+  }
+  // Subtle concentric blueprint polar rings centered on O when in explorer mode
+  const center = state.mode === 'explorer' ? state.O : { x: W / 2, y: H / 2 };
+  ctx.strokeStyle = 'rgba(56, 189, 248, 0.06)';
+  ctx.setLineDash([4, 8]);
+  [90, 180, 270].forEach(rad => {
+    ctx.beginPath(); ctx.arc(center.x, center.y, rad, 0, TAU); ctx.stroke();
+  });
   ctx.restore();
 }
+
 function drawCircle(o, r) {
   ctx.save();
+  // Soft radial luminous fill inside circle
+  const radGrad = ctx.createRadialGradient(o.x, o.y, r * 0.1, o.x, o.y, r);
+  radGrad.addColorStop(0, 'rgba(56, 189, 248, 0.09)');
+  radGrad.addColorStop(0.75, 'rgba(45, 212, 191, 0.055)');
+  radGrad.addColorStop(1, 'rgba(56, 189, 248, 0.12)');
   ctx.beginPath(); ctx.arc(o.x, o.y, r, 0, TAU);
-  ctx.fillStyle = state.theme === 'dark' ? 'rgba(45,212,191,0.035)' : 'rgba(15,118,110,0.03)';
+  ctx.fillStyle = radGrad;
   ctx.fill();
-  ctx.lineWidth = 2.5; ctx.strokeStyle = col.main; ctx.stroke();
+
+  // Subtle compass degree tick marks every 30°
+  ctx.strokeStyle = 'rgba(125, 211, 252, 0.22)';
+  ctx.lineWidth = 1.1;
+  for (let deg = 0; deg < 360; deg += 30) {
+    const a = deg * Math.PI / 180;
+    const len = deg % 90 === 0 ? 7 : 4;
+    ctx.beginPath();
+    ctx.moveTo(o.x + (r - len) * Math.cos(a), o.y + (r - len) * Math.sin(a));
+    ctx.lineTo(o.x + r * Math.cos(a), o.y + r * Math.sin(a));
+    ctx.stroke();
+  }
+
+  // Luminous cyan/sky outer ring with soft neon bloom
+  ctx.shadowColor = 'rgba(56, 189, 248, 0.55)';
+  ctx.shadowBlur = 14;
+  ctx.beginPath(); ctx.arc(o.x, o.y, r, 0, TAU);
+  ctx.lineWidth = 2.8;
+  ctx.strokeStyle = col.circle;
+  ctx.stroke();
   ctx.restore();
 }
+
 function drawSeg(a, b, kind = 'main', width) {
-  ctx.save(); ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y);
-  ctx.lineWidth = width || (kind === 'aux' ? 1.6 : 2.6);
-  ctx.strokeStyle = col[kind] || kind; ctx.lineCap = 'round';
-  if (kind === 'aux') ctx.setLineDash([6, 6]);
-  ctx.stroke(); ctx.restore();
+  ctx.save();
+  ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y);
+  ctx.lineWidth = width || (kind === 'aux' ? 1.65 : 2.8);
+  const strokeColor = col[kind] || kind;
+  ctx.strokeStyle = strokeColor;
+  ctx.lineCap = 'round';
+  if (kind === 'aux') {
+    ctx.setLineDash([6, 6]);
+    ctx.globalAlpha = 0.72;
+  } else {
+    ctx.shadowColor = kindRgba(kind, 0.42);
+    ctx.shadowBlur = kind === 'main' ? 5 : 9;
+  }
+  ctx.stroke();
+  ctx.restore();
 }
-function drawPoly(ps) { for (let i = 0; i < ps.length; i++) drawSeg(ps[i], ps[(i + 1) % ps.length], 'main', 2.6); }
-function drawArcStroke(o, r, start, span, kind, width = 4) {
-  ctx.save(); ctx.beginPath(); ctx.arc(o.x, o.y, r, start, start + span);
-  ctx.lineWidth = width; ctx.lineCap = 'round'; ctx.strokeStyle = col[kind] || kind; ctx.stroke(); ctx.restore();
+
+function drawPoly(ps) {
+  if (ps.length >= 3) {
+    ctx.save();
+    ctx.beginPath();
+    ctx.moveTo(ps[0].x, ps[0].y);
+    for (let i = 1; i < ps.length; i++) ctx.lineTo(ps[i].x, ps[i].y);
+    ctx.closePath();
+    ctx.fillStyle = 'rgba(56, 189, 248, 0.08)';
+    ctx.fill();
+    ctx.restore();
+  }
+  for (let i = 0; i < ps.length; i++) drawSeg(ps[i], ps[(i + 1) % ps.length], 'main', 2.8);
 }
+
+function drawArcStroke(o, r, start, span, kind, width = 4.6) {
+  ctx.save();
+  ctx.beginPath(); ctx.arc(o.x, o.y, r, start, start + span);
+  ctx.lineWidth = width; ctx.lineCap = 'round';
+  ctx.strokeStyle = col[kind] || kind;
+  ctx.shadowColor = kindRgba(kind, 0.65);
+  ctx.shadowBlur = 12;
+  ctx.stroke();
+  ctx.restore();
+}
+
 function drawTick(p, dir, kind = 'teal', count = 1) {
   const n = perp(unit(dir)), u = unit(dir);
-  ctx.save(); ctx.strokeStyle = col[kind]; ctx.lineWidth = 2.2;
+  ctx.save();
+  ctx.strokeStyle = col[kind];
+  ctx.lineWidth = 2.6;
+  ctx.lineCap = 'round';
+  ctx.shadowColor = kindRgba(kind, 0.55);
+  ctx.shadowBlur = 6;
   for (let i = 0; i < count; i++) {
-    const off = (i - (count - 1) / 2) * 5;
+    const off = (i - (count - 1) / 2) * 5.5;
     const c = add(p, mul(u, off));
-    ctx.beginPath(); ctx.moveTo(c.x - n.x * 7, c.y - n.y * 7); ctx.lineTo(c.x + n.x * 7, c.y + n.y * 7); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(c.x - n.x * 7.5, c.y - n.y * 7.5); ctx.lineTo(c.x + n.x * 7.5, c.y + n.y * 7.5); ctx.stroke();
   }
   ctx.restore();
 }
+
+function drawPillBadge(val, x, y, color = '#f8fafc', borderColor = 'rgba(148,163,184,0.35)', font = '700 13px "JetBrains Mono", monospace', bgColor = 'rgba(11, 18, 36, 0.88)') {
+  ctx.save();
+  font = font.replace(/(\d+)px/, (_, n) => `${Math.round(Number(n) * labelScale)}px`);
+  ctx.font = font;
+  const metrics = ctx.measureText(val);
+  const padX = 7 * labelScale, padY = 4 * labelScale;
+  const tw = metrics.width;
+  const th = parseFloat(font.match(/(\d+)px/)?.[1] || 13);
+  const bw = tw + padX * 2, bh = th + padY * 2;
+  x = clamp(x, bw / 2 + 6, W - bw / 2 - 6);
+  y = clamp(y, bh / 2 + 6, H - bh / 2 - 6);
+  const rx = x - bw / 2, ry = y - bh / 2, rad = Math.min(8 * labelScale, bh / 2);
+  ctx.beginPath();
+  ctx.roundRect(rx, ry, bw, bh, rad);
+  ctx.fillStyle = bgColor;
+  ctx.fill();
+  ctx.lineWidth = 1.25;
+  ctx.strokeStyle = borderColor;
+  ctx.stroke();
+  ctx.fillStyle = color;
+  ctx.textAlign = 'center';
+  ctx.textBaseline = 'middle';
+  ctx.fillText(val, x, y + 0.5);
+  ctx.restore();
+}
+
 function drawHaloText(val, x, y, color = col.ink, font = '700 15px Inter, system-ui', align = 'center') {
   ctx.save();
   font = font.replace(/(\d+)px/, (_, n) => `${Math.round(Number(n) * labelScale)}px`);
   ctx.font = font; ctx.textAlign = align; ctx.textBaseline = 'middle';
-  const pad = Math.min(W / 2, ctx.measureText(val).width / 2 + 8);
-  x = clamp(x, pad, W - pad); y = clamp(y, 14, H - 14);
-  ctx.lineWidth = 4.5; ctx.lineJoin = 'round'; ctx.strokeStyle = col.paper;
+  const pad = Math.min(W / 2, ctx.measureText(val).width / 2 + 10);
+  x = clamp(x, pad, W - pad); y = clamp(y, 16, H - 16);
+  ctx.lineWidth = 5; ctx.lineJoin = 'round'; ctx.strokeStyle = 'rgba(7, 12, 25, 0.92)';
   ctx.strokeText(val, x, y); ctx.fillStyle = color; ctx.fillText(val, x, y);
   ctx.restore();
 }
+
 function drawMidLabel(p, text, kind = 'teal') {
-  drawHaloText(text, p.x, p.y - 11, col[kind], '700 12px "JetBrains Mono", monospace');
+  drawPillBadge(text, p.x, p.y - 12, col[kind] || col.teal, kindRgba(kind, 0.55), '700 11.5px "JetBrains Mono", monospace');
 }
+
 function drawHandle(name, p, kind = 'circle') {
   ctx.save();
   const isFree = kind === 'free';
-  const strokeC = isFree ? col.coral : col.teal;
-  ctx.beginPath(); ctx.arc(p.x, p.y, 11 * labelScale, 0, TAU);
-  ctx.fillStyle = col.fill; ctx.fill();
-  ctx.lineWidth = 2; ctx.strokeStyle = strokeC; ctx.stroke();
-  ctx.beginPath(); ctx.arc(p.x, p.y, (kind === 'centre' ? 4 : 5.2) * labelScale, 0, TAU);
+  const isCentre = kind === 'centre';
+  const strokeC = isFree ? col.coral : (isCentre ? col.amber : col.teal);
+  const rgbaKey = isFree ? 'coral' : (isCentre ? 'amber' : 'teal');
+  // Luminous outer pulse aura
+  ctx.beginPath(); ctx.arc(p.x, p.y, 15 * labelScale, 0, TAU);
+  ctx.fillStyle = kindRgba(rgbaKey, 0.18);
+  ctx.fill();
+  // Dark glass socket ring
+  ctx.beginPath(); ctx.arc(p.x, p.y, 10.5 * labelScale, 0, TAU);
+  ctx.fillStyle = '#0f172a'; ctx.fill();
+  ctx.lineWidth = 2.4; ctx.strokeStyle = strokeC;
+  ctx.shadowColor = kindRgba(rgbaKey, 0.7); ctx.shadowBlur = 10;
+  ctx.stroke();
+  ctx.shadowBlur = 0;
+  // Bright glowing core + white glint
+  ctx.beginPath(); ctx.arc(p.x, p.y, (isCentre ? 4.2 : 5.2) * labelScale, 0, TAU);
   ctx.fillStyle = strokeC; ctx.fill();
+  ctx.beginPath(); ctx.arc(p.x - 1.2, p.y - 1.2, 1.8 * labelScale, 0, TAU);
+  ctx.fillStyle = '#ffffff'; ctx.fill();
   ctx.restore();
-  let dx = 14, dy = -16;
-  if (name === 'R') { dx = 18; dy = 15; }
-  if (name === 'O') { dx = -16; dy = 16; }
-  if (name === 'P') { dx = 16; dy = -16; }
-  drawHaloText(name, p.x + dx * labelScale, p.y + dy * labelScale, col.ink, '800 16px Inter, system-ui');
+
+  let dx = 18, dy = -18;
+  if (name === 'R') { dx = 22; dy = 14; }
+  if (name === 'O') { dx = -20; dy = 18; }
+  if (name === 'P') { dx = 20; dy = -18; }
+  if (name === 'A') { dx = -19; dy = -18; }
+  if (name === 'B') { dx = 19; dy = -18; }
+  drawPillBadge(name, p.x + dx * labelScale, p.y + dy * labelScale, '#f8fafc', kindRgba(rgbaKey, 0.65), '800 13.5px Inter, system-ui', 'rgba(15, 23, 42, 0.92)');
 }
+
 function drawTiny(p, name) {
-  ctx.save(); ctx.beginPath(); ctx.arc(p.x, p.y, 4, 0, TAU); ctx.fillStyle = col.ink; ctx.fill(); ctx.restore();
-  let dx = 12, dy = -13;
-  if (name === 'O') { dx = -14; dy = 14; }
-  if (name === 'M' || name === 'N' || name === 'P') { dx = 13; dy = 14; }
-  drawHaloText(name, p.x + dx * labelScale, p.y + dy * labelScale, col.ink, '800 15px Inter, system-ui');
+  ctx.save();
+  ctx.beginPath(); ctx.arc(p.x, p.y, 6.5, 0, TAU);
+  ctx.fillStyle = 'rgba(251, 191, 36, 0.22)'; ctx.fill();
+  ctx.beginPath(); ctx.arc(p.x, p.y, 4.2, 0, TAU);
+  ctx.fillStyle = '#fbbf24'; ctx.fill();
+  ctx.lineWidth = 1.5; ctx.strokeStyle = '#0b1224'; ctx.stroke();
+  ctx.restore();
+  let dx = 16, dy = -16;
+  if (name === 'O') { dx = -18; dy = 16; }
+  if (name === 'M' || name === 'N' || name === 'P') { dx = 17; dy = 16; }
+  drawPillBadge(name, p.x + dx * labelScale, p.y + dy * labelScale, '#fef3c7', 'rgba(251, 191, 36, 0.55)', '800 12.5px Inter, system-ui', 'rgba(15, 23, 42, 0.90)');
 }
+
 function drawHandles(names, P) { names.forEach(n => drawHandle(n, P[n], n === 'D' && state.id === 'concyclic' ? 'free' : 'circle')); }
-function drawRightMark(v, a, b, kind = 'teal') {
-  const u = unit(sub(a, v)), w = unit(sub(b, v)), L = 13;
+
+function drawRightMark(v, a, b, kind = 'coral') {
+  const u = unit(sub(a, v)), w = unit(sub(b, v)), L = 15;
   if (Math.hypot(u.x, u.y) < 0.1 || Math.hypot(w.x, w.y) < 0.1) return;
-  ctx.save(); ctx.beginPath();
+  ctx.save();
+  ctx.beginPath();
+  ctx.moveTo(v.x, v.y);
+  ctx.lineTo(v.x + u.x * L, v.y + u.y * L);
+  ctx.lineTo(v.x + (u.x + w.x) * L, v.y + (u.y + w.y) * L);
+  ctx.lineTo(v.x + w.x * L, v.y + w.y * L);
+  ctx.closePath();
+  ctx.fillStyle = kindRgba(kind, 0.26);
+  ctx.fill();
+  ctx.beginPath();
   ctx.moveTo(v.x + u.x * L, v.y + u.y * L);
   ctx.lineTo(v.x + (u.x + w.x) * L, v.y + (u.y + w.y) * L);
   ctx.lineTo(v.x + w.x * L, v.y + w.y * L);
-  ctx.lineWidth = 2; ctx.strokeStyle = col[kind]; ctx.stroke(); ctx.restore();
+  ctx.lineWidth = 2.3;
+  ctx.strokeStyle = col[kind];
+  ctx.shadowColor = kindRgba(kind, 0.6);
+  ctx.shadowBlur = 8;
+  ctx.stroke();
+  ctx.restore();
 }
+
 const isHidden = k => state.quiz && !state.revealed && state.quizKey === k;
 const dispAng = (k, v) => isHidden(k) ? '?' : `${fmt(v, 1)}°`;
 function angGeom(v, a, b) {
@@ -2031,21 +2272,51 @@ function angGeom(v, a, b) {
   return { sa, delta };
 }
 function drawAngleText(v, a, b, key, val, kind = 'coral', rad = 28) {
-  const { sa, delta } = angGeom(v, a, b), ma = sa + delta / 2, rr = rad + 22 * labelScale;
-  drawHaloText(dispAng(key, val), v.x + rr * Math.cos(ma), v.y + rr * Math.sin(ma), col[kind], '700 14px "JetBrains Mono", monospace');
+  const { sa, delta } = angGeom(v, a, b), ma = sa + delta / 2, rr = rad + 25 * labelScale;
+  drawPillBadge(dispAng(key, val), v.x + rr * Math.cos(ma), v.y + rr * Math.sin(ma), col[kind], kindRgba(kind, 0.65), '700 13px "JetBrains Mono", monospace');
 }
-function drawAngleMark(v, a, b, key, val, kind = 'coral', rad = 30) {
+function drawAngleMark(v, a, b, key, val, kind = 'coral', rad = 32) {
   if (!Number.isFinite(val)) return;
   const { sa, delta } = angGeom(v, a, b);
-  ctx.save(); ctx.beginPath(); ctx.arc(v.x, v.y, rad, sa, sa + delta, delta < 0);
-  ctx.lineWidth = 3; ctx.strokeStyle = col[kind]; ctx.stroke(); ctx.restore();
+  ctx.save();
+  // Translucent glowing filled angle sector
+  ctx.beginPath();
+  ctx.moveTo(v.x, v.y);
+  ctx.arc(v.x, v.y, rad, sa, sa + delta, delta < 0);
+  ctx.closePath();
+  ctx.fillStyle = kindRgba(kind, 0.24);
+  ctx.fill();
+  // Crisp luminous arc outline
+  ctx.beginPath();
+  ctx.arc(v.x, v.y, rad, sa, sa + delta, delta < 0);
+  ctx.lineWidth = 3;
+  ctx.strokeStyle = col[kind];
+  ctx.shadowColor = kindRgba(kind, 0.65);
+  ctx.shadowBlur = 10;
+  ctx.stroke();
+  ctx.restore();
   drawAngleText(v, a, b, key, val, kind, rad);
 }
-function drawCentreAngle(v, start, span, key, val, kind = 'teal', rad = 36) {
-  ctx.save(); ctx.beginPath(); ctx.arc(v.x, v.y, rad, start, start + span);
-  ctx.lineWidth = 3; ctx.strokeStyle = col[kind]; ctx.stroke(); ctx.restore();
+function drawCentreAngle(v, start, span, key, val, kind = 'teal', rad = 38) {
+  ctx.save();
+  // Translucent filled central sector
+  ctx.beginPath();
+  ctx.moveTo(v.x, v.y);
+  ctx.arc(v.x, v.y, rad, start, start + span);
+  ctx.closePath();
+  ctx.fillStyle = kindRgba(kind, 0.23);
+  ctx.fill();
+  // Glowing outer rim
+  ctx.beginPath();
+  ctx.arc(v.x, v.y, rad, start, start + span);
+  ctx.lineWidth = 3.2;
+  ctx.strokeStyle = col[kind];
+  ctx.shadowColor = kindRgba(kind, 0.65);
+  ctx.shadowBlur = 10;
+  ctx.stroke();
+  ctx.restore();
   const a = start + span / 2;
-  drawHaloText(dispAng(key, val), v.x + (rad + 24 * labelScale) * Math.cos(a), v.y + (rad + 24 * labelScale) * Math.sin(a), col[kind], '700 14px "JetBrains Mono", monospace');
+  drawPillBadge(dispAng(key, val), v.x + (rad + 27 * labelScale) * Math.cos(a), v.y + (rad + 27 * labelScale) * Math.sin(a), col[kind], kindRgba(kind, 0.65), '700 13px "JetBrains Mono", monospace');
 }
 
 /* ===================== CALCULATOR VISUALIZERS ===================== */
@@ -2077,15 +2348,15 @@ function drawCoordPlot(res) {
     ctx.beginPath(); ctx.moveTo(0, sy); ctx.lineTo(W, sy); ctx.stroke();
   }
   // Axes
-  ctx.strokeStyle = col.main; ctx.lineWidth = 1.8;
+  ctx.strokeStyle = 'rgba(226, 232, 240, 0.55)'; ctx.lineWidth = 1.8;
   ctx.beginPath(); ctx.moveTo(0, cy); ctx.lineTo(W, cy); ctx.moveTo(cx, 0); ctx.lineTo(cx, H); ctx.stroke();
   // Axis ticks
   ctx.font = '600 11px "JetBrains Mono", monospace';
-  ctx.fillStyle = col.aux;
+  ctx.fillStyle = '#94a3b8';
   for (let x = xMin; x <= xMax; x += step) {
     if (Math.abs(x) < 1e-6) continue;
     const p = toScreen(x, 0);
-    if (p.x > 20 && p.x < W - 20) { ctx.textAlign = 'center'; ctx.fillText(fmt(x, 1), p.x, cy + 14); }
+    if (p.x > 20 && p.x < W - 20) { ctx.textAlign = 'center'; ctx.fillText(fmt(x, 1), p.x, cy + 15); }
   }
   for (let y = yMin; y <= yMax; y += step) {
     if (Math.abs(y) < 1e-6) continue;
@@ -2102,16 +2373,16 @@ function drawCoordPlot(res) {
     drawCircle(C, rr);
     // Radius indicator
     const rEnd = toScreen(res.h + res.r * Math.cos(Math.PI / 5), res.k + res.r * Math.sin(Math.PI / 5));
-    drawSeg(C, rEnd, 'teal', 2.2);
+    drawSeg(C, rEnd, 'teal', 2.4);
     drawMidLabel(mid(C, rEnd), `r = ${fmt(res.r)}`, 'teal');
     // Intercepts
     res.xInts.forEach(xi => {
       const p = toScreen(xi, 0);
-      ctx.save(); ctx.beginPath(); ctx.arc(p.x, p.y, 4.5, 0, TAU); ctx.fillStyle = col.blue; ctx.fill(); ctx.restore();
+      ctx.save(); ctx.beginPath(); ctx.arc(p.x, p.y, 5, 0, TAU); ctx.fillStyle = col.blue; ctx.shadowColor = kindRgba('blue', 0.7); ctx.shadowBlur = 8; ctx.fill(); ctx.restore();
     });
     res.yInts.forEach(yi => {
       const p = toScreen(0, yi);
-      ctx.save(); ctx.beginPath(); ctx.arc(p.x, p.y, 4.5, 0, TAU); ctx.fillStyle = col.blue; ctx.fill(); ctx.restore();
+      ctx.save(); ctx.beginPath(); ctx.arc(p.x, p.y, 5, 0, TAU); ctx.fillStyle = col.blue; ctx.shadowColor = kindRgba('blue', 0.7); ctx.shadowBlur = 8; ctx.fill(); ctx.restore();
     });
     // Test point & tangents
     if (res.ptInfo) {
@@ -2123,65 +2394,70 @@ function drawCoordPlot(res) {
         const base = add(C, mul(e, (rr * rr) / dScreen));
         const off = rr * Math.sqrt(Math.max(0, 1 - (rr * rr) / (dScreen * dScreen)));
         const T1 = add(base, mul(n, off)), T2 = add(base, mul(n, -off));
-        drawSeg(P, T1, 'coral', 2.6); drawSeg(P, T2, 'coral', 2.6);
+        drawSeg(P, T1, 'coral', 2.8); drawSeg(P, T2, 'coral', 2.8);
         drawSeg(C, T1, 'aux'); drawRightMark(T1, C, P, 'coral');
         drawMidLabel(mid(P, T1), `PT=${fmt(res.ptInfo.tanLen)}`, 'coral');
       }
-      ctx.save(); ctx.beginPath(); ctx.arc(P.x, P.y, 6, 0, TAU); ctx.fillStyle = col.coral; ctx.fill(); ctx.restore();
-      drawHaloText(`P(${fmt(res.ptInfo.x)}, ${fmt(res.ptInfo.y)})`, P.x + 12, P.y - 16, col.coral, '700 13px "JetBrains Mono", monospace');
+      ctx.save(); ctx.beginPath(); ctx.arc(P.x, P.y, 6.5, 0, TAU); ctx.fillStyle = col.coral; ctx.shadowColor = kindRgba('coral', 0.75); ctx.shadowBlur = 10; ctx.fill(); ctx.restore();
+      drawPillBadge(`P(${fmt(res.ptInfo.x)}, ${fmt(res.ptInfo.y)})`, P.x + 12, P.y - 20, col.coral, kindRgba('coral', 0.65), '700 12.5px "JetBrains Mono", monospace');
     }
   } else if (res.kind === 'point') {
-    ctx.save(); ctx.beginPath(); ctx.arc(C.x, C.y, 7, 0, TAU); ctx.fillStyle = col.teal; ctx.fill(); ctx.restore();
+    ctx.save(); ctx.beginPath(); ctx.arc(C.x, C.y, 7.5, 0, TAU); ctx.fillStyle = col.teal; ctx.fill(); ctx.restore();
   }
   // Centre
-  ctx.save(); ctx.beginPath(); ctx.arc(C.x, C.y, 5, 0, TAU); ctx.fillStyle = col.teal; ctx.fill(); ctx.restore();
-  drawHaloText(`C(${fmt(res.h)}, ${fmt(res.k)})`, C.x + 10, C.y + 18, col.teal, '700 13px "JetBrains Mono", monospace');
+  ctx.save(); ctx.beginPath(); ctx.arc(C.x, C.y, 5.5, 0, TAU); ctx.fillStyle = col.teal; ctx.shadowColor = kindRgba('teal', 0.75); ctx.shadowBlur = 10; ctx.fill(); ctx.restore();
+  drawPillBadge(`C(${fmt(res.h)}, ${fmt(res.k)})`, C.x + 10, C.y + 22, col.teal, kindRgba('teal', 0.65), '700 12.5px "JetBrains Mono", monospace');
 }
 
 function drawGeomCalcPlot(info) {
   drawGridBg();
   const O = { x: 400, y: 300 }, R = 175;
-  drawCircle(O, R);
   const m = state.geomModel;
   if (m === 'chordPyth') {
+    drawCircle(O, R);
     const dRatio = clamp(info.d / Math.max(info.r, 1e-6), 0.12, 0.92);
     const dy = R * dRatio, dx = Math.sqrt(Math.max(1, R * R - dy * dy));
     const A = { x: O.x - dx, y: O.y + dy }, B = { x: O.x + dx, y: O.y + dy }, M = { x: O.x, y: O.y + dy };
-    drawSeg(A, B, 'teal', 3.2); drawSeg(O, M, 'blue', 2.6); drawSeg(O, A, 'coral', 2.6);
+    ctx.save(); ctx.beginPath(); ctx.moveTo(O.x, O.y); ctx.lineTo(M.x, M.y); ctx.lineTo(A.x, A.y); ctx.closePath();
+    ctx.fillStyle = 'rgba(251, 146, 60, 0.14)'; ctx.fill(); ctx.restore();
+    drawSeg(A, B, 'teal', 3.4); drawSeg(O, M, 'blue', 2.8); drawSeg(O, A, 'coral', 2.8);
     drawRightMark(M, A, O, 'blue');
     drawMidLabel(mid(O, A), `r = ${fmt(info.r)}`, 'coral');
     drawMidLabel(mid(O, M), `d = ${fmt(info.d)}`, 'blue');
     drawMidLabel(mid(A, M), `L/2 = ${fmt(info.L / 2)}`, 'teal');
     drawTiny(O, 'O'); drawTiny(A, 'A'); drawTiny(B, 'B'); drawTiny(M, 'M');
   } else if (m === 'arcSector') {
+    drawCircle(O, R);
     const thetaRad = clamp(info.theta, 5, 355) * Math.PI / 180;
     const start = -thetaRad / 2, end = thetaRad / 2;
     ctx.save(); ctx.beginPath(); ctx.moveTo(O.x, O.y); ctx.arc(O.x, O.y, R, start, end); ctx.closePath();
-    ctx.fillStyle = state.theme === 'dark' ? 'rgba(45,212,191,0.16)' : 'rgba(15,118,110,0.14)'; ctx.fill(); ctx.restore();
+    ctx.fillStyle = 'rgba(45, 212, 191, 0.22)'; ctx.fill(); ctx.restore();
     const A = ptOn(O, R, start), B = ptOn(O, R, end);
-    drawArcStroke(O, R, start, thetaRad, 'coral', 5);
+    drawArcStroke(O, R, start, thetaRad, 'coral', 5.5);
     drawSeg(O, A, 'teal', 2.8); drawSeg(O, B, 'teal', 2.8);
     drawCentreAngle(O, start, thetaRad, 'secTheta', info.theta, 'teal', 42);
     drawMidLabel(mid(O, A), `r = ${fmt(info.r)}`, 'teal');
-    const arcMid = ptOn(O, R + 28, 0);
-    drawHaloText(`s = ${fmt(info.s)}`, arcMid.x, arcMid.y, col.coral, '700 14px "JetBrains Mono", monospace');
+    const arcMid = ptOn(O, R + 34, 0);
+    drawPillBadge(`s = ${fmt(info.s)}`, arcMid.x, arcMid.y, col.coral, kindRgba('coral', 0.65), '700 13.5px "JetBrains Mono", monospace');
     drawTiny(O, 'O'); drawTiny(A, 'A'); drawTiny(B, 'B');
   } else if (m === 'circleAngles') {
+    drawCircle(O, R);
     const cen = clamp(info.centre, 10, 340), radA = cen * Math.PI / 180;
     const a1 = Math.PI / 2 - radA / 2, a2 = Math.PI / 2 + radA / 2;
     const A = ptOn(O, R, a1), B = ptOn(O, R, a2), C = ptOn(O, R, -Math.PI / 2), D = ptOn(O, R, Math.PI / 2);
-    drawArcStroke(O, R + 7, a1, radA, 'teal', 4);
-    drawSeg(O, A, 'teal', 2.4); drawSeg(O, B, 'teal', 2.4);
-    drawSeg(C, A, 'coral', 2.4); drawSeg(C, B, 'coral', 2.4);
-    drawSeg(D, A, 'blue', 2.2); drawSeg(D, B, 'blue', 2.2);
+    drawArcStroke(O, R + 7, a1, radA, 'teal', 4.5);
+    drawSeg(O, A, 'teal', 2.6); drawSeg(O, B, 'teal', 2.6);
+    drawSeg(C, A, 'coral', 2.6); drawSeg(C, B, 'coral', 2.6);
+    drawSeg(D, A, 'blue', 2.4); drawSeg(D, B, 'blue', 2.4);
     drawCentreAngle(O, a1, radA, 'ca1', cen, 'teal', 34);
     drawAngleMark(C, A, B, 'ca2', cen / 2, 'coral', 30);
     drawAngleMark(D, A, B, 'ca3', 180 - cen / 2, 'blue', 26);
     drawTiny(O, 'O'); drawTiny(A, 'A'); drawTiny(B, 'B'); drawTiny(C, 'C'); drawTiny(D, 'D');
   } else if (m === 'chordsPower') {
+    drawCircle(O, R);
     const A = ptOn(O, R, 3.65), B = ptOn(O, R, 0.72), C = ptOn(O, R, 5.25), D = ptOn(O, R, 2.35);
     const P = intersectLines(A, B, C, D);
-    drawSeg(A, B, 'teal', 3); drawSeg(C, D, 'coral', 3);
+    drawSeg(A, B, 'teal', 3.2); drawSeg(C, D, 'coral', 3.2);
     drawMidLabel(mid(P, A), `PA=${fmt(info.PA)}`, 'teal');
     drawMidLabel(mid(P, B), `PB=${fmt(info.PB)}`, 'teal');
     drawMidLabel(mid(P, C), `PC=${fmt(info.PC)}`, 'coral');
@@ -2189,20 +2465,20 @@ function drawGeomCalcPlot(info) {
     drawTiny(P, 'P'); drawTiny(A, 'A'); drawTiny(B, 'B'); drawTiny(C, 'C'); drawTiny(D, 'D');
   } else if (m === 'tanSecPower') {
     const O2 = { x: 315, y: 300 }, R2 = 142, P2 = { x: 635, y: 325 };
-    ctx.clearRect(0, 0, W, H); drawGridBg(); drawCircle(O2, R2);
+    drawCircle(O2, R2);
     const g = solveTangentSecantGeom(O2, R2, P2, 0.28);
-    drawSeg(P2, g.T, 'coral', 3); drawSeg(P2, g.A, 'teal', 3); drawSeg(g.A, g.B, 'blue', 3);
+    drawSeg(P2, g.T, 'coral', 3.2); drawSeg(P2, g.A, 'teal', 3.2); drawSeg(g.A, g.B, 'blue', 3.2);
     drawMidLabel(mid(P2, g.T), `PT=${fmt(info.PT)}`, 'coral');
     drawMidLabel(mid(P2, g.A), `PA=${fmt(info.PA)}`, 'teal');
     drawMidLabel(mid(g.A, g.B), `AB=${fmt(info.AB)}`, 'blue');
     drawTiny(P2, 'P'); drawTiny(g.T, 'T'); drawTiny(g.A, 'A'); drawTiny(g.B, 'B');
   } else if (m === 'twoTanCalc') {
     const O2 = { x: 315, y: 300 }, R2 = 142, P2 = { x: 635, y: 300 };
-    ctx.clearRect(0, 0, W, H); drawGridBg(); drawCircle(O2, R2);
+    drawCircle(O2, R2);
     const g = solveTangentSecantGeom(O2, R2, P2, 0);
     const T2 = { x: g.T.x, y: 2 * O2.y - g.T.y };
-    drawSeg(P2, g.T, 'coral', 3); drawSeg(P2, T2, 'coral', 3);
-    drawSeg(O2, g.T, 'teal', 2.4); drawSeg(O2, T2, 'teal', 2.4); drawSeg(O2, P2, 'aux');
+    drawSeg(P2, g.T, 'coral', 3.2); drawSeg(P2, T2, 'coral', 3.2);
+    drawSeg(O2, g.T, 'teal', 2.6); drawSeg(O2, T2, 'teal', 2.6); drawSeg(O2, P2, 'aux');
     drawRightMark(g.T, O2, P2, 'teal');
     drawMidLabel(mid(P2, g.T), `PT=${fmt(info.PT)}`, 'coral');
     drawMidLabel(mid(O2, g.T), `r=${fmt(info.r)}`, 'teal');
