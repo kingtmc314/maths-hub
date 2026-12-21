@@ -941,6 +941,176 @@ img {
   color: var(--accent);
 }
 
+.badge-m0 {
+  background: #dbeafe;
+  color: #1d4ed8;
+  border: 1px solid rgba(29, 78, 216, 0.2);
+}
+
+.badge-m2 {
+  background: #d1fae5;
+  color: #047857;
+  border: 1px solid rgba(4, 120, 87, 0.22);
+}
+
+.badge-m0m2 {
+  background: #e0e7ff;
+  color: #3730a3;
+  border: 1px solid rgba(55, 48, 163, 0.2);
+}
+
+.badge-ext-practice {
+  background: var(--ochre-soft);
+  color: var(--ochre);
+  border: 1px solid var(--ochre-border);
+}
+
+[data-theme="dark"] .badge-m0 {
+  background: rgba(59, 130, 246, 0.2);
+  color: #93c5fd;
+  border-color: rgba(147, 197, 253, 0.28);
+}
+
+[data-theme="dark"] .badge-m2 {
+  background: rgba(16, 185, 129, 0.2);
+  color: #6ee7b7;
+  border-color: rgba(110, 231, 183, 0.28);
+}
+
+[data-theme="dark"] .badge-m0m2 {
+  background: rgba(129, 140, 248, 0.2);
+  color: #c7d2fe;
+  border-color: rgba(199, 210, 254, 0.28);
+}
+
+.track-switcher {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px;
+  padding: 3px;
+  border-radius: var(--radius-md);
+  background: var(--bg-subtle);
+  border: 1px solid var(--border);
+}
+
+.track-btn {
+  border: 0;
+  background: transparent;
+  color: var(--ink-secondary);
+  padding: 5px 11px;
+  border-radius: 7px;
+  font-size: 0.79rem;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  transition: all 0.14s ease;
+}
+
+.track-btn:hover {
+  color: var(--ink);
+}
+
+.track-btn.active {
+  background: var(--surface);
+  color: var(--ink);
+  box-shadow: var(--shadow-xs);
+}
+
+.track-btn.t-m0.active {
+  background: #1d4ed8;
+  color: #fff;
+}
+
+.track-btn.t-m2.active {
+  background: #047857;
+  color: #fff;
+}
+
+.track-btn.t-global.active {
+  background: #b45309;
+  color: #fff;
+}
+
+.wb-track-strip {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 4px;
+  margin-top: 7px;
+}
+
+.wb-track-pill {
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--ink-secondary);
+  border-radius: 6px;
+  padding: 4px 4px;
+  font-size: 0.72rem;
+  font-weight: 600;
+  text-align: center;
+}
+
+.wb-track-pill.active {
+  background: var(--ink);
+  color: var(--bg);
+  border-color: var(--ink);
+}
+
+.wb-track-pill.p-m0.active {
+  background: #1d4ed8;
+  border-color: #1d4ed8;
+  color: #fff;
+}
+
+.wb-track-pill.p-m2.active {
+  background: #047857;
+  border-color: #047857;
+  color: #fff;
+}
+
+.wb-insp-tabs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4px;
+  background: var(--bg-subtle);
+  padding: 3px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  margin-bottom: 14px;
+}
+
+.wb-insp-tab {
+  border: 0;
+  background: transparent;
+  color: var(--ink-secondary);
+  font-size: 0.78rem;
+  font-weight: 600;
+  padding: 6px 8px;
+  border-radius: 6px;
+}
+
+.wb-insp-tab.active {
+  background: var(--surface);
+  color: var(--ink);
+  box-shadow: var(--shadow-xs);
+}
+
+.wb-am-card {
+  display: block;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  padding: 10px 11px;
+  margin-bottom: 8px;
+  transition: border-color 0.14s ease, transform 0.14s ease;
+}
+
+.wb-am-card:hover {
+  border-color: var(--accent);
+  transform: translateY(-1px);
+}
+
 .bookmark-btn {
   border: 0;
   background: transparent;

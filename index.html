@@ -17,7 +17,7 @@
   <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.10/dist/katex.min.js"></script>
   <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.10/dist/contrib/auto-render.min.js"></script>
 
-  <link rel="stylesheet" href="style.css?v=20261221" />
+  <link rel="stylesheet" href="style.css?v=20261221b" />
 </head>
 <body>
   <!-- ── STICKY MASTHEAD ── -->
@@ -110,6 +110,11 @@
             data-placeholder-en="Filter interactive labs…"
             aria-label="Filter interactive labs"
           />
+          <div class="wb-track-strip" id="wbTrackStrip" role="group" aria-label="Curriculum track filter">
+            <button type="button" class="wb-track-pill active" data-wb-track="all" data-i18n-zh="全部" data-i18n-en="All">全部</button>
+            <button type="button" class="wb-track-pill p-m0" data-wb-track="M0">M0 必修</button>
+            <button type="button" class="wb-track-pill p-m2" data-wb-track="M2">M2 延伸</button>
+          </div>
         </div>
         <div class="wb-rail-groups" id="wbRailGroups"></div>
       </aside>
@@ -173,7 +178,7 @@
     <div class="drawer-actions" id="drawerActions"></div>
   </aside>
 
-  <script src="data/catalog.js?v=20261221"></script>
-  <script src="app.js?v=20261221"></script>
+  <script src="data/catalog.js?v=20261221b"></script>
+  <script src="app.js?v=20261221b"></script>
 </body>
 </html>

@@ -1,8 +1,9 @@
 /* ==========================================================================
    Maths Learning Hub — Unified Single-Page Application Controller (app.js)
    Unifies:
-   - Awesome Math taxonomy + 26 bundled interactive labs (no DSE silo, no drills)
-   - Multi-tab live interactive Workbench (runs bundled ./apps/<slug>/ in-page)
+   - Awesome Math taxonomy + 26 bundled interactive labs + 3 original-URL practice portals
+   - Clear M0 (Core) vs M2 (Extended) curriculum separation & filtering
+   - Multi-tab live interactive Workbench with side-by-side Guide & Awesome Math Inspector
    - Merged Usage Guides, Comparison Table, FAQ, Screenshots, QR & Deck PPTX
    ========================================================================== */
 (function () {
@@ -23,50 +24,60 @@
   // All interactive launchable tools (26 bundled local labs + Desmos + GeoGebra)
   const LAUNCHABLE_TOOLS = RESOURCES.filter((r) => r.embeddable);
 
-  // Resource types metadata
   const RESOURCE_TYPES = [
     { id: "all", zh: "全部類型", en: "All Types" },
     { id: "interactive", zh: "頁內互動實驗室", en: "Interactive Labs", isLab: true },
     { id: "video", zh: "影片課程", en: "Video Courses" },
     { id: "textbook", zh: "電子教材與書目", en: "Textbooks" },
     { id: "notes", zh: "課程講義", en: "Course Notes" },
-    { id: "platform", zh: "自學平台", en: "Platforms" },
+    { id: "platform", zh: "自學與練習平台", en: "Platforms" },
     { id: "software", zh: "數學軟件與 AI", en: "Software & AI" },
     { id: "reference", zh: "百科與參考", en: "Reference" },
     { id: "community", zh: "期刊與社群", en: "Journals & Q&A" },
   ];
 
+  const TRACK_FILTERS = [
+    { id: "all", zh: "全部範圍", en: "All Tracks", cls: "" },
+    { id: "M0", zh: "M0 必修", en: "M0 Core", cls: "t-m0" },
+    { id: "M2", zh: "M2 延伸", en: "M2 Extended", cls: "t-m2" },
+    { id: "Global", zh: "國際進階 (Awesome Math)", en: "Global (Awesome Math)", cls: "t-global" },
+  ];
+
   const TYPE_LABEL_MAP = new Map(RESOURCE_TYPES.map((t) => [t.id, t]));
 
-  // ── Persistent State ──
   const state = {
     lang: localStorage.getItem("mlh-lang") === "en" ? "en" : "zh",
     theme: localStorage.getItem("mlh-theme") || "light",
-    view: "atlas", // "atlas" | "workbench" | "guide"
-    domain: "all", // "all" or domain.id
-    sub: "all", // "all" or subId within current domain
-    type: "all", // "all" or resource.type
+    view: "atlas",
+    domain: "all",
+    track: "all", // "all" | "M0" | "M2" | "Global"
+    sub: "all",
+    type: "all",
     search: "",
     bookmarksOnly: false,
-    density: localStorage.getItem("mlh-density") || "rich", // "rich" | "compact"
+    density: localStorage.getItem("mlh-density") || "rich",
     page: 1,
     pageSize: 18,
     showAllOnPage: false,
 
     // Workbench multi-tab state
-    openTabs: [], // array of tool ids
+    openTabs: [],
     activeTabId: null,
     wbInspectorOpen: false,
+    wbInspectorTab: "guide", // "guide" | "awesome"
+    wbAmSub: "all",
+    wbAmType: "all",
+    wbAmQuery: "",
     wbRailCollapsed: false,
     wbRailFilter: "",
+    wbTrack: "all", // "all" | "M0" | "M2"
 
     // Guide & Deck view state
-    guideSubtab: "gallery", // "gallery" | "compare" | "faq" | "deck"
+    guideSubtab: "gallery",
     guideDomain: "all",
     guidePage: 1,
     guidePageSize: 12,
 
-    // Saved bookmarks
     saved: new Set(loadSaved()),
     deckDownloadHref: META.deckFile || "assets/deck/maths-hub-tools-guide.pptx",
   };
@@ -101,7 +112,21 @@
     })[c]);
   }
 
-  // ── KaTeX helper ──
+  function matchesTrack(item, track) {
+    if (track === "all") return true;
+    if (track === "M0") return item.track === "M0" || item.track === "M0+M2";
+    if (track === "M2") return item.track === "M2" || item.track === "M0+M2";
+    if (track === "Global") return item.track === "Global";
+    return true;
+  }
+
+  function renderTrackBadge(item) {
+    if (item.track === "M0") return `<span class="badge badge-m0">${t("M0 必修", "M0 Core")}</span>`;
+    if (item.track === "M2") return `<span class="badge badge-m2">${t("M2 延伸", "M2 Extended")}</span>`;
+    if (item.track === "M0+M2") return `<span class="badge badge-m0m2">M0 · M2</span>`;
+    return "";
+  }
+
   function renderMath(rootEl) {
     if (!rootEl || typeof window.renderMathInElement !== "function") return;
     try {
@@ -115,7 +140,6 @@
     } catch {}
   }
 
-  // Apply bilingual data-zh / data-en inside extracted guide.html markup
   function applyGuideBilingual(rootEl) {
     if (!rootEl) return;
     const attr = state.lang === "en" ? "data-en" : "data-zh";
@@ -128,13 +152,11 @@
     renderMath(rootEl);
   }
 
-  // Global helper for FAQ accordion preserved from legacy guide.html
   window.toggleFaq = function (qEl) {
     const item = qEl && qEl.closest(".faq-item");
     if (item) item.classList.toggle("open");
   };
 
-  // ── DOM References ──
   const dom = {
     brandHomeBtn: document.getElementById("brandHomeBtn"),
     modeTabs: document.querySelectorAll(".mode-tab"),
@@ -158,6 +180,7 @@
 
     workbenchShell: document.getElementById("workbenchShell"),
     wbRailFilter: document.getElementById("wbRailFilter"),
+    wbTrackStrip: document.getElementById("wbTrackStrip"),
     wbRailGroups: document.getElementById("wbRailGroups"),
     wbToggleRailBtn: document.getElementById("wbToggleRailBtn"),
     wbTabsStrip: document.getElementById("wbTabsStrip"),
@@ -182,7 +205,6 @@
     drawerCloseBtn: document.getElementById("drawerCloseBtn"),
   };
 
-  // ── SVG Icon Helper ──
   const ICONS = {
     play: '<svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg>',
     ext: '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>',
@@ -190,7 +212,6 @@
     bookmark: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z"/></svg>',
     bookmarkFilled: '<svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z"/></svg>',
     download: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>',
-    qr: '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><path d="M14 14h3v3h-3zM18 18h3v3h-3zM14 20h2"/></svg>',
   };
 
   function domainGlyph(icon) {
@@ -210,7 +231,6 @@
     return map[icon] || "•";
   }
 
-  // ── Theme & Language Chrome ──
   function applyTheme() {
     document.documentElement.setAttribute("data-theme", state.theme);
     localStorage.setItem("mlh-theme", state.theme);
@@ -242,7 +262,6 @@
     dom.bookmarkFilterBtn.classList.toggle("active", state.bookmarksOnly);
   }
 
-  // ── View Switching ──
   function setView(nextView, opts = {}) {
     state.view = nextView;
     document.body.classList.toggle("workbench-active", nextView === "workbench");
@@ -273,12 +292,12 @@
     if (!opts.skipHash) syncHash();
   }
 
-  // ── Filtering & Ordering Logic (Atlas) ──
   function getFilteredResources() {
     const q = state.search.trim().toLowerCase();
 
     return RESOURCES.filter((item) => {
       if (state.bookmarksOnly && !state.saved.has(item.id)) return false;
+      if (!matchesTrack(item, state.track)) return false;
       if (state.domain !== "all" && item.domain !== state.domain) return false;
       if (state.domain !== "all" && state.sub !== "all" && item.sub !== state.sub) return false;
       if (state.type !== "all") {
@@ -296,6 +315,7 @@
           item.desc_en,
           item.sub_zh,
           item.sub_en,
+          item.track,
           item.host,
           ...(item.tags_zh || []),
           ...(item.tags_en || []),
@@ -308,10 +328,18 @@
       }
       return true;
     }).sort((a, b) => {
-      // Integrated priority: bundled interactive labs & embeddable tools first within their domain,
-      // then featured curated resources, then alphabetical awesome-math items
       const rank = (x) =>
-        x.origin === "bundled" ? 0 : x.origin === "featured-tool" ? 1 : x.featured ? 2 : 3;
+        x.origin === "bundled"
+          ? x.track === "M2"
+            ? 1
+            : 0
+          : x.origin === "external-practice"
+          ? 2
+          : x.origin === "featured-tool"
+          ? 3
+          : x.featured
+          ? 4
+          : 5;
       const ra = rank(a);
       const rb = rank(b);
       if (ra !== rb) return ra - rb;
@@ -319,10 +347,10 @@
     });
   }
 
-  // ── Render Left Domain Rail & Mobile Strip ──
   function renderDomainRail() {
-    const totalCount = RESOURCES.length;
-    const totalLabs = LAUNCHABLE_TOOLS.length;
+    const trackScoped = RESOURCES.filter((r) => matchesTrack(r, state.track));
+    const totalCount = trackScoped.length;
+    const totalLabs = trackScoped.filter((r) => r.embeddable).length;
 
     let railHtml = `
       <div class="rail-heading">
@@ -335,7 +363,7 @@
           <span class="rail-item-label">${t("全部領域總覽", "All Domains")}</span>
         </span>
         <span class="rail-counts">
-          <span class="rail-lab-dot" title="${t("頁內互動工具數", "In-page interactive tools")}">${totalLabs}</span>
+          ${totalLabs > 0 ? `<span class="rail-lab-dot" title="${t("頁內互動工具數", "In-page interactive tools")}">${totalLabs}</span>` : ""}
           <span class="rail-total">${totalCount}</span>
         </span>
       </button>
@@ -349,8 +377,10 @@
     `;
 
     DOMAINS.forEach((d) => {
+      const dItems = trackScoped.filter((r) => r.domain === d.id);
+      if (state.track !== "all" && dItems.length === 0) return;
       const active = state.domain === d.id;
-      const labCount = RESOURCES.filter((r) => r.domain === d.id && r.embeddable).length;
+      const labCount = dItems.filter((r) => r.embeddable).length;
       railHtml += `
         <button type="button" class="rail-item ${active ? "active" : ""}" data-domain="${esc(d.id)}" title="${esc(t(d.zh, d.en))}">
           <span class="rail-item-left">
@@ -359,13 +389,13 @@
           </span>
           <span class="rail-counts">
             ${labCount > 0 ? `<span class="rail-lab-dot" title="${labCount} ${t("個頁內互動實驗室", "interactive labs")}">${labCount}</span>` : ""}
-            <span class="rail-total">${d.count}</span>
+            <span class="rail-total">${dItems.length}</span>
           </span>
         </button>
       `;
       mobileHtml += `
         <button type="button" class="mobile-domain-pill ${active ? "active" : ""}" data-domain="${esc(d.id)}">
-          ${esc(t(d.short_zh, d.short_en))} (${d.count})
+          ${esc(t(d.short_zh, d.short_en))} (${dItems.length})
         </button>
       `;
     });
@@ -374,8 +404,8 @@
       <div class="rail-divider"></div>
       <div class="rail-footnote">
         ${t(
-          "綠色數字標示該領域內建、可直接在頁內開啟操作的互動實驗室數量（共 26 個自家工具＋Desmos／GeoGebra，已排除無限刷題工具）。",
-          "Teal badges indicate in-page interactive labs directly embedded in each domain (26 bundled labs + Desmos/GeoGebra; infinite drillers excluded)."
+          "可按上方「M0 必修／M2 延伸／國際進階」快速切換修讀範圍；綠色數字代表該領域可直接在頁內互動操作的實驗室數量。三個無限練習平台亦已保留原址連結。",
+          "Use the M0 Core / M2 Extended / Global bar to filter by syllabus. Teal badges indicate in-page interactive labs; the 3 external practice portals stay linked at their original URLs."
         )}
       </div>
     `;
@@ -384,7 +414,6 @@
     dom.mobileDomainStrip.innerHTML = mobileHtml;
   }
 
-  // ── Render Atlas Main Content ──
   function renderAtlas() {
     renderDomainRail();
     dom.atlasMain.classList.toggle("compact-mode", state.density === "compact");
@@ -392,7 +421,6 @@
     const filtered = getFilteredResources();
     const activeDom = state.domain === "all" ? null : DOMAIN_BY_ID.get(state.domain);
 
-    // Pagination calculation
     const total = filtered.length;
     const effectivePageSize = state.showAllOnPage ? Math.max(total, 1) : state.pageSize;
     const totalPages = Math.max(1, Math.ceil(total / effectivePageSize));
@@ -402,16 +430,15 @@
 
     let html = "";
 
-    // Intro Editorial Banner on default All-Domains view when not searching
-    if (!activeDom && !state.search.trim() && !state.bookmarksOnly && state.page === 1) {
+    if (!activeDom && !state.search.trim() && !state.bookmarksOnly && state.track === "all" && state.page === 1) {
       html += `
         <section class="atlas-hero">
           <div>
-            <div class="atlas-hero-kicker">${t("UNIFIED MATHEMATICS ATLAS · 單頁統整版", "UNIFIED MATHEMATICS ATLAS · SINGLE-PAGE EDITION")}</div>
+            <div class="atlas-hero-kicker">${t("UNIFIED MATHEMATICS ATLAS · 教科書級單頁統整版", "UNIFIED MATHEMATICS ATLAS · SINGLE-PAGE TEXTBOOK STUDIO")}</div>
             <h1>${t("一站式數學知識體系與互動實驗室", "One Unified Mathematics Atlas &amp; Interactive Studio")}</h1>
             <p>${t(
-              "參照 GitHub Awesome Math 的嚴謹學科脈絡，將原有 26 個自家開發的非刷題互動實驗室直接融入對應數學領域（不再獨立成區），並與 350+ 國際頂尖公開課、電子教材、名校筆記、使用指南及簡報全部統整於此單一網頁。",
-              "Structured along the Awesome Math disciplinary taxonomy, all 26 self-built non-drilling interactive labs are natively bundled inside their matching mathematical domains—unified with 350+ global courses, textbooks, lecture notes, guides and screenshots in one single page."
+              "參照 GitHub Awesome Math 的嚴謹學科脈絡，清楚區分 M0 必修與 M2 延伸，將 26 個升級版互動實驗室直接融入對應數學領域（同時內嵌該課題的 Awesome Math 延伸資源），保留 3 個練習平台原址，全部統整於此單一網頁。",
+              "Structured along the Awesome Math taxonomy with clear M0 Core vs M2 Extended tracks: all 26 interactive labs sit natively inside their matching math domains with built-in Awesome Math shelves, alongside 3 preserved original-URL practice portals."
             )}</p>
           </div>
           <div class="atlas-hero-metrics">
@@ -432,9 +459,9 @@
       `;
     }
 
-    // Domain Header
     if (activeDom) {
-      const domLabCount = RESOURCES.filter((r) => r.domain === activeDom.id && r.embeddable).length;
+      const domItems = RESOURCES.filter((r) => r.domain === activeDom.id && matchesTrack(r, state.track));
+      const domLabCount = domItems.filter((r) => r.embeddable).length;
       html += `
         <div class="domain-header">
           <div class="domain-title-wrap">
@@ -442,12 +469,8 @@
             <p>${esc(t(activeDom.desc_zh, activeDom.desc_en))}</p>
           </div>
           <div style="display:flex;gap:8px;align-items:center;flex-shrink:0">
-            ${
-              domLabCount > 0
-                ? `<span class="badge badge-lab">${domLabCount} ${t("個頁內互動實驗室", "In-Page Labs")}</span>`
-                : ""
-            }
-            <span class="badge badge-domain">${activeDom.count} ${t("項資源", "Resources")}</span>
+            ${domLabCount > 0 ? `<span class="badge badge-lab">${domLabCount} ${t("個頁內互動實驗室", "In-Page Labs")}</span>` : ""}
+            <span class="badge badge-domain">${domItems.length} ${t("項資源", "Resources")}</span>
           </div>
         </div>
       `;
@@ -467,11 +490,32 @@
       `;
     }
 
-    // Sub-category Tabs (inside specific domain) + Resource Type Filter Strip
+    // Track Switcher (M0 / M2 / Global) + Sub-category Tabs + Type Filters
     html += `<div class="controls-bar">`;
+    html += `
+      <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px">
+        <div class="track-switcher" role="group" aria-label="Curriculum track filter">
+          ${TRACK_FILTERS.map(
+            (tf) => `
+            <button type="button" class="track-btn ${tf.cls} ${state.track === tf.id ? "active" : ""}" data-track="${tf.id}">
+              ${esc(t(tf.zh, tf.en))}
+            </button>
+          `
+          ).join("")}
+        </div>
+        <div class="result-meta">
+          <span>${t(`第 ${total ? startIdx + 1 : 0}–${Math.min(startIdx + pageItems.length, total)} 項，共 ${total} 項`, `Showing ${total ? startIdx + 1 : 0}–${Math.min(startIdx + pageItems.length, total)} of ${total}`)}</span>
+          <div class="density-toggle" role="group" aria-label="View density">
+            <button type="button" class="density-btn ${state.density === "rich" ? "active" : ""}" data-density="rich">${t("標準", "Rich")}</button>
+            <button type="button" class="density-btn ${state.density === "compact" ? "active" : ""}" data-density="compact">${t("精簡", "Compact")}</button>
+          </div>
+        </div>
+      </div>
+    `;
+
     if (activeDom) {
       const subsMap = new Map();
-      RESOURCES.filter((r) => r.domain === activeDom.id).forEach((r) => {
+      RESOURCES.filter((r) => r.domain === activeDom.id && matchesTrack(r, state.track)).forEach((r) => {
         if (!subsMap.has(r.sub)) {
           subsMap.set(r.sub, { id: r.sub, zh: r.sub_zh, en: r.sub_en, count: 0 });
         }
@@ -481,7 +525,7 @@
         html += `<div class="subtab-row" role="tablist" aria-label="Subcategories">`;
         html += `
           <button type="button" class="subtab-pill ${state.sub === "all" ? "active" : ""}" data-sub="all">
-            ${t("全部子分類", "All Subtopics")} <span class="pill-count">${activeDom.count}</span>
+            ${t("全部子分類", "All Subtopics")} <span class="pill-count">${Array.from(subsMap.values()).reduce((a, b) => a + b.count, 0)}</span>
           </button>
         `;
         subsMap.forEach((s) => {
@@ -495,7 +539,6 @@
       }
     }
 
-    // Type Filters & Density Toggle
     html += `
       <div class="filter-strip">
         <div class="type-filters" role="group" aria-label="Resource type filter">
@@ -507,27 +550,18 @@
           `
           ).join("")}
         </div>
-        <div class="result-meta">
-          <span>${t(`第 ${startIdx + 1}–${Math.min(startIdx + pageItems.length, total)} 項，共 ${total} 項`, `Showing ${total ? startIdx + 1 : 0}–${Math.min(startIdx + pageItems.length, total)} of ${total}`)}</span>
-          <div class="density-toggle" role="group" aria-label="View density">
-            <button type="button" class="density-btn ${state.density === "rich" ? "active" : ""}" data-density="rich">${t("標準", "Rich")}</button>
-            <button type="button" class="density-btn ${state.density === "compact" ? "active" : ""}" data-density="compact">${t("精簡", "Compact")}</button>
-          </div>
-        </div>
       </div>
     </div>`;
 
-    // Render Items Grouped Cleanly by Subtopic (or Domain when in All view)
     if (pageItems.length === 0) {
       html += `
         <div class="empty-state">
           <h3>${t("找不到符合條件的資源", "No matching resources found")}</h3>
-          <p>${t("請嘗試更改關鍵字、切換學科分類或清除類型篩選。", "Try adjusting your search query, domain tab, or type filter.")}</p>
+          <p>${t("請嘗試更改關鍵字、切換 M0/M2 範圍、學科分類或清除類型篩選。", "Try adjusting your search query, M0/M2 track, domain tab, or type filter.")}</p>
           <button type="button" class="btn-primary-solid" id="emptyResetBtn" style="margin-top:12px">${t("顯示全部資源", "Show All Resources")}</button>
         </div>
       `;
     } else {
-      // Group items preserving order
       const groups = [];
       const groupIndex = new Map();
       pageItems.forEach((item) => {
@@ -541,7 +575,7 @@
           groups.push({ key: gKey, title: gTitle, labs: [], rows: [] });
         }
         const g = groups[groupIndex.get(gKey)];
-        if (item.origin === "bundled" || item.origin === "featured-tool") {
+        if (item.origin === "bundled" || item.origin === "featured-tool" || item.origin === "external-practice") {
           g.labs.push(item);
         } else {
           g.rows.push(item);
@@ -567,7 +601,6 @@
       });
     }
 
-    // Pagination Footer
     if (total > state.pageSize) {
       html += renderPaginationBar(state.page, totalPages, total, state.showAllOnPage, "atlas");
     }
@@ -583,12 +616,14 @@
     const desc = t(item.desc_zh, item.desc_en);
     const domObj = DOMAIN_BY_ID.get(item.domain);
 
-    const badgeText =
+    const originBadge =
       item.origin === "bundled"
-        ? t("頁內互動實驗室", "Built-in Interactive Lab")
+        ? `<span class="badge badge-lab">${t("頁內互動實驗室", "Built-in Lab")}</span>`
+        : item.origin === "external-practice"
+        ? `<span class="badge badge-ext-practice">${t("原址練習平台", "Original Practice Site")}</span>`
         : item.embeddable
-        ? t("支援頁內開啟", "Embeddable Tool")
-        : t("常用數學軟件", "Math Software");
+        ? `<span class="badge badge-lab">${t("支援頁內開啟", "Embeddable Tool")}</span>`
+        : `<span class="badge badge-type">${t("常用數學軟件", "Math Software")}</span>`;
 
     const shotHtml = item.shot
       ? `
@@ -603,6 +638,8 @@
 
     const primaryAction = item.embeddable
       ? `<button type="button" class="btn-lab-launch" data-action="launch" data-id="${esc(item.id)}">${ICONS.play}<span>${t("頁內啟動", "Open in Page")}</span></button>`
+      : item.origin === "external-practice"
+      ? `<a href="${esc(item.url)}" target="_blank" rel="noopener" class="btn-lab-launch" style="background:var(--ochre)">${ICONS.ext}<span>${t("開啟原址網站", "Open Original Site")}</span></a>`
       : `<a href="${esc(item.url)}" target="_blank" rel="noopener" class="btn-lab-launch" style="background:var(--accent)">${ICONS.ext}<span>${t("前往網站", "Visit Site")}</span></a>`;
 
     return `
@@ -611,7 +648,8 @@
         <div class="lab-card-body">
           <div class="lab-card-top">
             <div class="lab-badges">
-              <span class="badge ${item.embeddable ? "badge-lab" : "badge-type"}">${esc(badgeText)}</span>
+              ${renderTrackBadge(item)}
+              ${originBadge}
               ${domObj ? `<span class="badge badge-domain">${esc(t(domObj.short_zh, domObj.short_en))}</span>` : ""}
             </div>
             <button type="button" class="bookmark-btn ${isSaved ? "saved" : ""}" data-action="bookmark" data-id="${esc(item.id)}" aria-label="${t("收藏書籤", "Toggle bookmark")}">
@@ -708,23 +746,38 @@
   // ==========================================================================
   function renderWorkbenchRail() {
     const q = state.wbRailFilter.trim().toLowerCase();
-    let html = "";
+    if (dom.wbTrackStrip) {
+      dom.wbTrackStrip.querySelectorAll("[data-wb-track]").forEach((b) => {
+        b.classList.toggle("active", b.dataset.wbTrack === state.wbTrack);
+      });
+    }
 
+    let html = "";
     DOMAINS.forEach((d) => {
       const tools = LAUNCHABLE_TOOLS.filter((r) => {
         if (r.domain !== d.id) return false;
+        if (!matchesTrack(r, state.wbTrack)) return false;
         if (!q) return true;
-        return (r.zh + " " + r.en + " " + r.desc_zh).toLowerCase().includes(q);
+        return (r.zh + " " + r.en + " " + r.desc_zh + " " + r.track).toLowerCase().includes(q);
       });
       if (!tools.length) return;
       html += `<div class="wb-group-title">${esc(t(d.short_zh, d.short_en))} (${tools.length})</div>`;
       tools.forEach((tool) => {
         const isActive = state.activeTabId === tool.id;
         const isOpen = state.openTabs.includes(tool.id);
+        const trTag =
+          tool.track === "M0"
+            ? '<span style="font-size:10px;font-weight:700;color:#1d4ed8;background:#dbeafe;padding:0 4px;border-radius:4px;flex-shrink:0">M0</span>'
+            : tool.track === "M2"
+            ? '<span style="font-size:10px;font-weight:700;color:#047857;background:#d1fae5;padding:0 4px;border-radius:4px;flex-shrink:0">M2</span>'
+            : "";
         html += `
           <button type="button" class="wb-tool-btn ${isActive ? "active" : ""}" data-wb-open="${esc(tool.id)}">
             <span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(t(tool.zh, tool.en))}</span>
-            ${isOpen ? '<span class="wb-open-dot" title="已開啟"></span>' : ""}
+            <span style="display:inline-flex;align-items:center;gap:4px;flex-shrink:0">
+              ${trTag}
+              ${isOpen ? '<span class="wb-open-dot" title="已開啟"></span>' : ""}
+            </span>
           </button>
         `;
       });
@@ -738,14 +791,16 @@
 
   function renderWorkbenchQuickChips() {
     const picks = [
+      "dualcalc",
       "dse-math-hub",
+      "quadratic-lab",
       "linear-programming",
       "linear-algebra-lab",
       "curve-analyzer",
       "conic-sections",
       "trigonometry-2d-3d",
       "circle-geometry",
-      "dualcalc",
+      "locus-lab",
       "desmos",
       "geogebra",
     ]
@@ -772,8 +827,10 @@
       createIframeSlot(tool);
     }
     state.activeTabId = toolId;
+    state.wbAmSub = "all";
+    state.wbAmType = "all";
+    state.wbAmQuery = "";
 
-    // Show active frame slot, hide others
     dom.wbWelcome.style.display = "none";
     dom.wbFramesWrap.querySelectorAll(".wb-frame-slot").forEach((slot) => {
       slot.classList.toggle("active", slot.dataset.toolId === toolId);
@@ -787,8 +844,6 @@
     }
     dom.wbBody.classList.toggle("inspector-open", state.wbInspectorOpen);
     dom.wbInspectorBtn.classList.toggle("active", state.wbInspectorOpen);
-
-    // Close mobile rail after picking a tool
     dom.workbenchShell.classList.remove("mobile-rail-open");
 
     if (state.view !== "workbench") {
@@ -868,14 +923,120 @@
       .join("");
   }
 
+  function getMatchedAwesomeForTool(tool) {
+    const domains = tool.amDomains && tool.amDomains.length ? tool.amDomains : [tool.domain];
+    const seen = new Set();
+    const list = [];
+    domains.forEach((did, order) => {
+      RESOURCES.forEach((r) => {
+        if (r.origin !== "awesome-math" || r.domain !== did || seen.has(r.id)) return;
+        seen.add(r.id);
+        list.push({ ...r, _order: order });
+      });
+    });
+    list.sort((a, b) => {
+      if (a._order !== b._order) return a._order - b._order;
+      if (Boolean(a.featured) !== Boolean(b.featured)) return a.featured ? -1 : 1;
+      return 0;
+    });
+    return list;
+  }
+
   function renderWorkbenchInspector() {
     const tool = state.activeTabId ? RESOURCE_BY_ID.get(state.activeTabId) : null;
     if (!tool) {
-      dom.wbInspector.innerHTML = `<p style="color:var(--ink-muted);font-size:.84rem">${t("開啟任意互動實驗室後，此處會顯示對應的使用說明、數學公式與 QR Code。", "Open any interactive lab to view its usage guide, formulas and QR code here.")}</p>`;
+      dom.wbInspector.innerHTML = `<p style="color:var(--ink-muted);font-size:.84rem">${t("開啟任意互動實驗室後，此處會顯示對應的使用說明、數學公式與 Awesome Math 延伸資源。", "Open any interactive lab to view its usage guide, formulas and topic-matched Awesome Math resources here.")}</p>`;
       return;
     }
-    dom.wbInspector.innerHTML = buildToolGuideBodyHtml(tool);
+
+    const matchedAm = getMatchedAwesomeForTool(tool);
+    let html = `
+      <div class="wb-insp-tabs" role="tablist">
+        <button type="button" class="wb-insp-tab ${state.wbInspectorTab === "guide" ? "active" : ""}" data-wb-insp-tab="guide">
+          📖 ${t("說明與公式", "Guide & Formula")}
+        </button>
+        <button type="button" class="wb-insp-tab ${state.wbInspectorTab === "awesome" ? "active" : ""}" data-wb-insp-tab="awesome">
+          📚 ${t("延伸教材", "Awesome Math")} (${matchedAm.length})
+        </button>
+      </div>
+    `;
+
+    if (state.wbInspectorTab === "guide") {
+      html += buildToolGuideBodyHtml(tool);
+    } else {
+      // Topic-matched categorized & filterable Awesome Math list
+      const subs = [];
+      const subSeen = new Set();
+      matchedAm.forEach((it) => {
+        if (!subSeen.has(it.sub)) {
+          subSeen.add(it.sub);
+          subs.push({ id: it.sub, zh: it.sub_zh, en: it.sub_en });
+        }
+      });
+
+      const q = state.wbAmQuery.trim().toLowerCase();
+      const filteredAm = matchedAm.filter((it) => {
+        if (state.wbAmSub !== "all" && it.sub !== state.wbAmSub) return false;
+        if (state.wbAmType !== "all" && it.type !== state.wbAmType) return false;
+        if (q && !(it.zh + " " + it.en + " " + it.desc_zh + " " + it.desc_en).toLowerCase().includes(q)) return false;
+        return true;
+      });
+
+      html += `
+        <div style="display:flex;flex-direction:column;gap:8px;margin-bottom:12px">
+          <input type="search" id="wbAmSearchInput" value="${esc(state.wbAmQuery)}" placeholder="${t("篩選本課題影片、教材、講義…", "Filter videos, books, notes…")}" style="width:100%;height:32px;padding:0 10px;border:1px solid var(--border-strong);border-radius:7px;background:var(--bg);font-size:.8rem" />
+          <div class="subtab-row" style="gap:4px">
+            <button type="button" class="subtab-pill ${state.wbAmSub === "all" ? "active" : ""}" data-wb-am-sub="all" style="font-size:.73rem;padding:3px 8px">${t("全部分類", "All")}</button>
+            ${subs.map((s) => `<button type="button" class="subtab-pill ${state.wbAmSub === s.id ? "active" : ""}" data-wb-am-sub="${esc(s.id)}" style="font-size:.73rem;padding:3px 8px">${esc(t(s.zh, s.en))}</button>`).join("")}
+          </div>
+          <div class="type-filters" style="gap:4px">
+            ${RESOURCE_TYPES.filter((x) => x.id !== "interactive")
+              .map(
+                (rt) => `<button type="button" class="type-chip ${state.wbAmType === rt.id ? "active" : ""}" data-wb-am-type="${rt.id}" style="font-size:.72rem;padding:2px 7px">${esc(t(rt.zh, rt.en))}</button>`
+              )
+              .join("")}
+          </div>
+        </div>
+        <div style="font-size:.75rem;color:var(--ink-muted);margin-bottom:8px">${t(`共 ${filteredAm.length} 項相關國際自學資源`, `${filteredAm.length} matched curated resources`)}</div>
+        ${
+          filteredAm.length
+            ? filteredAm
+                .map((it) => {
+                  const tp = TYPE_LABEL_MAP.get(it.type);
+                  return `
+                    <a class="wb-am-card" href="${esc(it.url)}" target="_blank" rel="noopener">
+                      <div style="font-weight:600;font-size:.84rem;color:var(--ink);margin-bottom:3px">${esc(t(it.zh, it.en))} ↗</div>
+                      <div style="display:flex;flex-wrap:wrap;gap:4px;margin-bottom:4px">
+                        ${it.featured ? `<span class="badge badge-ref">${t("精選", "Featured")}</span>` : ""}
+                        ${tp ? `<span class="badge badge-type">${esc(t(tp.zh, tp.en))}</span>` : ""}
+                        <span class="badge badge-domain">${esc(t(it.sub_zh, it.sub_en))}</span>
+                      </div>
+                      <p style="margin:0;font-size:.78rem;color:var(--ink-secondary);line-height:1.45">${esc(t(it.desc_zh, it.desc_en))}</p>
+                    </a>
+                  `;
+                })
+                .join("")
+            : `<p style="color:var(--ink-muted);font-size:.82rem;text-align:center;padding:20px 0">${t("找不到符合篩選條件的延伸資源", "No matching resources")}</p>`
+        }
+      `;
+    }
+
+    dom.wbInspector.innerHTML = html;
     applyGuideBilingual(dom.wbInspector);
+
+    const amInput = document.getElementById("wbAmSearchInput");
+    if (amInput) {
+      amInput.addEventListener("input", () => {
+        state.wbAmQuery = amInput.value;
+        const pos = amInput.selectionStart;
+        renderWorkbenchInspector();
+        const nextInp = document.getElementById("wbAmSearchInput");
+        if (nextInp) {
+          nextInp.focus();
+          nextInp.setSelectionRange(pos, pos);
+        }
+      });
+    }
   }
 
   function buildToolGuideBodyHtml(tool) {
@@ -886,8 +1047,10 @@
 
     let html = `
       <div style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px">
+        ${renderTrackBadge(tool)}
         ${domObj ? `<span class="badge badge-domain">${esc(t(domObj.zh, domObj.en))}</span>` : ""}
         ${tool.origin === "bundled" ? `<span class="badge badge-lab">${t("已整合內建", "Bundled Locally")}</span>` : ""}
+        ${tool.origin === "external-practice" ? `<span class="badge badge-ext-practice">${t("原址練習平台", "Original Practice Site")}</span>` : ""}
       </div>
       <h3 style="font-family:var(--font-serif);font-size:1.15rem;margin:0 0 6px">${esc(title)}</h3>
       <p style="margin:0 0 12px;font-size:.86rem;color:var(--ink-secondary)">${esc(desc)}</p>
@@ -930,14 +1093,14 @@
   // ==========================================================================
   function renderGuideView() {
     const featuredAndBundled = RESOURCES.filter(
-      (r) => r.origin === "bundled" || r.origin === "featured-tool"
+      (r) => r.origin === "bundled" || r.origin === "featured-tool" || r.origin === "external-practice"
     );
 
     const subtabs = [
       { id: "gallery", zh: `工具指南、截圖與 QR (${featuredAndBundled.length})`, en: `Tools Guide, Shots & QR (${featuredAndBundled.length})` },
       { id: "compare", zh: "第三方數學軟件比較表", en: "Software Comparison Table" },
       { id: "faq", zh: "常見問題 FAQ", en: "Frequently Asked Questions" },
-      { id: "deck", zh: "簡報下載與收錄說明", en: "PPTX Deck & Scope Notes" },
+      { id: "deck", zh: "簡報下載與系統說明", en: "PPTX Deck & Scope Notes" },
     ];
 
     let html = `
@@ -971,7 +1134,6 @@
     `;
 
     if (state.guideSubtab === "gallery") {
-      // Domain filter pills for gallery
       const domainIdsWithTools = DOMAINS.filter((d) =>
         featuredAndBundled.some((r) => r.domain === d.id)
       );
@@ -1020,14 +1182,14 @@
         </div>
       `;
     } else if (state.guideSubtab === "deck") {
-      const excluded = META.excludedDrillTools || [];
+      const preserved = META.preservedExternalPractice || [];
       html += `
         <div style="display:grid;gap:18px">
           <div style="background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-lg);padding:24px 26px">
             <h2 style="font-family:var(--font-serif);margin:0 0 8px">${t("整合收錄與系統架構說明", "Unified Architecture &amp; Curation Scope")}</h2>
             <p style="color:var(--ink-secondary);margin:0 0 14px">${t(
-              "本網站已將原本獨立的 26 個自家數學互動工具從各自 GitHub 倉庫重新編譯並打包進本專案的 apps/ 目錄下，並依 Awesome Math 學科分類體系直接置於對應數學分支（代數、線性代數、幾何與三角、微積分、概率與統計、最佳化、入門學習），同時保留 PowerPoint 工具簡報下載及所有舊網址自動重導。",
-              "All 26 self-built non-drilling interactive tools have been compiled from their standalone GitHub repositories into this repository's apps/ directory and organized natively inside the Awesome Math disciplinary taxonomy, with full backward-compatible redirects for guide.html and deck.html."
+              "本網站已將 26 個教學互動實驗室從各自獨立 GitHub 倉庫全面升級並打包進本專案的 apps/ 目錄（軌跡實驗室維持原版豁免），清楚區分 M0 必修與 M2 延伸，同時將 Awesome Math 對應課題資源直接內嵌至每個教學工具及工作台側欄中。",
+              "All 26 interactive teaching labs are compiled from their standalone GitHub repos into apps/ (with Locus Lab preserved as exempt), clearly tagged by M0 Core vs M2 Extended tracks, and enriched with topic-matched Awesome Math drawers."
             )}</p>
             <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:12px">
               <a class="btn-primary-solid" href="${esc(state.deckDownloadHref)}" download>${ICONS.download} ${t("下載 PowerPoint 簡報 (.pptx)", "Download PowerPoint Deck (.pptx)")}</a>
@@ -1037,12 +1199,12 @@
           </div>
 
           <div class="exclusion-banner" style="margin-top:0">
-            <strong>${t("依條件排除的無限做題／刷題工具：", "Excluded Infinite-Drilling Tools (per specification):")}</strong>
+            <strong>${t("保留原址之練習／刷題平台（不內建打包，點擊直接開啟原站）：", "Preserved Original-URL Practice Portals (external links):")}</strong>
             <ul style="margin:8px 0 0;padding-left:20px">
-              ${excluded
+              ${preserved
                 .map(
                   (e) =>
-                    `<li style="margin-bottom:4px"><strong>${esc(t(e.zh, e.en))}</strong> — ${esc(t(e.reason_zh, e.reason_en))}</li>`
+                    `<li style="margin-bottom:6px"><strong>${esc(t(e.zh, e.en))}</strong> (${esc(e.track)}) — <a href="${esc(e.url)}" target="_blank" rel="noopener" style="color:var(--accent);text-decoration:underline">${esc(e.url)} ↗</a></li>`
                 )
                 .join("")}
             </ul>
@@ -1062,14 +1224,13 @@
 
     return `
       <article class="deck-card">
-        ${
-          tool.shot
-            ? `<div class="deck-card-shot"><img src="${esc(tool.shot)}" alt="${esc(title)}" loading="lazy" /></div>`
-            : ""
-        }
+        ${tool.shot ? `<div class="deck-card-shot"><img src="${esc(tool.shot)}" alt="${esc(title)}" loading="lazy" /></div>` : ""}
         <div class="deck-card-content">
           <div class="lab-badges">
-            <span class="badge ${tool.embeddable ? "badge-lab" : "badge-type"}">${tool.origin === "bundled" ? t("內建實驗室", "Bundled Lab") : t("外部軟件", "Software")}</span>
+            ${renderTrackBadge(tool)}
+            <span class="badge ${tool.embeddable ? "badge-lab" : tool.origin === "external-practice" ? "badge-ext-practice" : "badge-type"}">${
+              tool.origin === "bundled" ? t("內建實驗室", "Bundled Lab") : tool.origin === "external-practice" ? t("原址練習平台", "Practice Site") : t("外部軟件", "Software")
+            }</span>
             ${domObj ? `<span class="badge badge-domain">${esc(t(domObj.short_zh, domObj.short_en))}</span>` : ""}
           </div>
           <h3 style="font-family:var(--font-serif);font-size:1.05rem;margin:0">${esc(title)}</h3>
@@ -1092,7 +1253,7 @@
             ${
               tool.embeddable
                 ? `<button type="button" class="btn-lab-launch" data-action="launch" data-id="${esc(tool.id)}">${ICONS.play} ${t("頁內啟動", "Open in Workbench")}</button>`
-                : `<a href="${esc(tool.url)}" target="_blank" rel="noopener" class="btn-lab-launch" style="background:var(--accent)">${ICONS.ext} ${t("開啟網站", "Visit Site")}</a>`
+                : `<a href="${esc(tool.url)}" target="_blank" rel="noopener" class="btn-lab-launch" style="background:${tool.origin === "external-practice" ? "var(--ochre)" : "var(--accent)"}">${ICONS.ext} ${t("開啟原址網站", "Visit Site")}</a>`
             }
             <button type="button" class="btn-secondary-sm" data-action="inspect" data-id="${esc(tool.id)}">${ICONS.book} ${t("完整指南", "Full Guide")}</button>
           </div>
@@ -1127,7 +1288,7 @@
       ${
         tool.embeddable
           ? `<button type="button" class="btn-lab-launch" data-action="launch-from-drawer" data-id="${esc(tool.id)}">${ICONS.play} ${t("在互動工作台開啟", "Launch in Live Workbench")}</button>`
-          : `<a href="${esc(tool.url)}" target="_blank" rel="noopener" class="btn-lab-launch" style="background:var(--accent)">${ICONS.ext} ${t("開啟外部資源", "Open Resource")}</a>`
+          : `<a href="${esc(tool.url)}" target="_blank" rel="noopener" class="btn-lab-launch" style="background:${tool.origin === "external-practice" ? "var(--ochre)" : "var(--accent)"}">${ICONS.ext} ${t("開啟原址網站", "Open Resource")}</a>`
       }
       <a href="${esc(tool.launchUrl)}" target="_blank" rel="noopener" class="btn-secondary-sm">${ICONS.ext} ${t("新分頁開啟", "New Tab")}</a>
     `;
@@ -1201,7 +1362,6 @@
       openDetailDrawer(tool);
       return;
     }
-    // Legacy direct anchor fallback (e.g. #core, #m2, #resources, #other)
     const legacyAnchorMap = {
       resources: "start-here",
       core: "algebra",
@@ -1216,7 +1376,6 @@
     setView("atlas", { skipHash: true });
   }
 
-  // Refresh deck download link with manifest version if online
   function refreshDeckManifest() {
     fetch("assets/deck/deck-manifest.json?v=" + Date.now(), { cache: "no-store" })
       .then((res) => (res.ok ? res.json() : null))
@@ -1229,13 +1388,10 @@
       .catch(() => {});
   }
 
-  // ==========================================================================
-  // EVENT BINDING
-  // ==========================================================================
   function bindEvents() {
-    // Brand reset
     dom.brandHomeBtn.addEventListener("click", () => {
       state.domain = "all";
+      state.track = "all";
       state.sub = "all";
       state.type = "all";
       state.search = "";
@@ -1247,12 +1403,10 @@
       setView("atlas");
     });
 
-    // Primary mode switcher
     dom.modeTabs.forEach((btn) => {
       btn.addEventListener("click", () => setView(btn.dataset.view));
     });
 
-    // Global live search
     let searchTimer = null;
     dom.globalSearchInput.addEventListener("input", () => {
       const val = dom.globalSearchInput.value;
@@ -1278,25 +1432,19 @@
       dom.globalSearchInput.focus();
     });
 
-    // Bookmarks filter toggle
     dom.bookmarkFilterBtn.addEventListener("click", () => {
       state.bookmarksOnly = !state.bookmarksOnly;
       state.page = 1;
       updateSavedBadge();
-      if (state.view !== "atlas") {
-        setView("atlas");
-      } else {
-        renderAtlas();
-      }
+      if (state.view !== "atlas") setView("atlas");
+      else renderAtlas();
     });
 
-    // Theme toggle
     dom.themeToggleBtn.addEventListener("click", () => {
       state.theme = state.theme === "dark" ? "light" : "dark";
       applyTheme();
     });
 
-    // Bilingual toggle
     dom.langToggleBtn.addEventListener("click", () => {
       state.lang = state.lang === "en" ? "zh" : "en";
       localStorage.setItem("mlh-lang", state.lang);
@@ -1311,7 +1459,6 @@
       if (state.view === "guide") renderGuideView();
     });
 
-    // Domain Rail & Mobile Strip click delegation
     [dom.domainRail, dom.mobileDomainStrip].forEach((container) => {
       container.addEventListener("click", (e) => {
         const btn = e.target.closest("[data-domain]");
@@ -1326,8 +1473,44 @@
       });
     });
 
-    // Global delegated clicks inside Atlas, Guide & Drawer
     document.addEventListener("click", (e) => {
+      const trackBtn = e.target.closest("[data-track]");
+      if (trackBtn) {
+        state.track = trackBtn.dataset.track;
+        state.sub = "all";
+        state.page = 1;
+        renderAtlas();
+        return;
+      }
+
+      const wbTrackBtn = e.target.closest("[data-wb-track]");
+      if (wbTrackBtn) {
+        state.wbTrack = wbTrackBtn.dataset.wbTrack;
+        renderWorkbenchRail();
+        return;
+      }
+
+      const inspTab = e.target.closest("[data-wb-insp-tab]");
+      if (inspTab) {
+        state.wbInspectorTab = inspTab.dataset.wbInspTab;
+        renderWorkbenchInspector();
+        return;
+      }
+
+      const amSub = e.target.closest("[data-wb-am-sub]");
+      if (amSub) {
+        state.wbAmSub = amSub.dataset.wbAmSub;
+        renderWorkbenchInspector();
+        return;
+      }
+
+      const amType = e.target.closest("[data-wb-am-type]");
+      if (amType) {
+        state.wbAmType = amType.dataset.wbAmType;
+        renderWorkbenchInspector();
+        return;
+      }
+
       const subBtn = e.target.closest("[data-sub]");
       if (subBtn) {
         state.sub = subBtn.dataset.sub;
@@ -1376,6 +1559,7 @@
 
       if (e.target.closest("#resetFiltersBtn, #emptyResetBtn")) {
         state.domain = "all";
+        state.track = "all";
         state.sub = "all";
         state.type = "all";
         state.search = "";
@@ -1431,7 +1615,6 @@
         }
       }
 
-      // Workbench rail / quick launch / tab switches
       const wbOpen = e.target.closest("[data-wb-open]");
       if (wbOpen) {
         openInWorkbench(wbOpen.dataset.wbOpen);
@@ -1452,7 +1635,6 @@
       }
     });
 
-    // Workbench controls
     dom.wbRailFilter.addEventListener("input", () => {
       state.wbRailFilter = dom.wbRailFilter.value;
       renderWorkbenchRail();
@@ -1491,11 +1673,9 @@
       }
     });
 
-    // Drawer close
     dom.drawerBackdrop.addEventListener("click", closeDetailDrawer);
     dom.drawerCloseBtn.addEventListener("click", closeDetailDrawer);
 
-    // Keyboard shortcuts
     document.addEventListener("keydown", (e) => {
       if ((e.key === "/" || ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k")) &&
           !["INPUT", "TEXTAREA", "SELECT"].includes(document.activeElement.tagName)) {
@@ -1512,7 +1692,6 @@
     window.addEventListener("hashchange", applyHashRoute);
   }
 
-  // ── Init ──
   function init() {
     applyTheme();
     applyStaticI18n();
@@ -1523,7 +1702,6 @@
     applyHashRoute();
     refreshDeckManifest();
 
-    // Ensure KaTeX runs once defer scripts finish loading
     window.addEventListener("load", () => {
       renderMath(dom.atlasMain);
       renderMath(dom.guideShell);

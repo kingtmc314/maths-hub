@@ -3,41 +3,20 @@
 > **Live Site:** https://kingtmc314.github.io/maths-hub/  
 > **GitHub Repo:** https://github.com/kingtmc314/maths-hub
 
-A **single-page unified mathematics atlas & interactive workbench** inspired by [`rossant/awesome-math`](https://github.com/rossant/awesome-math). All **26 self-built non-drilling interactive mathematics labs** (built directly from their original standalone GitHub repositories into `apps/`), **8 guided math software tools**, **356 curated international Awesome Math resources**, full **bilingual usage guides**, **KaTeX formulas**, **screenshots**, **QR codes**, **software comparison table**, **FAQ**, and **PowerPoint deck** are unified into one single webpage with clean domain tabs and in-page pagination.
+A **single-page unified mathematics atlas & textbook-grade interactive studio** inspired by [`rossant/awesome-math`](https://github.com/rossant/awesome-math). All **26 bundled interactive mathematics labs** (with **25 upgraded to strict 1-page `100dvh` iPad/Desktop textbook studios** and **Locus Lab (`locus-lab`) preserved as exempt**), **3 preserved original-URL practice portals**, **8 guided third-party math software tools**, **356 curated Awesome Math international resources**, full **bilingual usage guides**, **KaTeX formulas**, **screenshots**, **QR codes**, **software comparison table**, **FAQ**, and **PowerPoint deck** are unified into one single webpage.
 
-## Key Features
+## Highlights
 
-- **No More Split Pages or Silos** — `index.html`, `guide.html`, and `deck.html` are merged into one unified single-page app (`guide.html` and `deck.html` remain as automatic hash-preserving redirects for backward compatibility).
-- **Self-Built Interactive Labs Placed Directly Inside Their Math Domains** — No longer segregated into a separate DSE section; every interactive lab sits natively alongside curated international courses, textbooks, notes, and videos across **11 mathematical domains**:
-  1. 入門導覽與學習平台 (`Start Here & Learning Hubs`) — DSE Math Past Papers, DualCalc, MathFlow + Platforms & Video Courses
-  2. 代數、函數與級數 (`Algebra, Functions & Series`) — Percentage Lab, Quadratic Lab, Polynomial Lab, Graph Transformations, Series & Induction + Abstract/Group/Ring Algebra
-  3. 線性代數、矩陣與向量 (`Linear Algebra, Matrices & Vectors`) — Linear Algebra Lab, Systems of Equations, Matrices Lab, Vectors Lab + MIT 18.06 & Classics
-  4. 幾何、三角學與拓撲 (`Geometry, Trigonometry & Topology`) — 2D/3D Trig, M2 Trig, Circle Geometry, Deductive Geometry, Locus, Mensuration Net, Conic Sections + Differential/Algebraic Geometry & Topology
-  5. 微積分、數學分析與微分方程 (`Calculus, Analysis & Diff. Equations`) — Curve Analyzer, Integration Area & Volume, Indefinite & Definite Integration + Real/Complex/Functional Analysis & ODE/PDE
-  6. 概率、組合學與統計 (`Probability, Combinatorics & Statistics`) — P&C & Probability, Probability & EV Simulator, StatSpace + Combinatorics, Graph Theory & Statistics
-  7. 最佳化、線性規劃與數值計算 (`Optimization & Numerical Math`) — Linear Programming Lab + Convex Optimization & Numerical Analysis
-  8. 數論、數理邏輯與數學基礎 (`Number Theory, Logic & Foundations`)
-  9. 跨領域與應用數學 (`Applied & Interdisciplinary Math`)
-  10. 數學軟件、繪圖與 AI 工具 (`Math Software, Graphing & AI`) — In-page Desmos & GeoGebra, Wolfram Alpha, Symbolab, MATLAB, Maple, Mathway, gMath + AI & Open-Source Tools
-  11. 數學史、教育、期刊與社群 (`History, Journals & Community`)
-- **Multi-Tab Live Embedded Workbench** — Launch and operate all **26 locally bundled interactive labs** (`apps/<slug>/`) plus Desmos and GeoGebra directly inside the same page with persistent tabs, side-by-side bilingual Usage Guide & Formulas inspector, fullscreen mode, and standalone links.
-- **Infinite-Drilling Tools Excluded** — Per project scope, infinite/random question-drilling apps (`HKDSE 核心題型訓練`, `DSE M2 微積分遊戲 / CalcQuest`, `數學飛鷹計劃 / MathEagle`) are intentionally excluded.
-- **Bilingual (繁體中文 / English), Light & Dark Editorial Themes, Instant Global Search (`/` or `⌘K`), Bookmarks, and In-Page Pagination**.
-
-## Structure
-
-```text
-maths-hub/
-├── index.html          # Unified single-page Atlas + Live Workbench + Guide & Deck
-├── style.css           # Archival editorial design system (Light/Dark, responsive)
-├── app.js              # SPA controller (domain tabs, pagination, multi-tab workbench, hash router)
-├── data/catalog.js     # Unified bilingual catalog (390 resources + full guides + FAQ + comparison table)
-├── apps/               # 23 self-contained static bundles serving all 26 interactive labs
-├── assets/             # Screenshots, QR codes, and downloadable PowerPoint deck
-├── guide.html          # Backward-compatible redirect to index.html#view=guide (preserves tool hashes)
-├── deck.html           # Backward-compatible redirect to index.html#view=deck
-└── vercel.json         # Static Vercel hosting configuration
-```
+- **Clear M0 (Core) vs M2 (Extended) Track Separation**: One-click `全部範圍 | M0 必修 | M2 延伸 | 國際進階 (Awesome Math)` switching and distinct syllabus badges in both the Atlas and Live Workbench sidebar.
+- **25 Upgraded Textbook-Grade, Strongly Visual, Strict 1-Page iPad (`1024×768`) & Desktop (`1440×900`) Interactive Labs** (`locus-lab` exempted and preserved untouched):
+  - **DualCalc Casio fx-50FH II & fx-3650P II Studio**: Zero-misalignment precision CSS Grid hardware faceplates, authentic Casio keystroke sequences (`MODE`/`SETUP`/`STO`/`RCL`/`a b/c`/`d/c`/`SD`/`REG`/`CMPLX`/`FMLA`/`Prog`), **31 mathematically verified categorized Progs** (WebCal & HKDSE exam classics including Four Centres and 3-in-1), and publication-grade **A4 PDF Handbook Export**.
+  - **Algebra & Functions (5)**: `percentage-lab`, `quadratic-lab`, `polynomial-lab`, `graph-transformations`, `series-induction` (full deterministic + induction engine & visual partial-sum plot).
+  - **Linear Algebra & Optimization (5)**: `linear-algebra-lab` (`#/`, `#/matrix`, `#/system`, `#/vector`, `#/eigen`, `#/matrix-power`, `#/transformation` with exact arbitrary-precision rationals, symbolic `k` parameter analysis, complex eigenpairs, full expression parser) & `linear-programming` (Integer/Lattice mode, unbounded parametric LP, true 1:1 aspect ratio).
+  - **Geometry & Trigonometry (6 + Exempt Locus Lab)**: `trigonometry-2d-3d` (dual-branch SSA & generalized polygon solver), `m2-trig-lab` (fixed exact trig sign bug & custom trig equation solver), `circle-geometry` (KaTeX, intersecting chords, tangent-secant, coordinate circle solver), `deductive-geometry` (fixed SSA/reflex/inverse polygon solver), `mensuration-net` (fixed 90° vertical plane slicing & live 3D mensuration calculator), `conic-sections` (fixed degenerate slope & polar sign + direct equation solver).
+  - **Calculus & Analysis (3)**: `curve-analyzer` (pole-safe asymptotes/extrema/inflections), `integcalc-lab` (Nerdamer isolation, exact logs/radicals, convergent improper integrals, fixed 3D revolution solid), `integral-calculator` (expanded symbolic integration, clean KaTeX, live integrand & area graph).
+  - **Probability, Statistics & Study Analytics (5)**: `pc-probability` (`n ≤ 170` BigInt expressions & HKDSE `{}^{n}P_{r}`/`{}^{n}C_{r}`), `probability-ev` (custom EV/Var/SD + Binomial lab), `statspace` (fractions, simplified surd SD + `≈`, sample & combined-group SD), `dse-math-hub` (100% Paper 1 sub-part matching, 790 KaTeX solutions clean, Cutoff Grade Predictor), `mathflow` (parameterized interactive visual proofs).
+- **Topic-Matched Awesome Math Integrated Directly Inside Every Tool**: Available both via the Workbench 2-tab side inspector (`📖 說明與公式` | `📚 Awesome Math`) and inside every upgraded standalone tool via `shared/awesome-drawer.js` with category & type filtering.
+- **3 Preserved Original-URL Practice Portals**: `HKDSE 核心題型訓練`, `DSE M2 微積分遊戲 (CalcQuest)`, and `數學飛鷹計劃 (MathEagle)` remain linked cleanly at their original URLs.
 
 ## Local Preview
 
