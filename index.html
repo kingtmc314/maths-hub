@@ -17,7 +17,7 @@
   <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.10/dist/katex.min.js"></script>
   <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.10/dist/contrib/auto-render.min.js"></script>
 
-  <link rel="stylesheet" href="style.css?v=20261222a" />
+  <link rel="stylesheet" href="style.css?v=20261222b" />
 </head>
 <body>
   <!-- ── STICKY MASTHEAD ── -->
@@ -35,6 +35,11 @@
         <button type="button" role="tab" class="mode-tab active" id="tabAtlas" data-view="atlas" aria-selected="true">
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg>
           <span data-i18n-zh="學科體系目錄" data-i18n-en="Maths Atlas">學科體系目錄</span>
+        </button>
+        <button type="button" role="tab" class="mode-tab mode-tab-awesome" id="tabAwesome" data-view="awesome" aria-selected="false">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+          <span>Awesome Math</span>
+          <span class="mode-tab-badge badge-awesome" id="awesomeTabCount">335</span>
         </button>
         <button type="button" role="tab" class="mode-tab" id="tabWorkbench" data-view="workbench" aria-selected="false">
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 3v18"/><path d="m14 9 3 3-3 3"/></svg>
@@ -166,6 +171,11 @@
           <div class="wb-tabs-strip" id="wbTabsStrip" role="tablist" aria-label="Open Interactive Labs"></div>
 
           <div class="wb-stage-actions">
+            <button type="button" class="btn-secondary-sm btn-wb-awesome" id="wbAwesomeBtn" title="開啟本課題相關 Awesome Math 延伸教材、影片與講義">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg>
+              <span>Awesome Math</span>
+              <span class="wb-awesome-badge" id="wbAwesomeCount">0</span>
+            </button>
             <button type="button" class="btn-secondary-sm" id="wbInspectorBtn" title="查看目前工具的使用說明、公式與 QR">
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
               <span data-i18n-zh="說明與公式" data-i18n-en="Guide">說明與公式</span>
@@ -216,7 +226,7 @@
     <div class="drawer-actions" id="drawerActions"></div>
   </aside>
 
-  <script src="data/catalog.js?v=20261222a"></script>
-  <script src="app.js?v=20261222a"></script>
+  <script src="data/catalog.js?v=20261222b"></script>
+  <script src="app.js?v=20261222b"></script>
 </body>
 </html>

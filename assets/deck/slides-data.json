@@ -1,7 +1,7 @@
 {
   "manifest": {
-    "version": "9039a97e2d",
-    "built": "2026-12-22 10:46 (HKT)",
+    "version": "31541af3f5",
+    "built": "2026-12-22 11:31 (HKT)",
     "tool_count": 37,
     "categories": [
       {
@@ -60,7 +60,7 @@
       }
     ],
     "file": "assets/deck/maths-hub-tools-guide.pptx",
-    "slides": 40,
+    "slides": 42,
     "screenshots_updated": "2026-12-22 10:32 (HKT)",
     "qr_count": 37,
     "shot_count": 29
@@ -1810,6 +1810,30 @@
     },
     {
       "n": 37,
+      "kind": "awesome",
+      "title_zh": "Awesome Math 國際資源庫（335 項）",
+      "title_en": "Awesome Math Curated Library (335 Resources)",
+      "zh": [
+        "完整收錄 335 項免費數學資源，按 11 大領域與 7 大類型即時篩選"
+      ],
+      "en": [
+        "All 335 curated resources across 11 math domains and 7 resource types"
+      ]
+    },
+    {
+      "n": 38,
+      "kind": "awesome",
+      "title_zh": "工具內嵌 Awesome Math 抽屜與工作台側欄",
+      "title_en": "Embedded Awesome Math Drawers & Workbench Sidebar",
+      "zh": [
+        "工作台頂欄一鍵展開對應課題 Awesome Math 側欄；25 個升級工具亦內嵌獨立浮動抽屜"
+      ],
+      "en": [
+        "Workbench side panel covers all 28 labs; 25 upgraded studios also embed a standalone drawer"
+      ]
+    },
+    {
+      "n": 39,
       "kind": "workflow",
       "title_zh": "按學習目標選工具",
       "title_en": "Choose by learning goal",
@@ -1817,7 +1841,7 @@
       "en": []
     },
     {
-      "n": 38,
+      "n": 40,
       "kind": "practice",
       "title_zh": "課堂教學常規與常見問題",
       "title_en": "Teaching routines and FAQ",
@@ -1825,7 +1849,7 @@
       "en": []
     },
     {
-      "n": 39,
+      "n": 41,
       "kind": "access",
       "title_zh": "統一入口、保留原址刷題與自動更新",
       "title_en": "Access, practice portals & auto-sync",
@@ -1833,7 +1857,7 @@
       "en": []
     },
     {
-      "n": 40,
+      "n": 42,
       "kind": "closing",
       "title_zh": "一個單頁入口，貫穿整個中學數學課程",
       "title_en": "One unified hub across secondary mathematics",

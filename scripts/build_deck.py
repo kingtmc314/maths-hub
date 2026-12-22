@@ -825,10 +825,10 @@ add_slide_meta(
 s = slide()
 header(s, "CONTENTS · 目錄", "這份簡報怎樣讀", "How to read this 2026 unified deck", accent=TEAL)
 toc = [
-    ("01", "統一架構與導覽列", "Unified atlas & navigation", "單頁雙軌（M0 必修／M2 延伸）、頁內工作台與導覽列原址刷題直達"),
+    ("01", "統一架構與導覽列", "Unified atlas & navigation", "單頁雙軌（M0／M2）、Awesome Math 335 專頁、頁內工作台與原址刷題直達"),
     ("02", "類別工具、最新截圖與二維碼", "Categories, fresh screenshots & QRs", "學習資源 → M0 必修 → M2 延伸 → 其他軟件；全新 GitHub Pages 網址與掃碼"),
-    ("03", "按目標選工具", "Choose by learning goal", "六種教與學任務對應的最佳互動工具與 Awesome Math 延伸組合"),
-    ("04", "課堂實踐、原址入口與自動更新", "Teaching, portals & auto-update", "iPad／桌面一頁教學常規、3 個保留原址刷題平台、版本與資料來源"),
+    ("03", "Awesome Math 資源庫與內嵌抽屜", "Awesome Math 335 & lab drawers", "11 大數學領域 × 7 類型篩選專頁、工作台側欄與工具右下角即學即查抽屜"),
+    ("04", "實戰配搭、原址入口與自動更新", "Workflows, portals & auto-update", "六大教學配搭、課堂常規、3 個保留原址刷題平台與自動核對系統"),
 ]
 y = 1.95
 for num, zh, en, note in toc:
@@ -880,10 +880,10 @@ add_slide_meta(
 s = slide()
 header(s, "NAVIGATION · 導航", "如何使用統一單頁版 Maths Hub", "Five steps across Atlas, Live Workbench and External Practice Portals", accent=TEAL)
 steps = [
-    ("1", "頂部導覽切換", "Top bar views", "自由切換學科目錄、互動工作台、指南簡報及「原址練習／刷題 3」。"),
-    ("2", "M0／M2 篩選", "Filter M0 / M2", "一鍵按 M0 必修、M2 延伸或 Awesome Math 國際資源精準過濾。"),
+    ("1", "頂部四分頁＋原址刷題", "Top bar views", "一鍵切換學科目錄、Awesome Math 335、互動工作台、指南簡報及原址刷題。"),
+    ("2", "M0／M2 雙軌篩選", "Filter M0 / M2", "一鍵按 M0 必修、M2 延伸或國際進階 Awesome Math 精準過濾。"),
     ("3", "頁內多標籤操作", "In-page workbench", "點擊「頁內啟動」即可在同頁開啟多個實驗室，支援 iPad 與桌面。"),
-    ("4", "延伸資源抽屜", "Awesome drawer", "每個教學工具右下角內嵌該課題的影片、電子書、講義與互動資源。"),
+    ("4", "Awesome Math 抽屜", "Awesome drawer", "工作台頂欄「Awesome Math」與各工具右下角「📚 Awesome Math」即時篩選。"),
     ("5", "雙語、主題與 QR", "Bilingual & QR", "右上角切換中／英與淺／深色主題，隨時查看公式說明與二維碼。"),
 ]
 y = 1.95
@@ -901,11 +901,11 @@ if home.exists():
     dest = fit_16x9(home, CROP_DIR / "home.jpg")
     box(s, 6.95, 1.95, 5.78, 3.40, fill=SURFACE, line=BORDER, shape=MSO_SHAPE.ROUNDED_RECTANGLE, radius=0.05)
     s.shapes.add_picture(str(dest), Inches(7.05), Inches(2.05), width=Inches(5.58))
-    text(s, 6.95, 5.45, 5.78, 0.30, [{"t": "新版統一首頁：頂部導覽列 + 原址刷題入口 + M0/M2 篩選 + 頁內啟動", "size": 8.2, "color": MUTED}])
+    text(s, 6.95, 5.45, 5.78, 0.30, [{"t": "新版統一首頁：Awesome Math 335 專頁 + 原址刷題入口 + M0/M2 篩選", "size": 8.2, "color": MUTED}])
 text(s, 6.95, 5.82, 5.78, 1.00, [
-    [{"t": "所有 26 個自家教學實驗室均直接託管於 kingtmc314.github.io/maths-hub/apps/，點開即用；3 個刷題平台則於導覽列一鍵開啟原站。", "size": 8.8, "color": INK2}],
-    [{"t": "All 26 self-built studios run directly from GitHub Pages apps/, while the 3 practice portals launch straight from the navbar.", "size": 8.2, "color": MUTED, "italic": True}],
-], spacing=1.22)
+    [{"t": "所有 26 個自家教學實驗室均直接託管於 kingtmc314.github.io/maths-hub/apps/，點開即用；335 項 Awesome Math 資源與 3 個原址刷題平台皆於導覽列一鍵直達。", "size": 8.6, "color": INK2}],
+    [{"t": "All 26 self-built studios run directly from GitHub Pages apps/, while 335 Awesome Math resources and 3 practice portals launch straight from the navbar.", "size": 8.0, "color": MUTED, "italic": True}],
+], spacing=1.20)
 footer(s)
 add_slide_meta(s, "nav", "如何使用統一單頁版 Maths Hub", "How to use the unified Maths Hub")
 
@@ -1076,6 +1076,115 @@ add_slide_meta(
     [f"{t['en']}: {detail(t, 'en')[0]}" for t in others],
 )
 
+# ── awesome math showcase 1: 335 resources across 11 domains ───────────────
+s = slide()
+header(
+    s,
+    "AWESOME MATH · 國際數學精選資源庫",
+    f"Awesome Math {AWESOME_COUNT} 項免費資源整合（11 大領域）",
+    "Top-navbar dedicated library · 11 math domains × 7 resource types · instant search & filtering",
+    accent=TEAL,
+)
+# Left card: live Awesome Math Atlas screenshot + deep link
+box(s, 0.62, 1.92, 6.38, 4.88, fill=SURFACE, line=BORDER, shape=MSO_SHAPE.ROUNDED_RECTANGLE, radius=0.04)
+box(s, 0.62, 1.92, 0.07, 4.88, fill=TEAL)
+am_atlas_shot = SHOTS / "hub-awesome-atlas.png"
+if am_atlas_shot.exists():
+    s.shapes.add_picture(str(am_atlas_shot), Inches(0.80), Inches(2.04), width=Inches(6.05))
+text(s, 0.80, 5.92, 6.05, 0.28, [
+    {"t": "點擊頂部導覽列「Awesome Math 335」即進入 11 領域 × 7 類型即時篩選專頁", "size": 8.4, "color": INK2}
+])
+text(s, 0.80, 6.26, 6.05, 0.34, [
+    {"t": "https://kingtmc314.github.io/maths-hub/#view=awesome", "size": 8.8, "bold": True, "color": TEAL, "url": "https://kingtmc314.github.io/maths-hub/#view=awesome"}
+])
+
+# Right card: 7 resource types + 11 math domains count breakdown
+box(s, 7.18, 1.92, 5.54, 4.88, fill=SURFACE, line=BORDER, shape=MSO_SHAPE.ROUNDED_RECTANGLE, radius=0.04)
+text(s, 7.42, 2.06, 5.10, 0.28, [{"t": "7 大資源類型篩選 / Seven Filterable Types", "size": 10.5, "bold": True, "color": TEAL}])
+am_items = [r for r in CATALOG["resources"] if r.get("origin") == "awesome-math"]
+type_counts = {}
+for r in am_items:
+    type_counts[r.get("type", "")] = type_counts.get(r.get("type", ""), 0) + 1
+type_summary_zh = (
+    f"電子教材書目 {type_counts.get('textbook', 0)} · 數學軟件與 AI {type_counts.get('software', 0)} · "
+    f"影片課程 {type_counts.get('video', 0)} · 名校講義 {type_counts.get('notes', 0)} · "
+    f"參考百科 {type_counts.get('reference', 0)} · 期刊社群 {type_counts.get('community', 0)} · "
+    f"自學平台 {type_counts.get('platform', 0)}"
+)
+box(s, 7.42, 2.40, 5.06, 0.62, fill=EMERALD_L, shape=MSO_SHAPE.ROUNDED_RECTANGLE, radius=0.14)
+text(s, 7.56, 2.47, 4.80, 0.50, [{"t": type_summary_zh, "size": 8.3, "bold": True, "color": EMERALD}], spacing=1.22)
+
+text(s, 7.42, 3.14, 5.10, 0.28, [{"t": "11 大數學領域分布 / Coverage Across 11 Domains", "size": 10.5, "bold": True, "color": INK}])
+dom_counts = {}
+for r in am_items:
+    dom_counts[r.get("domain", "")] = dom_counts.get(r.get("domain", ""), 0) + 1
+dom_rows = [(d.get("short_zh") or d["zh"], d.get("short_en") or d["en"], dom_counts.get(d["id"], 0)) for d in CATALOG["domains"]]
+for idx, (dzh, den, cnt) in enumerate(dom_rows):
+    col = idx % 2
+    row = idx // 2
+    dx = 7.42 + col * 2.58
+    dy = 3.48 + row * 0.44
+    box(s, dx, dy, 2.46, 0.37, fill=BG, line=BORDER, shape=MSO_SHAPE.ROUNDED_RECTANGLE, radius=0.16)
+    text(s, dx + 0.12, dy + 0.07, 1.85, 0.24, [{"t": dzh, "size": 8.4, "bold": True, "color": INK}])
+    text(s, dx + 1.92, dy + 0.07, 0.44, 0.24, [{"t": str(cnt), "size": 8.6, "bold": True, "color": TEAL}], align=PP_ALIGN.RIGHT)
+
+text(s, 7.42, 6.24, 5.06, 0.36, [
+    {"t": "體系來源：github.com/rossant/awesome-math", "size": 8.4, "bold": True, "color": INDIGO, "url": "https://github.com/rossant/awesome-math"}
+])
+footer(s)
+add_slide_meta(
+    s,
+    "awesome",
+    "Awesome Math 國際資源庫（335 項）",
+    "Awesome Math Curated Library (335 Resources)",
+    [f"完整收錄 {AWESOME_COUNT} 項免費數學資源，按 11 大領域與 7 大類型即時篩選"],
+    [f"All {AWESOME_COUNT} curated resources across 11 math domains and 7 resource types"],
+)
+
+# ── awesome math showcase 2: embedded drawers & workbench sidebar ──────────
+s = slide()
+header(
+    s,
+    "AWESOME MATH · 教學工具融合",
+    "互動工具內嵌 Awesome Math 抽屜與工作台側欄",
+    "Topic-matched videos, textbooks & notes right inside every lab and the Live Workbench",
+    accent=EMERALD,
+)
+# Left card: Workbench topbar Awesome Math button + side panel
+box(s, 0.62, 1.92, 5.95, 4.88, fill=SURFACE, line=BORDER, shape=MSO_SHAPE.ROUNDED_RECTANGLE, radius=0.04)
+box(s, 0.62, 1.92, 0.07, 4.88, fill=EMERALD)
+text(s, 0.84, 2.04, 5.55, 0.28, [{"t": "01 工作台頂欄「Awesome Math」即時側欄（全 28 工具適用）", "size": 10.6, "bold": True, "color": INK}])
+text(s, 0.84, 2.33, 5.55, 0.22, [{"t": "Workbench sidebar button covering all 28 labs (incl. Locus Lab, Desmos & GeoGebra)", "size": 7.6, "color": MUTED, "italic": True}])
+wb_shot = SHOTS / "hub-guide.png"
+if wb_shot.exists():
+    s.shapes.add_picture(str(wb_shot), Inches(0.84), Inches(2.60), width=Inches(5.52))
+text(s, 0.84, 6.14, 5.52, 0.56, [
+    [{"t": "頂欄實時顯示該課題資源數（例：68 項），點擊即在工具旁展開搜尋、子分類與類型篩選。", "size": 8.4, "color": INK2}],
+    [{"t": "One click opens searchable, topic-matched Awesome Math links side-by-side.", "size": 7.5, "color": MUTED, "italic": True}],
+], spacing=1.18)
+
+# Right card: Standalone in-tool floating 📚 Awesome Math drawer
+box(s, 6.77, 1.92, 5.95, 4.88, fill=SURFACE, line=BORDER, shape=MSO_SHAPE.ROUNDED_RECTANGLE, radius=0.04)
+box(s, 6.77, 1.92, 0.07, 4.88, fill=TEAL)
+text(s, 6.99, 2.04, 5.55, 0.28, [{"t": "02 獨立工具右下角「📚 Awesome Math」浮動抽屜（25 升級工具）", "size": 10.6, "bold": True, "color": INK}])
+text(s, 6.99, 2.33, 5.55, 0.22, [{"t": "Embedded Shadow-DOM drawer inside all 25 upgraded studios (Locus Lab preserved exempt)", "size": 7.6, "color": MUTED, "italic": True}])
+drawer_shot = SHOTS / "hub-awesome-drawer.png"
+if drawer_shot.exists():
+    s.shapes.add_picture(str(drawer_shot), Inches(6.99), Inches(2.60), width=Inches(5.52))
+text(s, 6.99, 6.14, 5.52, 0.56, [
+    [{"t": "即使以獨立網址或 QR 開啟單一實驗室，右下角「📚 Awesome Math」抽屜亦可隨時查閱教材。", "size": 8.4, "color": INK2}],
+    [{"t": "Works even when opening any upgraded lab standalone via direct URL or QR code.", "size": 7.5, "color": MUTED, "italic": True}],
+], spacing=1.18)
+footer(s)
+add_slide_meta(
+    s,
+    "awesome",
+    "工具內嵌 Awesome Math 抽屜與工作台側欄",
+    "Embedded Awesome Math Drawers & Workbench Sidebar",
+    ["工作台頂欄一鍵展開對應課題 Awesome Math 側欄；25 個升級工具亦內嵌獨立浮動抽屜"],
+    ["Workbench side panel covers all 28 labs; 25 upgraded studios also embed a standalone drawer"],
+)
+
 # ── choose by learning goal ────────────────────────────────────────────────
 s = slide()
 header(s, "WORKFLOW · 選工具", "按學習目標選工具（M0／M2 實戰配搭）", "Six teaching & study workflows across M0 Core and M2 Extended", accent=TEAL)
@@ -1085,7 +1194,7 @@ goals = [
     ("統計探究與概率模擬", "Statistics & 3D probability", "StatSpace、排列組合概率、3D 六合彩攪珠機", "先估計再做 3D 攪珠與蒙地卡羅大數模擬，比較實驗與理論期望值。"),
     ("平面與立體空間推理", "2D & 3D spatial reasoning", "60fps 2D/3D 三角、圓幾何、演繹幾何、立體切面", "由平面定理、展開圖升至 3D 立體，即時看二面角與線面角推導。"),
     ("M2 微積分與線代", "M2 calculus & linear algebra", "線性代數套件、曲線描繪、面積體積、不定／定積分", "以精確分數與 3D 旋轉體輔助理解，徹底消除計算誤差。"),
-    ("無限操題與延伸自學", "Drilling & global extension", "導覽列「原址練習／刷題 3」+ 頁內 Awesome Math 抽屜", "概念懂後直達核心訓練／MathEagle／CalcQuest 操練並查閱國際教材。"),
+    ("無限操題與延伸自學", "Drilling & global extension", "導覽列「Awesome Math 335」＋「原址練習／刷題 3」", "概念懂後於導覽列一鍵查閱國際教材，或直達核心訓練／MathEagle／CalcQuest 操練。"),
 ]
 y = 1.95
 for i, (zh, en, tools_txt, note) in enumerate(goals):
@@ -1129,7 +1238,7 @@ faq = [
     ("全部工具都在 GitHub Pages 嗎？", "26 個自家互動教學實驗室均已打包部署於本網站 apps/；3 個無限刷題平台則保留原址並置於導覽列直達。"),
     ("iPad 可以一頁完整顯示嗎？", "全部升級工具已針對 iPad（1024×768）與桌面（1440×900）實測單頁零橫向／縱向溢出。"),
     ("2026 DSE 分數線來自哪裡？", "直接同步自 M0（Weighting and Cut-off，滿分 175）及 M2（Cut-off，滿分 100）試算表數據。"),
-    ("Awesome Math 資源在哪裡？", "除首頁統一目錄外，每個教學工具右下角均內嵌「延伸資源」抽屜，按該課題即時篩選。"),
+    ("Awesome Math 資源在哪裡？", "三大入口：頂部導覽列「Awesome Math 335」專頁、工作台頂欄「Awesome Math」側欄、以及各升級工具右下角「📚 Awesome Math」抽屜。"),
 ]
 box(s, 6.85, 1.90, 5.88, 4.10, fill=SURFACE, line=BORDER, shape=MSO_SHAPE.ROUNDED_RECTANGLE, radius=0.05)
 text(s, 7.13, 2.05, 5.3, 0.30, [{"t": "常見問題 / FAQ", "size": 11, "bold": True, "color": INDIGO}])

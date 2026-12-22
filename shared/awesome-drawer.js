@@ -80,27 +80,27 @@
         z-index: 2147483000;
         display: inline-flex;
         align-items: center;
-        gap: 5px;
-        padding: 5px 10px;
+        gap: 6px;
+        padding: 5px 11px;
         border-radius: 999px;
-        border: 1px solid rgba(20, 27, 41, 0.16);
-        background: rgba(255, 255, 255, 0.86);
+        border: 1px solid rgba(15, 118, 110, 0.34);
+        background: rgba(255, 255, 255, 0.94);
         backdrop-filter: blur(10px);
-        color: #141b29;
+        color: #0f3d39;
         font-size: 11.5px;
-        font-weight: 600;
-        box-shadow: 0 4px 14px rgba(20, 27, 41, 0.12);
+        font-weight: 700;
+        box-shadow: 0 4px 14px rgba(15, 23, 42, 0.14);
         cursor: pointer;
-        opacity: 0.88;
+        opacity: 0.94;
         transition: transform .16s ease, box-shadow .16s ease, background .16s ease, opacity .16s ease;
       }
-      .fab:hover { opacity: 1; transform: translateY(-1px); box-shadow: 0 8px 22px rgba(20, 27, 41, 0.2); background: #fff; }
+      .fab:hover { opacity: 1; transform: translateY(-1px); box-shadow: 0 8px 22px rgba(15, 118, 110, 0.24); background: #fff; }
       .fab-badge {
         background: #0f766e;
         color: #fff;
         font-size: 10px;
         font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-        padding: 1px 5px;
+        padding: 1px 6px;
         border-radius: 999px;
       }
       .backdrop {
@@ -212,7 +212,7 @@
       const toolName = toolInfo ? t(toolInfo.zh, toolInfo.en) : t("本課題", "This Topic");
       container.innerHTML = `
         <button type="button" class="fab" id="mhFab" title="${esc(t("開啟本課題相關 Awesome Math 延伸閱讀與課程", "Open topic-matched Awesome Math resources"))}">
-          <span>📚 ${esc(t("延伸資源", "Resources"))}</span>
+          <span>📚 Awesome Math</span>
           <span class="fab-badge">${items.length}</span>
         </button>
         <div class="backdrop ${state.open ? "open" : ""}" id="mhBackdrop"></div>
@@ -260,7 +260,7 @@
           </div>
           <div class="foot">
             <span>${esc(t("來源：rossant/awesome-math", "Source: rossant/awesome-math"))}</span>
-            <a href="../../index.html" target="_top">${esc(t("返回 Maths Hub 總目錄 →", "Back to Maths Hub →"))}</a>
+            <a href="../../index.html#view=awesome" target="_top">${esc(t("瀏覽全部 335 項 Awesome Math →", "Browse all 335 Awesome Math →"))}</a>
           </div>
         </aside>
       `;

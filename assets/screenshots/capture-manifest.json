@@ -527,7 +527,7 @@
       "slug": "hub-home",
       "source_url": "https://kingtmc314.github.io/maths-hub/",
       "loaded_url": "https://kingtmc314.github.io/maths-hub/",
-      "captured_at": "2026-12-22T02:34:32+00:00",
+      "captured_at": "2026-12-22T03:26:30.189477+00:00",
       "status": "ok",
       "http_status": 200,
       "title": "Maths Learning Hub — 統一學科目錄",
@@ -535,17 +535,19 @@
         1440,
         900
       ],
-      "sha256": "46ed1e2608ce211a8e3244b0258d81793d48e1bb2b516bdb79eaa4c4e5aec78d",
+      "sha256": "475c2945e5ce8f104867b543d0a4845b0d5695671b17a8ce6ec6cd1ba3fb9b7f",
       "previous_sha256": "358b9e803a3e22be8290212e9d42ab2b2b548ebd88e045f87ec2410488451c7a",
       "changed": true,
       "cache_disabled": true,
-      "service_workers": "blocked"
+      "service_workers": "blocked",
+      "width": 1440,
+      "height": 900
     },
     {
       "slug": "hub-guide",
-      "source_url": "https://kingtmc314.github.io/maths-hub/#view=workbench",
+      "source_url": "https://kingtmc314.github.io/maths-hub/#lab=dualcalc",
       "loaded_url": "https://kingtmc314.github.io/maths-hub/#view=workbench",
-      "captured_at": "2026-12-22T02:34:32+00:00",
+      "captured_at": "2026-12-22T03:28:27.492439+00:00",
       "status": "ok",
       "http_status": 200,
       "title": "Maths Learning Hub — 頁內互動實驗工作台",
@@ -553,11 +555,31 @@
         1440,
         900
       ],
-      "sha256": "577f611deef313bedb4f83efcd1be02c09c267da2d1e4afea81c12dfdf6ecd45",
+      "sha256": "09883bb7f893a02d0ae85a796972c4d3d5d056395e96363b4870cba6aa7ebf7b",
       "previous_sha256": "e464acf15967e25ad1994e8d709fa257f15773cbdfcc8dfac5fe1512465ccc43",
       "changed": true,
       "cache_disabled": true,
-      "service_workers": "blocked"
+      "service_workers": "blocked",
+      "width": 1440,
+      "height": 900
+    },
+    {
+      "slug": "hub-awesome-atlas",
+      "source_url": "https://kingtmc314.github.io/maths-hub/#view=awesome",
+      "status": "ok",
+      "sha256": "350fe5586a27082ba379ad2e8e841d710e42783020a49ca68aff209d45407f4d",
+      "captured_at": "2026-12-22T03:26:30.189477+00:00",
+      "width": 1440,
+      "height": 900
+    },
+    {
+      "slug": "hub-awesome-drawer",
+      "source_url": "https://kingtmc314.github.io/maths-hub/apps/trigonometry-2d-3d/index.html",
+      "status": "ok",
+      "sha256": "e7474ad0e7748ef95c36e567d0e1dbb951db3976ec047b6bf9fc40e9711375eb",
+      "captured_at": "2026-12-22T03:26:30.189477+00:00",
+      "width": 1440,
+      "height": 900
     }
   ]
 }

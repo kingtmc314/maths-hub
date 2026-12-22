@@ -186,7 +186,10 @@
     wbRailGroups: document.getElementById("wbRailGroups"),
     wbToggleRailBtn: document.getElementById("wbToggleRailBtn"),
     wbTabsStrip: document.getElementById("wbTabsStrip"),
+    wbAwesomeBtn: document.getElementById("wbAwesomeBtn"),
+    wbAwesomeCount: document.getElementById("wbAwesomeCount"),
     wbInspectorBtn: document.getElementById("wbInspectorBtn"),
+    awesomeTabCount: document.getElementById("awesomeTabCount"),
     wbReloadBtn: document.getElementById("wbReloadBtn"),
     wbFullscreenBtn: document.getElementById("wbFullscreenBtn"),
     wbExternalLink: document.getElementById("wbExternalLink"),
@@ -264,15 +267,36 @@
     dom.bookmarkFilterBtn.classList.toggle("active", state.bookmarksOnly);
   }
 
-  function setView(nextView, opts = {}) {
-    state.view = nextView;
-    document.body.classList.toggle("workbench-active", nextView === "workbench");
-
+  function syncModeTabs() {
+    const activeTabView =
+      state.view === "atlas" && state.track === "Global" ? "awesome" : state.view;
     dom.modeTabs.forEach((btn) => {
-      const active = btn.dataset.view === nextView;
+      const active = btn.dataset.view === activeTabView;
       btn.classList.toggle("active", active);
       btn.setAttribute("aria-selected", String(active));
     });
+  }
+
+  function setView(nextView, opts = {}) {
+    if (nextView === "awesome") {
+      state.track = "Global";
+      if (!opts.keepDomain) {
+        state.domain = "all";
+        state.sub = "all";
+      }
+      state.type = "all";
+      state.bookmarksOnly = false;
+      state.page = 1;
+      nextView = "atlas";
+    } else if (nextView === "atlas" && !opts.keepTrack && state.track === "Global") {
+      state.track = "all";
+      state.sub = "all";
+      state.page = 1;
+    }
+
+    state.view = nextView;
+    document.body.classList.toggle("workbench-active", nextView === "workbench");
+    syncModeTabs();
 
     dom.viewAtlas.classList.toggle("active", nextView === "atlas");
     dom.viewWorkbench.classList.toggle("active", nextView === "workbench");
@@ -459,6 +483,9 @@
 
     let html = "";
 
+    const awesomeTotal = RESOURCES.filter((r) => r.origin === "awesome-math").length;
+    if (dom.awesomeTabCount) dom.awesomeTabCount.textContent = String(awesomeTotal);
+
     if (!activeDom && !state.search.trim() && !state.bookmarksOnly && state.track === "all" && state.page === 1) {
       html += `
         <section class="atlas-hero">
@@ -475,14 +502,49 @@
               <span class="metric-num">${META.totalResources || RESOURCES.length}</span>
               <span class="metric-label">${t("整合資源總數", "Unified Resources")}</span>
             </div>
-            <div class="metric-box">
+            <button type="button" class="metric-box" data-hero-jump="workbench" title="${t("進入頁內互動實驗工作台", "Open Live Workbench")}">
               <span class="metric-num is-lab">${LAUNCHABLE_TOOLS.length}</span>
               <span class="metric-label">${t("頁內互動實驗室", "In-Page Labs")}</span>
-            </div>
+            </button>
+            <button type="button" class="metric-box" data-hero-jump="awesome" title="${t("瀏覽全部 335 項 Awesome Math 國際數學資源", "Browse all 335 Awesome Math resources")}">
+              <span class="metric-num is-awesome">${awesomeTotal}</span>
+              <span class="metric-label">Awesome Math</span>
+            </button>
             <div class="metric-box">
               <span class="metric-num">${DOMAINS.length}</span>
               <span class="metric-label">${t("數學學科分頁", "Math Domains")}</span>
             </div>
+          </div>
+        </section>
+      `;
+    } else if (!activeDom && !state.search.trim() && !state.bookmarksOnly && state.track === "Global" && state.page === 1) {
+      html += `
+        <section class="atlas-hero is-awesome">
+          <div>
+            <div class="atlas-hero-kicker">${t("AWESOME MATH CURATED LIBRARY · 國際數學延伸資源庫", "AWESOME MATH CURATED LIBRARY · GLOBAL REFERENCE INDEX")}</div>
+            <h1>${t("Awesome Math 國際數學精選資源庫", "Awesome Math Curated Resources")}</h1>
+            <p>${t(
+              "完整收錄 rossant/awesome-math 335 項免費高質數學資源，按 11 大數學領域與 7 大類型（影片課、電子教材、名校講義、互動平台、軟件 AI、參考百科、社群）即時篩選；同時已按課題直接內嵌於每個互動實驗室右下角「📚 Awesome Math」抽屜及工作台側欄。",
+              "All 335 curated resources from rossant/awesome-math organised across 11 math domains and 7 resource types (videos, textbooks, lecture notes, interactive platforms, software/AI, references & communities)—also embedded directly inside every lab's 📚 Awesome Math drawer and Workbench sidebar."
+            )}</p>
+          </div>
+          <div class="atlas-hero-metrics">
+            <div class="metric-box">
+              <span class="metric-num is-lab">${awesomeTotal}</span>
+              <span class="metric-label">${t("Awesome 資源", "Awesome Items")}</span>
+            </div>
+            <div class="metric-box">
+              <span class="metric-num">${DOMAINS.length}</span>
+              <span class="metric-label">${t("學科分類", "Domains")}</span>
+            </div>
+            <div class="metric-box">
+              <span class="metric-num">217</span>
+              <span class="metric-label">${t("免費電子教材", "Textbooks")}</span>
+            </div>
+            <button type="button" class="metric-box" data-hero-jump="atlas" title="${t("返回全部 372 項整合資源", "Back to all 372 unified resources")}">
+              <span class="metric-num is-awesome">372</span>
+              <span class="metric-label">${t("返回全部目錄", "All Resources")}</span>
+            </button>
           </div>
         </section>
       `;
@@ -872,6 +934,17 @@
       .join("");
   }
 
+  function syncWorkbenchInspectorButtons() {
+    const tool = state.activeTabId ? RESOURCE_BY_ID.get(state.activeTabId) : null;
+    const count = tool ? getMatchedAwesomeForTool(tool).length : RESOURCES.filter((r) => r.origin === "awesome-math").length;
+    if (dom.wbAwesomeCount) dom.wbAwesomeCount.textContent = String(count);
+    dom.wbBody.classList.toggle("inspector-open", state.wbInspectorOpen);
+    dom.wbInspectorBtn.classList.toggle("active", state.wbInspectorOpen && state.wbInspectorTab === "guide");
+    if (dom.wbAwesomeBtn) {
+      dom.wbAwesomeBtn.classList.toggle("active", state.wbInspectorOpen && state.wbInspectorTab === "awesome");
+    }
+  }
+
   function openInWorkbench(toolId, opts = {}) {
     const tool = RESOURCE_BY_ID.get(toolId);
     if (!tool || !tool.embeddable) return;
@@ -896,8 +969,10 @@
     if (opts.openInspector !== undefined) {
       state.wbInspectorOpen = opts.openInspector;
     }
-    dom.wbBody.classList.toggle("inspector-open", state.wbInspectorOpen);
-    dom.wbInspectorBtn.classList.toggle("active", state.wbInspectorOpen);
+    if (opts.inspectorTab) {
+      state.wbInspectorTab = opts.inspectorTab;
+    }
+    syncWorkbenchInspectorButtons();
     dom.workbenchShell.classList.remove("mobile-rail-open");
 
     if (state.view !== "workbench") {
@@ -999,11 +1074,12 @@
   }
 
   function renderWorkbenchInspector() {
+    syncWorkbenchInspectorButtons();
     const tool = state.activeTabId ? RESOURCE_BY_ID.get(state.activeTabId) : null;
     if (!tool) {
       dom.wbInspector.innerHTML = `
         <div class="wb-insp-head">
-          <span style="font-size:.82rem;font-weight:700;color:var(--ink)">${t("實驗室說明", "Lab Guide")}</span>
+          <span style="font-size:.82rem;font-weight:700;color:var(--ink)">${t("實驗室說明與 Awesome Math", "Lab Guide & Awesome Math")}</span>
           <button type="button" class="wb-insp-close" data-wb-close-inspector title="${t("關閉說明", "Close inspector")}" aria-label="${t("關閉說明", "Close inspector")}">×</button>
         </div>
         <div class="wb-insp-scroll">
@@ -1020,7 +1096,7 @@
             📖 ${t("說明與公式", "Guide & Formula")}
           </button>
           <button type="button" class="wb-insp-tab ${state.wbInspectorTab === "awesome" ? "active" : ""}" data-wb-insp-tab="awesome">
-            📚 ${t("延伸教材", "Awesome Math")} (${matchedAm.length})
+            📚 Awesome Math (${matchedAm.length})
           </button>
         </div>
         <button type="button" class="wb-insp-close" data-wb-close-inspector title="${t("關閉說明並返回實驗室", "Close & return to lab")}" aria-label="${t("關閉說明", "Close inspector")}">×</button>
@@ -1382,6 +1458,8 @@
       next = "#view=workbench";
     } else if (state.view === "guide") {
       next = state.guideSubtab === "gallery" ? "#view=guide" : "#view=" + state.guideSubtab;
+    } else if (state.track === "Global" && state.domain === "all") {
+      next = "#view=awesome";
     } else if (state.domain !== "all") {
       next = "#domain=" + encodeURIComponent(state.domain);
     }
@@ -1406,6 +1484,10 @@
 
     if (lab && RESOURCE_BY_ID.has(lab)) {
       openInWorkbench(lab, { skipHash: true });
+      return;
+    }
+    if (view === "awesome") {
+      setView("awesome", { skipHash: true });
       return;
     }
     if (domain && (domain === "all" || DOMAIN_BY_ID.has(domain))) {
@@ -1565,12 +1647,33 @@
     });
 
     document.addEventListener("click", (e) => {
+      const heroJump = e.target.closest("[data-hero-jump]");
+      if (heroJump) {
+        const target = heroJump.dataset.heroJump;
+        if (target === "awesome") {
+          setView("awesome");
+        } else if (target === "workbench") {
+          setView("workbench");
+        } else if (target === "atlas") {
+          state.domain = "all";
+          state.track = "all";
+          state.sub = "all";
+          state.type = "all";
+          state.page = 1;
+          setView("atlas");
+        }
+        window.scrollTo({ top: 0, behavior: "smooth" });
+        return;
+      }
+
       const trackBtn = e.target.closest("[data-track]");
       if (trackBtn) {
         state.track = trackBtn.dataset.track;
         state.sub = "all";
         state.page = 1;
+        syncModeTabs();
         renderAtlas();
+        syncHash();
         return;
       }
 
@@ -1584,8 +1687,7 @@
       const closeInspBtn = e.target.closest("[data-wb-close-inspector]");
       if (closeInspBtn) {
         state.wbInspectorOpen = false;
-        dom.wbBody.classList.remove("inspector-open");
-        dom.wbInspectorBtn.classList.remove("active");
+        syncWorkbenchInspectorButtons();
         return;
       }
 
@@ -1667,6 +1769,7 @@
         dom.globalSearchInput.value = "";
         dom.globalSearchWrap.classList.remove("has-value");
         updateSavedBadge();
+        syncModeTabs();
         renderAtlas();
         syncHash();
         return;
@@ -1748,11 +1851,26 @@
       }
     });
 
+    if (dom.wbAwesomeBtn) {
+      dom.wbAwesomeBtn.addEventListener("click", () => {
+        if (state.wbInspectorOpen && state.wbInspectorTab === "awesome") {
+          state.wbInspectorOpen = false;
+        } else {
+          state.wbInspectorOpen = true;
+          state.wbInspectorTab = "awesome";
+        }
+        renderWorkbenchInspector();
+      });
+    }
+
     dom.wbInspectorBtn.addEventListener("click", () => {
-      state.wbInspectorOpen = !state.wbInspectorOpen;
-      dom.wbBody.classList.toggle("inspector-open", state.wbInspectorOpen);
-      dom.wbInspectorBtn.classList.toggle("active", state.wbInspectorOpen);
-      if (state.wbInspectorOpen) renderWorkbenchInspector();
+      if (state.wbInspectorOpen && state.wbInspectorTab === "guide") {
+        state.wbInspectorOpen = false;
+      } else {
+        state.wbInspectorOpen = true;
+        state.wbInspectorTab = "guide";
+      }
+      renderWorkbenchInspector();
     });
 
     dom.wbReloadBtn.addEventListener("click", () => {

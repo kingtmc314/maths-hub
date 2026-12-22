@@ -259,6 +259,46 @@ img {
   font-weight: 600;
 }
 
+.mode-tab-badge.badge-awesome {
+  background: color-mix(in srgb, var(--lab) 16%, transparent);
+  color: var(--lab);
+}
+
+.mode-tab.mode-tab-awesome.active {
+  color: var(--lab);
+}
+
+.btn-secondary-sm.btn-wb-awesome {
+  border-color: color-mix(in srgb, var(--lab) 36%, var(--border));
+  background: color-mix(in srgb, var(--lab-soft) 72%, var(--surface));
+  color: var(--lab);
+  font-weight: 700;
+}
+
+.btn-secondary-sm.btn-wb-awesome:hover,
+.btn-secondary-sm.btn-wb-awesome.active {
+  background: var(--lab);
+  border-color: var(--lab);
+  color: #fff;
+}
+
+.wb-awesome-badge {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  padding: 0 5px;
+  border-radius: var(--radius-pill);
+  background: var(--lab);
+  color: #fff;
+  line-height: 1.45;
+  font-weight: 700;
+}
+
+.btn-secondary-sm.btn-wb-awesome:hover .wb-awesome-badge,
+.btn-secondary-sm.btn-wb-awesome.active .wb-awesome-badge {
+  background: rgba(255, 255, 255, 0.24);
+  color: #fff;
+}
+
 /* Preserved Original-URL Practice Portals Dropdown in Top Navbar */
 .nav-practice-wrap {
   position: relative;
@@ -795,24 +835,41 @@ img {
   font-size: 0.92rem;
 }
 
+.atlas-hero.is-awesome {
+  border-color: color-mix(in srgb, var(--lab) 32%, var(--border));
+  background: linear-gradient(135deg, color-mix(in srgb, var(--lab-soft) 52%, var(--surface)) 0%, var(--surface) 64%);
+}
+
 .atlas-hero-metrics {
   display: grid;
-  grid-template-columns: repeat(3, minmax(84px, 1fr));
-  gap: 10px;
+  grid-template-columns: repeat(4, minmax(82px, 1fr));
+  gap: 9px;
 }
 
 .metric-box {
   background: var(--bg-subtle);
   border: 1px solid var(--border);
   border-radius: var(--radius-md);
-  padding: 12px 14px;
+  padding: 11px 12px;
   text-align: center;
+}
+
+button.metric-box {
+  cursor: pointer;
+  transition: transform 0.14s ease, border-color 0.14s ease, box-shadow 0.14s ease, background 0.14s ease;
+}
+
+button.metric-box:hover {
+  transform: translateY(-1px);
+  border-color: var(--lab);
+  background: var(--surface);
+  box-shadow: var(--shadow-xs);
 }
 
 .metric-num {
   display: block;
   font-family: var(--font-serif);
-  font-size: 1.55rem;
+  font-size: 1.48rem;
   font-weight: 700;
   line-height: 1.1;
   color: var(--ink);
@@ -822,9 +879,13 @@ img {
   color: var(--lab);
 }
 
+.metric-num.is-awesome {
+  color: var(--accent);
+}
+
 .metric-label {
   display: block;
-  font-size: 0.72rem;
+  font-size: 0.7rem;
   color: var(--ink-muted);
   margin-top: 3px;
 }
@@ -2407,7 +2468,7 @@ img {
   }
 }
 
-@media (max-width: 1180px) {
+@media (max-width: 1320px) {
   .masthead-inner {
     gap: 8px;
     padding: 0 12px;
@@ -2416,16 +2477,53 @@ img {
     display: none;
   }
   .mode-tab {
-    padding: 6px 9px;
-    font-size: 0.78rem;
+    padding: 6px 8px;
+    font-size: 0.77rem;
+    gap: 4px;
+  }
+  .mode-tab svg {
+    width: 13px;
+    height: 13px;
   }
   .nav-practice-btn {
-    padding: 0 9px;
-    font-size: 0.76rem;
+    padding: 0 8px;
+    font-size: 0.75rem;
+    gap: 4px;
+  }
+  .global-search {
+    min-width: 110px;
+    max-width: 210px;
   }
   .practice-menu {
     left: auto;
     right: 0;
+  }
+}
+
+@media (max-width: 1120px) {
+  .brand-title {
+    font-size: 0.88rem;
+  }
+  .mode-tab {
+    padding: 5px 7px;
+    font-size: 0.74rem;
+  }
+  .mode-tab svg {
+    display: none;
+  }
+  .nav-practice-btn {
+    padding: 0 7px;
+    font-size: 0.73rem;
+  }
+  .nav-practice-btn svg {
+    display: none;
+  }
+  .global-search {
+    min-width: 90px;
+    max-width: 155px;
+  }
+  .search-kbd {
+    display: none;
   }
 }
 
@@ -2450,8 +2548,8 @@ img {
     width: 100%;
     max-width: 100%;
     display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 2px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 3px;
   }
   .nav-practice-wrap {
     order: 4;
@@ -2492,7 +2590,10 @@ img {
   .header-actions {
     margin-left: auto;
   }
+  .atlas-hero-metrics {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
   .workbench-shell {
-    height: calc(100vh - 186px);
+    height: calc(100vh - 210px);
   }
 }
