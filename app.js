@@ -160,6 +160,8 @@
   const dom = {
     brandHomeBtn: document.getElementById("brandHomeBtn"),
     modeTabs: document.querySelectorAll(".mode-tab"),
+    practiceMenuWrap: document.getElementById("practiceMenuWrap"),
+    practiceMenuBtn: document.getElementById("practiceMenuBtn"),
     wbOpenCount: document.getElementById("wbOpenCount"),
     globalSearchWrap: document.getElementById("globalSearchWrap"),
     globalSearchInput: document.getElementById("globalSearchInput"),
@@ -400,12 +402,39 @@
       `;
     });
 
+    const preservedPractice = (META.preservedExternalPractice || []).filter((item) => {
+      if (state.track === "M0") return item.track === "M0";
+      if (state.track === "M2") return item.track === "M2";
+      return true;
+    });
+    if (preservedPractice.length > 0) {
+      railHtml += `
+        <div class="rail-divider"></div>
+        <div class="rail-heading">
+          <span>${t("原址練習／刷題", "External Practice")}</span>
+          <span style="font-family:var(--font-mono)">${preservedPractice.length}</span>
+        </div>
+      `;
+      preservedPractice.forEach((item) => {
+        const pillClass = item.track === "M2" ? "p-m2" : "p-m0";
+        railHtml += `
+          <a class="rail-ext-item" href="${esc(item.url)}" target="_blank" rel="noopener noreferrer" title="${esc(t(item.zh, item.en))} — ${esc(item.url)}">
+            <span class="rail-ext-label">${esc(t(item.zh, item.en))}</span>
+            <span class="rail-ext-meta">
+              <span class="practice-track-pill ${pillClass}">${esc(item.track)}</span>
+              <span aria-hidden="true">↗</span>
+            </span>
+          </a>
+        `;
+      });
+    }
+
     railHtml += `
       <div class="rail-divider"></div>
       <div class="rail-footnote">
         ${t(
-          "可按上方「M0 必修／M2 延伸／國際進階」快速切換修讀範圍；綠色數字代表該領域可直接在頁內互動操作的實驗室數量。三個無限練習平台亦已保留原址連結。",
-          "Use the M0 Core / M2 Extended / Global bar to filter by syllabus. Teal badges indicate in-page interactive labs; the 3 external practice portals stay linked at their original URLs."
+          "可按上方「M0 必修／M2 延伸／國際進階」快速切換修讀範圍；綠色數字代表該領域可直接在頁內互動操作的實驗室數量。三個原址練習平台已列於導覽列，點擊直接開啟原站。",
+          "Use the M0 Core / M2 Extended / Global bar to filter by syllabus. Teal badges indicate in-page interactive labs; the 3 external practice portals are linked directly in navigation."
         )}
       </div>
     `;
@@ -782,6 +811,31 @@
         `;
       });
     });
+
+    const extPractice = (META.preservedExternalPractice || []).filter((item) => {
+      if (state.wbTrack === "M0" && item.track !== "M0") return false;
+      if (state.wbTrack === "M2" && item.track !== "M2") return false;
+      if (!q) return true;
+      return (item.zh + " " + item.en + " " + item.track + " " + item.url).toLowerCase().includes(q);
+    });
+    if (extPractice.length) {
+      html += `<div class="wb-group-title">${t("原址練習／刷題平台", "External Practice Portals")} (${extPractice.length})</div>`;
+      extPractice.forEach((item) => {
+        const trTag =
+          item.track === "M2"
+            ? '<span style="font-size:10px;font-weight:700;color:#047857;background:#d1fae5;padding:0 4px;border-radius:4px;flex-shrink:0">M2</span>'
+            : '<span style="font-size:10px;font-weight:700;color:#1d4ed8;background:#dbeafe;padding:0 4px;border-radius:4px;flex-shrink:0">M0</span>';
+        html += `
+          <a class="wb-tool-btn wb-ext-link" href="${esc(item.url)}" target="_blank" rel="noopener noreferrer" title="${esc(t(item.zh, item.en))} — ${esc(item.url)}">
+            <span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(t(item.zh, item.en))}</span>
+            <span style="display:inline-flex;align-items:center;gap:4px;flex-shrink:0">
+              ${trTag}
+              <span style="font-family:var(--font-mono);font-size:11px;color:var(--accent)" aria-hidden="true">↗</span>
+            </span>
+          </a>
+        `;
+      });
+    }
 
     if (!html) {
       html = `<p style="padding:14px 10px;font-size:.8rem;color:var(--ink-muted)">${t("找不到符合的互動工具", "No matching labs")}</p>`;
@@ -1421,6 +1475,28 @@
     dom.modeTabs.forEach((btn) => {
       btn.addEventListener("click", () => setView(btn.dataset.view));
     });
+
+    if (dom.practiceMenuBtn && dom.practiceMenuWrap) {
+      const setPracticeMenuOpen = (open) => {
+        dom.practiceMenuWrap.classList.toggle("open", open);
+        dom.practiceMenuBtn.setAttribute("aria-expanded", open ? "true" : "false");
+      };
+      dom.practiceMenuBtn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        setPracticeMenuOpen(!dom.practiceMenuWrap.classList.contains("open"));
+      });
+      document.addEventListener("click", (e) => {
+        if (!dom.practiceMenuWrap.contains(e.target)) {
+          setPracticeMenuOpen(false);
+        }
+      });
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape") setPracticeMenuOpen(false);
+      });
+      dom.practiceMenuWrap.querySelectorAll("a").forEach((link) => {
+        link.addEventListener("click", () => setPracticeMenuOpen(false));
+      });
+    }
 
     let searchTimer = null;
     dom.globalSearchInput.addEventListener("input", () => {

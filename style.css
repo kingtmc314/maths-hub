@@ -259,11 +259,204 @@ img {
   font-weight: 600;
 }
 
+/* Preserved Original-URL Practice Portals Dropdown in Top Navbar */
+.nav-practice-wrap {
+  position: relative;
+  flex-shrink: 0;
+}
+
+.nav-practice-btn {
+  height: 36px;
+  padding: 0 11px;
+  border-radius: var(--radius-md);
+  border: 1px solid color-mix(in srgb, var(--accent) 34%, var(--border));
+  background: color-mix(in srgb, var(--accent-soft) 72%, var(--surface));
+  color: var(--accent);
+  font-size: 0.8rem;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  white-space: nowrap;
+  transition: background 0.16s var(--ease), border-color 0.16s var(--ease), box-shadow 0.16s var(--ease);
+}
+
+.nav-practice-btn:hover,
+.nav-practice-wrap.open .nav-practice-btn {
+  background: var(--surface);
+  border-color: var(--accent);
+  box-shadow: var(--shadow-xs);
+}
+
+.nav-practice-badge {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  padding: 0 5px;
+  border-radius: var(--radius-pill);
+  background: var(--accent);
+  color: #fff;
+  line-height: 1.5;
+  font-weight: 700;
+}
+
+.nav-practice-caret {
+  font-size: 0.7rem;
+  opacity: 0.8;
+  transition: transform 0.16s var(--ease);
+}
+
+.nav-practice-wrap.open .nav-practice-caret {
+  transform: rotate(180deg);
+}
+
+.practice-menu {
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 0;
+  width: 344px;
+  max-width: calc(100vw - 24px);
+  background: var(--surface);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-lg);
+  padding: 8px;
+  display: none;
+  z-index: 120;
+}
+
+.nav-practice-wrap.open .practice-menu {
+  display: block;
+}
+
+.practice-menu-head {
+  padding: 6px 10px 8px;
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 6px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.practice-menu-head strong {
+  font-size: 0.8rem;
+  color: var(--ink);
+}
+
+.practice-menu-head span {
+  font-size: 0.7rem;
+  color: var(--ink-muted);
+}
+
+.practice-menu-list {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.practice-menu-item {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  padding: 9px 10px;
+  border-radius: var(--radius-md);
+  border: 1px solid transparent;
+  transition: background 0.15s ease, border-color 0.15s ease;
+}
+
+.practice-menu-item:hover {
+  background: var(--bg-subtle);
+  border-color: var(--border);
+}
+
+.practice-menu-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.practice-menu-title {
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.practice-menu-url {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--accent);
+}
+
+.practice-track-pill {
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  font-weight: 700;
+  padding: 1px 6px;
+  border-radius: 5px;
+  flex-shrink: 0;
+}
+
+.practice-track-pill.p-m0 {
+  color: #1d4ed8;
+  background: #dbeafe;
+}
+
+.practice-track-pill.p-m2 {
+  color: #047857;
+  background: #d1fae5;
+}
+
+/* External Practice Links inside Atlas & Workbench Side Navigation Rails */
+.rail-ext-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  padding: 6px 8px;
+  border-radius: 8px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--ink-secondary);
+  border: 1px solid transparent;
+  transition: background 0.14s ease, color 0.14s ease, border-color 0.14s ease;
+}
+
+.rail-ext-item:hover {
+  background: var(--surface);
+  color: var(--accent);
+  border-color: var(--border);
+}
+
+.rail-ext-label {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.rail-ext-meta {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  flex-shrink: 0;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  color: var(--accent);
+}
+
+.wb-tool-btn.wb-ext-link {
+  text-decoration: none;
+  color: var(--ink-secondary);
+}
+
+.wb-tool-btn.wb-ext-link:hover {
+  color: var(--accent);
+}
+
 /* Global Search Input */
 .global-search {
   flex: 1;
-  max-width: 440px;
-  min-width: 140px;
+  max-width: 360px;
+  min-width: 120px;
   position: relative;
   margin-left: auto;
 }
@@ -2214,6 +2407,28 @@ img {
   }
 }
 
+@media (max-width: 1180px) {
+  .masthead-inner {
+    gap: 8px;
+    padding: 0 12px;
+  }
+  .brand-sub {
+    display: none;
+  }
+  .mode-tab {
+    padding: 6px 9px;
+    font-size: 0.78rem;
+  }
+  .nav-practice-btn {
+    padding: 0 9px;
+    font-size: 0.76rem;
+  }
+  .practice-menu {
+    left: auto;
+    right: 0;
+  }
+}
+
 @media (max-width: 760px) {
   html, body {
     overflow-x: clip;
@@ -2238,6 +2453,20 @@ img {
     grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 2px;
   }
+  .nav-practice-wrap {
+    order: 4;
+    width: 100%;
+  }
+  .nav-practice-btn {
+    width: 100%;
+    justify-content: center;
+    height: 34px;
+  }
+  .practice-menu {
+    left: 0;
+    right: 0;
+    width: 100%;
+  }
   .mode-tab {
     min-width: 0;
     justify-content: center;
@@ -2255,7 +2484,7 @@ img {
     padding: 1px 4px;
   }
   .global-search {
-    order: 4;
+    order: 5;
     width: 100%;
     max-width: none;
     margin-left: 0;
@@ -2264,6 +2493,6 @@ img {
     margin-left: auto;
   }
   .workbench-shell {
-    height: calc(100vh - 144px);
+    height: calc(100vh - 186px);
   }
 }

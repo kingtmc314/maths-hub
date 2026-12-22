@@ -1,28 +1,28 @@
 {
-  "version": "0f89c73f06",
-  "built": "2026-12-05 10:38 (HKT)",
+  "version": "9039a97e2d",
+  "built": "2026-12-22 10:46 (HKT)",
   "tool_count": 37,
   "categories": [
     {
       "id": "resources",
-      "zh": "相關學習資源",
-      "en": "Related Learning Resources",
+      "zh": "學習資源與平台",
+      "en": "Learning Resources & Platforms",
       "count": 4,
       "subs": []
     },
     {
       "id": "core",
-      "zh": "數學（必修）",
-      "en": "Mathematics (Core)",
+      "zh": "數學（M0 必修）",
+      "en": "Mathematics (M0 Core)",
       "count": 14,
       "subs": [
         {
           "zh": "代數",
-          "en": "Algebra"
+          "en": "Algebra & Functions"
         },
         {
           "zh": "統計",
-          "en": "Statistics"
+          "en": "Statistics & Probability"
         },
         {
           "zh": "幾何、空間與度量",
@@ -32,52 +32,35 @@
     },
     {
       "id": "m2",
-      "zh": "數學 (M2)",
-      "en": "Mathematics (M2)",
+      "zh": "數學（M2 延伸）",
+      "en": "Mathematics (M2 Extended)",
       "count": 11,
       "subs": [
         {
           "zh": "基礎",
-          "en": "Foundation"
+          "en": "Trigonometry & Series"
         },
         {
           "zh": "代數",
-          "en": "Algebra"
+          "en": "Linear Algebra & Conics"
         },
         {
           "zh": "微積分",
-          "en": "Calculus"
+          "en": "Calculus & Applications"
         }
       ]
     },
     {
       "id": "other",
-      "zh": "其他數學工具",
-      "en": "Other Math Tools",
+      "zh": "其他國際數學工具",
+      "en": "Other International Math Tools",
       "count": 8,
-      "subs": [
-        {
-          "zh": "符號計算 & 方程求解",
-          "en": "Symbolic Computation & Equation Solving"
-        },
-        {
-          "zh": "繪圖 & 幾何可視化",
-          "en": "Graphing & Geometry Visualization"
-        },
-        {
-          "zh": "數值計算 & 編程",
-          "en": "Numerical Computing & Programming"
-        },
-        {
-          "zh": "AI 輔助求解",
-          "en": "AI-Assisted Solving"
-        }
-      ]
+      "subs": []
     }
   ],
   "file": "assets/deck/maths-hub-tools-guide.pptx",
   "slides": 40,
-  "screenshots_updated": "2026-11-29 13:29 (HKT)",
+  "screenshots_updated": "2026-12-22 10:32 (HKT)",
   "qr_count": 37,
   "shot_count": 29
 }

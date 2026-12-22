@@ -1,29 +1,29 @@
 {
   "manifest": {
-    "version": "0f89c73f06",
-    "built": "2026-12-05 10:38 (HKT)",
+    "version": "9039a97e2d",
+    "built": "2026-12-22 10:46 (HKT)",
     "tool_count": 37,
     "categories": [
       {
         "id": "resources",
-        "zh": "相關學習資源",
-        "en": "Related Learning Resources",
+        "zh": "學習資源與平台",
+        "en": "Learning Resources & Platforms",
         "count": 4,
         "subs": []
       },
       {
         "id": "core",
-        "zh": "數學（必修）",
-        "en": "Mathematics (Core)",
+        "zh": "數學（M0 必修）",
+        "en": "Mathematics (M0 Core)",
         "count": 14,
         "subs": [
           {
             "zh": "代數",
-            "en": "Algebra"
+            "en": "Algebra & Functions"
           },
           {
             "zh": "統計",
-            "en": "Statistics"
+            "en": "Statistics & Probability"
           },
           {
             "zh": "幾何、空間與度量",
@@ -33,129 +33,99 @@
       },
       {
         "id": "m2",
-        "zh": "數學 (M2)",
-        "en": "Mathematics (M2)",
+        "zh": "數學（M2 延伸）",
+        "en": "Mathematics (M2 Extended)",
         "count": 11,
         "subs": [
           {
             "zh": "基礎",
-            "en": "Foundation"
+            "en": "Trigonometry & Series"
           },
           {
             "zh": "代數",
-            "en": "Algebra"
+            "en": "Linear Algebra & Conics"
           },
           {
             "zh": "微積分",
-            "en": "Calculus"
+            "en": "Calculus & Applications"
           }
         ]
       },
       {
         "id": "other",
-        "zh": "其他數學工具",
-        "en": "Other Math Tools",
+        "zh": "其他國際數學工具",
+        "en": "Other International Math Tools",
         "count": 8,
-        "subs": [
-          {
-            "zh": "符號計算 & 方程求解",
-            "en": "Symbolic Computation & Equation Solving"
-          },
-          {
-            "zh": "繪圖 & 幾何可視化",
-            "en": "Graphing & Geometry Visualization"
-          },
-          {
-            "zh": "數值計算 & 編程",
-            "en": "Numerical Computing & Programming"
-          },
-          {
-            "zh": "AI 輔助求解",
-            "en": "AI-Assisted Solving"
-          }
-        ]
+        "subs": []
       }
     ],
     "file": "assets/deck/maths-hub-tools-guide.pptx",
     "slides": 40,
-    "screenshots_updated": "2026-11-29 13:29 (HKT)",
+    "screenshots_updated": "2026-12-22 10:32 (HKT)",
     "qr_count": 37,
     "shot_count": 29
   },
   "sections": [
     {
       "id": "resources",
-      "zh": "相關學習資源",
-      "en": "Related Learning Resources",
+      "zh": "學習資源與平台",
+      "en": "Learning Resources & Platforms",
       "subs": [],
       "tools": [
         {
+          "id": "dse-math-hub",
+          "origin": "bundled",
+          "track": "M0+M2",
           "zh": "DSE 數學詳細分析",
           "en": "DSE Math Past Papers",
-          "desc_zh": "涵蓋 2012–2026 年必修卷一、卷二及 M2 題目的得分率、答案及課題分析；最新年份會自動同步。",
-          "desc_en": "Analysis of all past paper questions (2012–2026) for Core Papers 1 & 2 and M2, including answer rates, solutions, and topic breakdown. The latest year is synchronised automatically.",
-          "url": "https://dsemathshubstat.kingaihome.org",
-          "host": "dsemathshubstat.kingaihome.org",
+          "desc_zh": "涵蓋 2012–2026 年必修卷一、卷二及 M2 試題得分率、選項分布，並內建「2026 HKDSE 等級分數線預測器」（同步 M0／M2 試算表數據）。",
+          "desc_en": "2012–2026 Core Paper 1, Paper 2 MC & M2 score rates and option distributions, plus the live 2026 HKDSE Grade Cutoff Predictor synced from M0 & M2 Google Sheets.",
+          "url": "https://kingtmc314.github.io/maths-hub/apps/dse-math-hub/index.html",
+          "host": "kingtmc314.github.io/maths-hub/apps/dse-math-hub/index.html",
           "points_zh": [
-            "2012–2026 必修卷一、卷二及 M2 題目資料庫",
-            "長題目顯示得分率，選擇題顯示 A–D 選項分布",
-            "可按年份及課題篩選，並對照答案與常見失分位"
+            "涵蓋 2012–2026 必修卷一、卷二 MC 及 M2 歷屆試題得分率與 A–D 選項分布",
+            "內建「2026 等級分數線預測器」，直接同步 M0（滿分 175）及 M2（滿分 100）試算表數據",
+            "一鍵換算卷一 65% + 卷二 35% 加權分、對照 15 年等級線及內嵌 Awesome Math 延伸資源"
           ],
           "points_en": [
-            "Database of 2012–2026 Core Paper 1, Paper 2 and M2 questions",
-            "Score rates for long questions; A–D option distribution for MC",
-            "Filter by year and topic, then compare with answers and pitfalls"
+            "2012–2026 Core Paper 1, Paper 2 MC & M2 score rates and A–D option distributions",
+            "Live 2026 HKDSE Grade Cutoff Predictor synced from M0 (/175) & M2 (/100) Google Sheets",
+            "Instant 65%/35% weighted score conversion across 15 years with embedded Awesome Math drawer"
           ],
           "subcategory_zh": "",
           "subcategory_en": "",
           "shot": "assets/screenshots/dse-math-past-papers.png",
-          "qr": "assets/deck/qr/dse-math-past-papers-cfcfc243b50849bf.png"
+          "qr": "assets/deck/qr/dse-math-past-papers-4b226d1a47cbbabf.png"
         },
         {
-          "zh": "數學飛鷹計劃",
-          "en": "Mathematics Enrichment Scheme",
-          "desc_zh": "MathEagle 數學學習平台：動畫拆解思路、DSE 風格練習、學習計時及成果紀錄；登入只限 @hoyu.edu.hk 學校電郵。",
-          "desc_en": "MathEagle supports animated explanations, DSE-style practice, study time tracking and learning records. Sign-in is restricted to @hoyu.edu.hk school email addresses.",
-          "url": "https://matheagle.kingaihome.org",
-          "host": "matheagle.kingaihome.org",
-          "points_zh": [
-            "數學飛鷹計劃：動畫拆解思路與原創 DSE 風格練習",
-            "學習計時、成果與反思紀錄，可上載照片或 PDF 供老師查看及簽署",
-            "登入只限 @hoyu.edu.hk 學校電郵；學習紀錄及上載需要登入"
-          ],
-          "points_en": [
-            "Mathematics Enrichment Scheme: animated explanations and original DSE-style practice",
-            "Study timer, learning and reflection records; upload photos or PDFs for teacher review and signature",
-            "Sign-in is restricted to @hoyu.edu.hk school email; records and uploads require sign-in"
-          ],
-          "subcategory_zh": "",
-          "subcategory_en": "",
-          "shot": "assets/screenshots/mathematics-enrichment-scheme.png",
-          "qr": "assets/deck/qr/mathematics-enrichment-scheme-f91b57440f92e38d.png"
-        },
-        {
+          "id": "dualcalc",
+          "origin": "bundled",
+          "track": "M0+M2",
           "zh": "DualCalc 計算機工作室",
           "en": "DualCalc Calculator Workbench",
           "desc_zh": "以 Casio fx-50FH II／fx-3650P II 雙機模擬學習按鍵及運算，整合分類程式庫、程式編輯與 PDF 手冊；適合 HKDSE 計算機操作練習。",
           "desc_en": "Practise calculator skills with Casio fx-50FH II / fx-3650P II simulations, a categorised program library, program editor and PDF handbooks for HKDSE study.",
-          "url": "https://mathcalc.kingaihome.org/",
-          "host": "mathcalc.kingaihome.org",
+          "url": "https://kingtmc314.github.io/maths-hub/apps/dualcalc/index.html",
+          "host": "kingtmc314.github.io/maths-hub/apps/dualcalc/index.html",
           "points_zh": [
-            "fx-50FH II／fx-3650P II 雙機按鍵模擬、逐步教學及計算紀錄",
-            "分類 Prog 程式庫、語法檢查、P1–P4 管理及容量估算",
-            "匯出 A4 程式手冊；非官方模擬器，重要結果及程式須以真機核對"
+            "100% 原裝 Casio fx-50FH II／fx-3650P II 實機面板、零走位按鍵及準確真機運算次序",
+            "支援自訂公式與完整分類 Prog 程式庫（含 DSE 必備及補習名師常用程式、P1–P4 管理）",
+            "一鍵匯出精美 A4 PDF 程式手冊（含鍵盤按鍵碼、用法範例與驗證結果）"
           ],
           "points_en": [
-            "Two-model keypad simulation, guided demos and calculation history for fx-50FH II / fx-3650P II",
-            "Categorised Prog library, syntax checking, P1–P4 management and estimated byte usage",
-            "Export A4 program handbooks; non-official simulator—verify important results and programs on a real calculator"
+            "100% authentic Casio fx-50FH II / fx-3650P II faceplate, calibrated keys & exact key-order logic",
+            "Supports custom formulas & categorised DSE Prog library (incl. popular exam programs, P1–P4)",
+            "One-click styled A4 PDF program handbook export with keystrokes, usage guides & examples"
           ],
           "subcategory_zh": "",
           "subcategory_en": "",
           "shot": "assets/screenshots/dualcalc-calculator-workbench.png",
-          "qr": "assets/deck/qr/dualcalc-calculator-workbench-1326333899f65699.png"
+          "qr": "assets/deck/qr/dualcalc-calculator-workbench-1b5b79a58a454c87.png"
         },
         {
+          "id": "hkdse-training",
+          "origin": "external-practice",
+          "track": "M0",
           "zh": "HKDSE 核心題型訓練",
           "en": "HKDSE Core Topics Training",
           "desc_zh": "以 15 個必修核心課題、45 個動畫例題建立解題思路，再完成基礎／進階隨機練習及跨課題測驗；附中英步驟詳解與常見失誤提示。",
@@ -163,34 +133,59 @@
           "url": "https://kingtmc314.github.io/hkdse-training/",
           "host": "kingtmc314.github.io/hkdse-training",
           "points_zh": [
-            "15 個必修核心課題、45 個動畫例題；逐步推導與常見失誤提示",
-            "基礎／進階隨機選擇題，即時回饋及可展開的步驟詳解",
-            "15 課題綜合隨機測驗、中英切換及即時練習指標"
+            "【保留原址】15 個必修核心課題、45 個動畫例題；逐步推導與常見失誤提示",
+            "基礎／進階無限隨機選擇題，即時回饋及可展開的詳細步驟詳解",
+            "15 課題綜合隨機測驗、中英切換及即時練習指標（導覽列點擊直接開啟原站）"
           ],
           "points_en": [
-            "15 selected Core topics and 45 animated examples, with steps and exam-trap hints",
-            "Foundation/Advanced random MC questions with feedback and expandable solutions",
-            "15-topic mixed random quiz, bilingual interface and live practice indicators"
+            "[Original URL] 15 Core topics & 45 animated examples with step-by-step hints & exam traps",
+            "Unlimited Foundation/Advanced random MC drills with instant feedback & expandable solutions",
+            "15-topic mixed random quiz, bilingual UI & progress metrics (direct external link in navbar)"
           ],
           "subcategory_zh": "",
           "subcategory_en": "",
           "shot": "assets/screenshots/hkdse-core-topics-training.png",
           "qr": "assets/deck/qr/hkdse-core-topics-training-3f7565bcfc1e354a.png"
+        },
+        {
+          "id": "matheagle",
+          "origin": "external-practice",
+          "track": "M0",
+          "zh": "數學飛鷹計劃",
+          "en": "Mathematics Enrichment Scheme",
+          "desc_zh": "MathEagle 數學學習平台：動畫拆解思路、DSE 風格練習、學習計時及成果紀錄；登入只限 @hoyu.edu.hk 學校電郵。",
+          "desc_en": "MathEagle supports animated explanations, DSE-style practice, study time tracking and learning records. Sign-in is restricted to @hoyu.edu.hk school email addresses.",
+          "url": "https://matheagle.kingaihome.org",
+          "host": "matheagle.kingaihome.org",
+          "points_zh": [
+            "【保留原址】數學飛鷹計劃：動畫拆解解題思路與原創 DSE 風格題目練習",
+            "學習計時、成果與反思紀錄，可上載筆記照片或 PDF 供老師審閱及簽署",
+            "登入限 @hoyu.edu.hk 學校電郵；保留原站運作並置於頂部導覽列直達"
+          ],
+          "points_en": [
+            "[Original URL] Mathematics Enrichment Scheme with animated concepts & original DSE drills",
+            "Study timer, reflection logs & photo/PDF uploads for teacher review and sign-off",
+            "Sign-in restricted to @hoyu.edu.hk school emails; linked directly from top navigation"
+          ],
+          "subcategory_zh": "",
+          "subcategory_en": "",
+          "shot": "assets/screenshots/mathematics-enrichment-scheme.png",
+          "qr": "assets/deck/qr/mathematics-enrichment-scheme-f91b57440f92e38d.png"
         }
       ]
     },
     {
       "id": "core",
-      "zh": "數學（必修）",
-      "en": "Mathematics (Core)",
+      "zh": "數學（M0 必修）",
+      "en": "Mathematics (M0 Core)",
       "subs": [
         {
           "zh": "代數",
-          "en": "Algebra"
+          "en": "Algebra & Functions"
         },
         {
           "zh": "統計",
-          "en": "Statistics"
+          "en": "Statistics & Probability"
         },
         {
           "zh": "幾何、空間與度量",
@@ -199,473 +194,630 @@
       ],
       "tools": [
         {
+          "id": "percentage-lab",
+          "origin": "bundled",
+          "track": "M0",
           "zh": "百分法實驗室",
           "en": "Percentage Lab",
           "desc_zh": "以互動情境學習百分數、百分比變化、折扣、利潤及簡單利息，建立由初中至高中必修的數與量基礎。",
           "desc_en": "Learn percentages, percentage change, discounts, profit and simple interest through interactive contexts, building number foundations from junior to senior secondary mathematics.",
-          "url": "https://percentlab.kingaihome.org/",
-          "host": "percentlab.kingaihome.org",
+          "url": "https://kingtmc314.github.io/maths-hub/apps/percentage-lab/index.html",
+          "host": "kingtmc314.github.io/maths-hub/apps/percentage-lab/index.html",
           "points_zh": [
-            "百分數、百分比變化、折扣、利潤與簡單利息",
-            "以生活化情境輸入整體與部分，即時看到百分比",
-            "公式與數值並列，銜接初中數與量至高中必修"
+            "教科書級視覺化百分法工作室：折扣、盈利／虧蝕、增減幅、單利息與複利息",
+            "雙向條形對比圖即時呈現成本、標價、售價與百分變化比例，數形同步",
+            "iPad 與桌面單頁完整顯示，支援一鍵情景題範例與 Awesome Math 延伸資源"
           ],
           "points_en": [
-            "Percentages, percentage change, discount, profit and simple interest",
-            "Enter whole and part values in everyday contexts to see the percentage",
-            "Formula shown beside the numbers, bridging junior to senior Core"
+            "Textbook-grade percentage studio covering discount, profit/loss, change & simple/compound interest",
+            "Live dual comparison bars link cost, marked price, selling price and percentage change visually",
+            "Single-page fit on iPad & desktop with instant word-problem presets and resource drawer"
           ],
           "subcategory_zh": "代數",
-          "subcategory_en": "Algebra",
+          "subcategory_en": "Algebra & Functions",
           "shot": "assets/screenshots/percentage-lab.png",
-          "qr": "assets/deck/qr/percentage-lab-4f63bf3b8e93665a.png"
+          "qr": "assets/deck/qr/percentage-lab-4d4071d278f7895e.png"
         },
         {
+          "id": "graph-transformations",
+          "origin": "bundled",
+          "track": "M0",
           "zh": "圖像變換",
           "en": "Graph Transformations",
           "desc_zh": "以互動圖像探索函數平移、反射、伸縮及組合變換，直觀掌握 M0 函數圖像的變化規律。",
           "desc_en": "Explore translations, reflections, stretches and combined transformations interactively to understand how M0 function graphs change.",
-          "url": "https://dsegraphtransformation.kingaihome.org",
-          "host": "dsegraphtransformation.kingaihome.org",
+          "url": "https://kingtmc314.github.io/maths-hub/apps/graph-transformations/index.html",
+          "host": "kingtmc314.github.io/maths-hub/apps/graph-transformations/index.html",
           "points_zh": [
-            "平移、反射、伸縮及組合變換四類操作",
-            "對應 y = af(b(x−h)) + k 中每個參數的作用",
-            "可逐步疊加變換，比較原圖與像的關係"
+            "涵蓋平移、反射、伸縮及組合變換，即時連結 y = a·f(b(x−h)) + k 各參數作用",
+            "支援原圖與像的疊加動畫、關鍵點追蹤及代數變換步驟對照",
+            "直觀對比先伸縮後平移與先平移後伸縮的分別，化解 DSE 常見概念陷阱"
           ],
           "points_en": [
-            "Translation, reflection, stretch and combined transformations",
-            "Maps each parameter in y = af(b(x−h)) + k to its visual effect",
-            "Stack transformations step by step and compare image with pre-image"
+            "Translation, reflection, dilation & combined maps linked to y = a·f(b(x−h)) + k",
+            "Animated pre-image/image overlay with tracked key points and algebraic transformation steps",
+            "Clarifies order-of-transformation pitfalls frequently tested in HKDSE Paper 1 & 2"
           ],
           "subcategory_zh": "代數",
-          "subcategory_en": "Algebra",
+          "subcategory_en": "Algebra & Functions",
           "shot": "assets/screenshots/graph-transformations.png",
-          "qr": "assets/deck/qr/graph-transformations-67a73688532edbde.png"
+          "qr": "assets/deck/qr/graph-transformations-84aa8000453fc773.png"
         },
         {
+          "id": "quadratic-lab",
+          "origin": "bundled",
+          "track": "M0",
           "zh": "二次函數實驗室",
           "en": "Quadratic Functions Lab",
           "desc_zh": "以互動拋物線研究二次函數的圖像、頂點、對稱軸、根及參數變化，鞏固必修代數概念。",
           "desc_en": "Investigate parabolas, vertices, axes of symmetry, roots and parameter changes interactively to strengthen Core algebra concepts.",
-          "url": "https://quadraticfunctions.kingaihome.org/",
-          "host": "quadraticfunctions.kingaihome.org",
+          "url": "https://kingtmc314.github.io/maths-hub/apps/quadratic-lab/index.html",
+          "host": "kingtmc314.github.io/maths-hub/apps/quadratic-lab/index.html",
           "points_zh": [
-            "互動拋物線，即時顯示頂點、對稱軸、根及截距",
-            "調整 a、b、c 觀察開口方向、寬窄與位置變化",
-            "以判別式連結代數條件與圖像特徵"
+            "升級視覺化拋物線工作室：一般式、頂點式與因式分解式三態同步切換",
+            "拖動滑桿或頂點即時更新判別式 Δ、對稱軸、極值、x/y 截距與配方法步驟",
+            "精確分數／根式輸出，清楚連結代數條件與圖像開口、位置及交點數目"
           ],
           "points_en": [
-            "Interactive parabola showing vertex, axis, roots and intercepts live",
-            "Adjust a, b, c to see opening direction, width and position change",
-            "Links the discriminant to visible graph features"
+            "Redesigned parabola studio syncing standard, vertex and factored forms in real time",
+            "Live discriminant Δ, axis of symmetry, vertex, intercepts & completing-the-square steps",
+            "Exact fraction/surd outputs linking algebraic conditions directly to graph geometry"
           ],
           "subcategory_zh": "代數",
-          "subcategory_en": "Algebra",
+          "subcategory_en": "Algebra & Functions",
           "shot": "assets/screenshots/quadratic-functions-lab.png",
-          "qr": "assets/deck/qr/quadratic-functions-lab-89d6f90aa3a0e310.png"
+          "qr": "assets/deck/qr/quadratic-functions-lab-00b9a1e35224909e.png"
         },
         {
+          "id": "polynomial-lab",
+          "origin": "bundled",
+          "track": "M0",
           "zh": "多項式動態實驗室",
           "en": "Polynomial DSE Lab",
           "desc_zh": "以互動方式探索多項式的展開、因式分解、根、圖像及係數變化，鞏固 M0 代數概念。",
           "desc_en": "Explore polynomial expansion, factorisation, roots, graphs and coefficient changes interactively to strengthen M0 algebra concepts.",
-          "url": "https://polynomial-dse.kingaihome.org/",
-          "host": "polynomial-dse.kingaihome.org",
+          "url": "https://kingtmc314.github.io/maths-hub/apps/polynomial-lab/index.html",
+          "host": "kingtmc314.github.io/maths-hub/apps/polynomial-lab/index.html",
           "points_zh": [
-            "多項式展開、因式分解與根的互動實驗",
-            "係數改變時同步更新圖像、截距與根",
-            "適合餘式定理、因式定理及圖像分析"
+            "支援多項式長除法、餘式定理、因式定理、因式分解及實根圖像即時聯動",
+            "精確符號運算呈現商式、餘式與完整因式分解步驟，不再出現小數誤差",
+            "教科書級清爽版面，拖動係數即見曲線穿過 x 軸根與重根切觸特徵"
           ],
           "points_en": [
-            "Interactive expansion, factorisation and roots of polynomials",
-            "Graph, intercepts and roots update as coefficients change",
-            "Supports remainder theorem, factor theorem and graph analysis"
+            "Polynomial long division, remainder/factor theorems, factorisation & real-root graphing",
+            "Exact symbolic quotient, remainder and step-by-step factorisation without rounding errors",
+            "Textbook-grade layout showing single-root crossings vs repeated-root tangencies live"
           ],
           "subcategory_zh": "代數",
-          "subcategory_en": "Algebra",
+          "subcategory_en": "Algebra & Functions",
           "shot": "assets/screenshots/polynomial-dse-lab.png",
-          "qr": "assets/deck/qr/polynomial-dse-lab-8f9f7e6eb1e9df28.png"
+          "qr": "assets/deck/qr/polynomial-dse-lab-f0856a8792aeeef8.png"
         },
         {
+          "id": "mathflow",
+          "origin": "bundled",
+          "track": "M0",
           "zh": "MathFlow｜數學動畫實驗室",
           "en": "MathFlow | Maths Animation Lab",
           "desc_zh": "以動畫及互動視覺化展示幾何與代數概念，幫助理解圖形、方程式及數學關係。",
           "desc_en": "Use animations and interactive visualisations to explore geometry and algebra, including shapes, equations and mathematical relationships.",
-          "url": "https://mathflow.kingaihome.org/",
-          "host": "mathflow.kingaihome.org",
+          "url": "https://kingtmc314.github.io/maths-hub/apps/mathflow/index.html",
+          "host": "kingtmc314.github.io/maths-hub/apps/mathflow/index.html",
           "points_zh": [
-            "以動畫呈現幾何與代數概念的形成過程",
-            "可調參數，觀察變量與不變量",
-            "適合課堂引入新概念及要求學生描述規律"
+            "以動態幾何與代數動畫呈現核心定理的形成過程，可自由暫停及微調參數",
+            "清楚凸顯圖形中的變量與不變量，協助學生由觀察歸納出數學規律",
+            "適合課堂引入新課題及翻轉教學預習，並內嵌對應延伸學習資源"
           ],
           "points_en": [
-            "Animations reveal how geometric and algebraic ideas form",
-            "Adjustable parameters expose what changes and what stays invariant",
-            "Ideal for introducing concepts and asking students to describe patterns"
+            "Dynamic geometry and algebra animations showing how core theorems emerge step by step",
+            "Adjustable parameters highlight invariants vs changing quantities for guided discovery",
+            "Ideal for lesson hooks and flipped classrooms, paired with embedded reference resources"
           ],
           "subcategory_zh": "代數",
-          "subcategory_en": "Algebra",
+          "subcategory_en": "Algebra & Functions",
           "shot": "assets/screenshots/mathflow-maths-animation-lab.png",
-          "qr": "assets/deck/qr/mathflow-maths-animation-lab-34b6bb687901ac6f.png"
+          "qr": "assets/deck/qr/mathflow-maths-animation-lab-f49c0abe0e4665df.png"
         },
         {
+          "id": "linear-programming",
+          "origin": "bundled",
+          "track": "M0",
           "zh": "線性規劃",
           "en": "Linear Programming",
           "desc_zh": "以圖像及互動方式學習線性規劃，建立限制條件、可行域及目標函數，找出最優解。",
           "desc_en": "Learn linear programming interactively by building constraints, feasible regions and objective functions to find optimal solutions.",
-          "url": "https://dselinearprog.kingaihome.org",
-          "host": "dselinearprog.kingaihome.org",
+          "url": "https://kingtmc314.github.io/maths-hub/apps/linear-programming/index.html",
+          "host": "kingtmc314.github.io/maths-hub/apps/linear-programming/index.html",
           "points_zh": [
-            "輸入不等式限制，自動繪出可行域",
-            "比較頂點目標函數值，找出最大或最小值",
-            "適合線性規劃應用題的圖像化解釋"
+            "全新視覺化線性規劃工作室：輸入多組不等式限制即繪出清晰可行域與邊界線",
+            "自動計算所有頂點精確坐標，以可移動等值線動態展示目標函數最優解",
+            "支援整數規劃格點檢視與逐步文字說明，讓應用題一目了然"
           ],
           "points_en": [
-            "Enter inequality constraints to plot the feasible region",
-            "Compare objective values at vertices to locate the optimum",
-            "Turns linear programming word problems into a visual argument"
+            "Redesigned LP studio plotting inequality half-planes, boundary lines & feasible regions",
+            "Auto-computes exact vertex coordinates with a draggable objective level-line to locate optima",
+            "Supports integer-lattice inspection and step-by-step reasoning for DSE word problems"
           ],
           "subcategory_zh": "代數",
-          "subcategory_en": "Algebra",
+          "subcategory_en": "Algebra & Functions",
           "shot": "assets/screenshots/linear-programming.png",
-          "qr": "assets/deck/qr/linear-programming-d1b373ca3fc589b3.png"
+          "qr": "assets/deck/qr/linear-programming-7843293215d16294.png"
         },
         {
+          "id": "statspace",
+          "origin": "bundled",
+          "track": "M0",
           "zh": "StatSpace 統計實驗室",
           "en": "StatSpace Statistics Lab",
           "desc_zh": "以互動圖表探索數據、統計量及分布，將抽象的統計概念轉化為可視化學習體驗。",
           "desc_en": "Explore data, statistical measures and distributions with interactive charts that turn abstract statistics into a visual learning experience.",
-          "url": "https://stats-view-dse.kingaihome.org/",
-          "host": "stats-view-dse.kingaihome.org",
+          "url": "https://kingtmc314.github.io/maths-hub/apps/statspace/index.html",
+          "host": "kingtmc314.github.io/maths-hub/apps/statspace/index.html",
           "points_zh": [
-            "輸入或選用數據集，即時生成圖表",
-            "集中趨勢、分散程度與圖表形狀並列比較",
-            "適合統計探究、數據素養及校本評核"
+            "升級版統計實驗室：輸入或載入數據集即同步繪製框線圖、直方圖、幹葉圖與累積頻數曲線",
+            "即時計算平均值、中位數、四分位數間距、標準差及數據變換（ax + b）前後對比",
+            "清楚對照集中趨勢、離散程度與離群值影響，適合 DSE 統計與校本探究"
           ],
           "points_en": [
-            "Enter or load a data set and generate charts instantly",
-            "Compare central tendency, spread and shape side by side",
-            "Suits statistical investigation, data literacy and SBA work"
+            "Upgraded stats studio plotting box-plots, histograms, stem-and-leaf & cumulative curves",
+            "Live mean, median, IQR, SD and instant before/after comparison under linear transforms ax + b",
+            "Visualises central tendency, spread and outlier sensitivity for HKDSE statistics & SBA"
           ],
           "subcategory_zh": "統計",
-          "subcategory_en": "Statistics",
+          "subcategory_en": "Statistics & Probability",
           "shot": "assets/screenshots/statspace-statistics-lab.png",
-          "qr": "assets/deck/qr/statspace-statistics-lab-da7529e905b716e0.png"
+          "qr": "assets/deck/qr/statspace-statistics-lab-eb1e880595a748ce.png"
         },
         {
+          "id": "pc-probability",
+          "origin": "bundled",
+          "track": "M0",
           "zh": "排列、組合及概率",
           "en": "Permutation, Combination & Probability",
           "desc_zh": "計算排列數、組合數及概率，支援條件概率、互斥事件及獨立事件，逐步顯示解題過程。",
           "desc_en": "Calculate permutations, combinations and probabilities including conditional probability, mutually exclusive and independent events with step-by-step solutions.",
-          "url": "https://kingtmc314.github.io/dse-pc-prob-calculator/",
-          "host": "kingtmc314.github.io/dse-pc-prob-calculator",
+          "url": "https://kingtmc314.github.io/maths-hub/apps/pc-probability/index.html",
+          "host": "kingtmc314.github.io/maths-hub/apps/pc-probability/index.html",
           "points_zh": [
-            "五步引導：選情境、設數量、選動作、加條件、看結果",
-            "內建辦公室選拔、影畢業相、茶餐廳點菜、家庭聚餐情境",
-            "支援 P(n,r)、C(n,r)、條件概率、互斥與獨立事件"
+            "視覺化排列組合與概率工作室：情境引導建立 P(n,r)、C(n,r) 與分步乘法原理",
+            "提供「相鄰捆綁」、「插空法」、「分組分配」與條件／獨立事件樹形圖動態拆解",
+            "精確分數與科學記數並列輸出，配合 DSE 經典題型快速消除重複計數誤區"
           ],
           "points_en": [
-            "Five guided steps: scenario, quantities, operation, conditions, result",
-            "Built-in contexts: committee, graduation photo, cha chaan teng, family dinner",
-            "Supports P(n,r), C(n,r), conditional, mutually exclusive and independent events"
+            "Visual P&C and probability studio linking scenarios to P(n,r), C(n,r) & multiplication rule",
+            "Interactive grouping, gap-insertion, conditional & independent event tree visualisations",
+            "Exact fraction & combinatorial outputs helping students avoid double-counting traps"
           ],
           "subcategory_zh": "統計",
-          "subcategory_en": "Statistics",
+          "subcategory_en": "Statistics & Probability",
           "shot": "assets/screenshots/permutation-combination-probability.png",
-          "qr": "assets/deck/qr/permutation-combination-probability-5c50b795c6511013.png"
+          "qr": "assets/deck/qr/permutation-combination-probability-696dd339884a03b7.png"
         },
         {
+          "id": "probability-ev",
+          "origin": "bundled",
+          "track": "M0",
           "zh": "生活化概率與期望值模擬器",
           "en": "Probability & EV Simulator",
-          "desc_zh": "以生活化情境模擬概率及期望值，將 M0 概率概念連結至日常決策與實際問題。",
-          "desc_en": "Simulate probability and expected value in everyday contexts, connecting M0 probability concepts with real-life decisions and problems.",
-          "url": "https://furtherprob.kingaihome.org/",
-          "host": "furtherprob.kingaihome.org",
+          "desc_zh": "內建全新 HKJC 直播級 3D 物理六合彩攪珠機、蒙地卡羅大數模擬、條件概率樹與期望值 EV 分析，將 M0 概率直觀呈現。",
+          "desc_en": "Features an upgraded HKJC-style 3D physics Mark Six lottery machine, Monte Carlo simulations, probability trees and expected value analysis for M0 Core.",
+          "url": "https://kingtmc314.github.io/maths-hub/apps/probability-ev/index.html",
+          "host": "kingtmc314.github.io/maths-hub/apps/probability-ev/index.html",
           "points_zh": [
-            "以生活化情境設定各結果及其概率",
-            "大量重複模擬，比較實驗概率與理論概率",
-            "以期望值評估長期平均，並說明期望值未必可出現"
+            "全新 HKJC 直播級「3D 物理六合彩攪珠機」：真實彩球翻滾、中央管抽出及開獎後重力落底",
+            "提供教學速抽／直播標準／即時開獎三種節奏，並跨瀏覽器流暢運作",
+            "整合蒙地卡羅大數模擬、條件概率樹、撲克概率與期望值 EV／回報率對照"
           ],
           "points_en": [
-            "Set outcomes and probabilities in everyday scenarios",
-            "Run repeated simulations and compare experimental with theoretical probability",
-            "Use expected value for long-run averages, noting it need not be attainable"
+            "Upgraded HKJC-style 3D physics Mark Six machine with live tumbling, tube lift & gravity settle",
+            "Three pacing modes (Classroom / Broadcast / Instant) running smoothly across all browsers",
+            "Pairs Monte Carlo law-of-large-numbers trials with probability trees, poker & EV analysis"
           ],
           "subcategory_zh": "統計",
-          "subcategory_en": "Statistics",
+          "subcategory_en": "Statistics & Probability",
           "shot": "assets/screenshots/probability-ev-simulator.png",
-          "qr": "assets/deck/qr/probability-ev-simulator-86d5b9a3113f3a28.png"
+          "qr": "assets/deck/qr/probability-ev-simulator-75be721f4033d16b.png"
         },
         {
+          "id": "trigonometry-2d-3d",
+          "origin": "bundled",
+          "track": "M0",
           "zh": "三角計算器（2D & 3D）",
           "en": "Trigonometry Calculator (2D & 3D)",
-          "desc_zh": "涵蓋平面及立體三角，輸入邊長與角度，自動計算未知量，以 LaTeX 顯示完整解題步驟。",
-          "desc_en": "Covers both 2D and 3D trigonometry. Input side lengths and angles to solve for unknowns with full LaTeX step-by-step solutions.",
-          "url": "https://dse2d3dtrigo.kingaihome.org",
-          "host": "dse2d3dtrigo.kingaihome.org",
+          "desc_zh": "60fps 極速優化平面與立體三角工作室：建構 3–6 邊形底面並一鍵升成錐體／柱體，即時探索二面角、線面角與完整 LaTeX 步驟。",
+          "desc_en": "60fps-optimised 2D/3D trigonometry studio: build 3–6-gon bases, elevate to pyramids/prisms, explore dihedral & line-plane angles with step-by-step LaTeX and PDF export.",
+          "url": "https://kingtmc314.github.io/maths-hub/apps/trigonometry-2d-3d/index.html",
+          "host": "kingtmc314.github.io/maths-hub/apps/trigonometry-2d-3d/index.html",
           "points_zh": [
-            "先建底面（三角、四邊、五邊、六邊形），再升成立體",
-            "正弦、餘弦定理逐步 LaTeX 推導，並列出四心與面積",
-            "至少三個已知量（含一邊長）即可求解，可匯出 PDF"
+            "全新 60fps 極速優化 2D/3D 三角工作室：零卡頓旋轉立體、即時拖曳頂點改形",
+            "先建底面（3–6 邊形）求正餘弦定理與四心，一鍵升成錐體／柱體探索二面角與線面角",
+            "內建攤平圖、展開圖、向量法推導及完整 LaTeX 步驟與 PDF 匯出功能"
           ],
           "points_en": [
-            "Build the base polygon first, then elevate the figure into 3D",
-            "Step-by-step sine/cosine rule working, plus four centres and area",
-            "Needs three knowns (at least one side); exports the working to PDF"
+            "60fps performance-optimised 2D/3D trig studio with lag-free 3D orbiting & vertex dragging",
+            "Build 3–6-gon bases (sine/cosine rules & 4 centres), then elevate to pyramids/prisms",
+            "Includes dihedral/line-plane angles, unfold/net views, vector method & PDF working export"
           ],
           "subcategory_zh": "幾何、空間與度量",
           "subcategory_en": "Geometry, Space & Measurement",
           "shot": "assets/screenshots/trigonometry-calculator-2d-3d.png",
-          "qr": "assets/deck/qr/trigonometry-calculator-2d-3d-dad263595a0afd18.png"
+          "qr": "assets/deck/qr/trigonometry-calculator-2d-3d-ec43b25d838b708c.png"
         },
         {
-          "zh": "軌跡實驗室",
-          "en": "Locus Lab",
-          "desc_zh": "以互動圖像探索點的軌跡、距離條件及幾何關係，鞏固 HKDSE M0 幾何與空間概念。",
-          "desc_en": "Explore loci, distance conditions and geometric relationships interactively to strengthen HKDSE M0 geometry and space concepts.",
-          "url": "https://kingtmc314.github.io/locus-lab/",
-          "host": "kingtmc314.github.io/locus-lab",
-          "points_zh": [
-            "拖動動點，觀察軌跡如何形成",
-            "比較固定點、固定線與固定距離條件的影響",
-            "以坐標及距離條件驗證軌跡的幾何性質"
-          ],
-          "points_en": [
-            "Drag the moving point and watch the locus form",
-            "Compare the effect of fixed points, fixed lines and fixed distances",
-            "Verify locus properties with coordinates and distance conditions"
-          ],
-          "subcategory_zh": "幾何、空間與度量",
-          "subcategory_en": "Geometry, Space & Measurement",
-          "shot": "assets/screenshots/locus-lab.png",
-          "qr": "assets/deck/qr/locus-lab-44c53f6534aedda0.png"
-        },
-        {
+          "id": "circle-geometry",
+          "origin": "bundled",
+          "track": "M0",
           "zh": "圓的幾何性質",
           "en": "Circle Geometry Lab",
           "desc_zh": "以互動圖形探索圓心角、圓周角、弦、切線及圓的幾何關係，鞏固 HKDSE M0 幾何概念。",
           "desc_en": "Explore central and inscribed angles, chords, tangents and circle relationships interactively for HKDSE M0 geometry.",
-          "url": "https://kingtmc314.github.io/circle-geometry/?v=20261125",
-          "host": "kingtmc314.github.io/circle-geometry",
+          "url": "https://kingtmc314.github.io/maths-hub/apps/circle-geometry/index.html",
+          "host": "kingtmc314.github.io/maths-hub/apps/circle-geometry/index.html",
           "points_zh": [
-            "圓心角、圓周角、弦、切線的互動圖形",
-            "拖動圖形上的點，即時看到角度關係變化",
-            "以定理驗證觀察，適合幾何證明的前置探究"
+            "升級版動態圓幾何工作室：涵蓋圓心角、圓周角、圓內接四邊形、弦與交錯弓形角",
+            "拖動圓上各點即實時高亮相等角、互補角與幾何定理名稱，數形直觀印證",
+            "內建常見 DSE 圓定理速查與輔助線提示，由視覺探究平穩銜接演繹證明"
           ],
           "points_en": [
-            "Interactive figures for central/inscribed angles, chords and tangents",
-            "Drag points to see angle relationships update in real time",
-            "Verify observations with theorems — a lead-in to formal proof"
+            "Upgraded interactive circle studio: central/inscribed angles, cyclic quads, chords & tangents",
+            "Drag points on the circle to highlight equal/supplementary angles and matching theorems live",
+            "Built-in DSE theorem quick-reference & auxiliary-line hints bridging intuition to proof"
           ],
           "subcategory_zh": "幾何、空間與度量",
           "subcategory_en": "Geometry, Space & Measurement",
           "shot": "assets/screenshots/circle-geometry-lab.png",
-          "qr": "assets/deck/qr/circle-geometry-lab-8195b8421d4af66c.png"
+          "qr": "assets/deck/qr/circle-geometry-lab-a5eaf2a85ff0c426.png"
         },
         {
-          "zh": "立體切面實驗室",
-          "en": "Mensuration Net Lab",
-          "desc_zh": "以互動立體圖形及展開圖探索表面積、體積、切面與空間關係，鞏固 HKDSE M0 度量及空間概念。",
-          "desc_en": "Explore surface area, volume, cross-sections and spatial relationships with interactive solids and nets for HKDSE M0 mensuration and space concepts.",
-          "url": "https://mensuration-net.kingaihome.org/",
-          "host": "mensuration-net.kingaihome.org",
-          "points_zh": [
-            "立體圖形與展開圖互相對照，理解各面的組成",
-            "改變尺寸或切面位置，觀察表面積、體積與截面",
-            "適合圓柱、圓錐、球體及棱柱棱錐的度量課題"
-          ],
-          "points_en": [
-            "Compare solids with their nets to see how faces combine",
-            "Change dimensions or section position to watch area, volume and section shape",
-            "Covers cylinders, cones, spheres, prisms and pyramids"
-          ],
-          "subcategory_zh": "幾何、空間與度量",
-          "subcategory_en": "Geometry, Space & Measurement",
-          "shot": "assets/screenshots/mensuration-net-lab.png",
-          "qr": "assets/deck/qr/mensuration-net-lab-7fcbf6e8ccf7c5b5.png"
-        },
-        {
+          "id": "deductive-geometry",
+          "origin": "bundled",
+          "track": "M0",
           "zh": "演繹幾何實驗室",
           "en": "Deductive Geometry Lab",
           "desc_zh": "以互動圖形及邏輯推理探索幾何定理、角度關係及證明步驟，將觀察轉化為嚴謹的演繹幾何論證。",
           "desc_en": "Explore geometric theorems, angle relationships and proof steps through interactive figures and logical reasoning, turning observations into rigorous deductive arguments.",
-          "url": "https://deductivegeo.kingaihome.org",
-          "host": "deductivegeo.kingaihome.org",
+          "url": "https://kingtmc314.github.io/maths-hub/apps/deductive-geometry/index.html",
+          "host": "kingtmc314.github.io/maths-hub/apps/deductive-geometry/index.html",
           "points_zh": [
-            "以互動圖形及邏輯推理探索幾何定理、角度關係及證明步驟，將觀察轉化為嚴謹的演繹幾何論證。"
+            "視覺化演繹幾何工作室：針對全等、相似三角形、平行線角及四邊形性質互動探究",
+            "圖形與逐步嚴謹推理表左右並排，滑鼠懸停步驟即在畫布同步高亮對應邊角",
+            "支援拖動頂點驗證幾何不變量，協助學生掌握標準兩欄式證明書寫格式"
           ],
           "points_en": [
-            "Explore geometric theorems, angle relationships and proof steps through interactive figures and logical reasoning, turning observations into rigorous deductive arguments."
+            "Visual deductive geometry lab for congruence, similarity, parallel lines & quadrilaterals",
+            "Side-by-side canvas and two-column proof steps with synchronised edge/angle highlighting",
+            "Drag vertices to verify geometric invariants and build rigorous DSE proof writing habits"
           ],
           "subcategory_zh": "幾何、空間與度量",
           "subcategory_en": "Geometry, Space & Measurement",
           "shot": "assets/screenshots/deductive-geometry-lab.png",
-          "qr": "assets/deck/qr/deductive-geometry-lab-a4e759bf78fec278.png"
+          "qr": "assets/deck/qr/deductive-geometry-lab-5fd6f18af8b560e6.png"
+        },
+        {
+          "id": "mensuration-net",
+          "origin": "bundled",
+          "track": "M0",
+          "zh": "立體切面實驗室",
+          "en": "Mensuration Net Lab",
+          "desc_zh": "以互動立體圖形及展開圖探索表面積、體積、切面與空間關係，鞏固 HKDSE M0 度量及空間概念。",
+          "desc_en": "Explore surface area, volume, cross-sections and spatial relationships with interactive solids and nets for HKDSE M0 mensuration and space concepts.",
+          "url": "https://kingtmc314.github.io/maths-hub/apps/mensuration-net/index.html",
+          "host": "kingtmc314.github.io/maths-hub/apps/mensuration-net/index.html",
+          "points_zh": [
+            "3D 立體圖形與 2D 展開圖即時聯動，支援圓柱、圓錐、球體、棱柱及棱錐",
+            "滑動展開進度與切面位置，動態觀察截面形狀、表面積展開與體積公式推導",
+            "清楚展示相似立體長度比、面積比（k²）與體積比（k³）的幾何意義"
+          ],
+          "points_en": [
+            "Synchronised 3D solids and 2D nets covering cylinders, cones, spheres, prisms & pyramids",
+            "Scrub fold progress and slicing planes to inspect cross-sections, surface area & volume",
+            "Clearly illustrates linear (k), area (k²) and volume (k³) ratios of similar solids"
+          ],
+          "subcategory_zh": "幾何、空間與度量",
+          "subcategory_en": "Geometry, Space & Measurement",
+          "shot": "assets/screenshots/mensuration-net-lab.png",
+          "qr": "assets/deck/qr/mensuration-net-lab-6436ce17c313ba48.png"
+        },
+        {
+          "id": "locus-lab",
+          "origin": "bundled",
+          "track": "M0",
+          "zh": "軌跡實驗室",
+          "en": "Locus Lab",
+          "desc_zh": "以互動圖像探索點的軌跡、距離條件及幾何關係，鞏固 HKDSE M0 幾何與空間概念。",
+          "desc_en": "Explore loci, distance conditions and geometric relationships interactively to strengthen HKDSE M0 geometry and space concepts.",
+          "url": "https://kingtmc314.github.io/maths-hub/apps/locus-lab/index.html",
+          "host": "kingtmc314.github.io/maths-hub/apps/locus-lab/index.html",
+          "points_zh": [
+            "【原版保留豁免】拖動動點即時描繪軌跡，涵蓋定點、定線、等距及角平分線條件",
+            "以坐標與代數距離方程同步驗證軌跡形狀（直線、平行線、圓、垂直平分線等）",
+            "已完整打包整合於本網站頁內工作台，保留熟悉流暢的原有互動操作體驗"
+          ],
+          "points_en": [
+            "[Preserved Original] Drag the moving point to trace loci under point, line & distance rules",
+            "Verifies straight lines, circles, parallel lines & perpendicular bisectors via coordinates",
+            "Bundled directly inside the unified workbench while preserving the original interactive UI"
+          ],
+          "subcategory_zh": "幾何、空間與度量",
+          "subcategory_en": "Geometry, Space & Measurement",
+          "shot": "assets/screenshots/locus-lab.png",
+          "qr": "assets/deck/qr/locus-lab-51e65589e6b5b628.png"
         }
       ]
     },
     {
       "id": "m2",
-      "zh": "數學 (M2)",
-      "en": "Mathematics (M2)",
+      "zh": "數學（M2 延伸）",
+      "en": "Mathematics (M2 Extended)",
       "subs": [
         {
           "zh": "基礎",
-          "en": "Foundation"
+          "en": "Trigonometry & Series"
         },
         {
           "zh": "代數",
-          "en": "Algebra"
+          "en": "Linear Algebra & Conics"
         },
         {
           "zh": "微積分",
-          "en": "Calculus"
+          "en": "Calculus & Applications"
         }
       ],
       "tools": [
         {
+          "id": "m2-trig-lab",
+          "origin": "bundled",
+          "track": "M2",
           "zh": "M2 三角實驗室",
           "en": "M2 Trig Lab",
           "desc_zh": "以互動圖像探索 M2 三角函數、恆等式、圖像及方程，連結代數表示與週期性變化。",
           "desc_en": "Explore M2 trigonometric functions, identities, graphs and equations interactively, connecting algebraic representations with periodic behaviour.",
-          "url": "https://kingtmc314.github.io/m2-trig-lab/",
-          "host": "kingtmc314.github.io/m2-trig-lab",
+          "url": "https://kingtmc314.github.io/maths-hub/apps/m2-trig-lab/index.html",
+          "host": "kingtmc314.github.io/maths-hub/apps/m2-trig-lab/index.html",
           "points_zh": [
-            "正弦、餘弦、正切圖像的週期、振幅與平移",
-            "調整參數，連結代數式與圖像變化",
-            "以恆等式及圖像驗證三角方程的解，核心恆等式 sin²x + cos²x = 1"
+            "專為 M2 設計的三角函數與恆等式工作室：複角、倍角、半角與和差化積公式視覺化",
+            "即時調整振幅、週期與相移，在弧度制下連結函數圖像、單位圓與三角方程通解",
+            "精確驗證 sin²x + cos²x = 1 等核心恆等式，強化 M2 代數與微積分基礎"
           ],
           "points_en": [
-            "Period, amplitude and translations of sine, cosine and tangent graphs",
-            "Adjust parameters to connect algebraic form with graph behaviour",
-            "Verify trigonometric equations by identity and graph; key identity sin²x + cos²x = 1"
+            "M2 trigonometry studio visualising compound, double, half-angle & sum-to-product identities",
+            "Adjust amplitude, period & phase in radians linking graphs, unit circle & general solutions",
+            "Verifies core identities such as sin²x + cos²x = 1 to strengthen M2 calculus foundations"
           ],
           "subcategory_zh": "基礎",
-          "subcategory_en": "Foundation",
+          "subcategory_en": "Trigonometry & Series",
           "shot": "assets/screenshots/m2-trig-lab.png",
-          "qr": "assets/deck/qr/m2-trig-lab-65ac95dc060bc65b.png"
+          "qr": "assets/deck/qr/m2-trig-lab-056c5373e6bbc28f.png"
         },
         {
+          "id": "series-induction",
+          "origin": "bundled",
+          "track": "M2",
           "zh": "級數與歸納法計算器",
           "en": "Series and Induction Calculator",
           "desc_zh": "封閉式推導、數學歸納法完整證明生成、數值計算驗證，內建標準公式參考庫。",
           "desc_en": "Closed-form derivation, full induction proof generation, numerical verification, and built-in formula reference.",
-          "url": "https://miseriescalc.kingaihome.org",
-          "host": "miseriescalc.kingaihome.org",
+          "url": "https://kingtmc314.github.io/maths-hub/apps/series-induction/index.html",
+          "host": "kingtmc314.github.io/maths-hub/apps/series-induction/index.html",
           "points_zh": [
-            "輸入上下限及通項，推導 Σf(r) 的封閉式",
-            "自動生成數學歸納法完整證明（基底、假設、步驟）",
-            "數值代入驗證，並內建標準級數公式參考庫"
+            "升級版級數求和與數學歸納法工作室：自動推導 Σf(r) 封閉公式與裂項相消過程",
+            "完整生成數學歸納法三部曲（起始驗證、歸納假設、歸納步驟）標準書寫格式",
+            "支援數值代入即時驗算、標準求和公式參考庫與 iPad 一頁完整檢視"
           ],
           "points_en": [
-            "Enter limits and general term to derive a closed form for Σf(r)",
-            "Generates a full induction proof: basis, assumption, induction step",
-            "Numerical verification plus a built-in reference of standard series"
+            "Redesigned series & induction studio deriving closed forms for Σf(r) and telescoping sums",
+            "Generates full 3-step Mathematical Induction proofs (base case, assumption, inductive step)",
+            "Includes live numerical verification, standard summation reference & single-page iPad fit"
           ],
           "subcategory_zh": "基礎",
-          "subcategory_en": "Foundation",
+          "subcategory_en": "Trigonometry & Series",
           "shot": "assets/screenshots/series-and-induction-calculator.png",
-          "qr": "assets/deck/qr/series-and-induction-calculator-0a0b92f342f068a3.png"
+          "qr": "assets/deck/qr/series-and-induction-calculator-eb8213459b6baba5.png"
         },
         {
+          "id": "linear-algebra-lab",
+          "origin": "bundled",
+          "track": "M2",
           "zh": "線性代數實驗室",
           "en": "Linear Algebra Lab",
           "desc_zh": "矩陣運算、行列式、逆矩陣、特徵值分解、對角化及矩陣的 n 次方，所有結果以精確值顯示。",
           "desc_en": "Matrix operations, determinants, inverse, eigenvalue decomposition, diagonalisation and Aⁿ with exact-value results.",
-          "url": "https://dsem2linearalgebra.kingaihome.org",
-          "host": "dsem2linearalgebra.kingaihome.org",
+          "url": "https://kingtmc314.github.io/maths-hub/apps/linear-algebra-lab/index.html",
+          "host": "kingtmc314.github.io/maths-hub/apps/linear-algebra-lab/index.html",
           "points_zh": [
-            "加減、純量乘、矩陣乘、轉置及行列式（逐步展開）",
-            "逆矩陣、特徵值與特徵向量、對角化及 Aⁿ",
-            "支援 2×2 與 3×3，全部以分數、根號等精確值輸出"
+            "升級版 M2 線性代數統一工作室：一站涵蓋聯立方程組、矩陣運算及 3D 向量幾何",
+            "全套運算採用精確分數與根式引擎，徹底避免浮點誤差，並支援完整 LaTeX 步驟",
+            "整合 2×2／3×3 行列式、逆矩陣、特徵值分解與幾何視覺化，一頁切換無縫操作"
           ],
           "points_en": [
-            "Add/subtract, scalar multiply, matrix product, transpose, determinant by expansion",
-            "Inverse, eigenvalues and eigenvectors, diagonalisation and Aⁿ",
-            "Supports 2×2 and 3×3 matrices with exact fractions and surds"
+            "Redesigned unified M2 Linear Algebra studio uniting systems, matrices and 3D vectors",
+            "Exact rational/surd symbolic engine eliminates floating-point drift with full LaTeX steps",
+            "Covers 2×2 & 3×3 determinants, inverses, eigen-analysis and interactive visual geometry"
           ],
           "subcategory_zh": "代數",
-          "subcategory_en": "Algebra",
+          "subcategory_en": "Linear Algebra & Conics",
           "shot": "assets/screenshots/linear-algebra-lab.png",
-          "qr": "assets/deck/qr/linear-algebra-lab-a68817ec7b8d6bab.png"
+          "qr": "assets/deck/qr/linear-algebra-lab-d60d3a6434b613a6.png"
         },
         {
+          "id": "systems-of-equations",
+          "origin": "bundled",
+          "track": "M2",
           "zh": "聯立方程組",
           "en": "Systems of Equations",
           "desc_zh": "以互動方式建立及求解二元或三元線性方程組，逐步展示消元、代入及解的幾何意義，適合 M2 線性代數基礎學習。",
           "desc_en": "Build and solve systems of two or three linear equations interactively, with step-by-step elimination, substitution and geometric interpretation for M2 linear algebra.",
-          "url": "https://kingtmc314.github.io/linear-algebra-lab/apps/systems-of-equations/",
-          "host": "kingtmc314.github.io/linear-algebra-lab/apps/systems-of-equations",
+          "url": "https://kingtmc314.github.io/maths-hub/apps/linear-algebra-lab/index.html#/system",
+          "host": "kingtmc314.github.io/maths-hub/apps/linear-algebra-lab/index.html#/system",
           "points_zh": [
-            "以互動方式建立及求解二元或三元線性方程組，逐步展示消元、代入及解的幾何意義，適合 M2 線性代數基礎學習。"
+            "專注 3 元一次聯立方程組（Ax = b）：高斯消元行化簡、Cramer 法則與行列式判別",
+            "同步展示三個平面在 3D 空間中的相交形態（唯一解、無窮多解交線、平行無解）",
+            "明確標示含參數 k 的討論臨界值與增廣矩陣每一步初等列運算"
           ],
           "points_en": [
-            "Build and solve systems of two or three linear equations interactively, with step-by-step elimination, substitution and geometric interpretation for M2 linear algebra."
+            "3-variable linear systems (Ax = b) with Gaussian elimination, Cramer's rule & det(A) tests",
+            "3D visualisation of three planes: unique point, infinite line of intersection or inconsistent",
+            "Highlights parameter-k critical values and every elementary row operation step by step"
           ],
           "subcategory_zh": "代數",
-          "subcategory_en": "Algebra",
+          "subcategory_en": "Linear Algebra & Conics",
           "shot": "assets/screenshots/systems-of-equations.png",
-          "qr": "assets/deck/qr/systems-of-equations-57c7e9206e5cd831.png"
+          "qr": "assets/deck/qr/systems-of-equations-c1a227f4ed585bed.png"
         },
         {
+          "id": "matrices-lab",
+          "origin": "bundled",
+          "track": "M2",
           "zh": "矩陣實驗室",
           "en": "Matrices Lab",
           "desc_zh": "探索矩陣的加減、純量乘法、矩陣乘法、轉置、行列式及逆矩陣，配合逐步計算理解 M2 矩陣運算。",
           "desc_en": "Explore matrix addition, scalar and matrix multiplication, transpose, determinants and inverses with step-by-step M2 calculations.",
-          "url": "https://kingtmc314.github.io/linear-algebra-lab/apps/matrices/",
-          "host": "kingtmc314.github.io/linear-algebra-lab/apps/matrices",
+          "url": "https://kingtmc314.github.io/maths-hub/apps/linear-algebra-lab/index.html#/matrix",
+          "host": "kingtmc314.github.io/maths-hub/apps/linear-algebra-lab/index.html#/matrix",
           "points_zh": [
-            "探索矩陣的加減、純量乘法、矩陣乘法、轉置、行列式及逆矩陣，配合逐步計算理解 M2 矩陣運算。"
+            "支援 2×2 與 3×3 矩陣加減乘、轉置、餘子式展開行列式、伴隨矩陣與逆矩陣",
+            "提供 2×2 特徵值／特徵向量、對角化 P⁻¹AP 及計算高次冪 Aⁿ 的逐步推導",
+            "所有結果均以精確分數／根式顯示，完美切合 HKDSE M2 評分標準"
           ],
           "points_en": [
-            "Explore matrix addition, scalar and matrix multiplication, transpose, determinants and inverses with step-by-step M2 calculations."
+            "2×2 & 3×3 matrix operations, cofactor determinant expansion, adjugate & exact inverse",
+            "Step-by-step 2×2 eigenvalues, eigenvectors, diagonalisation P⁻¹AP and matrix powers Aⁿ",
+            "Exact fraction & surd notation aligned directly with HKDSE M2 marking schemes"
           ],
           "subcategory_zh": "代數",
-          "subcategory_en": "Algebra",
+          "subcategory_en": "Linear Algebra & Conics",
           "shot": "assets/screenshots/matrices-lab.png",
-          "qr": "assets/deck/qr/matrices-lab-a984ee7965ea2ff2.png"
+          "qr": "assets/deck/qr/matrices-lab-c4af76725f19a3e3.png"
         },
         {
+          "id": "vectors-lab",
+          "origin": "bundled",
+          "track": "M2",
           "zh": "向量實驗室",
           "en": "Vectors Lab",
           "desc_zh": "以圖像及代數表示探索向量的加法、純量乘法、內積及線性組合，連結 M2 向量運算與幾何意義。",
           "desc_en": "Explore vector addition, scalar multiplication, dot products and linear combinations visually and algebraically, connecting M2 operations with geometry.",
-          "url": "https://kingtmc314.github.io/linear-algebra-lab/apps/vector/",
-          "host": "kingtmc314.github.io/linear-algebra-lab/apps/vector",
+          "url": "https://kingtmc314.github.io/maths-hub/apps/linear-algebra-lab/index.html#/vector",
+          "host": "kingtmc314.github.io/maths-hub/apps/linear-algebra-lab/index.html#/vector",
           "points_zh": [
-            "以圖像及代數表示探索向量的加法、純量乘法、內積及線性組合，連結 M2 向量運算與幾何意義。"
+            "互動 3D 向量坐標系：動態繪製向量加減、點積投影、叉積法向量與平行四邊形面積",
+            "支援定比分點、共線／垂直判定、兩線交角及四面體體積（標量三重積）精確計算",
+            "拖動坐標即時更新 3D 箭頭與代數推導，輕鬆建立三維空間向量直覺"
           ],
           "points_en": [
-            "Explore vector addition, scalar multiplication, dot products and linear combinations visually and algebraically, connecting M2 operations with geometry."
+            "Interactive 3D vector space plotting sums, dot-product projections, cross products & areas",
+            "Exact section formula, orthogonality/collinearity tests, angles & scalar triple products",
+            "Adjust components to update 3D arrows and algebraic steps in real time"
           ],
           "subcategory_zh": "代數",
-          "subcategory_en": "Algebra",
+          "subcategory_en": "Linear Algebra & Conics",
           "shot": "assets/screenshots/vectors-lab.png",
-          "qr": "assets/deck/qr/vectors-lab-2f7704242a251246.png"
+          "qr": "assets/deck/qr/vectors-lab-65026996d07170c7.png"
         },
         {
+          "id": "conic-sections",
+          "origin": "bundled",
+          "track": "M2",
           "zh": "圓錐曲線視覺化工作室",
           "en": "Conic Sections Studio",
           "desc_zh": "同步探索 3D 雙圓錐切割與 2D 圓錐曲線，連結焦點、準線、離心率及方程式；附 Dandelin 雙球模型、光學反射和極座標，作 M2 代數延伸探究。",
           "desc_en": "Explore synchronised 3D cone cuts and 2D conics, linking foci, directrices, eccentricity and equations, with Dandelin spheres, optical reflection and polar forms for M2 algebra enrichment.",
-          "url": "https://kingtmc314.github.io/conic-sections-visualizer/",
-          "host": "kingtmc314.github.io/conic-sections-visualizer",
+          "url": "https://kingtmc314.github.io/maths-hub/apps/conic-sections/index.html",
+          "host": "kingtmc314.github.io/maths-hub/apps/conic-sections/index.html",
           "points_zh": [
-            "同步 3D 雙圓錐切割與 2D 曲線：圓、橢圓、拋物線及雙曲線",
-            "Dandelin 雙球、焦點／準線、光學反射及即時方程式",
-            "連續動畫、圖卡匯出及分享；收錄為 M2 代數延伸探索"
+            "同步 3D 雙圓錐切割與 2D 曲線：圓、橢圓、拋物線及雙曲線即時互動演變",
+            "呈現 Dandelin 雙球證明、焦點／準線、離心率 e、光學反射性質與標準方程式",
+            "支援連續切面動畫與高解像圖卡匯出，作為 M2 代數與坐標幾何進階探究"
           ],
           "points_en": [
-            "Synchronised 3D cone cuts and 2D circle, ellipse, parabola and hyperbola",
-            "Dandelin spheres, foci/directrices, optical reflection and live equations",
-            "Cutting animation, image-card export and sharing; M2 algebra enrichment"
+            "Synchronised 3D double-cone slicing & 2D circle, ellipse, parabola and hyperbola graphs",
+            "Visualises Dandelin spheres, foci/directrices, eccentricity e, optics & standard equations",
+            "Includes continuous slicing animation and image-card export for M2 geometry enrichment"
           ],
           "subcategory_zh": "代數",
-          "subcategory_en": "Algebra",
+          "subcategory_en": "Linear Algebra & Conics",
           "shot": "assets/screenshots/conic-sections-studio.png",
-          "qr": "assets/deck/qr/conic-sections-studio-9e6a6c854a7a34e8.png"
+          "qr": "assets/deck/qr/conic-sections-studio-0acd0e161a57bc0e.png"
         },
         {
+          "id": "curve-analyzer",
+          "origin": "bundled",
+          "track": "M2",
+          "zh": "微分與曲線描繪",
+          "en": "Differentiation and Curve Sketching",
+          "desc_zh": "自動計算 f'(x) 和 f''(x)、臨界點、單調性、凹凸性及漸近線，繪製 GeoGebra 風格圖形。",
+          "desc_en": "Auto-compute f'(x) and f''(x), critical points, monotonicity, concavity and asymptotes with GeoGebra-style graphs.",
+          "url": "https://kingtmc314.github.io/maths-hub/apps/curve-analyzer/index.html",
+          "host": "kingtmc314.github.io/maths-hub/apps/curve-analyzer/index.html",
+          "points_zh": [
+            "自動符號求導 f′(x)、f″(x)，找出臨界點、極大／極小值、拐點與全部漸近線",
+            "同步生成 M2 考試標準「增減性與凹凸性符號表」，與曲線圖像一一對照",
+            "流暢互動繪圖畫布支援縮放平移，快速檢驗有理函數與超越函數曲線描繪"
+          ],
+          "points_en": [
+            "Symbolic f′(x) and f″(x) locating stationary points, extrema, inflexions & asymptotes",
+            "Auto-generates HKDSE M2 sign-chart tables for monotonicity & concavity beside the curve",
+            "Smooth interactive zoom/pan graph canvas for rational and transcendental curve sketching"
+          ],
+          "subcategory_zh": "微積分",
+          "subcategory_en": "Calculus & Applications",
+          "shot": "assets/screenshots/differentiation-and-curve-sketching.png",
+          "qr": "assets/deck/qr/differentiation-and-curve-sketching-5a3cd65fac9c3592.png"
+        },
+        {
+          "id": "integcalc-lab",
+          "origin": "bundled",
+          "track": "M2",
+          "zh": "積分：面積與體積",
+          "en": "Integration: Area and Volume",
+          "desc_zh": "計算曲線圍成的面積及旋轉體體積，逐步顯示計算過程，精確值輸出，內建預設題目庫。",
+          "desc_en": "Calculate areas bounded by curves and volumes of revolution with step-by-step exact-value solutions and preset questions.",
+          "url": "https://kingtmc314.github.io/maths-hub/apps/integcalc-lab/index.html",
+          "host": "kingtmc314.github.io/maths-hub/apps/integcalc-lab/index.html",
+          "points_zh": [
+            "升級版定積分幾何工作室：計算曲線與軸、兩曲線圍成面積及繞軸旋轉體體積",
+            "支援表達式上下限（如 pi/2、sqrt(2)、ln 3），精確符號值與數值誤差並陳",
+            "附 3D 旋轉體圓盤法／殼層法動態切片動畫與完整逐步 LaTeX 積分推導"
+          ],
+          "points_en": [
+            "Upgraded definite-integral studio for areas between curves and volumes of revolution",
+            "Accepts symbolic limits (pi/2, sqrt(2), ln 3) with exact closed-form & numerical answers",
+            "Animated 3D disc/washer/shell slices paired with step-by-step LaTeX integration working"
+          ],
+          "subcategory_zh": "微積分",
+          "subcategory_en": "Calculus & Applications",
+          "shot": "assets/screenshots/integration-area-and-volume.png",
+          "qr": "assets/deck/qr/integration-area-and-volume-e87b1059f951d15f.png"
+        },
+        {
+          "id": "integral-calculator",
+          "origin": "bundled",
+          "track": "M2",
+          "zh": "不定積分與定積分",
+          "en": "Indefinite & Definite Integration",
+          "desc_zh": "計算不定積分，逐步顯示反微分過程，支援多種積分技巧，輸出含積分常數 C 的精確答案。",
+          "desc_en": "Compute indefinite integrals with step-by-step anti-differentiation, supporting multiple integration techniques with exact answers including constant C.",
+          "url": "https://kingtmc314.github.io/maths-hub/apps/integral-calculator/index.html",
+          "host": "kingtmc314.github.io/maths-hub/apps/integral-calculator/index.html",
+          "points_zh": [
+            "升級版 M2 不定積分與定積分工作室：換元法、分部積分、三角代換與部分分式逐步推導",
+            "嚴格貼合 HKDSE M2 課程方法，自動保留積分常數 C 並透過微分驗算結果",
+            "內建 M2 積分公式速查頁與多題批量練習模式，支援精準符號化簡"
+          ],
+          "points_en": [
+            "Upgraded M2 integration studio: substitution, parts, trig substitution & partial fractions",
+            "Strictly aligned to HKDSE M2 syllabus techniques, keeping +C with derivative verification",
+            "Built-in M2 integral formula sheet and batch multi-question mode with exact simplification"
+          ],
+          "subcategory_zh": "微積分",
+          "subcategory_en": "Calculus & Applications",
+          "shot": "assets/screenshots/indefinite-definite-integration.png",
+          "qr": "assets/deck/qr/indefinite-definite-integration-be3a03af3a11d969.png"
+        },
+        {
+          "id": "calcquest",
+          "origin": "external-practice",
+          "track": "M2",
           "zh": "DSE M2 微積分遊戲",
           "en": "DSE M2 Calculus Game",
           "desc_zh": "以遊戲化挑戰鞏固 M2 微積分概念，在互動任務中練習微分、積分及曲線分析。",
@@ -673,132 +825,53 @@
           "url": "https://calcquest.kingaihome.org",
           "host": "calcquest.kingaihome.org",
           "points_zh": [
-            "分階段遊戲任務，涵蓋微分、積分及曲線分析",
-            "即時回饋與計分，適合温習課或翻轉課堂",
-            "完成挑戰後可回到相應 M2 工具查看完整推導"
+            "【保留原址】遊戲化 M2 微積分關卡：涵蓋微分規則、定／不定積分及曲線分析挑戰",
+            "即時回饋、連擊計分與錯題檢視，適合課後自測、溫習課及翻轉課堂",
+            "保留原站獨立運作並置於導覽列直達，卡關時可回工作台查閱對應推導工具"
           ],
           "points_en": [
-            "Staged game missions covering differentiation, integration and curve analysis",
-            "Instant feedback and scoring — suits revision lessons and flipped classrooms",
-            "After each challenge, return to the matching M2 tool for full derivations"
+            "[Original URL] Gamified M2 calculus missions covering differentiation, integration & curves",
+            "Instant feedback, streak scoring & mistake review suited to revision and flipped classes",
+            "Kept at its original URL with navbar quick access; pair with Hub derivation studios"
           ],
           "subcategory_zh": "微積分",
-          "subcategory_en": "Calculus",
+          "subcategory_en": "Calculus & Applications",
           "shot": "assets/screenshots/dse-m2-calculus-game.png",
           "qr": "assets/deck/qr/dse-m2-calculus-game-20a90bd327fa04df.png"
-        },
-        {
-          "zh": "微分與曲線描繪",
-          "en": "Differentiation and Curve Sketching",
-          "desc_zh": "自動計算 f'(x) 和 f''(x)、臨界點、單調性、凹凸性及漸近線，繪製 GeoGebra 風格圖形。",
-          "desc_en": "Auto-compute f'(x) and f''(x), critical points, monotonicity, concavity and asymptotes with GeoGebra-style graphs.",
-          "url": "https://kingtmc314.github.io/curve-analyzer/",
-          "host": "kingtmc314.github.io/curve-analyzer",
-          "points_zh": [
-            "自動計算 f′(x)、f″(x) 及臨界點",
-            "單調性、凹凸性、極值、拐點及漸近線分析",
-            "GeoGebra 風格圖形，支援滾輪縮放與拖曳平移"
-          ],
-          "points_en": [
-            "Auto-computes f′(x), f″(x) and critical points",
-            "Analyses monotonicity, concavity, extrema, inflexion and asymptotes",
-            "GeoGebra-style graph with wheel zoom and drag pan"
-          ],
-          "subcategory_zh": "微積分",
-          "subcategory_en": "Calculus",
-          "shot": "assets/screenshots/differentiation-and-curve-sketching.png",
-          "qr": "assets/deck/qr/differentiation-and-curve-sketching-b6a8acafb1b1904d.png"
-        },
-        {
-          "zh": "積分：面積與體積",
-          "en": "Integration: Area and Volume",
-          "desc_zh": "計算曲線圍成的面積及旋轉體體積，逐步顯示計算過程，精確值輸出，內建預設題目庫。",
-          "desc_en": "Calculate areas bounded by curves and volumes of revolution with step-by-step exact-value solutions and preset questions.",
-          "url": "https://kingtmc314.github.io/integcalc-lab/",
-          "host": "kingtmc314.github.io/integcalc-lab",
-          "points_zh": [
-            "計算曲線圍成的面積及旋轉體體積",
-            "上下曲線、上下限可為表達式（如 pi/2、sqrt(2)、ln 3）",
-            "精確值輸出、完整 LaTeX 步驟及 3D 旋轉體動畫"
-          ],
-          "points_en": [
-            "Computes areas between curves and volumes of revolution",
-            "Upper/lower curves and limits accept expressions such as pi/2, sqrt(2), ln 3",
-            "Exact values, full LaTeX steps and an animated 3D solid"
-          ],
-          "subcategory_zh": "微積分",
-          "subcategory_en": "Calculus",
-          "shot": "assets/screenshots/integration-area-and-volume.png",
-          "qr": "assets/deck/qr/integration-area-and-volume-0bc529d9c2321f83.png"
-        },
-        {
-          "zh": "不定積分與定積分",
-          "en": "Indefinite & Definite Integration",
-          "desc_zh": "計算不定積分，逐步顯示反微分過程，支援多種積分技巧，輸出含積分常數 C 的精確答案。",
-          "desc_en": "Compute indefinite integrals with step-by-step anti-differentiation, supporting multiple integration techniques with exact answers including constant C.",
-          "url": "https://kingtmc314.github.io/integral-calculator-students/",
-          "host": "kingtmc314.github.io/integral-calculator-students",
-          "points_zh": [
-            "不定積分逐步反微分，答案含積分常數 C",
-            "另設公式速查頁及多題模式，可批量計算",
-            "計算方法限於 M2 課程範圍，避免超綱技巧"
-          ],
-          "points_en": [
-            "Step-by-step anti-differentiation with the constant C included",
-            "Separate formula reference page and a multi-question batch mode",
-            "Methods restricted to the M2 syllabus, avoiding out-of-scope tricks"
-          ],
-          "subcategory_zh": "微積分",
-          "subcategory_en": "Calculus",
-          "shot": "assets/screenshots/indefinite-definite-integration.png",
-          "qr": "assets/deck/qr/indefinite-definite-integration-20d519182fa2f029.png"
         }
       ]
     },
     {
       "id": "other",
-      "zh": "其他數學工具",
-      "en": "Other Math Tools",
-      "subs": [
-        {
-          "zh": "符號計算 & 方程求解",
-          "en": "Symbolic Computation & Equation Solving"
-        },
-        {
-          "zh": "繪圖 & 幾何可視化",
-          "en": "Graphing & Geometry Visualization"
-        },
-        {
-          "zh": "數值計算 & 編程",
-          "en": "Numerical Computing & Programming"
-        },
-        {
-          "zh": "AI 輔助求解",
-          "en": "AI-Assisted Solving"
-        }
-      ],
+      "zh": "其他國際數學工具",
+      "en": "Other International Math Tools",
+      "subs": [],
       "tools": [
         {
+          "id": "wolfram-alpha",
+          "origin": "featured-tool",
+          "track": "M0+M2",
           "zh": "Wolfram Alpha",
           "en": "Wolfram Alpha",
           "desc_zh": "通用計算引擎，支援方程求解、積分、微分、線性代數、統計等多個領域，自然語言輸入。",
           "desc_en": "Universal computational engine supporting equation solving, integration, differentiation, linear algebra, statistics and more with natural language input.",
-          "url": "https://www.wolframalpha.com",
+          "url": "https://www.wolframalpha.com/",
           "host": "wolframalpha.com",
           "points_zh": [
-            "自然語言輸入，涵蓋方程、微積分、線性代數及統計",
-            "適合驗證答案及延伸探究，不直接代替解題步驟"
+            "自然語言符號與數值計算引擎，涵蓋方程、微積分、線性代數及統計驗證"
           ],
           "points_en": [
-            "Natural-language input across equations, calculus, linear algebra and statistics",
-            "Best for checking answers and extending inquiry, not replacing working"
+            "Natural-language symbolic/numeric engine for equations, calculus, linear algebra & stats"
           ],
           "subcategory_zh": "",
           "subcategory_en": "",
           "shot": null,
-          "qr": "assets/deck/qr/wolfram-alpha-48f18675bbe35792.png"
+          "qr": "assets/deck/qr/wolfram-alpha-c2af766ae05532ce.png"
         },
         {
+          "id": "symbolab",
+          "origin": "featured-tool",
+          "track": "M0+M2",
           "zh": "Symbolab",
           "en": "Symbolab",
           "desc_zh": "專為學生設計的數學問題求解器，提供詳細逐步解答，涵蓋代數、微積分、矩陣、統計等。",
@@ -806,12 +879,10 @@
           "url": "https://www.symbolab.com",
           "host": "symbolab.com",
           "points_zh": [
-            "以學生為本的逐步解答，涵蓋代數至微積分",
-            "步驟清晰，適合對照自己的解法"
+            "以學生為本的逐步代數與微積分求解平台，方便比對自己的解題步驟"
           ],
           "points_en": [
-            "Student-oriented step-by-step solutions from algebra to calculus",
-            "Clear steps make it easy to compare with your own working"
+            "Student-focused step-by-step algebra & calculus solver for checking your working"
           ],
           "subcategory_zh": "",
           "subcategory_en": "",
@@ -819,6 +890,9 @@
           "qr": "assets/deck/qr/symbolab-edc206baa10ce275.png"
         },
         {
+          "id": "desmos",
+          "origin": "featured-tool",
+          "track": "M0+M2",
           "zh": "Desmos",
           "en": "Desmos",
           "desc_zh": "免費線上圖形計算器，支援函數繪圖、動態滑桿、不等式、極座標等，介面直觀易用。",
@@ -826,12 +900,10 @@
           "url": "https://www.desmos.com/calculator",
           "host": "desmos.com/calculator",
           "points_zh": [
-            "免費圖形計算器，支援滑桿、不等式及極座標",
-            "適合課堂即時演示函數與圖像關係"
+            "免費高效圖形計算器（已整合於工作台），支援滑桿、不等式、極坐標與參數方程"
           ],
           "points_en": [
-            "Free graphing calculator with sliders, inequalities and polar plots",
-            "Ideal for live classroom demonstration of functions and graphs"
+            "Free graphing calculator (also embedded in Workbench) with sliders, inequalities & polar plots"
           ],
           "subcategory_zh": "",
           "subcategory_en": "",
@@ -839,6 +911,9 @@
           "qr": "assets/deck/qr/desmos-3011f73ae8fb25c5.png"
         },
         {
+          "id": "geogebra",
+          "origin": "featured-tool",
+          "track": "M0+M2",
           "zh": "GeoGebra",
           "en": "GeoGebra",
           "desc_zh": "動態數學軟件，集幾何、代數、統計和微積分於一身，支援 2D/3D 幾何構造及互動探索。",
@@ -846,12 +921,10 @@
           "url": "https://www.geogebra.org",
           "host": "geogebra.org",
           "points_zh": [
-            "幾何、代數、統計與微積分整合的動態軟件",
-            "支援 2D/3D 構作，適合探究與證明"
+            "動態 2D/3D 幾何與代數構作軟件（已整合於工作台），適合幾何探究與證明"
           ],
           "points_en": [
-            "Dynamic software uniting geometry, algebra, statistics and calculus",
-            "2D/3D construction supports exploration and proof"
+            "Dynamic 2D/3D geometry & algebra suite (also embedded in Workbench) for proof & inquiry"
           ],
           "subcategory_zh": "",
           "subcategory_en": "",
@@ -859,6 +932,9 @@
           "qr": "assets/deck/qr/geogebra-282f5c7e9dfd3062.png"
         },
         {
+          "id": "matlab",
+          "origin": "featured-tool",
+          "track": "M2",
           "zh": "MATLAB",
           "en": "MATLAB",
           "desc_zh": "數值計算軟件，廣泛用於工程及科學研究。支援矩陣運算、數值分析、數據可視化及程式設計。",
@@ -866,12 +942,10 @@
           "url": "https://www.mathworks.com/products/matlab.html",
           "host": "mathworks.com/products/matlab.html",
           "points_zh": [
-            "工程及科研常用的數值計算環境",
-            "矩陣運算、數值分析、可視化與程式設計"
+            "大學工程及科研標準數值計算環境，專長矩陣運算、模擬與演算法編程"
           ],
           "points_en": [
-            "Numerical computing environment used in engineering and research",
-            "Matrix computation, numerical analysis, visualisation and programming"
+            "University/engineering numerical computing environment for matrices, simulation & coding"
           ],
           "subcategory_zh": "",
           "subcategory_en": "",
@@ -879,6 +953,9 @@
           "qr": "assets/deck/qr/matlab-c1cfb216ec13d2d6.png"
         },
         {
+          "id": "maple",
+          "origin": "featured-tool",
+          "track": "M2",
           "zh": "Maple",
           "en": "Maple",
           "desc_zh": "符號計算系統，結合精確符號運算與數值計算，支援進階微積分、線性代數及文檔製作。",
@@ -886,12 +963,10 @@
           "url": "https://www.maplesoft.com/products/maple/",
           "host": "maplesoft.com/products/maple",
           "points_zh": [
-            "結合精確符號運算與數值計算的 CAS",
-            "適合進階微積分、線性代數及教材製作"
+            "結合精確符號運算（CAS）與數值分析的進階數學系統，適合教材與進階研究"
           ],
           "points_en": [
-            "CAS combining exact symbolic work with numerical computation",
-            "Suits advanced calculus, linear algebra and courseware authoring"
+            "Computer algebra system combining exact symbolic work & numerics for advanced study"
           ],
           "subcategory_zh": "",
           "subcategory_en": "",
@@ -899,6 +974,9 @@
           "qr": "assets/deck/qr/maple-77f9bcc13d0ad659.png"
         },
         {
+          "id": "mathway",
+          "origin": "featured-tool",
+          "track": "M0+M2",
           "zh": "Mathway",
           "en": "Mathway",
           "desc_zh": "AI 數學求解器，支援代數、幾何、三角、微積分、統計等多科目，介面簡潔，適合快速查詢。",
@@ -906,12 +984,10 @@
           "url": "https://www.mathway.com",
           "host": "mathway.com",
           "points_zh": [
-            "介面簡潔的 AI 解題器，覆蓋多個科目",
-            "適合快速查核，不建議取代完整解題訓練"
+            "介面簡潔的跨課題快速查核工具，適合核對最終答案而非取代完整推導"
           ],
           "points_en": [
-            "Clean AI solver covering many topics",
-            "Good for quick checks; not a substitute for full working practice"
+            "Quick multi-topic solver suited for checking final answers rather than replacing steps"
           ],
           "subcategory_zh": "",
           "subcategory_en": "",
@@ -919,6 +995,9 @@
           "qr": "assets/deck/qr/mathway-a0b9bb85c4fec632.png"
         },
         {
+          "id": "gmath",
+          "origin": "featured-tool",
+          "track": "M0+M2",
           "zh": "gMath",
           "en": "gMath",
           "desc_zh": "以 GeoGebra 製作的互動數學課件庫，涵蓋香港中學數學課程（初中至高中），由本地教師設計，供學生及教師免費使用。",
@@ -926,12 +1005,10 @@
           "url": "https://www.gmath.hk",
           "host": "gmath.hk",
           "points_zh": [
-            "本地教師設計的 GeoGebra 互動課件庫",
-            "覆蓋香港中學課程 S1–S6，免費供師生使用"
+            "香港本地教師製作的免費 GeoGebra 互動課件庫，涵蓋中一至中六完整課程"
           ],
           "points_en": [
-            "GeoGebra applet library designed by local teachers",
-            "Covers the HK secondary curriculum S1–S6, free for students and teachers"
+            "Free GeoGebra applet library built by HK teachers covering S1–S6 secondary maths"
           ],
           "subcategory_zh": "",
           "subcategory_en": "",
@@ -945,13 +1022,13 @@
     {
       "n": 1,
       "kind": "cover",
-      "title_zh": "Hub 全工具詳細指南",
-      "title_en": "A Complete Guide to Every Tool",
+      "title_zh": "Hub 全工具詳細指南（2026 統一升級版）",
+      "title_en": "A Complete Guide to Every Tool (2026 Unified Edition)",
       "zh": [
-        "37 個工具 · 4 大類別 · 中英對照"
+        "37 個工具 · 26 個頁內互動實驗室 · 335 項延伸資源 · 中英對照"
       ],
       "en": [
-        "37 tools · 4 categories · bilingual"
+        "37 tools · 26 bundled interactive labs · 335 Awesome Math resources"
       ]
     },
     {
@@ -965,90 +1042,73 @@
     {
       "n": 3,
       "kind": "overview",
-      "title_zh": "一覽：四層學習路徑",
-      "title_en": "At a glance",
+      "title_zh": "一覽：四層雙軌學習路徑",
+      "title_en": "At a glance: four layers",
       "zh": [
-        "相關學習資源：4 個工具",
-        "數學（必修）：14 個工具",
-        "數學 (M2)：11 個工具",
-        "其他數學工具：8 個工具"
+        "學習資源與平台：4 個工具",
+        "數學（M0 必修）：14 個工具",
+        "數學（M2 延伸）：11 個工具",
+        "其他國際數學工具：8 個工具"
       ],
       "en": [
-        "Related Learning Resources: 4 tools",
-        "Mathematics (Core): 14 tools",
-        "Mathematics (M2): 11 tools",
-        "Other Math Tools: 8 tools"
+        "Learning Resources & Platforms: 4 tools",
+        "Mathematics (M0 Core): 14 tools",
+        "Mathematics (M2 Extended): 11 tools",
+        "Other International Math Tools: 8 tools"
       ]
     },
     {
       "n": 4,
       "kind": "nav",
-      "title_zh": "如何使用 Hub",
-      "title_en": "How to use the Hub",
+      "title_zh": "如何使用統一單頁版 Maths Hub",
+      "title_en": "How to use the unified Maths Hub",
       "zh": [],
       "en": []
     },
     {
       "n": 5,
       "kind": "category",
-      "title_zh": "學習資源（1/4）",
-      "title_en": "Learning Resources (1/4)",
+      "title_zh": "學習資源與核心平台（1/4）",
+      "title_en": "Learning Resources & Core Platforms (1/4)",
       "zh": [
-        "DSE 數學詳細分析：2012–2026 必修卷一、卷二及 M2 題目資料庫"
+        "DSE 數學詳細分析：涵蓋 2012–2026 必修卷一、卷二 MC 及 M2 歷屆試題得分率與 A–D 選項分布"
       ],
       "en": [
-        "DSE Math Past Papers: Database of 2012–2026 Core Paper 1, Paper 2 and M2 questions"
+        "DSE Math Past Papers: 2012–2026 Core Paper 1, Paper 2 MC & M2 score rates and A–D option distributions"
       ],
       "section_id": "resources",
       "subcategory_zh": "",
       "tools": [
-        "https://dsemathshubstat.kingaihome.org"
+        "https://kingtmc314.github.io/maths-hub/apps/dse-math-hub/index.html"
       ]
     },
     {
       "n": 6,
       "kind": "category",
-      "title_zh": "學習資源（2/4）",
-      "title_en": "Learning Resources (2/4)",
+      "title_zh": "學習資源與核心平台（2/4）",
+      "title_en": "Learning Resources & Core Platforms (2/4)",
       "zh": [
-        "數學飛鷹計劃：數學飛鷹計劃：動畫拆解思路與原創 DSE 風格練習"
+        "DualCalc 計算機工作室：100% 原裝 Casio fx-50FH II／fx-3650P II 實機面板、零走位按鍵及準確真機運算次序"
       ],
       "en": [
-        "Mathematics Enrichment Scheme: Mathematics Enrichment Scheme: animated explanations and original DSE-style practice"
+        "DualCalc Calculator Workbench: 100% authentic Casio fx-50FH II / fx-3650P II faceplate, calibrated keys & exact key-order logic"
       ],
       "section_id": "resources",
       "subcategory_zh": "",
       "tools": [
-        "https://matheagle.kingaihome.org"
+        "https://kingtmc314.github.io/maths-hub/apps/dualcalc/index.html"
       ]
     },
     {
       "n": 7,
       "kind": "category",
-      "title_zh": "學習資源（3/4）",
-      "title_en": "Learning Resources (3/4)",
+      "title_zh": "學習資源與核心平台（3/4）",
+      "title_en": "Learning Resources & Core Platforms (3/4)",
       "zh": [
-        "DualCalc 計算機工作室：fx-50FH II／fx-3650P II 雙機按鍵模擬、逐步教學及計算紀錄"
+        "HKDSE 核心題型訓練：【保留原址】15 個必修核心課題、45 個動畫例題；逐步推導與常見失誤提示"
       ],
       "en": [
-        "DualCalc Calculator Workbench: Two-model keypad simulation, guided demos and calculation history for fx-50FH II / fx-3650P II"
-      ],
-      "section_id": "resources",
-      "subcategory_zh": "",
-      "tools": [
-        "https://mathcalc.kingaihome.org/"
-      ]
-    },
-    {
-      "n": 8,
-      "kind": "category",
-      "title_zh": "學習資源（4/4）",
-      "title_en": "Learning Resources (4/4)",
-      "zh": [
-        "HKDSE 核心題型訓練：15 個必修核心課題、45 個動畫例題；逐步推導與常見失誤提示"
-      ],
-      "en": [
-        "HKDSE Core Topics Training: 15 selected Core topics and 45 animated examples, with steps and exam-trap hints"
+        "HKDSE Core Topics Training: [Original URL] 15 Core topics & 45 animated examples with step-by-step hints & exam traps"
       ],
       "section_id": "resources",
       "subcategory_zh": "",
@@ -1057,372 +1117,440 @@
       ]
     },
     {
-      "n": 9,
+      "n": 8,
       "kind": "category",
-      "title_zh": "必修 · 代數（1/6）",
-      "title_en": "Core · Algebra (1/6)",
+      "title_zh": "學習資源與核心平台（4/4）",
+      "title_en": "Learning Resources & Core Platforms (4/4)",
       "zh": [
-        "百分法實驗室：百分數、百分比變化、折扣、利潤與簡單利息"
+        "數學飛鷹計劃：【保留原址】數學飛鷹計劃：動畫拆解解題思路與原創 DSE 風格題目練習"
       ],
       "en": [
-        "Percentage Lab: Percentages, percentage change, discount, profit and simple interest"
+        "Mathematics Enrichment Scheme: [Original URL] Mathematics Enrichment Scheme with animated concepts & original DSE drills"
+      ],
+      "section_id": "resources",
+      "subcategory_zh": "",
+      "tools": [
+        "https://matheagle.kingaihome.org"
+      ]
+    },
+    {
+      "n": 9,
+      "kind": "category",
+      "title_zh": "M0 必修 · 代數與函數（1/6）",
+      "title_en": "M0 Core · Algebra & Functions (1/6)",
+      "zh": [
+        "百分法實驗室：教科書級視覺化百分法工作室：折扣、盈利／虧蝕、增減幅、單利息與複利息"
+      ],
+      "en": [
+        "Percentage Lab: Textbook-grade percentage studio covering discount, profit/loss, change & simple/compound interest"
       ],
       "section_id": "core",
       "subcategory_zh": "代數",
       "tools": [
-        "https://percentlab.kingaihome.org/"
+        "https://kingtmc314.github.io/maths-hub/apps/percentage-lab/index.html"
       ]
     },
     {
       "n": 10,
       "kind": "category",
-      "title_zh": "必修 · 代數（2/6）",
-      "title_en": "Core · Algebra (2/6)",
+      "title_zh": "M0 必修 · 代數與函數（2/6）",
+      "title_en": "M0 Core · Algebra & Functions (2/6)",
       "zh": [
-        "圖像變換：平移、反射、伸縮及組合變換四類操作"
+        "圖像變換：涵蓋平移、反射、伸縮及組合變換，即時連結 y = a·f(b(x−h)) + k 各參數作用"
       ],
       "en": [
-        "Graph Transformations: Translation, reflection, stretch and combined transformations"
+        "Graph Transformations: Translation, reflection, dilation & combined maps linked to y = a·f(b(x−h)) + k"
       ],
       "section_id": "core",
       "subcategory_zh": "代數",
       "tools": [
-        "https://dsegraphtransformation.kingaihome.org"
+        "https://kingtmc314.github.io/maths-hub/apps/graph-transformations/index.html"
       ]
     },
     {
       "n": 11,
       "kind": "category",
-      "title_zh": "必修 · 代數（3/6）",
-      "title_en": "Core · Algebra (3/6)",
+      "title_zh": "M0 必修 · 代數與函數（3/6）",
+      "title_en": "M0 Core · Algebra & Functions (3/6)",
       "zh": [
-        "二次函數實驗室：互動拋物線，即時顯示頂點、對稱軸、根及截距"
+        "二次函數實驗室：升級視覺化拋物線工作室：一般式、頂點式與因式分解式三態同步切換"
       ],
       "en": [
-        "Quadratic Functions Lab: Interactive parabola showing vertex, axis, roots and intercepts live"
+        "Quadratic Functions Lab: Redesigned parabola studio syncing standard, vertex and factored forms in real time"
       ],
       "section_id": "core",
       "subcategory_zh": "代數",
       "tools": [
-        "https://quadraticfunctions.kingaihome.org/"
+        "https://kingtmc314.github.io/maths-hub/apps/quadratic-lab/index.html"
       ]
     },
     {
       "n": 12,
       "kind": "category",
-      "title_zh": "必修 · 代數（4/6）",
-      "title_en": "Core · Algebra (4/6)",
+      "title_zh": "M0 必修 · 代數與函數（4/6）",
+      "title_en": "M0 Core · Algebra & Functions (4/6)",
       "zh": [
-        "多項式動態實驗室：多項式展開、因式分解與根的互動實驗"
+        "多項式動態實驗室：支援多項式長除法、餘式定理、因式定理、因式分解及實根圖像即時聯動"
       ],
       "en": [
-        "Polynomial DSE Lab: Interactive expansion, factorisation and roots of polynomials"
+        "Polynomial DSE Lab: Polynomial long division, remainder/factor theorems, factorisation & real-root graphing"
       ],
       "section_id": "core",
       "subcategory_zh": "代數",
       "tools": [
-        "https://polynomial-dse.kingaihome.org/"
+        "https://kingtmc314.github.io/maths-hub/apps/polynomial-lab/index.html"
       ]
     },
     {
       "n": 13,
       "kind": "category",
-      "title_zh": "必修 · 代數（5/6）",
-      "title_en": "Core · Algebra (5/6)",
+      "title_zh": "M0 必修 · 代數與函數（5/6）",
+      "title_en": "M0 Core · Algebra & Functions (5/6)",
       "zh": [
-        "MathFlow｜數學動畫實驗室：以動畫呈現幾何與代數概念的形成過程"
+        "MathFlow｜數學動畫實驗室：以動態幾何與代數動畫呈現核心定理的形成過程，可自由暫停及微調參數"
       ],
       "en": [
-        "MathFlow | Maths Animation Lab: Animations reveal how geometric and algebraic ideas form"
+        "MathFlow | Maths Animation Lab: Dynamic geometry and algebra animations showing how core theorems emerge step by step"
       ],
       "section_id": "core",
       "subcategory_zh": "代數",
       "tools": [
-        "https://mathflow.kingaihome.org/"
+        "https://kingtmc314.github.io/maths-hub/apps/mathflow/index.html"
       ]
     },
     {
       "n": 14,
       "kind": "category",
-      "title_zh": "必修 · 代數（6/6）",
-      "title_en": "Core · Algebra (6/6)",
+      "title_zh": "M0 必修 · 代數與函數（6/6）",
+      "title_en": "M0 Core · Algebra & Functions (6/6)",
       "zh": [
-        "線性規劃：輸入不等式限制，自動繪出可行域"
+        "線性規劃：全新視覺化線性規劃工作室：輸入多組不等式限制即繪出清晰可行域與邊界線"
       ],
       "en": [
-        "Linear Programming: Enter inequality constraints to plot the feasible region"
+        "Linear Programming: Redesigned LP studio plotting inequality half-planes, boundary lines & feasible regions"
       ],
       "section_id": "core",
       "subcategory_zh": "代數",
       "tools": [
-        "https://dselinearprog.kingaihome.org"
+        "https://kingtmc314.github.io/maths-hub/apps/linear-programming/index.html"
       ]
     },
     {
       "n": 15,
       "kind": "category",
-      "title_zh": "必修 · 統計與概率（1/3）",
-      "title_en": "Core · Statistics & Probability (1/3)",
+      "title_zh": "M0 必修 · 統計與概率（1/3）",
+      "title_en": "M0 Core · Statistics & Probability (1/3)",
       "zh": [
-        "StatSpace 統計實驗室：輸入或選用數據集，即時生成圖表"
+        "StatSpace 統計實驗室：升級版統計實驗室：輸入或載入數據集即同步繪製框線圖、直方圖、幹葉圖與累積頻數曲線"
       ],
       "en": [
-        "StatSpace Statistics Lab: Enter or load a data set and generate charts instantly"
+        "StatSpace Statistics Lab: Upgraded stats studio plotting box-plots, histograms, stem-and-leaf & cumulative curves"
       ],
       "section_id": "core",
       "subcategory_zh": "統計",
       "tools": [
-        "https://stats-view-dse.kingaihome.org/"
+        "https://kingtmc314.github.io/maths-hub/apps/statspace/index.html"
       ]
     },
     {
       "n": 16,
       "kind": "category",
-      "title_zh": "必修 · 統計與概率（2/3）",
-      "title_en": "Core · Statistics & Probability (2/3)",
+      "title_zh": "M0 必修 · 統計與概率（2/3）",
+      "title_en": "M0 Core · Statistics & Probability (2/3)",
       "zh": [
-        "排列、組合及概率：五步引導：選情境、設數量、選動作、加條件、看結果"
+        "排列、組合及概率：視覺化排列組合與概率工作室：情境引導建立 P(n,r)、C(n,r) 與分步乘法原理"
       ],
       "en": [
-        "Permutation, Combination & Probability: Five guided steps: scenario, quantities, operation, conditions, result"
+        "Permutation, Combination & Probability: Visual P&C and probability studio linking scenarios to P(n,r), C(n,r) & multiplication rule"
       ],
       "section_id": "core",
       "subcategory_zh": "統計",
       "tools": [
-        "https://kingtmc314.github.io/dse-pc-prob-calculator/"
+        "https://kingtmc314.github.io/maths-hub/apps/pc-probability/index.html"
       ]
     },
     {
       "n": 17,
       "kind": "category",
-      "title_zh": "必修 · 統計與概率（3/3）",
-      "title_en": "Core · Statistics & Probability (3/3)",
+      "title_zh": "M0 必修 · 統計與概率（3/3）",
+      "title_en": "M0 Core · Statistics & Probability (3/3)",
       "zh": [
-        "生活化概率與期望值模擬器：以生活化情境設定各結果及其概率"
+        "生活化概率與期望值模擬器：全新 HKJC 直播級「3D 物理六合彩攪珠機」：真實彩球翻滾、中央管抽出及開獎後重力落底"
       ],
       "en": [
-        "Probability & EV Simulator: Set outcomes and probabilities in everyday scenarios"
+        "Probability & EV Simulator: Upgraded HKJC-style 3D physics Mark Six machine with live tumbling, tube lift & gravity settle"
       ],
       "section_id": "core",
       "subcategory_zh": "統計",
       "tools": [
-        "https://furtherprob.kingaihome.org/"
+        "https://kingtmc314.github.io/maths-hub/apps/probability-ev/index.html"
       ]
     },
     {
       "n": 18,
       "kind": "category",
-      "title_zh": "必修 · 幾何、空間與度量（1/5）",
-      "title_en": "Core · Geometry, Space & Measurement (1/5)",
+      "title_zh": "M0 必修 · 幾何、空間與度量（1/5）",
+      "title_en": "M0 Core · Geometry, Space & Measurement (1/5)",
       "zh": [
-        "三角計算器（2D & 3D）：先建底面（三角、四邊、五邊、六邊形），再升成立體"
+        "三角計算器（2D & 3D）：全新 60fps 極速優化 2D/3D 三角工作室：零卡頓旋轉立體、即時拖曳頂點改形"
       ],
       "en": [
-        "Trigonometry Calculator (2D & 3D): Build the base polygon first, then elevate the figure into 3D"
+        "Trigonometry Calculator (2D & 3D): 60fps performance-optimised 2D/3D trig studio with lag-free 3D orbiting & vertex dragging"
       ],
       "section_id": "core",
       "subcategory_zh": "幾何、空間與度量",
       "tools": [
-        "https://dse2d3dtrigo.kingaihome.org"
+        "https://kingtmc314.github.io/maths-hub/apps/trigonometry-2d-3d/index.html"
       ]
     },
     {
       "n": 19,
       "kind": "category",
-      "title_zh": "必修 · 幾何、空間與度量（2/5）",
-      "title_en": "Core · Geometry, Space & Measurement (2/5)",
+      "title_zh": "M0 必修 · 幾何、空間與度量（2/5）",
+      "title_en": "M0 Core · Geometry, Space & Measurement (2/5)",
       "zh": [
-        "軌跡實驗室：拖動動點，觀察軌跡如何形成"
+        "圓的幾何性質：升級版動態圓幾何工作室：涵蓋圓心角、圓周角、圓內接四邊形、弦與交錯弓形角"
       ],
       "en": [
-        "Locus Lab: Drag the moving point and watch the locus form"
+        "Circle Geometry Lab: Upgraded interactive circle studio: central/inscribed angles, cyclic quads, chords & tangents"
       ],
       "section_id": "core",
       "subcategory_zh": "幾何、空間與度量",
       "tools": [
-        "https://kingtmc314.github.io/locus-lab/"
+        "https://kingtmc314.github.io/maths-hub/apps/circle-geometry/index.html"
       ]
     },
     {
       "n": 20,
       "kind": "category",
-      "title_zh": "必修 · 幾何、空間與度量（3/5）",
-      "title_en": "Core · Geometry, Space & Measurement (3/5)",
+      "title_zh": "M0 必修 · 幾何、空間與度量（3/5）",
+      "title_en": "M0 Core · Geometry, Space & Measurement (3/5)",
       "zh": [
-        "圓的幾何性質：圓心角、圓周角、弦、切線的互動圖形"
+        "演繹幾何實驗室：視覺化演繹幾何工作室：針對全等、相似三角形、平行線角及四邊形性質互動探究"
       ],
       "en": [
-        "Circle Geometry Lab: Interactive figures for central/inscribed angles, chords and tangents"
+        "Deductive Geometry Lab: Visual deductive geometry lab for congruence, similarity, parallel lines & quadrilaterals"
       ],
       "section_id": "core",
       "subcategory_zh": "幾何、空間與度量",
       "tools": [
-        "https://kingtmc314.github.io/circle-geometry/?v=20261125"
+        "https://kingtmc314.github.io/maths-hub/apps/deductive-geometry/index.html"
       ]
     },
     {
       "n": 21,
       "kind": "category",
-      "title_zh": "必修 · 幾何、空間與度量（4/5）",
-      "title_en": "Core · Geometry, Space & Measurement (4/5)",
+      "title_zh": "M0 必修 · 幾何、空間與度量（4/5）",
+      "title_en": "M0 Core · Geometry, Space & Measurement (4/5)",
       "zh": [
-        "立體切面實驗室：立體圖形與展開圖互相對照，理解各面的組成"
+        "立體切面實驗室：3D 立體圖形與 2D 展開圖即時聯動，支援圓柱、圓錐、球體、棱柱及棱錐"
       ],
       "en": [
-        "Mensuration Net Lab: Compare solids with their nets to see how faces combine"
+        "Mensuration Net Lab: Synchronised 3D solids and 2D nets covering cylinders, cones, spheres, prisms & pyramids"
       ],
       "section_id": "core",
       "subcategory_zh": "幾何、空間與度量",
       "tools": [
-        "https://mensuration-net.kingaihome.org/"
+        "https://kingtmc314.github.io/maths-hub/apps/mensuration-net/index.html"
       ]
     },
     {
       "n": 22,
       "kind": "category",
-      "title_zh": "必修 · 幾何、空間與度量（5/5）",
-      "title_en": "Core · Geometry, Space & Measurement (5/5)",
+      "title_zh": "M0 必修 · 幾何、空間與度量（5/5）",
+      "title_en": "M0 Core · Geometry, Space & Measurement (5/5)",
       "zh": [
-        "演繹幾何實驗室：以互動圖形及邏輯推理探索幾何定理、角度關係及證明步驟，將觀察轉化為嚴謹的演繹幾何論證。"
+        "軌跡實驗室：【原版保留豁免】拖動動點即時描繪軌跡，涵蓋定點、定線、等距及角平分線條件"
       ],
       "en": [
-        "Deductive Geometry Lab: Explore geometric theorems, angle relationships and proof steps through interactive figures and logical reasoning, turning observations into rigorous deductive arguments."
+        "Locus Lab: [Preserved Original] Drag the moving point to trace loci under point, line & distance rules"
       ],
       "section_id": "core",
       "subcategory_zh": "幾何、空間與度量",
       "tools": [
-        "https://deductivegeo.kingaihome.org"
+        "https://kingtmc314.github.io/maths-hub/apps/locus-lab/index.html"
       ]
     },
     {
       "n": 23,
       "kind": "category",
-      "title_zh": "M2 · 基礎（1/2）",
-      "title_en": "M2 · Foundation (1/2)",
+      "title_zh": "M2 延伸 · 三角與級數（1/2）",
+      "title_en": "M2 Extended · Trigonometry & Series (1/2)",
       "zh": [
-        "M2 三角實驗室：正弦、餘弦、正切圖像的週期、振幅與平移"
+        "M2 三角實驗室：專為 M2 設計的三角函數與恆等式工作室：複角、倍角、半角與和差化積公式視覺化"
       ],
       "en": [
-        "M2 Trig Lab: Period, amplitude and translations of sine, cosine and tangent graphs"
+        "M2 Trig Lab: M2 trigonometry studio visualising compound, double, half-angle & sum-to-product identities"
       ],
       "section_id": "m2",
       "subcategory_zh": "基礎",
       "tools": [
-        "https://kingtmc314.github.io/m2-trig-lab/"
+        "https://kingtmc314.github.io/maths-hub/apps/m2-trig-lab/index.html"
       ]
     },
     {
       "n": 24,
       "kind": "category",
-      "title_zh": "M2 · 基礎（2/2）",
-      "title_en": "M2 · Foundation (2/2)",
+      "title_zh": "M2 延伸 · 三角與級數（2/2）",
+      "title_en": "M2 Extended · Trigonometry & Series (2/2)",
       "zh": [
-        "級數與歸納法計算器：輸入上下限及通項，推導 Σf(r) 的封閉式"
+        "級數與歸納法計算器：升級版級數求和與數學歸納法工作室：自動推導 Σf(r) 封閉公式與裂項相消過程"
       ],
       "en": [
-        "Series and Induction Calculator: Enter limits and general term to derive a closed form for Σf(r)"
+        "Series and Induction Calculator: Redesigned series & induction studio deriving closed forms for Σf(r) and telescoping sums"
       ],
       "section_id": "m2",
       "subcategory_zh": "基礎",
       "tools": [
-        "https://miseriescalc.kingaihome.org"
+        "https://kingtmc314.github.io/maths-hub/apps/series-induction/index.html"
       ]
     },
     {
       "n": 25,
       "kind": "category",
-      "title_zh": "M2 · 代數（1/5）",
-      "title_en": "M2 · Algebra (1/5)",
+      "title_zh": "M2 延伸 · 線性代數與圓錐曲線（1/5）",
+      "title_en": "M2 Extended · Linear Algebra & Conics (1/5)",
       "zh": [
-        "線性代數實驗室：加減、純量乘、矩陣乘、轉置及行列式（逐步展開）"
+        "線性代數實驗室：升級版 M2 線性代數統一工作室：一站涵蓋聯立方程組、矩陣運算及 3D 向量幾何"
       ],
       "en": [
-        "Linear Algebra Lab: Add/subtract, scalar multiply, matrix product, transpose, determinant by expansion"
+        "Linear Algebra Lab: Redesigned unified M2 Linear Algebra studio uniting systems, matrices and 3D vectors"
       ],
       "section_id": "m2",
       "subcategory_zh": "代數",
       "tools": [
-        "https://dsem2linearalgebra.kingaihome.org"
+        "https://kingtmc314.github.io/maths-hub/apps/linear-algebra-lab/index.html"
       ]
     },
     {
       "n": 26,
       "kind": "category",
-      "title_zh": "M2 · 代數（2/5）",
-      "title_en": "M2 · Algebra (2/5)",
+      "title_zh": "M2 延伸 · 線性代數與圓錐曲線（2/5）",
+      "title_en": "M2 Extended · Linear Algebra & Conics (2/5)",
       "zh": [
-        "聯立方程組：以互動方式建立及求解二元或三元線性方程組，逐步展示消元、代入及解的幾何意義，適合 M2 線性代數基礎學習。"
+        "聯立方程組：專注 3 元一次聯立方程組（Ax = b）：高斯消元行化簡、Cramer 法則與行列式判別"
       ],
       "en": [
-        "Systems of Equations: Build and solve systems of two or three linear equations interactively, with step-by-step elimination, substitution and geometric interpretation for M2 linear algebra."
+        "Systems of Equations: 3-variable linear systems (Ax = b) with Gaussian elimination, Cramer's rule & det(A) tests"
       ],
       "section_id": "m2",
       "subcategory_zh": "代數",
       "tools": [
-        "https://kingtmc314.github.io/linear-algebra-lab/apps/systems-of-equations/"
+        "https://kingtmc314.github.io/maths-hub/apps/linear-algebra-lab/index.html#/system"
       ]
     },
     {
       "n": 27,
       "kind": "category",
-      "title_zh": "M2 · 代數（3/5）",
-      "title_en": "M2 · Algebra (3/5)",
+      "title_zh": "M2 延伸 · 線性代數與圓錐曲線（3/5）",
+      "title_en": "M2 Extended · Linear Algebra & Conics (3/5)",
       "zh": [
-        "矩陣實驗室：探索矩陣的加減、純量乘法、矩陣乘法、轉置、行列式及逆矩陣，配合逐步計算理解 M2 矩陣運算。"
+        "矩陣實驗室：支援 2×2 與 3×3 矩陣加減乘、轉置、餘子式展開行列式、伴隨矩陣與逆矩陣"
       ],
       "en": [
-        "Matrices Lab: Explore matrix addition, scalar and matrix multiplication, transpose, determinants and inverses with step-by-step M2 calculations."
+        "Matrices Lab: 2×2 & 3×3 matrix operations, cofactor determinant expansion, adjugate & exact inverse"
       ],
       "section_id": "m2",
       "subcategory_zh": "代數",
       "tools": [
-        "https://kingtmc314.github.io/linear-algebra-lab/apps/matrices/"
+        "https://kingtmc314.github.io/maths-hub/apps/linear-algebra-lab/index.html#/matrix"
       ]
     },
     {
       "n": 28,
       "kind": "category",
-      "title_zh": "M2 · 代數（4/5）",
-      "title_en": "M2 · Algebra (4/5)",
+      "title_zh": "M2 延伸 · 線性代數與圓錐曲線（4/5）",
+      "title_en": "M2 Extended · Linear Algebra & Conics (4/5)",
       "zh": [
-        "向量實驗室：以圖像及代數表示探索向量的加法、純量乘法、內積及線性組合，連結 M2 向量運算與幾何意義。"
+        "向量實驗室：互動 3D 向量坐標系：動態繪製向量加減、點積投影、叉積法向量與平行四邊形面積"
       ],
       "en": [
-        "Vectors Lab: Explore vector addition, scalar multiplication, dot products and linear combinations visually and algebraically, connecting M2 operations with geometry."
+        "Vectors Lab: Interactive 3D vector space plotting sums, dot-product projections, cross products & areas"
       ],
       "section_id": "m2",
       "subcategory_zh": "代數",
       "tools": [
-        "https://kingtmc314.github.io/linear-algebra-lab/apps/vector/"
+        "https://kingtmc314.github.io/maths-hub/apps/linear-algebra-lab/index.html#/vector"
       ]
     },
     {
       "n": 29,
       "kind": "category",
-      "title_zh": "M2 · 代數（5/5）",
-      "title_en": "M2 · Algebra (5/5)",
+      "title_zh": "M2 延伸 · 線性代數與圓錐曲線（5/5）",
+      "title_en": "M2 Extended · Linear Algebra & Conics (5/5)",
       "zh": [
-        "圓錐曲線視覺化工作室：同步 3D 雙圓錐切割與 2D 曲線：圓、橢圓、拋物線及雙曲線"
+        "圓錐曲線視覺化工作室：同步 3D 雙圓錐切割與 2D 曲線：圓、橢圓、拋物線及雙曲線即時互動演變"
       ],
       "en": [
-        "Conic Sections Studio: Synchronised 3D cone cuts and 2D circle, ellipse, parabola and hyperbola"
+        "Conic Sections Studio: Synchronised 3D double-cone slicing & 2D circle, ellipse, parabola and hyperbola graphs"
       ],
       "section_id": "m2",
       "subcategory_zh": "代數",
       "tools": [
-        "https://kingtmc314.github.io/conic-sections-visualizer/"
+        "https://kingtmc314.github.io/maths-hub/apps/conic-sections/index.html"
       ]
     },
     {
       "n": 30,
       "kind": "category",
-      "title_zh": "M2 · 微積分（1/4）",
-      "title_en": "M2 · Calculus (1/4)",
+      "title_zh": "M2 延伸 · 微積分與應用（1/4）",
+      "title_en": "M2 Extended · Calculus & Applications (1/4)",
       "zh": [
-        "DSE M2 微積分遊戲：分階段遊戲任務，涵蓋微分、積分及曲線分析"
+        "微分與曲線描繪：自動符號求導 f′(x)、f″(x)，找出臨界點、極大／極小值、拐點與全部漸近線"
       ],
       "en": [
-        "DSE M2 Calculus Game: Staged game missions covering differentiation, integration and curve analysis"
+        "Differentiation and Curve Sketching: Symbolic f′(x) and f″(x) locating stationary points, extrema, inflexions & asymptotes"
+      ],
+      "section_id": "m2",
+      "subcategory_zh": "微積分",
+      "tools": [
+        "https://kingtmc314.github.io/maths-hub/apps/curve-analyzer/index.html"
+      ]
+    },
+    {
+      "n": 31,
+      "kind": "category",
+      "title_zh": "M2 延伸 · 微積分與應用（2/4）",
+      "title_en": "M2 Extended · Calculus & Applications (2/4)",
+      "zh": [
+        "積分：面積與體積：升級版定積分幾何工作室：計算曲線與軸、兩曲線圍成面積及繞軸旋轉體體積"
+      ],
+      "en": [
+        "Integration: Area and Volume: Upgraded definite-integral studio for areas between curves and volumes of revolution"
+      ],
+      "section_id": "m2",
+      "subcategory_zh": "微積分",
+      "tools": [
+        "https://kingtmc314.github.io/maths-hub/apps/integcalc-lab/index.html"
+      ]
+    },
+    {
+      "n": 32,
+      "kind": "category",
+      "title_zh": "M2 延伸 · 微積分與應用（3/4）",
+      "title_en": "M2 Extended · Calculus & Applications (3/4)",
+      "zh": [
+        "不定積分與定積分：升級版 M2 不定積分與定積分工作室：換元法、分部積分、三角代換與部分分式逐步推導"
+      ],
+      "en": [
+        "Indefinite & Definite Integration: Upgraded M2 integration studio: substitution, parts, trig substitution & partial fractions"
+      ],
+      "section_id": "m2",
+      "subcategory_zh": "微積分",
+      "tools": [
+        "https://kingtmc314.github.io/maths-hub/apps/integral-calculator/index.html"
+      ]
+    },
+    {
+      "n": 33,
+      "kind": "category",
+      "title_zh": "M2 延伸 · 微積分與應用（4/4）",
+      "title_en": "M2 Extended · Calculus & Applications (4/4)",
+      "zh": [
+        "DSE M2 微積分遊戲：【保留原址】遊戲化 M2 微積分關卡：涵蓋微分規則、定／不定積分及曲線分析挑戰"
+      ],
+      "en": [
+        "DSE M2 Calculus Game: [Original URL] Gamified M2 calculus missions covering differentiation, integration & curves"
       ],
       "section_id": "m2",
       "subcategory_zh": "微積分",
@@ -1431,80 +1559,29 @@
       ]
     },
     {
-      "n": 31,
-      "kind": "category",
-      "title_zh": "M2 · 微積分（2/4）",
-      "title_en": "M2 · Calculus (2/4)",
-      "zh": [
-        "微分與曲線描繪：自動計算 f′(x)、f″(x) 及臨界點"
-      ],
-      "en": [
-        "Differentiation and Curve Sketching: Auto-computes f′(x), f″(x) and critical points"
-      ],
-      "section_id": "m2",
-      "subcategory_zh": "微積分",
-      "tools": [
-        "https://kingtmc314.github.io/curve-analyzer/"
-      ]
-    },
-    {
-      "n": 32,
-      "kind": "category",
-      "title_zh": "M2 · 微積分（3/4）",
-      "title_en": "M2 · Calculus (3/4)",
-      "zh": [
-        "積分：面積與體積：計算曲線圍成的面積及旋轉體體積"
-      ],
-      "en": [
-        "Integration: Area and Volume: Computes areas between curves and volumes of revolution"
-      ],
-      "section_id": "m2",
-      "subcategory_zh": "微積分",
-      "tools": [
-        "https://kingtmc314.github.io/integcalc-lab/"
-      ]
-    },
-    {
-      "n": 33,
-      "kind": "category",
-      "title_zh": "M2 · 微積分（4/4）",
-      "title_en": "M2 · Calculus (4/4)",
-      "zh": [
-        "不定積分與定積分：不定積分逐步反微分，答案含積分常數 C"
-      ],
-      "en": [
-        "Indefinite & Definite Integration: Step-by-step anti-differentiation with the constant C included"
-      ],
-      "section_id": "m2",
-      "subcategory_zh": "微積分",
-      "tools": [
-        "https://kingtmc314.github.io/integral-calculator-students/"
-      ]
-    },
-    {
       "n": 34,
       "kind": "category",
-      "title_zh": "其他數學工具",
-      "title_en": "Other Mathematics Tools",
+      "title_zh": "其他國際數學工具",
+      "title_en": "Other International Math Tools",
       "zh": [
-        "Wolfram Alpha：自然語言輸入，涵蓋方程、微積分、線性代數及統計",
-        "Symbolab：以學生為本的逐步解答，涵蓋代數至微積分",
-        "Desmos：免費圖形計算器，支援滑桿、不等式及極座標",
-        "GeoGebra：幾何、代數、統計與微積分整合的動態軟件",
-        "MATLAB：工程及科研常用的數值計算環境",
-        "Maple：結合精確符號運算與數值計算的 CAS",
-        "Mathway：介面簡潔的 AI 解題器，覆蓋多個科目",
-        "gMath：本地教師設計的 GeoGebra 互動課件庫"
+        "Wolfram Alpha：自然語言符號與數值計算引擎，涵蓋方程、微積分、線性代數及統計驗證",
+        "Symbolab：以學生為本的逐步代數與微積分求解平台，方便比對自己的解題步驟",
+        "Desmos：免費高效圖形計算器（已整合於工作台），支援滑桿、不等式、極坐標與參數方程",
+        "GeoGebra：動態 2D/3D 幾何與代數構作軟件（已整合於工作台），適合幾何探究與證明",
+        "MATLAB：大學工程及科研標準數值計算環境，專長矩陣運算、模擬與演算法編程",
+        "Maple：結合精確符號運算（CAS）與數值分析的進階數學系統，適合教材與進階研究",
+        "Mathway：介面簡潔的跨課題快速查核工具，適合核對最終答案而非取代完整推導",
+        "gMath：香港本地教師製作的免費 GeoGebra 互動課件庫，涵蓋中一至中六完整課程"
       ],
       "en": [
-        "Wolfram Alpha: Natural-language input across equations, calculus, linear algebra and statistics",
-        "Symbolab: Student-oriented step-by-step solutions from algebra to calculus",
-        "Desmos: Free graphing calculator with sliders, inequalities and polar plots",
-        "GeoGebra: Dynamic software uniting geometry, algebra, statistics and calculus",
-        "MATLAB: Numerical computing environment used in engineering and research",
-        "Maple: CAS combining exact symbolic work with numerical computation",
-        "Mathway: Clean AI solver covering many topics",
-        "gMath: GeoGebra applet library designed by local teachers"
+        "Wolfram Alpha: Natural-language symbolic/numeric engine for equations, calculus, linear algebra & stats",
+        "Symbolab: Student-focused step-by-step algebra & calculus solver for checking your working",
+        "Desmos: Free graphing calculator (also embedded in Workbench) with sliders, inequalities & polar plots",
+        "GeoGebra: Dynamic 2D/3D geometry & algebra suite (also embedded in Workbench) for proof & inquiry",
+        "MATLAB: University/engineering numerical computing environment for matrices, simulation & coding",
+        "Maple: Computer algebra system combining exact symbolic work & numerics for advanced study",
+        "Mathway: Quick multi-topic solver suited for checking final answers rather than replacing steps",
+        "gMath: Free GeoGebra applet library built by HK teachers covering S1–S6 secondary maths"
       ]
     },
     {
@@ -1527,33 +1604,37 @@
         "GeoGebra: scan or click to open the tool"
       ],
       "tools": [
-        "https://www.wolframalpha.com",
+        "https://www.wolframalpha.com/",
         "https://www.symbolab.com",
         "https://www.desmos.com/calculator",
         "https://www.geogebra.org"
       ],
       "qr_tools": [
         {
+          "id": "wolfram-alpha",
+          "origin": "featured-tool",
+          "track": "M0+M2",
           "zh": "Wolfram Alpha",
           "en": "Wolfram Alpha",
           "desc_zh": "通用計算引擎，支援方程求解、積分、微分、線性代數、統計等多個領域，自然語言輸入。",
           "desc_en": "Universal computational engine supporting equation solving, integration, differentiation, linear algebra, statistics and more with natural language input.",
-          "url": "https://www.wolframalpha.com",
+          "url": "https://www.wolframalpha.com/",
           "host": "wolframalpha.com",
           "points_zh": [
-            "自然語言輸入，涵蓋方程、微積分、線性代數及統計",
-            "適合驗證答案及延伸探究，不直接代替解題步驟"
+            "自然語言符號與數值計算引擎，涵蓋方程、微積分、線性代數及統計驗證"
           ],
           "points_en": [
-            "Natural-language input across equations, calculus, linear algebra and statistics",
-            "Best for checking answers and extending inquiry, not replacing working"
+            "Natural-language symbolic/numeric engine for equations, calculus, linear algebra & stats"
           ],
           "subcategory_zh": "",
           "subcategory_en": "",
           "shot": null,
-          "qr": "assets/deck/qr/wolfram-alpha-48f18675bbe35792.png"
+          "qr": "assets/deck/qr/wolfram-alpha-c2af766ae05532ce.png"
         },
         {
+          "id": "symbolab",
+          "origin": "featured-tool",
+          "track": "M0+M2",
           "zh": "Symbolab",
           "en": "Symbolab",
           "desc_zh": "專為學生設計的數學問題求解器，提供詳細逐步解答，涵蓋代數、微積分、矩陣、統計等。",
@@ -1561,12 +1642,10 @@
           "url": "https://www.symbolab.com",
           "host": "symbolab.com",
           "points_zh": [
-            "以學生為本的逐步解答，涵蓋代數至微積分",
-            "步驟清晰，適合對照自己的解法"
+            "以學生為本的逐步代數與微積分求解平台，方便比對自己的解題步驟"
           ],
           "points_en": [
-            "Student-oriented step-by-step solutions from algebra to calculus",
-            "Clear steps make it easy to compare with your own working"
+            "Student-focused step-by-step algebra & calculus solver for checking your working"
           ],
           "subcategory_zh": "",
           "subcategory_en": "",
@@ -1574,6 +1653,9 @@
           "qr": "assets/deck/qr/symbolab-edc206baa10ce275.png"
         },
         {
+          "id": "desmos",
+          "origin": "featured-tool",
+          "track": "M0+M2",
           "zh": "Desmos",
           "en": "Desmos",
           "desc_zh": "免費線上圖形計算器，支援函數繪圖、動態滑桿、不等式、極座標等，介面直觀易用。",
@@ -1581,12 +1663,10 @@
           "url": "https://www.desmos.com/calculator",
           "host": "desmos.com/calculator",
           "points_zh": [
-            "免費圖形計算器，支援滑桿、不等式及極座標",
-            "適合課堂即時演示函數與圖像關係"
+            "免費高效圖形計算器（已整合於工作台），支援滑桿、不等式、極坐標與參數方程"
           ],
           "points_en": [
-            "Free graphing calculator with sliders, inequalities and polar plots",
-            "Ideal for live classroom demonstration of functions and graphs"
+            "Free graphing calculator (also embedded in Workbench) with sliders, inequalities & polar plots"
           ],
           "subcategory_zh": "",
           "subcategory_en": "",
@@ -1594,6 +1674,9 @@
           "qr": "assets/deck/qr/desmos-3011f73ae8fb25c5.png"
         },
         {
+          "id": "geogebra",
+          "origin": "featured-tool",
+          "track": "M0+M2",
           "zh": "GeoGebra",
           "en": "GeoGebra",
           "desc_zh": "動態數學軟件，集幾何、代數、統計和微積分於一身，支援 2D/3D 幾何構造及互動探索。",
@@ -1601,12 +1684,10 @@
           "url": "https://www.geogebra.org",
           "host": "geogebra.org",
           "points_zh": [
-            "幾何、代數、統計與微積分整合的動態軟件",
-            "支援 2D/3D 構作，適合探究與證明"
+            "動態 2D/3D 幾何與代數構作軟件（已整合於工作台），適合幾何探究與證明"
           ],
           "points_en": [
-            "Dynamic software uniting geometry, algebra, statistics and calculus",
-            "2D/3D construction supports exploration and proof"
+            "Dynamic 2D/3D geometry & algebra suite (also embedded in Workbench) for proof & inquiry"
           ],
           "subcategory_zh": "",
           "subcategory_en": "",
@@ -1642,6 +1723,9 @@
       ],
       "qr_tools": [
         {
+          "id": "matlab",
+          "origin": "featured-tool",
+          "track": "M2",
           "zh": "MATLAB",
           "en": "MATLAB",
           "desc_zh": "數值計算軟件，廣泛用於工程及科學研究。支援矩陣運算、數值分析、數據可視化及程式設計。",
@@ -1649,12 +1733,10 @@
           "url": "https://www.mathworks.com/products/matlab.html",
           "host": "mathworks.com/products/matlab.html",
           "points_zh": [
-            "工程及科研常用的數值計算環境",
-            "矩陣運算、數值分析、可視化與程式設計"
+            "大學工程及科研標準數值計算環境，專長矩陣運算、模擬與演算法編程"
           ],
           "points_en": [
-            "Numerical computing environment used in engineering and research",
-            "Matrix computation, numerical analysis, visualisation and programming"
+            "University/engineering numerical computing environment for matrices, simulation & coding"
           ],
           "subcategory_zh": "",
           "subcategory_en": "",
@@ -1662,6 +1744,9 @@
           "qr": "assets/deck/qr/matlab-c1cfb216ec13d2d6.png"
         },
         {
+          "id": "maple",
+          "origin": "featured-tool",
+          "track": "M2",
           "zh": "Maple",
           "en": "Maple",
           "desc_zh": "符號計算系統，結合精確符號運算與數值計算，支援進階微積分、線性代數及文檔製作。",
@@ -1669,12 +1754,10 @@
           "url": "https://www.maplesoft.com/products/maple/",
           "host": "maplesoft.com/products/maple",
           "points_zh": [
-            "結合精確符號運算與數值計算的 CAS",
-            "適合進階微積分、線性代數及教材製作"
+            "結合精確符號運算（CAS）與數值分析的進階數學系統，適合教材與進階研究"
           ],
           "points_en": [
-            "CAS combining exact symbolic work with numerical computation",
-            "Suits advanced calculus, linear algebra and courseware authoring"
+            "Computer algebra system combining exact symbolic work & numerics for advanced study"
           ],
           "subcategory_zh": "",
           "subcategory_en": "",
@@ -1682,6 +1765,9 @@
           "qr": "assets/deck/qr/maple-77f9bcc13d0ad659.png"
         },
         {
+          "id": "mathway",
+          "origin": "featured-tool",
+          "track": "M0+M2",
           "zh": "Mathway",
           "en": "Mathway",
           "desc_zh": "AI 數學求解器，支援代數、幾何、三角、微積分、統計等多科目，介面簡潔，適合快速查詢。",
@@ -1689,12 +1775,10 @@
           "url": "https://www.mathway.com",
           "host": "mathway.com",
           "points_zh": [
-            "介面簡潔的 AI 解題器，覆蓋多個科目",
-            "適合快速查核，不建議取代完整解題訓練"
+            "介面簡潔的跨課題快速查核工具，適合核對最終答案而非取代完整推導"
           ],
           "points_en": [
-            "Clean AI solver covering many topics",
-            "Good for quick checks; not a substitute for full working practice"
+            "Quick multi-topic solver suited for checking final answers rather than replacing steps"
           ],
           "subcategory_zh": "",
           "subcategory_en": "",
@@ -1702,6 +1786,9 @@
           "qr": "assets/deck/qr/mathway-a0b9bb85c4fec632.png"
         },
         {
+          "id": "gmath",
+          "origin": "featured-tool",
+          "track": "M0+M2",
           "zh": "gMath",
           "en": "gMath",
           "desc_zh": "以 GeoGebra 製作的互動數學課件庫，涵蓋香港中學數學課程（初中至高中），由本地教師設計，供學生及教師免費使用。",
@@ -1709,12 +1796,10 @@
           "url": "https://www.gmath.hk",
           "host": "gmath.hk",
           "points_zh": [
-            "本地教師設計的 GeoGebra 互動課件庫",
-            "覆蓋香港中學課程 S1–S6，免費供師生使用"
+            "香港本地教師製作的免費 GeoGebra 互動課件庫，涵蓋中一至中六完整課程"
           ],
           "points_en": [
-            "GeoGebra applet library designed by local teachers",
-            "Covers the HK secondary curriculum S1–S6, free for students and teachers"
+            "Free GeoGebra applet library built by HK teachers covering S1–S6 secondary maths"
           ],
           "subcategory_zh": "",
           "subcategory_en": "",
@@ -1734,24 +1819,24 @@
     {
       "n": 38,
       "kind": "practice",
-      "title_zh": "教學與自學建議",
-      "title_en": "Teaching and self-study",
+      "title_zh": "課堂教學常規與常見問題",
+      "title_en": "Teaching routines and FAQ",
       "zh": [],
       "en": []
     },
     {
       "n": 39,
       "kind": "access",
-      "title_zh": "入口、版本與自動更新",
-      "title_en": "Access, version and auto-update",
+      "title_zh": "統一入口、保留原址刷題與自動更新",
+      "title_en": "Access, practice portals & auto-sync",
       "zh": [],
       "en": []
     },
     {
       "n": 40,
       "kind": "closing",
-      "title_zh": "一個入口，貫穿整個中學數學課程",
-      "title_en": "One entry point across the curriculum",
+      "title_zh": "一個單頁入口，貫穿整個中學數學課程",
+      "title_en": "One unified hub across secondary mathematics",
       "zh": [],
       "en": []
     }

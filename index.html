@@ -17,7 +17,7 @@
   <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.10/dist/katex.min.js"></script>
   <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.10/dist/contrib/auto-render.min.js"></script>
 
-  <link rel="stylesheet" href="style.css?v=20261221b" />
+  <link rel="stylesheet" href="style.css?v=20261222a" />
 </head>
 <body>
   <!-- ── STICKY MASTHEAD ── -->
@@ -46,6 +46,44 @@
           <span data-i18n-zh="使用指南與簡報" data-i18n-en="Guide &amp; Deck">使用指南與簡報</span>
         </button>
       </nav>
+
+      <div class="nav-practice-wrap" id="practiceMenuWrap">
+        <button type="button" class="nav-practice-btn" id="practiceMenuBtn" aria-haspopup="menu" aria-expanded="false" aria-controls="practiceMenuPanel" title="保留原址之練習／刷題平台（點擊直接開啟原站）">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+          <span data-i18n-zh="原址練習／刷題" data-i18n-en="Practice">原址練習／刷題</span>
+          <span class="nav-practice-badge">3</span>
+          <span class="nav-practice-caret" aria-hidden="true">▾</span>
+        </button>
+        <div class="practice-menu" id="practiceMenuPanel" role="menu" aria-labelledby="practiceMenuBtn">
+          <div class="practice-menu-head">
+            <strong data-i18n-zh="保留原址之練習／刷題平台" data-i18n-en="Preserved Original-URL Practice Portals">保留原址之練習／刷題平台</strong>
+            <span data-i18n-zh="不內建打包，點擊直接於新分頁開啟原站" data-i18n-en="External sites — opens directly in a new tab">不內建打包，點擊直接於新分頁開啟原站</span>
+          </div>
+          <div class="practice-menu-list" id="practiceMenuList">
+            <a class="practice-menu-item" role="menuitem" href="https://kingtmc314.github.io/hkdse-training/" target="_blank" rel="noopener noreferrer">
+              <div class="practice-menu-row">
+                <span class="practice-menu-title" data-i18n-zh="HKDSE 核心題型訓練" data-i18n-en="HKDSE Core Topics Training">HKDSE 核心題型訓練</span>
+                <span class="practice-track-pill p-m0">M0</span>
+              </div>
+              <span class="practice-menu-url">kingtmc314.github.io/hkdse-training/ ↗</span>
+            </a>
+            <a class="practice-menu-item" role="menuitem" href="https://calcquest.kingaihome.org/" target="_blank" rel="noopener noreferrer">
+              <div class="practice-menu-row">
+                <span class="practice-menu-title" data-i18n-zh="DSE M2 微積分遊戲 (CalcQuest)" data-i18n-en="DSE M2 Calculus Game (CalcQuest)">DSE M2 微積分遊戲 (CalcQuest)</span>
+                <span class="practice-track-pill p-m2">M2</span>
+              </div>
+              <span class="practice-menu-url">calcquest.kingaihome.org ↗</span>
+            </a>
+            <a class="practice-menu-item" role="menuitem" href="https://matheagle.kingaihome.org/" target="_blank" rel="noopener noreferrer">
+              <div class="practice-menu-row">
+                <span class="practice-menu-title" data-i18n-zh="數學飛鷹計劃 (MathEagle)" data-i18n-en="Mathematics Enrichment Scheme (MathEagle)">數學飛鷹計劃 (MathEagle)</span>
+                <span class="practice-track-pill p-m0">M0</span>
+              </div>
+              <span class="practice-menu-url">matheagle.kingaihome.org ↗</span>
+            </a>
+          </div>
+        </div>
+      </div>
 
       <div class="global-search" id="globalSearchWrap">
         <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
@@ -178,7 +216,7 @@
     <div class="drawer-actions" id="drawerActions"></div>
   </aside>
 
-  <script src="data/catalog.js?v=20261221b"></script>
-  <script src="app.js?v=20261221b"></script>
+  <script src="data/catalog.js?v=20261222a"></script>
+  <script src="app.js?v=20261222a"></script>
 </body>
 </html>

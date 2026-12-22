@@ -63,8 +63,9 @@ def qr_source_version(root: Path | str = ROOT) -> str:
     root = Path(root)
     digest = hashlib.sha256()
     for name in ("index.html", "guide.html", "guide.md", "deck.html", "guide-navigation.js", "scripts/build_deck.py"):
-        digest.update((root / name).read_bytes())
-    for name in ("script.js", "assets/screenshots/capture-manifest.json"):
+        if (root / name).exists():
+            digest.update((root / name).read_bytes())
+    for name in ("data/catalog.js", "app.js", "style.css", "script.js", "assets/screenshots/capture-manifest.json"):
         if (root / name).exists():
             digest.update((root / name).read_bytes())
     digest.update(Path(__file__).read_bytes())
