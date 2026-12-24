@@ -1,0 +1,197 @@
+{
+  "url": "https://dualcalc.vercel.app/",
+  "rows": [
+    {
+      "viewport": {
+        "width": 1280,
+        "height": 900
+      },
+      "model": "fx-50FH II",
+      "actualModel": "/models/fx-50FHII-face.png",
+      "box": {
+        "x": 276.453125,
+        "y": 210.890625,
+        "width": 335.078125,
+        "height": 676.984375
+      },
+      "usableBottom": 900,
+      "fits": true
+    },
+    {
+      "viewport": {
+        "width": 1280,
+        "height": 900
+      },
+      "model": "fx-3650P II",
+      "actualModel": "/models/fx-3650PII-face.png",
+      "box": {
+        "x": 276.453125,
+        "y": 210.828125,
+        "width": 335.078125,
+        "height": 677.09375
+      },
+      "usableBottom": 900,
+      "fits": true
+    },
+    {
+      "viewport": {
+        "width": 393,
+        "height": 852
+      },
+      "model": "fx-50FH II",
+      "actualModel": "/models/fx-50FHII-face.png",
+      "box": {
+        "x": 56.921875,
+        "y": 208,
+        "width": 279.140625,
+        "height": 563.96875
+      },
+      "usableBottom": 788,
+      "fits": true
+    },
+    {
+      "viewport": {
+        "width": 393,
+        "height": 852
+      },
+      "model": "fx-3650P II",
+      "actualModel": "/models/fx-3650PII-face.png",
+      "box": {
+        "x": 56.921875,
+        "y": 208,
+        "width": 279.140625,
+        "height": 564.0625
+      },
+      "usableBottom": 788,
+      "fits": true
+    },
+    {
+      "viewport": {
+        "width": 320,
+        "height": 568
+      },
+      "model": "fx-50FH II",
+      "actualModel": "/models/fx-50FHII-face.png",
+      "box": {
+        "x": 90.703125,
+        "y": 208,
+        "width": 138.578125,
+        "height": 279.984375
+      },
+      "usableBottom": 504,
+      "fits": true
+    },
+    {
+      "viewport": {
+        "width": 320,
+        "height": 568
+      },
+      "model": "fx-3650P II",
+      "actualModel": "/models/fx-3650PII-face.png",
+      "box": {
+        "x": 90.703125,
+        "y": 208,
+        "width": 138.578125,
+        "height": 280.015625
+      },
+      "usableBottom": 504,
+      "fits": true
+    },
+    {
+      "viewport": {
+        "width": 852,
+        "height": 393
+      },
+      "model": "fx-50FH II",
+      "actualModel": "/models/fx-50FHII-face.png",
+      "box": {
+        "x": 400.015625,
+        "y": 213,
+        "width": 51.96875,
+        "height": 104.984375
+      },
+      "usableBottom": 329,
+      "fits": true
+    },
+    {
+      "viewport": {
+        "width": 852,
+        "height": 393
+      },
+      "model": "fx-3650P II",
+      "actualModel": "/models/fx-3650PII-face.png",
+      "box": {
+        "x": 400.015625,
+        "y": 213,
+        "width": 51.96875,
+        "height": 105
+      },
+      "usableBottom": 329,
+      "fits": true
+    },
+    {
+      "viewport": {
+        "width": 1366,
+        "height": 768
+      },
+      "model": "fx-50FH II",
+      "actualModel": "/models/fx-50FHII-face.png",
+      "box": {
+        "x": 352.125,
+        "y": 210.890625,
+        "width": 269.734375,
+        "height": 544.96875
+      },
+      "usableBottom": 768,
+      "fits": true
+    },
+    {
+      "viewport": {
+        "width": 1366,
+        "height": 768
+      },
+      "model": "fx-3650P II",
+      "actualModel": "/models/fx-3650PII-face.png",
+      "box": {
+        "x": 352.125,
+        "y": 210.859375,
+        "width": 269.734375,
+        "height": 545.046875
+      },
+      "usableBottom": 768,
+      "fits": true
+    },
+    {
+      "viewport": {
+        "width": 1024,
+        "height": 600
+      },
+      "model": "fx-50FH II",
+      "actualModel": "/models/fx-50FHII-face.png",
+      "box": {
+        "x": 241.46875,
+        "y": 208.390625,
+        "width": 189.0625,
+        "height": 381.96875
+      },
+      "usableBottom": 600,
+      "fits": true
+    },
+    {
+      "viewport": {
+        "width": 1024,
+        "height": 600
+      },
+      "model": "fx-3650P II",
+      "actualModel": "/models/fx-3650PII-face.png",
+      "box": {
+        "x": 241.46875,
+        "y": 208.359375,
+        "width": 189.0625,
+        "height": 382.03125
+      },
+      "usableBottom": 600,
+      "fits": true
+    }
+  ]
+}

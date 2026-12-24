@@ -1,0 +1,148 @@
+import React, { createContext, useContext, useState, useEffect } from 'react';
+
+const dictionary = {
+  theorem: ['Theorem', '定理'],
+  formulaLabel: ['Formula', '公式'],
+  viewTheorem: ['View theorem', '查看定理'],
+  conditions: ['Conditions', '適用條件'],
+  variableContext: ['Variables', '符號說明'],
+  solutionMethod: ['Solution method', '解法'],
+  integrationByParts: ['Integration by parts', '分部積分'],
+  repeatedByParts: ['Repeated integration by parts', '重複分部積分'],
+  halfAngle: ['Half-angle identity', '半角公式'],
+  linearity: ['Linearity', '線性性質'],
+  splitIntervals: ['Split at intersections', '交點分段'],
+  methodSearchHelp: ['Search by title, function or solution method.', '可按題目、函數或解法搜尋。'],
+  referenceGuide: ['Theorem numbers link directly to textbook definitions and conditions.', '定理編號對應教科書條件與公式。'],
+  fundamentalNote: ['Fundamental theorem of calculus · f continuous on [a,b]', '微積分基本定理 · f 在 [a,b] 上連續'],
+  crossSectionNote: ['S(t): area of a cross section perpendicular to the t-axis.', 'S(t)：垂直於 t 軸的截面面積。'],
+  home: ['Overview', '總覽'],
+  area: ['Area', '兩曲線面積'],
+  volume: ['Volume (3D)', '旋轉體體積'],
+  learn: ['Derivation', '逐步推導'],
+  presets: ['Presets', '例題庫'],
+  formulas: ['Formulae', '公式表'],
+  tabGraph: ['2D Region', '2D 陰影區域'],
+  tabSolid: ['3D Solid', '3D 旋轉體'],
+  tabDerivation: ['Derivation', '逐步教科書推導'],
+  workspace: ['AREA & VOLUME STUDIO', '面積與旋轉體工作室'],
+  tagline: ['Area & Solids of Revolution', '面積與旋轉體工作室'],
+  exactOnly: ['Exact CAS + high-precision numerical check', '精確符號積分 · 高精度數值校驗'],
+  parameters: ['Curves & Bounds', '曲線與積分界限'],
+  functions: ['Boundary curves', '邊界曲線'],
+  variable: ['Variable', '積分變數'],
+  firstCurve: ['Upper / 1st curve', '曲線 f'],
+  secondCurve: ['Lower / 2nd curve', '曲線 g'],
+  lowerBound: ['Lower a', '下界 a'],
+  upperBound: ['Upper b', '上限 b'],
+  boundHelp: ['Supports pi/2, sqrt(2), e, ln(3), 1/2', '支援 pi/2、sqrt(2)、e、ln(3)、1/2'],
+  inputHelp: ['Use ^ for powers, radians for trig, ln/log = natural log.', '^ 表次方，三角用弧度，ln/log 皆為自然對數。'],
+  insert: ['Insert', '插入'],
+  axis: ['Rotation axis', '旋轉軸'],
+  xAxis: ['x-axis (y = 0)', 'x 軸 (y = 0)'],
+  yAxis: ['y-axis (x = 0)', 'y 軸 (x = 0)'],
+  axisValue: ['Axis offset', '軸線位置'],
+  calculate: ['Calculate & Visualize', '計算並繪圖'],
+  calculating: ['Computing exact integral…', '正在求解精確積分…'],
+  reset: ['Reset', '重設'],
+  loadExample: ['Presets', '載入例題'],
+  autoMethod: ['Method', '自動判斷方法'],
+  areaMethod: ['Area Integral', '幾何面積積分'],
+  disk: ['Disk Method', '圓盤法'],
+  washer: ['Washer Method', '墊圈法'],
+  shell: ['Cylindrical Shell', '圓柱殼法'],
+  graphTitle: ['2D Shaded Region', '2D 有界陰影區域'],
+  graphHint: ['Drag to pan · scroll to zoom', '拖曳平移 · 滾輪縮放'],
+  fit: ['Reset view', '重設視角'],
+  zoomIn: ['Zoom in', '放大'],
+  zoomOut: ['Zoom out', '縮小'],
+  graphInvalid: ['Enter valid curves and bounds to display the region.', '請輸入有效曲線與上下界以繪製圖象。'],
+  sliceLabel: ['Slice', '切片'],
+  exactResult: ['Exact Symbolic Answer', '精確符號結果'],
+  symbolicResult: ['Numerical Evaluation (Non-Elementary)', '高精度數值積分（無初等閉式）'],
+  approxValue: ['Numerical value', '數值參考'],
+  notClosed: ['No elementary closed form exists; exact integral setup and high-precision quadrature value are shown.', '此積分無初等原函數，以下同時保留精確積分式與高精度數值估算。'],
+  copyLatex: ['Copy LaTeX', '複製 LaTeX'],
+  copied: ['Copied', '已複製'],
+  resultEmpty: ['Press Calculate to solve', '按下「計算並繪圖」查看精確結果'],
+  splitNote: ['Automatically split at intersections or axis crossings so area/volume stays non-negative.', '已在交點或穿軸處自動分段，確保面積與體積皆為正值。'],
+  pieces: ['Segments', '分段數'],
+  derivation: ['Textbook Derivation', '逐步教科書推導'],
+  play: ['Play', '播放'],
+  pause: ['Pause', '暫停'],
+  replay: ['Replay', '重播'],
+  previous: ['Previous', '上一步'],
+  next: ['Next', '下一步'],
+  speed: ['Speed', '速度'],
+  stage: ['Stage', '階段'],
+  scrub: ['Progress', '進度'],
+  explanation: ['Plain-Language Intuition', '直覺理解'],
+  stage0: ['Bounded Region', '確認區域'],
+  stage1: ['Single Slice', '取單一切片'],
+  stage2: ['Riemann Sum', '切片加總'],
+  stage3: ['Definite Integral', '取極限定積分'],
+  stage4: ['Antiderivative', '求原函數'],
+  stage5: ['Exact Value', '代入上下界'],
+  areaStep0: ['Shade the region bounded by f and g between a and b. Where curves cross, top and bottom swap.', '先畫出 f 與 g 在 [a, b] 之間的陰影區域；若曲線相交，上下位置會互換。'],
+  areaStep1: ['A thin slice has height |f − g| and width Δx (or Δy for horizontal strips).', '取一小條薄矩形，高為 |f − g|、寬為 Δx（水平切片則為 Δy）。'],
+  areaStep2: ['Adding more slices makes the stepped sum hug the curved boundary tightly.', '切片愈細愈多，矩形總面積愈逼近真實曲線區域面積。'],
+  areaStep3: ['Letting slice thickness → 0 turns the sum into a definite integral, split at every crossing.', '令厚度趨近 0 即成為定積分，並在每個交點分段相加。'],
+  diskStep0: ['Revolving a region touching the axis sweeps out solid circular cross-sections with no hole.', '貼緊旋轉軸的區域旋轉後形成實心圓盤截面，沒有中空孔洞。'],
+  diskStep1: ['Each thin disk has area πR² where R is the perpendicular distance from curve to axis.', '每片薄圓盤面積為 πR²，半徑 R 是曲線到旋轉軸的垂直距離。'],
+  diskStep2: ['Stacking thin disks along the axis approximates the 3D solid of revolution.', '將薄圓盤沿軸堆疊相加，逼近整個三維旋轉體。'],
+  diskStep3: ['Taking the limit Δt → 0 yields the Disk Method integral V = π∫R² dt.', '令切片厚度趨近 0 即得圓盤法體積公式 V = π∫R² dt。'],
+  washerStep0: ['Revolving a region separated from the axis leaves a hollow inner hole (r = 0 if crossing the axis).', '離軸區域旋轉後會形成中空墊圈；若兩曲線跨軸，內半徑 r 自動歸零。'],
+  washerStep1: ['Cross-section area is outer circle minus inner hole: π(R² − r²).', '墊圈截面面積為外圓減內孔：π(R² − r²)。'],
+  washerStep2: ['Stacking washers from a to b builds the hollow 3D solid.', '沿軸堆疊墊圈，即可拼出完整中空旋轉體。'],
+  washerStep3: ['Letting slice thickness → 0 gives the Washer Method integral V = π∫(R² − r²) dt.', '取極限後得到墊圈法公式 V = π∫(R² − r²) dt。'],
+  shellStep0: ['Slices parallel to the rotation axis sweep out thin hollow cylinders (shells).', '與旋轉軸平行的切片旋轉一圈後，形成薄圓柱殼。'],
+  shellStep1: ['Unrolling one shell gives a slab of length 2πρ (circumference), height H = |f − g|, thickness Δt.', '把薄圓柱殼剪開攤平，長為周界 2πρ、高為 |f − g|、厚為 Δt。'],
+  shellStep2: ['Summing nested cylindrical shells builds the solid from inside out.', '把一層層套疊的圓柱殼體積相加，從內而外堆出立體。'],
+  shellStep3: ['In the limit Δt → 0, we obtain the Shell Method integral V = 2π∫ρH dt.', '令厚度趨近 0 即得圓柱殼法體積公式 V = 2π∫ρH dt。'],
+  antiExplain: ['Find an exact antiderivative F on each segment so F′ equals the slice integrand.', '對每段積分式求出精確原函數 F，滿足 F′ 等於被積函數。'],
+  evaluateExplain: ['Apply the Fundamental Theorem of Calculus F(b) − F(a) and sum all pieces exactly.', '套用微積分基本定理 F(b) − F(a)，將各段精確相加。'],
+  antiUnavailable: ['No elementary antiderivative exists in closed form; the definite integral is verified by high-precision quadrature.', '此式沒有初等原函數，系統以高精度數值積分提供精準結果。'],
+  solidTitle: ['Interactive 3D Solid of Revolution', '互動 3D 旋轉體'],
+  solidHint: ['Drag to orbit · scroll to zoom', '拖曳轉動 · 滾輪縮放'],
+  sweep: ['Sweep', '旋轉角'],
+  rotate: ['Auto-orbit', '自動旋轉'],
+  webglError: ['3D WebGL unavailable in this browser; 2D graph & exact integral still work.', '瀏覽器暫未支援 WebGL，仍可使用 2D 圖象與精確計算。'],
+  all: ['All', '全部'],
+  basic: ['Basic', '基礎'],
+  intermediate: ['Intermediate', '進階'],
+  advanced: ['Challenge', '挑戰'],
+  search: ['Search presets…', '搜尋例題…'],
+  noExamples: ['No matching examples.', '找不到符合條件的例題。'],
+  load: ['Load into Studio', '載入工作室'],
+  hint: ['Key insight', '教學提示'],
+  boundsError: ['Bounds must be finite real numbers with a < b.', '上下界必須是有限實數，且滿足 a < b。'],
+  axisError: ['Enter a valid real axis offset.', '請輸入有效的實數旋轉軸位置。'],
+  domainError: ['Curve is undefined or diverges on this interval. Check domain and bounds.', '曲線在此區間內無定義或積分發散，請檢查定義域與上下界。'],
+  shellCrossError: ['Interval crosses the shell axis (shells would overlap). Split the region or switch axis.', '區間跨越圓柱殼旋轉軸會導致重疊，請分段或改用垂直切片。'],
+  unexpectedError: ['Could not evaluate this expression. Check syntax and try again.', '無法解析此表達式，請檢查語法後重試。'],
+  renderError: ['Display error. Please reload.', '顯示發生錯誤，請重新載入。'],
+};
+
+const Context = createContext(null);
+
+export function LanguageProvider({ children }) {
+  const [language, setLanguage] = useState(() => {
+    const saved = localStorage.getItem('mlh-lang') || localStorage.getItem('integcalc-language');
+    return saved === 'en' ? 'en' : 'zh';
+  });
+
+  useEffect(() => {
+    localStorage.setItem('integcalc-language', language);
+    localStorage.setItem('mlh-lang', language);
+    document.documentElement.lang = language === 'zh' ? 'zh-Hant' : 'en';
+  }, [language]);
+
+  const t = (key) => dictionary[key]?.[language === 'zh' ? 1 : 0] || key;
+  return <Context.Provider value={{ language, setLanguage, t }}>{children}</Context.Provider>;
+}
+
+export function useLanguage() {
+  return useContext(Context);
+}
+
+export { dictionary };

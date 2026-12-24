@@ -2,3 +2,11 @@
 __pycache__/
 *.pyc
 .DS_Store
+node_modules/
+packages/*/node_modules/
+packages/*/dist/
+packages/*/build/
+packages/*/.vite/
+packages/*/.cache/
+packages/*/.env
+packages/*/.env.*

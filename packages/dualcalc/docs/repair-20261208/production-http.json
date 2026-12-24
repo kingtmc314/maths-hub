@@ -1,0 +1,47 @@
+[
+  {
+    "route": "/",
+    "status": 200,
+    "html": true
+  },
+  {
+    "route": "/library",
+    "status": 200,
+    "html": true
+  },
+  {
+    "route": "/library/eq-quadratic",
+    "status": 200,
+    "html": true
+  },
+  {
+    "route": "/studio",
+    "status": 200,
+    "html": true
+  },
+  {
+    "route": "/guide",
+    "status": 200,
+    "html": true
+  },
+  {
+    "route": "/export",
+    "status": 200,
+    "html": true
+  },
+  {
+    "route": "/about",
+    "status": 200,
+    "html": true
+  },
+  {
+    "photo": "fx-3650PII",
+    "sha256": "a16b34ca13135b8b7280b8ea25418f5673f0c502365832619da7f69ffa66469c",
+    "unchanged": true
+  },
+  {
+    "photo": "fx-50FHII",
+    "sha256": "330ea99394aac32a38209de64fdba8b627cd23d4b70d8a2b6d3d1e08db65a077",
+    "unchanged": true
+  }
+]

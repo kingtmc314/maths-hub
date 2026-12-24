@@ -1,0 +1,181 @@
+{
+  "url": "http://localhost:3000/",
+  "rows": [
+    {
+      "viewport": {
+        "width": 1280,
+        "height": 900
+      },
+      "id": "LOOK-partial-input",
+      "actual": "03:S=√(s(s−a)(s−"
+    },
+    {
+      "viewport": {
+        "width": 1280,
+        "height": 900
+      },
+      "id": "LOOK-scroll",
+      "actual": "S=√(s(s−a)(s−b)("
+    },
+    {
+      "viewport": {
+        "width": 1280,
+        "height": 900
+      },
+      "id": "LOOK-return-input",
+      "actual": "FMLA 03 a? 8"
+    },
+    {
+      "viewport": {
+        "width": 1280,
+        "height": 900
+      },
+      "id": "Heron-main-result",
+      "actual": "FMLA 03 S 12"
+    },
+    {
+      "viewport": {
+        "width": 1280,
+        "height": 900
+      },
+      "id": "EXE-restart-default",
+      "actual": "FMLA 03 a? 8"
+    },
+    {
+      "viewport": {
+        "width": 1280,
+        "height": 900
+      },
+      "id": "EXE-accept-defaults",
+      "actual": "FMLA 03 S 12"
+    },
+    {
+      "viewport": {
+        "width": 1280,
+        "height": 900
+      },
+      "id": "RC-R-terminal",
+      "actual": "FMLA 09 VR 1.839397206"
+    },
+    {
+      "viewport": {
+        "width": 1280,
+        "height": 900
+      },
+      "id": "dB-main-result",
+      "actual": "FMLA 10 G 20"
+    },
+    {
+      "viewport": {
+        "width": 1280,
+        "height": 900
+      },
+      "id": "FMLA06-scientific-LCD",
+      "actual": "FMLA 06 F 8.987551788 ×10^−07"
+    },
+    {
+      "viewport": {
+        "width": 1280,
+        "height": 900
+      },
+      "id": "FMLA06-scientific-website-text",
+      "actual": "F = 8.987551788×10^−07 N"
+    },
+    {
+      "viewport": {
+        "width": 1280,
+        "height": 900
+      },
+      "id": "3650-unary-Ans",
+      "actual": "sin⁻¹(Ans) 30"
+    },
+    {
+      "viewport": {
+        "width": 393,
+        "height": 852
+      },
+      "id": "LOOK-partial-input",
+      "actual": "03:S=√(s(s−a)(s−"
+    },
+    {
+      "viewport": {
+        "width": 393,
+        "height": 852
+      },
+      "id": "LOOK-scroll",
+      "actual": "S=√(s(s−a)(s−b)("
+    },
+    {
+      "viewport": {
+        "width": 393,
+        "height": 852
+      },
+      "id": "LOOK-return-input",
+      "actual": "FMLA 03 a? 8"
+    },
+    {
+      "viewport": {
+        "width": 393,
+        "height": 852
+      },
+      "id": "Heron-main-result",
+      "actual": "FMLA 03 S 12"
+    },
+    {
+      "viewport": {
+        "width": 393,
+        "height": 852
+      },
+      "id": "EXE-restart-default",
+      "actual": "FMLA 03 a? 8"
+    },
+    {
+      "viewport": {
+        "width": 393,
+        "height": 852
+      },
+      "id": "EXE-accept-defaults",
+      "actual": "FMLA 03 S 12"
+    },
+    {
+      "viewport": {
+        "width": 393,
+        "height": 852
+      },
+      "id": "RC-R-terminal",
+      "actual": "FMLA 09 VR 1.839397206"
+    },
+    {
+      "viewport": {
+        "width": 393,
+        "height": 852
+      },
+      "id": "dB-main-result",
+      "actual": "FMLA 10 G 20"
+    },
+    {
+      "viewport": {
+        "width": 393,
+        "height": 852
+      },
+      "id": "FMLA06-scientific-LCD",
+      "actual": "FMLA 06 F 8.987551788 ×10^−07"
+    },
+    {
+      "viewport": {
+        "width": 393,
+        "height": 852
+      },
+      "id": "FMLA06-scientific-website-text",
+      "actual": "F = 8.987551788×10^−07 N"
+    },
+    {
+      "viewport": {
+        "width": 393,
+        "height": 852
+      },
+      "id": "3650-unary-Ans",
+      "actual": "sin⁻¹(Ans) 30"
+    }
+  ]
+}

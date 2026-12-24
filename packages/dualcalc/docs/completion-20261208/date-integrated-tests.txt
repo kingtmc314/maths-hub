@@ -1,0 +1,100 @@
+{
+  "id": "date-shift",
+  "category": "date",
+  "probes": 2870,
+  "executions": 5952,
+  "passed": 5952,
+  "failed": 0,
+  "publicApiExecutions": 53,
+  "publicApiFailed": 0,
+  "maxSteps": 208,
+  "allYearsEndpoints": false,
+  "syntax": [
+    {
+      "model": "fx-3650PII",
+      "strictSyntaxPass": true,
+      "estimatedBytes": 533,
+      "canonicalEstimatedBytes": 533,
+      "prompts": 4,
+      "variables": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "M",
+        "X",
+        "Y"
+      ],
+      "functions": [
+        "rnd"
+      ],
+      "commands": [
+        "Fix",
+        "Goto",
+        "Lbl",
+        "Norm"
+      ],
+      "sharedCapacity": 390,
+      "fitsEstimate": false,
+      "save": {
+        "ok": false,
+        "error": "超出容量估算（533/390 B）"
+      },
+      "bytesUsedAfterSave": 0
+    },
+    {
+      "model": "fx-50FHII",
+      "strictSyntaxPass": true,
+      "estimatedBytes": 533,
+      "canonicalEstimatedBytes": 533,
+      "prompts": 4,
+      "variables": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "M",
+        "X",
+        "Y"
+      ],
+      "functions": [
+        "rnd"
+      ],
+      "commands": [
+        "Fix",
+        "Goto",
+        "Lbl",
+        "Norm"
+      ],
+      "sharedCapacity": 680,
+      "fitsEstimate": true,
+      "save": {
+        "ok": true
+      },
+      "bytesUsedAfterSave": 533
+    }
+  ],
+  "sharedCapacityChecks": [
+    {
+      "model": "fx-3650PII",
+      "fillerBytes": 389,
+      "dateShiftSave": {
+        "ok": false,
+        "error": "超出容量估算（922/390 B）"
+      },
+      "pass": true
+    },
+    {
+      "model": "fx-50FHII",
+      "fillerBytes": 679,
+      "dateShiftSave": {
+        "ok": false,
+        "error": "超出容量估算（1212/680 B）"
+      },
+      "pass": true
+    }
+  ],
+  "hardwareVerified": false,
+  "capacityEstimatesOnly": true,
+  "precisionPolicy": "Unchanged engine/model precision; no Int/E/F or external function; no capacity suppression"
+}

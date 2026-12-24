@@ -1,0 +1,11 @@
+{
+  "url": "https://dualcalc.vercel.app/build-info.json",
+  "expected": "7794587d74b5460835cc4bd3a78e185c0890c42f",
+  "served": {
+    "app": "DualCalc",
+    "commit": "7794587d74b5460835cc4bd3a78e185c0890c42f",
+    "builtAt": "2026-12-07T17:35:09.482Z"
+  },
+  "matched": true,
+  "verifiedAt": "2026-12-07T17:41:09Z"
+}

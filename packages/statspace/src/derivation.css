@@ -1,0 +1,83 @@
+.derivation-player .derivation-answer-banner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 14px;
+  padding: 10px 14px;
+  margin-bottom: 10px;
+  border-radius: 10px;
+  background: linear-gradient(135deg, #ecfdf5 0%, #f0f9ff 100%);
+  border: 1px solid #a7f3d0;
+}
+.derivation-player .derivation-answer-label {
+  font-size: 11px;
+  font-weight: 800;
+  color: #0f766e;
+  letter-spacing: .03em;
+}
+.derivation-player .derivation-answer-values {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 16px;
+}
+.derivation-player .derivation-answer-primary {
+  font-size: 15px;
+  font-weight: 800;
+  color: #064e3b;
+}
+.derivation-player .derivation-answer-secondary {
+  font-size: 13px;
+  font-weight: 700;
+  color: #9f1239;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: #fff1f2;
+  border: 1px solid #fecdd3;
+}
+.derivation-player .derivation-progress {
+  display: block;
+  width: 100%;
+  height: 5px;
+  border: 0;
+  border-radius: 5px;
+  overflow: hidden;
+  background: #e6eee4;
+  accent-color: #0f766e;
+  margin: 0 0 12px;
+}
+.derivation-player .derivation-progress::-webkit-progress-bar { background: #e6eee4; border-radius: 5px; }
+.derivation-player .derivation-progress::-webkit-progress-value { background: #0f766e; border-radius: 5px; }
+.derivation-player .derivation-progress::-moz-progress-bar { background: #0f766e; border-radius: 5px; }
+.derivation-player .derivation-stage {
+  background: #f8faf7;
+  border: 1px solid #e4ece2;
+  border-radius: 11px;
+  padding: 13px 14px;
+  min-width: 0;
+  animation: derivation-enter .22s ease-out both;
+}
+.derivation-player .step-title { margin-top: 0; margin-bottom: 4px; font-size: 14px; }
+.derivation-player .step-desc { color: #536b5e; font-size: 12px; line-height: 1.6; margin: 0; }
+.derivation-player .derivation-formulas { margin-top: 10px; display: grid; gap: 7px; min-width: 0; }
+.derivation-player .derivation-formula {
+  padding: 8px 12px;
+  background: #fff;
+  border: 1px solid #e2ebe0;
+  border-radius: 8px;
+  overflow-x: auto;
+  overflow-y: hidden;
+  color: #164435;
+  min-width: 0;
+}
+.derivation-player .derivation-formula .katex-display {
+  margin: 0.25em 0;
+  text-align: left;
+}
+.derivation-player .derivation-formula .katex { font-size: 0.98em; }
+.derivation-player .derivation-controls { flex-wrap: wrap; margin-top: 10px; }
+.derivation-player button:disabled { opacity: .48; cursor: not-allowed; }
+@keyframes derivation-enter { from { opacity: .3; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+@media (prefers-reduced-motion: reduce) { .derivation-player .derivation-stage { animation: none; } }
+@media (max-width: 500px) { .derivation-player .derivation-stage { padding: 11px; } .derivation-player .derivation-controls { gap: 6px; } }

@@ -1,0 +1,2362 @@
+[
+  {
+    "model": "fx-50FHII",
+    "id": "eq-quadratic",
+    "status": "passed-sample-and-terminal",
+    "estimatedBytes": 171,
+    "inputsUsed": 3,
+    "outputs": [
+      "1",
+      "2",
+      "1"
+    ],
+    "expected": [
+      "1",
+      "2",
+      "1"
+    ],
+    "lastLCD": {
+      "main": "1",
+      "scientific": false
+    },
+    "lastValue": "1",
+    "programStatus": "completed",
+    "error": null
+  },
+  {
+    "model": "fx-50FHII",
+    "id": "eq-linear2",
+    "status": "passed-sample-and-terminal",
+    "estimatedBytes": 76,
+    "inputsUsed": 6,
+    "outputs": [
+      "1",
+      "2"
+    ],
+    "expected": [
+      "1",
+      "2"
+    ],
+    "lastLCD": {
+      "main": "2",
+      "scientific": false
+    },
+    "lastValue": "2",
+    "programStatus": "completed",
+    "error": null
+  },
+  {
+    "model": "fx-50FHII",
+    "id": "eq-vertex",
+    "status": "passed-sample-and-terminal",
+    "estimatedBytes": 39,
+    "inputsUsed": 3,
+    "outputs": [
+      "2",
+      "-1",
+      "4"
+    ],
+    "expected": [
+      "2",
+      "-1",
+      "4"
+    ],
+    "lastLCD": {
+      "main": "4",
+      "scientific": false
+    },
+    "lastValue": "4",
+    "programStatus": "completed",
+    "error": null
+  },
+  {
+    "model": "fx-50FHII",
+    "id": "eq-exp",
+    "status": "passed-sample-and-terminal",
+    "estimatedBytes": 18,
+    "inputsUsed": 2,
+    "outputs": [
+      "3"
+    ],
+    "expected": [
+      "3"
+    ],
+    "lastLCD": {
+      "main": "3",
+      "scientific": false
+    },
+    "lastValue": "3",
+    "programStatus": "completed",
+    "error": null
+  },
+  {
+    "model": "fx-50FHII",
+    "id": "eq-line",
+    "status": "passed-sample-and-terminal",
+    "estimatedBytes": 47,
+    "inputsUsed": 4,
+    "outputs": [
+      "2",
+      "0"
+    ],
+    "expected": [
+      "2",
+      "0"
+    ],
+    "lastLCD": {
+      "main": "0",
+      "scientific": false
+    },
+    "lastValue": "0",
+    "programStatus": "completed",
+    "error": null
+  },
+  {
+    "model": "fx-50FHII",
+    "id": "alg-horner",
+    "status": "passed-sample-and-terminal",
+    "estimatedBytes": 35,
+    "inputsUsed": 5,
+    "outputs": [
+      "41"
+    ],
+    "expected": [
+      "41"
+    ],
+    "lastLCD": {
+      "main": "41",
+      "scientific": false
+    },
+    "lastValue": "41",
+    "programStatus": "completed",
+    "error": null
+  },
+  {
+    "model": "fx-50FHII",
+    "id": "alg-ncr",
+    "status": "passed-sample-and-terminal",
+    "estimatedBytes": 22,
+    "inputsUsed": 2,
+    "outputs": [
+      "10"
+    ],
+    "expected": [
+      "10"
+    ],
+    "lastLCD": {
+      "main": "10",
+      "scientific": false
+    },
+    "lastValue": "10",
+    "programStatus": "completed",
+    "error": null
+  },
+  {
+    "model": "fx-50FHII",
+    "id": "alg-ap",
+    "status": "passed-sample-and-terminal",
+    "estimatedBytes": 37,
+    "inputsUsed": 3,
+    "outputs": [
+      "14",
+      "40"
+    ],
+    "expected": [
+      "14",
+      "40"
+    ],
+    "lastLCD": {
+      "main": "40",
+      "scientific": false
+    },
+    "lastValue": "40",
+    "programStatus": "completed",
+    "error": null
+  },
+  {
+    "model": "fx-50FHII",
+    "id": "alg-gp",
+    "status": "passed-sample-and-terminal",
+    "estimatedBytes": 83,
+    "inputsUsed": 3,
+    "outputs": [
+      "54",
+      "80"
+    ],
+    "expected": [
+      "54",
+      "80"
+    ],
+    "lastLCD": {
+      "main": "80",
+      "scientific": false
+    },
+    "lastValue": "80",
+    "programStatus": "completed",
+    "error": null
+  },
+  {
+    "model": "fx-50FHII",
+    "id": "alg-abs",
+    "status": "passed-sample-and-terminal",
+    "estimatedBytes": 30,
+    "inputsUsed": 3,
+    "outputs": [
+      "2",
+      "-3"
+    ],
+    "expected": [
+      "2",
+      "-3"
+    ],
+    "lastLCD": {
+      "main": "-3",
+      "scientific": false
+    },
+    "lastValue": "-3",
+    "programStatus": "completed",
+    "error": null
+  },
+  {
+    "model": "fx-50FHII",
+    "id": "nth-gcd",
+    "status": "passed-sample-and-terminal",
+    "estimatedBytes": 107,
+    "inputsUsed": 2,
+    "outputs": [
+      "6"
+    ],
+    "expected": [
+      "6"
+    ],
+    "lastLCD": {
+      "main": "6",
+      "scientific": false
+    },
+    "lastValue": "6",
+    "programStatus": "completed",
+    "error": null
+  },
+  {
+    "model": "fx-50FHII",
+    "id": "nth-lcm",
+    "status": "passed-sample-and-terminal",
+    "estimatedBytes": 142,
+    "inputsUsed": 2,
+    "outputs": [
+      "36"
+    ],
+    "expected": [
+      "36"
+    ],
+    "lastLCD": {
+      "main": "36",
+      "scientific": false
+    },
+    "lastValue": "36",
+    "programStatus": "completed",
+    "error": null
+  },
+  {
+    "model": "fx-50FHII",
+    "id": "nth-prime",
+    "status": "passed-sample-and-terminal",
+    "estimatedBytes": 142,
+    "inputsUsed": 1,
+    "outputs": [
+      "1"
+    ],
+    "expected": [
+      "1"
+    ],
+    "lastLCD": {
+      "main": "1",
+      "scientific": false
+    },
+    "lastValue": "1",
+    "programStatus": "completed",
+    "error": null
+  },
+  {
+    "model": "fx-50FHII",
+    "id": "nth-factor",
+    "status": "passed-sample-and-terminal",
+    "estimatedBytes": 151,
+    "inputsUsed": 1,
+    "outputs": [
+      "2",
+      "2",
+      "3",
+      "7"
+    ],
+    "expected": [
+      "2",
+      "2",
+      "3",
+      "7"
+    ],
+    "lastLCD": {
+      "main": "7",
+      "scientific": false
+    },
+    "lastValue": "7",
+    "programStatus": "completed",
+    "error": null
+  },
+  {
+    "model": "fx-50FHII",
+    "id": "nth-reverse",
+    "status": "passed-sample-and-terminal",
+    "estimatedBytes": 199,
+    "inputsUsed": 1,
+    "outputs": [
+      "4321"
+    ],
+    "expected": [
+      "4321"
+    ],
+    "lastLCD": {
+      "main": "4321",
+      "scientific": false
+    },
+    "lastValue": "4321",
+    "programStatus": "completed",
+    "error": null
+  },
+  {
+    "model": "fx-50FHII",
+    "id": "geo-circle",
+    "status": "passed-sample-and-terminal",
+    "estimatedBytes": 13,
+    "inputsUsed": 1,
+    "outputs": [
+      "28.2743338823081",
+      "18.8495559215387"
+    ],
+    "expected": [
+      "28.27433388",
+      "18.84955592"
+    ],
+    "lastLCD": {
+      "main": "18.84955592",
+      "scientific": false
+    },
+    "lastValue": "18.8495559215387",
+    "programStatus": "completed",
+    "error": null
+  },
+  {
+    "model": "fx-50FHII",
+    "id": "geo-heron",
+    "status": "passed-sample-and-terminal",
+    "estimatedBytes": 126,
+    "inputsUsed": 3,
+    "outputs": [
+      "6"
+    ],
+    "expected": [
+      "6"
+    ],
+    "lastLCD": {
+      "main": "6",
+      "scientific": false
+    },
+    "lastValue": "6",
+    "programStatus": "completed",
+    "error": null
+  },
+  {
+    "model": "fx-50FHII",
+    "id": "geo-pythag",
+    "status": "passed-sample-and-terminal",
+    "estimatedBytes": 17,
+    "inputsUsed": 2,
+    "outputs": [
+      "5"
+    ],
+    "expected": [
+      "5"
+    ],
+    "lastLCD": {
+      "main": "5",
+      "scientific": false
+    },
+    "lastValue": "5",
+    "programStatus": "completed",
+    "error": null
+  },
+  {
+    "model": "fx-50FHII",
+    "id": "geo-cone",
+    "status": "passed-sample-and-terminal",
+    "estimatedBytes": 15,
+    "inputsUsed": 2,
+    "outputs": [
+      "37.6991118430773"
+    ],
+    "expected": [
+      "37.69911184"
+    ],
+    "lastLCD": {
+      "main": "37.69911184",
+      "scientific": false
+    },
+    "lastValue": "37.6991118430773",
+    "programStatus": "completed",
+    "error": null
+  },
+  {
+    "model": "fx-50FHII",
+    "id": "geo-distance",
+    "status": "passed-sample-and-terminal",
+    "estimatedBytes": 51,
+    "inputsUsed": 4,
+    "outputs": [
+      "5",
+      "1.5",
+      "2"
+    ],
+    "expected": [
+      "5",
+      "1.5",
+      "2"
+    ],
+    "lastLCD": {
+      "main": "2",
+      "scientific": false
+    },
+    "lastValue": "2",
+    "programStatus": "completed",
+    "error": null
+  },
+  {
+    "model": "fx-50FHII",
+    "id": "tri-sine",
+    "status": "passed-sample-and-terminal",
+    "estimatedBytes": 24,
+    "inputsUsed": 3,
+    "outputs": [
+      "20"
+    ],
+    "expected": [
+      "20"
+    ],
+    "lastLCD": {
+      "main": "20",
+      "scientific": false
+    },
+    "lastValue": "20",
+    "programStatus": "completed",
+    "error": null
+  },
+  {
+    "model": "fx-50FHII",
+    "id": "tri-cosine",
+    "status": "passed-sample-and-terminal",
+    "estimatedBytes": 38,
+    "inputsUsed": 3,
+    "outputs": [
+      "5"
+    ],
+    "expected": [
+      "5"
+    ],
+    "lastLCD": {
+      "main": "5",
+      "scientific": false
+    },
+    "lastValue": "5",
+    "programStatus": "completed",
+    "error": null
+  },
+  {
+    "model": "fx-50FHII",
+    "id": "tri-area",
+    "status": "passed-sample-and-terminal",
+    "estimatedBytes": 21,
+    "inputsUsed": 3,
+    "outputs": [
+      "3"
+    ],
+    "expected": [
+      "3"
+    ],
+    "lastLCD": {
+      "main": "3",
+      "scientific": false
+    },
+    "lastValue": "3",
+    "programStatus": "completed",
+    "error": null
+  },
+  {
+    "model": "fx-50FHII",
+    "id": "tri-angle",
+    "status": "passed-sample-and-terminal",
+    "estimatedBytes": 15,
+    "inputsUsed": 2,
+    "outputs": [
+      "36.869897645844"
+    ],
+    "expected": [
+      "36.86989765"
+    ],
+    "lastLCD": {
+      "main": "36.86989765",
+      "scientific": false
+    },
+    "lastValue": "36.869897645844",
+    "programStatus": "completed",
+    "error": null
+  },
+  {
+    "model": "fx-50FHII",
+    "id": "sta-mean",
+    "status": "passed-sample-and-terminal",
+    "estimatedBytes": 68,
+    "inputsUsed": 4,
+    "outputs": [
+      "2",
+      "1"
+    ],
+    "expected": [
+      "2",
+      "1"
+    ],
+    "lastLCD": {
+      "main": "1",
+      "scientific": false
+    },
+    "lastValue": "1",
+    "programStatus": "completed",
+    "error": null
+  },
+  {
+    "model": "fx-50FHII",
+    "id": "sta-reg",
+    "status": "passed-sample-and-terminal",
+    "estimatedBytes": 170,
+    "inputsUsed": 10,
+    "outputs": [
+      "2",
+      "0",
+      "0.999999999999998"
+    ],
+    "expected": [
+      "2",
+      "0",
+      "1"
+    ],
+    "lastLCD": {
+      "main": "1",
+      "scientific": false
+    },
+    "lastValue": "0.999999999999998",
+    "programStatus": "completed",
+    "error": null
+  },
+  {
+    "model": "fx-50FHII",
+    "id": "sta-binomial",
+    "status": "passed-sample-and-terminal",
+    "estimatedBytes": 106,
+    "inputsUsed": 3,
+    "outputs": [
+      "0.375"
+    ],
+    "expected": [
+      "0.375"
+    ],
+    "lastLCD": {
+      "main": "0.375",
+      "scientific": false
+    },
+    "lastValue": "0.375",
+    "programStatus": "completed",
+    "error": null
+  },
+  {
+    "model": "fx-50FHII",
+    "id": "sta-weighted",
+    "status": "passed-sample-and-terminal",
+    "estimatedBytes": 30,
+    "inputsUsed": 4,
+    "outputs": [
+      "84"
+    ],
+    "expected": [
+      "84"
+    ],
+    "lastLCD": {
+      "main": "84",
+      "scientific": false
+    },
+    "lastValue": "84",
+    "programStatus": "completed",
+    "error": null
+  },
+  {
+    "model": "fx-50FHII",
+    "id": "sta-median3",
+    "status": "passed-sample-and-terminal",
+    "estimatedBytes": 83,
+    "inputsUsed": 3,
+    "outputs": [
+      "2"
+    ],
+    "expected": [
+      "2"
+    ],
+    "lastLCD": {
+      "main": "2",
+      "scientific": false
+    },
+    "lastValue": "2",
+    "programStatus": "completed",
+    "error": null
+  },
+  {
+    "model": "fx-50FHII",
+    "id": "fin-compound",
+    "status": "passed-sample-and-terminal",
+    "estimatedBytes": 25,
+    "inputsUsed": 3,
+    "outputs": [
+      "1102.5"
+    ],
+    "expected": [
+      "1102.5"
+    ],
+    "lastLCD": {
+      "main": "1102.5",
+      "scientific": false
+    },
+    "lastValue": "1102.5",
+    "programStatus": "completed",
+    "error": null
+  },
+  {
+    "model": "fx-50FHII",
+    "id": "fin-simple",
+    "status": "passed-sample-and-terminal",
+    "estimatedBytes": 24,
+    "inputsUsed": 3,
+    "outputs": [
+      "1100"
+    ],
+    "expected": [
+      "1100"
+    ],
+    "lastLCD": {
+      "main": "1100",
+      "scientific": false
+    },
+    "lastValue": "1100",
+    "programStatus": "completed",
+    "error": null
+  },
+  {
+    "model": "fx-50FHII",
+    "id": "fin-loan",
+    "status": "passed-sample-and-terminal",
+    "estimatedBytes": 75,
+    "inputsUsed": 3,
+    "outputs": [
+      "599.550525152752"
+    ],
+    "expected": [
+      "599.5505252"
+    ],
+    "lastLCD": {
+      "main": "599.5505252",
+      "scientific": false
+    },
+    "lastValue": "599.550525152752",
+    "programStatus": "completed",
+    "error": null
+  },
+  {
+    "model": "fx-50FHII",
+    "id": "fin-change",
+    "status": "passed-sample-and-terminal",
+    "estimatedBytes": 20,
+    "inputsUsed": 2,
+    "outputs": [
+      "25"
+    ],
+    "expected": [
+      "25"
+    ],
+    "lastLCD": {
+      "main": "25",
+      "scientific": false
+    },
+    "lastValue": "25",
+    "programStatus": "completed",
+    "error": null
+  },
+  {
+    "model": "fx-50FHII",
+    "id": "calc-newton",
+    "status": "passed-sample-and-terminal",
+    "estimatedBytes": 145,
+    "inputsUsed": 2,
+    "outputs": [
+      "3"
+    ],
+    "expected": [
+      "3"
+    ],
+    "lastLCD": {
+      "main": "3",
+      "scientific": false
+    },
+    "lastValue": "3",
+    "programStatus": "completed",
+    "error": null
+  },
+  {
+    "model": "fx-50FHII",
+    "id": "calc-bisect",
+    "status": "passed-sample-and-terminal",
+    "estimatedBytes": 93,
+    "inputsUsed": 3,
+    "outputs": [
+      "1.25992105016487"
+    ],
+    "expected": [
+      "1.25992105"
+    ],
+    "lastLCD": {
+      "main": "1.25992105",
+      "scientific": false
+    },
+    "lastValue": "1.25992105016487",
+    "programStatus": "completed",
+    "error": null
+  },
+  {
+    "model": "fx-50FHII",
+    "id": "calc-trapezoid",
+    "status": "passed-sample-and-terminal",
+    "estimatedBytes": 62,
+    "inputsUsed": 2,
+    "outputs": [
+      "0.33335"
+    ],
+    "expected": [
+      "0.33335"
+    ],
+    "lastLCD": {
+      "main": "0.33335",
+      "scientific": false
+    },
+    "lastValue": "0.33335",
+    "programStatus": "completed",
+    "error": null
+  },
+  {
+    "model": "fx-50FHII",
+    "id": "calc-derivative",
+    "status": "passed-sample-and-terminal",
+    "estimatedBytes": 82,
+    "inputsUsed": 2,
+    "outputs": [
+      "12.000001"
+    ],
+    "expected": [
+      "12.000001"
+    ],
+    "lastLCD": {
+      "main": "12.000001",
+      "scientific": false
+    },
+    "lastValue": "12.000001",
+    "programStatus": "completed",
+    "error": null
+  },
+  {
+    "model": "fx-50FHII",
+    "id": "dat-leap",
+    "status": "passed-sample-and-terminal",
+    "estimatedBytes": 96,
+    "inputsUsed": 1,
+    "outputs": [
+      "1"
+    ],
+    "expected": [
+      "1"
+    ],
+    "lastLCD": {
+      "main": "1",
+      "scientific": false
+    },
+    "lastValue": "1",
+    "programStatus": "completed",
+    "error": null
+  },
+  {
+    "model": "fx-50FHII",
+    "id": "dat-dow",
+    "status": "passed-sample-and-terminal",
+    "estimatedBytes": 208,
+    "inputsUsed": 3,
+    "outputs": [
+      "2"
+    ],
+    "expected": [
+      "2"
+    ],
+    "lastLCD": {
+      "main": "2",
+      "scientific": false
+    },
+    "lastValue": "2",
+    "programStatus": "completed",
+    "error": null
+  },
+  {
+    "model": "fx-50FHII",
+    "id": "dat-doy",
+    "status": "passed-sample-and-terminal",
+    "estimatedBytes": 325,
+    "inputsUsed": 3,
+    "outputs": [
+      "61"
+    ],
+    "expected": [
+      "61"
+    ],
+    "lastLCD": {
+      "main": "61",
+      "scientific": false
+    },
+    "lastValue": "61",
+    "programStatus": "completed",
+    "error": null
+  },
+  {
+    "model": "fx-50FHII",
+    "id": "fun-guess",
+    "status": "passed-sample-and-terminal",
+    "estimatedBytes": 80,
+    "inputsUsed": 1,
+    "outputs": [
+      "0"
+    ],
+    "expected": [
+      "0"
+    ],
+    "lastLCD": {
+      "main": "0",
+      "scientific": false
+    },
+    "lastValue": "0",
+    "programStatus": "completed",
+    "error": null
+  },
+  {
+    "model": "fx-50FHII",
+    "id": "fun-dice",
+    "status": "passed-sample-and-terminal",
+    "estimatedBytes": 80,
+    "inputsUsed": 0,
+    "outputs": [
+      "4"
+    ],
+    "expected": [
+      "4"
+    ],
+    "lastLCD": {
+      "main": "4",
+      "scientific": false
+    },
+    "lastValue": "4",
+    "programStatus": "completed",
+    "error": null
+  },
+  {
+    "model": "fx-50FHII",
+    "id": "fun-table",
+    "status": "passed-sample-and-terminal",
+    "estimatedBytes": 20,
+    "inputsUsed": 1,
+    "outputs": [
+      "3",
+      "6",
+      "9",
+      "12",
+      "15",
+      "18",
+      "21",
+      "24",
+      "27",
+      "30"
+    ],
+    "expected": [
+      "3",
+      "6",
+      "9",
+      "12",
+      "15",
+      "18",
+      "21",
+      "24",
+      "27",
+      "30"
+    ],
+    "lastLCD": {
+      "main": "30",
+      "scientific": false
+    },
+    "lastValue": "30",
+    "programStatus": "completed",
+    "error": null
+  },
+  {
+    "model": "fx-50FHII",
+    "id": "fun-fib",
+    "status": "passed-sample-and-terminal",
+    "estimatedBytes": 51,
+    "inputsUsed": 1,
+    "outputs": [
+      "0",
+      "1",
+      "1",
+      "2",
+      "3",
+      "5"
+    ],
+    "expected": [
+      "0",
+      "1",
+      "1",
+      "2",
+      "3",
+      "5"
+    ],
+    "lastLCD": {
+      "main": "5",
+      "scientific": false
+    },
+    "lastValue": "5",
+    "programStatus": "completed",
+    "error": null
+  },
+  {
+    "model": "fx-50FHII",
+    "id": "web-circle",
+    "status": "passed-sample-and-terminal",
+    "estimatedBytes": 53,
+    "inputsUsed": 4,
+    "outputs": [
+      "2",
+      "-3",
+      "5"
+    ],
+    "expected": [
+      "2",
+      "-3",
+      "5"
+    ],
+    "lastLCD": {
+      "main": "5",
+      "scientific": false
+    },
+    "lastValue": "5",
+    "programStatus": "completed",
+    "error": null
+  },
+  {
+    "model": "fx-50FHII",
+    "id": "web-triangle-area",
+    "status": "passed-sample-and-terminal",
+    "estimatedBytes": 53,
+    "inputsUsed": 6,
+    "outputs": [
+      "3"
+    ],
+    "expected": [
+      "3"
+    ],
+    "lastLCD": {
+      "main": "3",
+      "scientific": false
+    },
+    "lastValue": "3",
+    "programStatus": "completed",
+    "error": null
+  },
+  {
+    "model": "fx-50FHII",
+    "id": "web-normal",
+    "status": "passed-sample-and-terminal",
+    "estimatedBytes": 134,
+    "inputsUsed": 1,
+    "outputs": [
+      "0.341344741017885",
+      "0.158655258982115",
+      "0.841344741017885"
+    ],
+    "expected": [
+      "0.341344741",
+      "0.158655259",
+      "0.841344741"
+    ],
+    "lastLCD": {
+      "main": "0.841344741",
+      "scientific": false
+    },
+    "lastValue": "0.841344741017885",
+    "programStatus": "completed",
+    "error": null
+  },
+  {
+    "model": "fx-50FHII",
+    "id": "web-simpson",
+    "status": "passed-sample-and-terminal",
+    "estimatedBytes": 87,
+    "inputsUsed": 3,
+    "outputs": [
+      "0.386293403804807"
+    ],
+    "expected": [
+      "0.386293403"
+    ],
+    "lastLCD": {
+      "main": "0.3862934038",
+      "scientific": false
+    },
+    "lastValue": "0.386293403804807",
+    "programStatus": "completed",
+    "error": null
+  },
+  {
+    "model": "fx-50FHII",
+    "id": "web-combine-sd",
+    "status": "passed-sample-and-terminal",
+    "estimatedBytes": 141,
+    "inputsUsed": 11,
+    "outputs": [
+      "68.3333333333333",
+      "13.4215829501922"
+    ],
+    "expected": [
+      "68.33333333",
+      "13.42158295"
+    ],
+    "lastLCD": {
+      "main": "13.42158295",
+      "scientific": false
+    },
+    "lastValue": "13.4215829501922",
+    "programStatus": "completed",
+    "error": null
+  },
+  {
+    "model": "fx-50FHII",
+    "id": "web-quadratic-complex",
+    "status": "passed-sample-and-terminal",
+    "estimatedBytes": 42,
+    "inputsUsed": 3,
+    "outputs": [
+      "-1",
+      "2"
+    ],
+    "expected": [
+      "-1",
+      "2"
+    ],
+    "lastLCD": {
+      "main": "2",
+      "scientific": false
+    },
+    "lastValue": "2",
+    "programStatus": "completed",
+    "error": null
+  },
+  {
+    "model": "fx-50FHII",
+    "id": "web-sphere",
+    "status": "passed-sample-and-terminal",
+    "estimatedBytes": 17,
+    "inputsUsed": 1,
+    "outputs": [
+      "314.15926535898",
+      "523.5987755983"
+    ],
+    "expected": [
+      "314.159265",
+      "523.598776"
+    ],
+    "lastLCD": {
+      "main": "523.5987756",
+      "scientific": false
+    },
+    "lastValue": "523.5987755983",
+    "programStatus": "completed",
+    "error": null
+  },
+  {
+    "model": "fx-50FHII",
+    "id": "web-sector",
+    "status": "passed-sample-and-terminal",
+    "estimatedBytes": 26,
+    "inputsUsed": 2,
+    "outputs": [
+      "94.2477796076939",
+      "1178.09724509618"
+    ],
+    "expected": [
+      "94.24777961",
+      "1178.097245"
+    ],
+    "lastLCD": {
+      "main": "1178.097245",
+      "scientific": false
+    },
+    "lastValue": "1178.09724509618",
+    "programStatus": "completed",
+    "error": null
+  },
+  {
+    "model": "fx-50FHII",
+    "id": "web-det3",
+    "status": "passed-sample-and-terminal",
+    "estimatedBytes": 78,
+    "inputsUsed": 9,
+    "outputs": [
+      "1"
+    ],
+    "expected": [
+      "1"
+    ],
+    "lastLCD": {
+      "main": "1",
+      "scientific": false
+    },
+    "lastValue": "1",
+    "programStatus": "completed",
+    "error": null
+  },
+  {
+    "model": "fx-50FHII",
+    "id": "eq-cubic-full",
+    "status": "passed-sample-and-terminal",
+    "estimatedBytes": 467,
+    "inputsUsed": 4,
+    "outputs": [
+      "3",
+      "3",
+      "0",
+      "1",
+      "0",
+      "2",
+      "0"
+    ],
+    "expected": [
+      "3",
+      "3",
+      "0",
+      "1",
+      "0",
+      "2",
+      "0"
+    ],
+    "lastLCD": {
+      "main": "0",
+      "scientific": false
+    },
+    "lastValue": "0",
+    "programStatus": "completed",
+    "error": null
+  },
+  {
+    "model": "fx-50FHII",
+    "id": "date-shift",
+    "status": "passed-sample-and-terminal",
+    "estimatedBytes": 533,
+    "inputsUsed": 4,
+    "outputs": [
+      "2024",
+      "2",
+      "1",
+      "3",
+      "32",
+      "1",
+      "335"
+    ],
+    "expected": [
+      "2024",
+      "2",
+      "1",
+      "3",
+      "32",
+      "1",
+      "335"
+    ],
+    "lastLCD": {
+      "main": "335",
+      "scientific": false
+    },
+    "lastValue": "335",
+    "programStatus": "completed",
+    "error": null
+  },
+  {
+    "model": "fx-3650PII",
+    "id": "eq-quadratic",
+    "status": "passed-sample-and-terminal",
+    "estimatedBytes": 171,
+    "inputsUsed": 3,
+    "outputs": [
+      "1",
+      "2",
+      "1"
+    ],
+    "expected": [
+      "1",
+      "2",
+      "1"
+    ],
+    "lastLCD": {
+      "main": "1",
+      "scientific": false
+    },
+    "lastValue": "1",
+    "programStatus": "completed",
+    "error": null
+  },
+  {
+    "model": "fx-3650PII",
+    "id": "eq-linear2",
+    "status": "passed-sample-and-terminal",
+    "estimatedBytes": 76,
+    "inputsUsed": 6,
+    "outputs": [
+      "1",
+      "2"
+    ],
+    "expected": [
+      "1",
+      "2"
+    ],
+    "lastLCD": {
+      "main": "2",
+      "scientific": false
+    },
+    "lastValue": "2",
+    "programStatus": "completed",
+    "error": null
+  },
+  {
+    "model": "fx-3650PII",
+    "id": "eq-vertex",
+    "status": "passed-sample-and-terminal",
+    "estimatedBytes": 39,
+    "inputsUsed": 3,
+    "outputs": [
+      "2",
+      "-1",
+      "4"
+    ],
+    "expected": [
+      "2",
+      "-1",
+      "4"
+    ],
+    "lastLCD": {
+      "main": "4",
+      "scientific": false
+    },
+    "lastValue": "4",
+    "programStatus": "completed",
+    "error": null
+  },
+  {
+    "model": "fx-3650PII",
+    "id": "eq-exp",
+    "status": "passed-sample-and-terminal",
+    "estimatedBytes": 18,
+    "inputsUsed": 2,
+    "outputs": [
+      "3"
+    ],
+    "expected": [
+      "3"
+    ],
+    "lastLCD": {
+      "main": "3",
+      "scientific": false
+    },
+    "lastValue": "3",
+    "programStatus": "completed",
+    "error": null
+  },
+  {
+    "model": "fx-3650PII",
+    "id": "eq-line",
+    "status": "passed-sample-and-terminal",
+    "estimatedBytes": 47,
+    "inputsUsed": 4,
+    "outputs": [
+      "2",
+      "0"
+    ],
+    "expected": [
+      "2",
+      "0"
+    ],
+    "lastLCD": {
+      "main": "0",
+      "scientific": false
+    },
+    "lastValue": "0",
+    "programStatus": "completed",
+    "error": null
+  },
+  {
+    "model": "fx-3650PII",
+    "id": "alg-horner",
+    "status": "passed-sample-and-terminal",
+    "estimatedBytes": 35,
+    "inputsUsed": 5,
+    "outputs": [
+      "41"
+    ],
+    "expected": [
+      "41"
+    ],
+    "lastLCD": {
+      "main": "41",
+      "scientific": false
+    },
+    "lastValue": "41",
+    "programStatus": "completed",
+    "error": null
+  },
+  {
+    "model": "fx-3650PII",
+    "id": "alg-ncr",
+    "status": "passed-sample-and-terminal",
+    "estimatedBytes": 22,
+    "inputsUsed": 2,
+    "outputs": [
+      "10"
+    ],
+    "expected": [
+      "10"
+    ],
+    "lastLCD": {
+      "main": "10",
+      "scientific": false
+    },
+    "lastValue": "10",
+    "programStatus": "completed",
+    "error": null
+  },
+  {
+    "model": "fx-3650PII",
+    "id": "alg-ap",
+    "status": "passed-sample-and-terminal",
+    "estimatedBytes": 37,
+    "inputsUsed": 3,
+    "outputs": [
+      "14",
+      "40"
+    ],
+    "expected": [
+      "14",
+      "40"
+    ],
+    "lastLCD": {
+      "main": "40",
+      "scientific": false
+    },
+    "lastValue": "40",
+    "programStatus": "completed",
+    "error": null
+  },
+  {
+    "model": "fx-3650PII",
+    "id": "alg-gp",
+    "status": "passed-sample-and-terminal",
+    "estimatedBytes": 83,
+    "inputsUsed": 3,
+    "outputs": [
+      "54",
+      "80"
+    ],
+    "expected": [
+      "54",
+      "80"
+    ],
+    "lastLCD": {
+      "main": "80",
+      "scientific": false
+    },
+    "lastValue": "80",
+    "programStatus": "completed",
+    "error": null
+  },
+  {
+    "model": "fx-3650PII",
+    "id": "alg-abs",
+    "status": "passed-sample-and-terminal",
+    "estimatedBytes": 30,
+    "inputsUsed": 3,
+    "outputs": [
+      "2",
+      "-3"
+    ],
+    "expected": [
+      "2",
+      "-3"
+    ],
+    "lastLCD": {
+      "main": "-3",
+      "scientific": false
+    },
+    "lastValue": "-3",
+    "programStatus": "completed",
+    "error": null
+  },
+  {
+    "model": "fx-3650PII",
+    "id": "nth-gcd",
+    "status": "passed-sample-and-terminal",
+    "estimatedBytes": 107,
+    "inputsUsed": 2,
+    "outputs": [
+      "6"
+    ],
+    "expected": [
+      "6"
+    ],
+    "lastLCD": {
+      "main": "6",
+      "scientific": false
+    },
+    "lastValue": "6",
+    "programStatus": "completed",
+    "error": null
+  },
+  {
+    "model": "fx-3650PII",
+    "id": "nth-lcm",
+    "status": "passed-sample-and-terminal",
+    "estimatedBytes": 142,
+    "inputsUsed": 2,
+    "outputs": [
+      "36"
+    ],
+    "expected": [
+      "36"
+    ],
+    "lastLCD": {
+      "main": "36",
+      "scientific": false
+    },
+    "lastValue": "36",
+    "programStatus": "completed",
+    "error": null
+  },
+  {
+    "model": "fx-3650PII",
+    "id": "nth-prime",
+    "status": "passed-sample-and-terminal",
+    "estimatedBytes": 142,
+    "inputsUsed": 1,
+    "outputs": [
+      "1"
+    ],
+    "expected": [
+      "1"
+    ],
+    "lastLCD": {
+      "main": "1",
+      "scientific": false
+    },
+    "lastValue": "1",
+    "programStatus": "completed",
+    "error": null
+  },
+  {
+    "model": "fx-3650PII",
+    "id": "nth-factor",
+    "status": "passed-sample-and-terminal",
+    "estimatedBytes": 151,
+    "inputsUsed": 1,
+    "outputs": [
+      "2",
+      "2",
+      "3",
+      "7"
+    ],
+    "expected": [
+      "2",
+      "2",
+      "3",
+      "7"
+    ],
+    "lastLCD": {
+      "main": "7",
+      "scientific": false
+    },
+    "lastValue": "7",
+    "programStatus": "completed",
+    "error": null
+  },
+  {
+    "model": "fx-3650PII",
+    "id": "nth-reverse",
+    "status": "passed-sample-and-terminal",
+    "estimatedBytes": 199,
+    "inputsUsed": 1,
+    "outputs": [
+      "4321"
+    ],
+    "expected": [
+      "4321"
+    ],
+    "lastLCD": {
+      "main": "4321",
+      "scientific": false
+    },
+    "lastValue": "4321",
+    "programStatus": "completed",
+    "error": null
+  },
+  {
+    "model": "fx-3650PII",
+    "id": "geo-circle",
+    "status": "passed-sample-and-terminal",
+    "estimatedBytes": 13,
+    "inputsUsed": 1,
+    "outputs": [
+      "28.2743338823082",
+      "18.8495559215388"
+    ],
+    "expected": [
+      "28.27433388",
+      "18.84955592"
+    ],
+    "lastLCD": {
+      "main": "18.84955592",
+      "scientific": false
+    },
+    "lastValue": "18.8495559215388",
+    "programStatus": "completed",
+    "error": null
+  },
+  {
+    "model": "fx-3650PII",
+    "id": "geo-heron",
+    "status": "passed-sample-and-terminal",
+    "estimatedBytes": 126,
+    "inputsUsed": 3,
+    "outputs": [
+      "6"
+    ],
+    "expected": [
+      "6"
+    ],
+    "lastLCD": {
+      "main": "6",
+      "scientific": false
+    },
+    "lastValue": "6",
+    "programStatus": "completed",
+    "error": null
+  },
+  {
+    "model": "fx-3650PII",
+    "id": "geo-pythag",
+    "status": "passed-sample-and-terminal",
+    "estimatedBytes": 17,
+    "inputsUsed": 2,
+    "outputs": [
+      "5"
+    ],
+    "expected": [
+      "5"
+    ],
+    "lastLCD": {
+      "main": "5",
+      "scientific": false
+    },
+    "lastValue": "5",
+    "programStatus": "completed",
+    "error": null
+  },
+  {
+    "model": "fx-3650PII",
+    "id": "geo-cone",
+    "status": "passed-sample-and-terminal",
+    "estimatedBytes": 15,
+    "inputsUsed": 2,
+    "outputs": [
+      "37.6991118430777"
+    ],
+    "expected": [
+      "37.69911184"
+    ],
+    "lastLCD": {
+      "main": "37.69911184",
+      "scientific": false
+    },
+    "lastValue": "37.6991118430777",
+    "programStatus": "completed",
+    "error": null
+  },
+  {
+    "model": "fx-3650PII",
+    "id": "geo-distance",
+    "status": "passed-sample-and-terminal",
+    "estimatedBytes": 51,
+    "inputsUsed": 4,
+    "outputs": [
+      "5",
+      "1.5",
+      "2"
+    ],
+    "expected": [
+      "5",
+      "1.5",
+      "2"
+    ],
+    "lastLCD": {
+      "main": "2",
+      "scientific": false
+    },
+    "lastValue": "2",
+    "programStatus": "completed",
+    "error": null
+  },
+  {
+    "model": "fx-3650PII",
+    "id": "tri-sine",
+    "status": "passed-sample-and-terminal",
+    "estimatedBytes": 24,
+    "inputsUsed": 3,
+    "outputs": [
+      "20"
+    ],
+    "expected": [
+      "20"
+    ],
+    "lastLCD": {
+      "main": "20",
+      "scientific": false
+    },
+    "lastValue": "20",
+    "programStatus": "completed",
+    "error": null
+  },
+  {
+    "model": "fx-3650PII",
+    "id": "tri-cosine",
+    "status": "passed-sample-and-terminal",
+    "estimatedBytes": 38,
+    "inputsUsed": 3,
+    "outputs": [
+      "5"
+    ],
+    "expected": [
+      "5"
+    ],
+    "lastLCD": {
+      "main": "5",
+      "scientific": false
+    },
+    "lastValue": "5",
+    "programStatus": "completed",
+    "error": null
+  },
+  {
+    "model": "fx-3650PII",
+    "id": "tri-area",
+    "status": "passed-sample-and-terminal",
+    "estimatedBytes": 21,
+    "inputsUsed": 3,
+    "outputs": [
+      "3"
+    ],
+    "expected": [
+      "3"
+    ],
+    "lastLCD": {
+      "main": "3",
+      "scientific": false
+    },
+    "lastValue": "3",
+    "programStatus": "completed",
+    "error": null
+  },
+  {
+    "model": "fx-3650PII",
+    "id": "tri-angle",
+    "status": "passed-sample-and-terminal",
+    "estimatedBytes": 15,
+    "inputsUsed": 2,
+    "outputs": [
+      "36.869897645844"
+    ],
+    "expected": [
+      "36.86989765"
+    ],
+    "lastLCD": {
+      "main": "36.86989765",
+      "scientific": false
+    },
+    "lastValue": "36.869897645844",
+    "programStatus": "completed",
+    "error": null
+  },
+  {
+    "model": "fx-3650PII",
+    "id": "sta-mean",
+    "status": "passed-sample-and-terminal",
+    "estimatedBytes": 68,
+    "inputsUsed": 4,
+    "outputs": [
+      "2",
+      "1"
+    ],
+    "expected": [
+      "2",
+      "1"
+    ],
+    "lastLCD": {
+      "main": "1",
+      "scientific": false
+    },
+    "lastValue": "1",
+    "programStatus": "completed",
+    "error": null
+  },
+  {
+    "model": "fx-3650PII",
+    "id": "sta-reg",
+    "status": "passed-sample-and-terminal",
+    "estimatedBytes": 170,
+    "inputsUsed": 10,
+    "outputs": [
+      "2",
+      "0",
+      "0.999999999999998"
+    ],
+    "expected": [
+      "2",
+      "0",
+      "1"
+    ],
+    "lastLCD": {
+      "main": "1",
+      "scientific": false
+    },
+    "lastValue": "0.999999999999998",
+    "programStatus": "completed",
+    "error": null
+  },
+  {
+    "model": "fx-3650PII",
+    "id": "sta-binomial",
+    "status": "passed-sample-and-terminal",
+    "estimatedBytes": 106,
+    "inputsUsed": 3,
+    "outputs": [
+      "0.375"
+    ],
+    "expected": [
+      "0.375"
+    ],
+    "lastLCD": {
+      "main": "0.375",
+      "scientific": false
+    },
+    "lastValue": "0.375",
+    "programStatus": "completed",
+    "error": null
+  },
+  {
+    "model": "fx-3650PII",
+    "id": "sta-weighted",
+    "status": "passed-sample-and-terminal",
+    "estimatedBytes": 30,
+    "inputsUsed": 4,
+    "outputs": [
+      "84"
+    ],
+    "expected": [
+      "84"
+    ],
+    "lastLCD": {
+      "main": "84",
+      "scientific": false
+    },
+    "lastValue": "84",
+    "programStatus": "completed",
+    "error": null
+  },
+  {
+    "model": "fx-3650PII",
+    "id": "sta-median3",
+    "status": "passed-sample-and-terminal",
+    "estimatedBytes": 83,
+    "inputsUsed": 3,
+    "outputs": [
+      "2"
+    ],
+    "expected": [
+      "2"
+    ],
+    "lastLCD": {
+      "main": "2",
+      "scientific": false
+    },
+    "lastValue": "2",
+    "programStatus": "completed",
+    "error": null
+  },
+  {
+    "model": "fx-3650PII",
+    "id": "fin-compound",
+    "status": "passed-sample-and-terminal",
+    "estimatedBytes": 25,
+    "inputsUsed": 3,
+    "outputs": [
+      "1102.5"
+    ],
+    "expected": [
+      "1102.5"
+    ],
+    "lastLCD": {
+      "main": "1102.5",
+      "scientific": false
+    },
+    "lastValue": "1102.5",
+    "programStatus": "completed",
+    "error": null
+  },
+  {
+    "model": "fx-3650PII",
+    "id": "fin-simple",
+    "status": "passed-sample-and-terminal",
+    "estimatedBytes": 24,
+    "inputsUsed": 3,
+    "outputs": [
+      "1100"
+    ],
+    "expected": [
+      "1100"
+    ],
+    "lastLCD": {
+      "main": "1100",
+      "scientific": false
+    },
+    "lastValue": "1100",
+    "programStatus": "completed",
+    "error": null
+  },
+  {
+    "model": "fx-3650PII",
+    "id": "fin-loan",
+    "status": "passed-sample-and-terminal",
+    "estimatedBytes": 75,
+    "inputsUsed": 3,
+    "outputs": [
+      "599.550525152752"
+    ],
+    "expected": [
+      "599.5505252"
+    ],
+    "lastLCD": {
+      "main": "599.5505252",
+      "scientific": false
+    },
+    "lastValue": "599.550525152752",
+    "programStatus": "completed",
+    "error": null
+  },
+  {
+    "model": "fx-3650PII",
+    "id": "fin-change",
+    "status": "passed-sample-and-terminal",
+    "estimatedBytes": 20,
+    "inputsUsed": 2,
+    "outputs": [
+      "25"
+    ],
+    "expected": [
+      "25"
+    ],
+    "lastLCD": {
+      "main": "25",
+      "scientific": false
+    },
+    "lastValue": "25",
+    "programStatus": "completed",
+    "error": null
+  },
+  {
+    "model": "fx-3650PII",
+    "id": "calc-newton",
+    "status": "passed-sample-and-terminal",
+    "estimatedBytes": 145,
+    "inputsUsed": 2,
+    "outputs": [
+      "3"
+    ],
+    "expected": [
+      "3"
+    ],
+    "lastLCD": {
+      "main": "3",
+      "scientific": false
+    },
+    "lastValue": "3",
+    "programStatus": "completed",
+    "error": null
+  },
+  {
+    "model": "fx-3650PII",
+    "id": "calc-bisect",
+    "status": "passed-sample-and-terminal",
+    "estimatedBytes": 93,
+    "inputsUsed": 3,
+    "outputs": [
+      "1.25992105016487"
+    ],
+    "expected": [
+      "1.25992105"
+    ],
+    "lastLCD": {
+      "main": "1.25992105",
+      "scientific": false
+    },
+    "lastValue": "1.25992105016487",
+    "programStatus": "completed",
+    "error": null
+  },
+  {
+    "model": "fx-3650PII",
+    "id": "calc-trapezoid",
+    "status": "passed-sample-and-terminal",
+    "estimatedBytes": 62,
+    "inputsUsed": 2,
+    "outputs": [
+      "0.33335"
+    ],
+    "expected": [
+      "0.33335"
+    ],
+    "lastLCD": {
+      "main": "0.33335",
+      "scientific": false
+    },
+    "lastValue": "0.33335",
+    "programStatus": "completed",
+    "error": null
+  },
+  {
+    "model": "fx-3650PII",
+    "id": "calc-derivative",
+    "status": "passed-sample-and-terminal",
+    "estimatedBytes": 82,
+    "inputsUsed": 2,
+    "outputs": [
+      "12.000001"
+    ],
+    "expected": [
+      "12.000001"
+    ],
+    "lastLCD": {
+      "main": "12.000001",
+      "scientific": false
+    },
+    "lastValue": "12.000001",
+    "programStatus": "completed",
+    "error": null
+  },
+  {
+    "model": "fx-3650PII",
+    "id": "dat-leap",
+    "status": "passed-sample-and-terminal",
+    "estimatedBytes": 96,
+    "inputsUsed": 1,
+    "outputs": [
+      "1"
+    ],
+    "expected": [
+      "1"
+    ],
+    "lastLCD": {
+      "main": "1",
+      "scientific": false
+    },
+    "lastValue": "1",
+    "programStatus": "completed",
+    "error": null
+  },
+  {
+    "model": "fx-3650PII",
+    "id": "dat-dow",
+    "status": "passed-sample-and-terminal",
+    "estimatedBytes": 208,
+    "inputsUsed": 3,
+    "outputs": [
+      "2"
+    ],
+    "expected": [
+      "2"
+    ],
+    "lastLCD": {
+      "main": "2",
+      "scientific": false
+    },
+    "lastValue": "2",
+    "programStatus": "completed",
+    "error": null
+  },
+  {
+    "model": "fx-3650PII",
+    "id": "dat-doy",
+    "status": "passed-sample-and-terminal",
+    "estimatedBytes": 325,
+    "inputsUsed": 3,
+    "outputs": [
+      "61"
+    ],
+    "expected": [
+      "61"
+    ],
+    "lastLCD": {
+      "main": "61",
+      "scientific": false
+    },
+    "lastValue": "61",
+    "programStatus": "completed",
+    "error": null
+  },
+  {
+    "model": "fx-3650PII",
+    "id": "fun-guess",
+    "status": "passed-sample-and-terminal",
+    "estimatedBytes": 80,
+    "inputsUsed": 1,
+    "outputs": [
+      "0"
+    ],
+    "expected": [
+      "0"
+    ],
+    "lastLCD": {
+      "main": "0",
+      "scientific": false
+    },
+    "lastValue": "0",
+    "programStatus": "completed",
+    "error": null
+  },
+  {
+    "model": "fx-3650PII",
+    "id": "fun-dice",
+    "status": "passed-sample-and-terminal",
+    "estimatedBytes": 80,
+    "inputsUsed": 0,
+    "outputs": [
+      "4"
+    ],
+    "expected": [
+      "4"
+    ],
+    "lastLCD": {
+      "main": "4",
+      "scientific": false
+    },
+    "lastValue": "4",
+    "programStatus": "completed",
+    "error": null
+  },
+  {
+    "model": "fx-3650PII",
+    "id": "fun-table",
+    "status": "passed-sample-and-terminal",
+    "estimatedBytes": 20,
+    "inputsUsed": 1,
+    "outputs": [
+      "3",
+      "6",
+      "9",
+      "12",
+      "15",
+      "18",
+      "21",
+      "24",
+      "27",
+      "30"
+    ],
+    "expected": [
+      "3",
+      "6",
+      "9",
+      "12",
+      "15",
+      "18",
+      "21",
+      "24",
+      "27",
+      "30"
+    ],
+    "lastLCD": {
+      "main": "30",
+      "scientific": false
+    },
+    "lastValue": "30",
+    "programStatus": "completed",
+    "error": null
+  },
+  {
+    "model": "fx-3650PII",
+    "id": "fun-fib",
+    "status": "passed-sample-and-terminal",
+    "estimatedBytes": 51,
+    "inputsUsed": 1,
+    "outputs": [
+      "0",
+      "1",
+      "1",
+      "2",
+      "3",
+      "5"
+    ],
+    "expected": [
+      "0",
+      "1",
+      "1",
+      "2",
+      "3",
+      "5"
+    ],
+    "lastLCD": {
+      "main": "5",
+      "scientific": false
+    },
+    "lastValue": "5",
+    "programStatus": "completed",
+    "error": null
+  },
+  {
+    "model": "fx-3650PII",
+    "id": "web-circle",
+    "status": "passed-sample-and-terminal",
+    "estimatedBytes": 53,
+    "inputsUsed": 4,
+    "outputs": [
+      "2",
+      "-3",
+      "5"
+    ],
+    "expected": [
+      "2",
+      "-3",
+      "5"
+    ],
+    "lastLCD": {
+      "main": "5",
+      "scientific": false
+    },
+    "lastValue": "5",
+    "programStatus": "completed",
+    "error": null
+  },
+  {
+    "model": "fx-3650PII",
+    "id": "web-triangle-area",
+    "status": "passed-sample-and-terminal",
+    "estimatedBytes": 53,
+    "inputsUsed": 6,
+    "outputs": [
+      "3"
+    ],
+    "expected": [
+      "3"
+    ],
+    "lastLCD": {
+      "main": "3",
+      "scientific": false
+    },
+    "lastValue": "3",
+    "programStatus": "completed",
+    "error": null
+  },
+  {
+    "model": "fx-3650PII",
+    "id": "web-normal",
+    "status": "passed-sample-and-terminal",
+    "estimatedBytes": 134,
+    "inputsUsed": 1,
+    "outputs": [
+      "0.341344741017885",
+      "0.158655258982115",
+      "0.841344741017885"
+    ],
+    "expected": [
+      "0.341344741",
+      "0.158655259",
+      "0.841344741"
+    ],
+    "lastLCD": {
+      "main": "0.841344741",
+      "scientific": false
+    },
+    "lastValue": "0.841344741017885",
+    "programStatus": "completed",
+    "error": null
+  },
+  {
+    "model": "fx-3650PII",
+    "id": "web-simpson",
+    "status": "passed-sample-and-terminal",
+    "estimatedBytes": 87,
+    "inputsUsed": 3,
+    "outputs": [
+      "0.386293403804807"
+    ],
+    "expected": [
+      "0.386293403"
+    ],
+    "lastLCD": {
+      "main": "0.3862934038",
+      "scientific": false
+    },
+    "lastValue": "0.386293403804807",
+    "programStatus": "completed",
+    "error": null
+  },
+  {
+    "model": "fx-3650PII",
+    "id": "web-combine-sd",
+    "status": "passed-sample-and-terminal",
+    "estimatedBytes": 141,
+    "inputsUsed": 11,
+    "outputs": [
+      "68.3333333333333",
+      "13.4215829501922"
+    ],
+    "expected": [
+      "68.33333333",
+      "13.42158295"
+    ],
+    "lastLCD": {
+      "main": "13.42158295",
+      "scientific": false
+    },
+    "lastValue": "13.4215829501922",
+    "programStatus": "completed",
+    "error": null
+  },
+  {
+    "model": "fx-3650PII",
+    "id": "web-quadratic-complex",
+    "status": "passed-sample-and-terminal",
+    "estimatedBytes": 42,
+    "inputsUsed": 3,
+    "outputs": [
+      "-1",
+      "2"
+    ],
+    "expected": [
+      "-1",
+      "2"
+    ],
+    "lastLCD": {
+      "main": "2",
+      "scientific": false
+    },
+    "lastValue": "2",
+    "programStatus": "completed",
+    "error": null
+  },
+  {
+    "model": "fx-3650PII",
+    "id": "web-sphere",
+    "status": "passed-sample-and-terminal",
+    "estimatedBytes": 17,
+    "inputsUsed": 1,
+    "outputs": [
+      "314.15926535898",
+      "523.5987755983"
+    ],
+    "expected": [
+      "314.159265",
+      "523.598776"
+    ],
+    "lastLCD": {
+      "main": "523.5987756",
+      "scientific": false
+    },
+    "lastValue": "523.5987755983",
+    "programStatus": "completed",
+    "error": null
+  },
+  {
+    "model": "fx-3650PII",
+    "id": "web-sector",
+    "status": "passed-sample-and-terminal",
+    "estimatedBytes": 26,
+    "inputsUsed": 2,
+    "outputs": [
+      "94.2477796076939",
+      "1178.09724509618"
+    ],
+    "expected": [
+      "94.24777961",
+      "1178.097245"
+    ],
+    "lastLCD": {
+      "main": "1178.097245",
+      "scientific": false
+    },
+    "lastValue": "1178.09724509618",
+    "programStatus": "completed",
+    "error": null
+  },
+  {
+    "model": "fx-3650PII",
+    "id": "web-det3",
+    "status": "passed-sample-and-terminal",
+    "estimatedBytes": 78,
+    "inputsUsed": 9,
+    "outputs": [
+      "1"
+    ],
+    "expected": [
+      "1"
+    ],
+    "lastLCD": {
+      "main": "1",
+      "scientific": false
+    },
+    "lastValue": "1",
+    "programStatus": "completed",
+    "error": null
+  },
+  {
+    "model": "fx-3650PII",
+    "id": "eq-cubic-full",
+    "status": "capacity-rejected-expected",
+    "estimatedBytes": 467,
+    "capacity": 390,
+    "error": "超出容量估算（467/390 B）"
+  },
+  {
+    "model": "fx-3650PII",
+    "id": "date-shift",
+    "status": "capacity-rejected-expected",
+    "estimatedBytes": 533,
+    "capacity": 390,
+    "error": "超出容量估算（533/390 B）"
+  }
+]

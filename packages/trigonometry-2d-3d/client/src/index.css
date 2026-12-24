@@ -1,0 +1,310 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "katex/dist/katex.min.css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+}
+
+/* ── Textbook Studio Theme ───────────────────────────────────────────────────
+ * Surface:     #0b1120 (deep slate studio)
+ * Panel:       #10182b
+ * Card:        #16213a
+ * Input:       #1c2a48
+ * Ink primary: #f1f5f9
+ * Ink mid:     #cbd5e1
+ * Ink muted:   #94a3b8
+ * Accents:     #38bdf8 (sky), #34d399 (emerald), #fbbf24 (amber), #fb7185 (rose), #a78bfa (violet)
+ * ─────────────────────────────────────────────────────────────────────────── */
+
+:root {
+  --radius: 0.5rem;
+  --background: oklch(0.11 0.022 258);
+  --foreground: oklch(0.95 0.008 240);
+  --card: oklch(0.15 0.026 258);
+  --card-foreground: oklch(0.95 0.008 240);
+  --popover: oklch(0.15 0.026 258);
+  --popover-foreground: oklch(0.95 0.008 240);
+  --primary: oklch(0.75 0.15 215);
+  --primary-foreground: oklch(0.10 0.02 258);
+  --secondary: oklch(0.19 0.03 258);
+  --secondary-foreground: oklch(0.86 0.012 240);
+  --muted: oklch(0.18 0.025 258);
+  --muted-foreground: oklch(0.70 0.018 245);
+  --accent: oklch(0.75 0.15 215);
+  --accent-foreground: oklch(0.10 0.02 258);
+  --destructive: oklch(0.66 0.21 16);
+  --destructive-foreground: oklch(0.98 0 0);
+  --border: oklch(0.24 0.032 256);
+  --input: oklch(0.19 0.032 258);
+  --ring: oklch(0.75 0.15 215);
+  --chart-1: oklch(0.75 0.15 215);
+  --chart-2: oklch(0.79 0.16 155);
+  --chart-3: oklch(0.82 0.16 80);
+  --chart-4: oklch(0.68 0.20 18);
+  --chart-5: oklch(0.70 0.18 290);
+  --sidebar: oklch(0.13 0.025 258);
+  --sidebar-foreground: oklch(0.95 0.008 240);
+  --sidebar-primary: oklch(0.75 0.15 215);
+  --sidebar-primary-foreground: oklch(0.10 0.02 258);
+  --sidebar-accent: oklch(0.19 0.03 258);
+  --sidebar-accent-foreground: oklch(0.95 0.008 240);
+  --sidebar-border: oklch(0.24 0.032 256);
+  --sidebar-ring: oklch(0.75 0.15 215);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+    -webkit-tap-highlight-color: transparent;
+  }
+  html, body {
+    min-height: 100dvh;
+  }
+  #root {
+    min-height: 100dvh;
+    display: flex;
+    flex-direction: column;
+  }
+  @media (min-width: 768px) {
+    html, body, #root {
+      height: 100dvh;
+      overflow: hidden;
+    }
+  }
+  body {
+    @apply bg-background text-foreground;
+    font-family: 'Space Grotesk', system-ui, -apple-system, 'Noto Sans TC', sans-serif;
+    -webkit-font-smoothing: antialiased;
+    overscroll-behavior: none;
+  }
+  button {
+    touch-action: manipulation;
+    -webkit-user-select: none;
+    user-select: none;
+  }
+  input, select, textarea {
+    touch-action: manipulation;
+  }
+  /* Prevent iOS Safari from auto-zooming on mobile input focus */
+  @media (max-width: 767px) {
+    input, select, textarea {
+      font-size: max(16px, 1em);
+    }
+  }
+  button:not(:disabled),
+  [role="button"]:not([aria-disabled="true"]),
+  [type="button"]:not(:disabled),
+  [type="submit"]:not(:disabled),
+  [type="reset"]:not(:disabled),
+  a[href],
+  select:not(:disabled),
+  input[type="checkbox"]:not(:disabled),
+  input[type="radio"]:not(:disabled) {
+    @apply cursor-pointer;
+  }
+}
+
+@layer components {
+  .container {
+    width: 100%;
+    margin-left: auto;
+    margin-right: auto;
+    padding-left: 1rem;
+    padding-right: 1rem;
+  }
+  .flex {
+    min-height: 0;
+    min-width: 0;
+  }
+  @media (min-width: 640px) {
+    .container { padding-left: 1.5rem; padding-right: 1.5rem; }
+  }
+  @media (min-width: 1024px) {
+    .container { padding-left: 2rem; padding-right: 2rem; max-width: 1280px; }
+  }
+
+  /* ── Studio input ── */
+  .tech-input {
+    background: #1c2a48 !important;
+    border-color: #2c3f66 !important;
+    color: #f1f5f9 !important;
+    font-family: 'JetBrains Mono', monospace !important;
+    font-size: 12px !important;
+    transition: border-color 0.15s, box-shadow 0.15s;
+  }
+  .tech-input:focus {
+    border-color: #38bdf8 !important;
+    box-shadow: 0 0 0 2px rgba(56, 189, 248, 0.2) !important;
+    outline: none !important;
+  }
+  .tech-input::placeholder {
+    color: #64748b !important;
+  }
+
+  /* ── Primary CTA button ── */
+  .btn-cyan {
+    background: linear-gradient(135deg, #38bdf8 0%, #0284c7 100%);
+    color: #041225;
+    font-weight: 700;
+    border: none;
+    box-shadow: 0 2px 14px rgba(56, 189, 248, 0.28);
+    transition: all 0.2s cubic-bezier(0.23, 1, 0.32, 1);
+  }
+  .btn-cyan:hover:not(:disabled) {
+    box-shadow: 0 4px 20px rgba(56, 189, 248, 0.42);
+    transform: translateY(-1px);
+  }
+  .btn-cyan:active:not(:disabled) {
+    transform: scale(0.98);
+    box-shadow: 0 1px 8px rgba(56, 189, 248, 0.22);
+  }
+}
+
+/* ── Shadcn/Radix overrides for dark studio theme ── */
+[data-radix-select-content],
+[role="listbox"] {
+  background: #16213a !important;
+  border: 1px solid #2c3f66 !important;
+  color: #f1f5f9 !important;
+}
+[data-radix-select-item]:hover,
+[data-radix-select-item][data-highlighted] {
+  background: #223254 !important;
+  color: #38bdf8 !important;
+}
+[data-radix-tabs-trigger] {
+  color: #cbd5e1;
+  font-size: 12px;
+  font-weight: 600;
+}
+[data-radix-tabs-trigger][data-state="active"] {
+  color: #38bdf8;
+  background: rgba(56, 189, 248, 0.14);
+}
+[data-radix-tooltip-content] {
+  background: #16213a !important;
+  border: 1px solid #2c3f66 !important;
+  color: #f1f5f9 !important;
+  font-size: 12px !important;
+}
+
+/* ── KaTeX crisp textbook typesetting ── */
+.katex {
+  color: #f1f5f9;
+  font-size: 1em;
+}
+.katex .mord,
+.katex .mop,
+.katex .mrel,
+.katex .mbin,
+.katex .mpunct,
+.katex .mopen,
+.katex .mclose {
+  color: inherit;
+}
+.katex .textbf {
+  color: #38bdf8;
+  font-weight: 700;
+}
+.katex-display {
+  margin: 0.32em 0;
+}
+
+/* Formula Reference uses a light paper surface */
+.formula-reference .katex,
+.formula-reference .katex .mord,
+.formula-reference .katex .mop,
+.formula-reference .katex .mrel,
+.formula-reference .katex .mbin,
+.formula-reference .katex .mpunct,
+.formula-reference .katex .mopen,
+.formula-reference .katex .mclose,
+.formula-reference .katex .textbf {
+  color: #0f172a;
+}
+.formula-reference .katex-display {
+  margin: 0.25em 0;
+  overflow: visible;
+}
+
+/* ── Scrollbar ── */
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: #0b1120; }
+::-webkit-scrollbar-thumb { background: #263859; border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: #364e7a; }
+
+/* ── Selection ── */
+::selection { background: rgba(56, 189, 248, 0.25); color: #f1f5f9; }
+
+/* ── Input number spinners ── */
+input[type="number"]::-webkit-inner-spin-button,
+input[type="number"]::-webkit-outer-spin-button {
+  opacity: 0.35;
+  filter: invert(1);
+}
+
+/* Teaching tools inherit the studio palette while keeping white diagrams. */
+.derivation-dialog button:focus-visible,
+.derivation-dialog select:focus-visible {
+  outline: 2px solid #67e8f9;
+  outline-offset: 3px;
+}
+.derivation-dialog button:active:not(:disabled) {
+  transform: scale(0.97);
+}
+@media (prefers-reduced-motion: reduce) {
+  .derivation-dialog *, .derivation-dialog *::before, .derivation-dialog *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+@media (max-width: 640px) {
+  .derivation-dialog select { font-size: 16px; }
+}
+
+/* The vector cross-section is a white paper surface, not dark slate. */
+.vector-angle-diagram .katex,
+.vector-angle-diagram .katex * {
+  color: inherit !important;
+}
+.vector-angle-diagram figcaption {
+  color: #475569;
+}

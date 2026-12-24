@@ -1,0 +1,30 @@
+name: Sync validated statistics to Supabase
+on:
+  push:
+    branches: [main]
+    paths:
+      - client/src/data/dseData.json
+      - scripts/import_supabase_data.py
+      - scripts/export_supabase_data.py
+      - .github/workflows/sync-supabase.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: supabase-statistics
+  cancel-in-progress: false
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Validate without any external writes
+        run: python3 scripts/import_supabase_data.py --dry-run
+      - name: Import exact current snapshot atomically
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+        run: python3 scripts/import_supabase_data.py

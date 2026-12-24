@@ -1,0 +1,13 @@
+[
+  "eq-quadratic", "eq-linear2", "eq-vertex", "eq-exp", "eq-line",
+  "alg-horner", "alg-ncr", "alg-ap", "alg-gp", "alg-abs",
+  "nth-gcd", "nth-lcm", "nth-prime", "nth-factor", "nth-reverse",
+  "geo-circle", "geo-heron", "geo-pythag", "geo-cone", "geo-distance",
+  "tri-sine", "tri-cosine", "tri-area", "tri-angle",
+  "sta-mean", "sta-reg", "sta-binomial", "sta-weighted", "sta-median3",
+  "fin-compound", "fin-simple", "fin-loan", "fin-change",
+  "calc-newton", "calc-bisect", "calc-trapezoid", "calc-derivative",
+  "dat-leap", "dat-dow", "dat-doy", "fun-guess", "fun-dice", "fun-table", "fun-fib",
+  "web-circle", "web-triangle-area", "web-normal", "web-simpson", "web-combine-sd",
+  "web-quadratic-complex", "web-sphere", "web-sector", "web-det3", "eq-cubic-full", "date-shift"
+]

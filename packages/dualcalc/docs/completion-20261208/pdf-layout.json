@@ -1,0 +1,555 @@
+{
+  "totalPages": 74,
+  "rows": [
+    {
+      "id": "eq-quadratic",
+      "bytes": 171,
+      "startPage": 3,
+      "sheets": 2,
+      "codeLines": 14,
+      "maxBottom": 968.5625,
+      "codePreserved": true,
+      "notesPreserved": true
+    },
+    {
+      "id": "eq-linear2",
+      "bytes": 76,
+      "startPage": 5,
+      "sheets": 1,
+      "codeLines": 9,
+      "maxBottom": 998.6875,
+      "codePreserved": true,
+      "notesPreserved": true
+    },
+    {
+      "id": "eq-vertex",
+      "bytes": 39,
+      "startPage": 6,
+      "sheets": 1,
+      "codeLines": 4,
+      "maxBottom": 900.71875,
+      "codePreserved": true,
+      "notesPreserved": true
+    },
+    {
+      "id": "eq-exp",
+      "bytes": 18,
+      "startPage": 7,
+      "sheets": 1,
+      "codeLines": 2,
+      "maxBottom": 807.71875,
+      "codePreserved": true,
+      "notesPreserved": true
+    },
+    {
+      "id": "eq-line",
+      "bytes": 47,
+      "startPage": 8,
+      "sheets": 1,
+      "codeLines": 3,
+      "maxBottom": 831.71875,
+      "codePreserved": true,
+      "notesPreserved": true
+    },
+    {
+      "id": "alg-horner",
+      "bytes": 35,
+      "startPage": 9,
+      "sheets": 1,
+      "codeLines": 2,
+      "maxBottom": 807.71875,
+      "codePreserved": true,
+      "notesPreserved": true
+    },
+    {
+      "id": "alg-ncr",
+      "bytes": 22,
+      "startPage": 10,
+      "sheets": 1,
+      "codeLines": 2,
+      "maxBottom": 807.71875,
+      "codePreserved": true,
+      "notesPreserved": true
+    },
+    {
+      "id": "alg-ap",
+      "bytes": 37,
+      "startPage": 11,
+      "sheets": 1,
+      "codeLines": 3,
+      "maxBottom": 876.71875,
+      "codePreserved": true,
+      "notesPreserved": true
+    },
+    {
+      "id": "alg-gp",
+      "bytes": 83,
+      "startPage": 12,
+      "sheets": 1,
+      "codeLines": 7,
+      "maxBottom": 950.6875,
+      "codePreserved": true,
+      "notesPreserved": true
+    },
+    {
+      "id": "alg-abs",
+      "bytes": 30,
+      "startPage": 13,
+      "sheets": 1,
+      "codeLines": 3,
+      "maxBottom": 876.71875,
+      "codePreserved": true,
+      "notesPreserved": true
+    },
+    {
+      "id": "nth-gcd",
+      "bytes": 107,
+      "startPage": 14,
+      "sheets": 2,
+      "codeLines": 13,
+      "maxBottom": 1027.65625,
+      "codePreserved": true,
+      "notesPreserved": true
+    },
+    {
+      "id": "nth-lcm",
+      "bytes": 142,
+      "startPage": 16,
+      "sheets": 2,
+      "codeLines": 14,
+      "maxBottom": 1029.625,
+      "codePreserved": true,
+      "notesPreserved": true
+    },
+    {
+      "id": "nth-prime",
+      "bytes": 142,
+      "startPage": 18,
+      "sheets": 2,
+      "codeLines": 17,
+      "maxBottom": 969.625,
+      "codePreserved": true,
+      "notesPreserved": true
+    },
+    {
+      "id": "nth-factor",
+      "bytes": 151,
+      "startPage": 20,
+      "sheets": 2,
+      "codeLines": 16,
+      "maxBottom": 961.625,
+      "codePreserved": true,
+      "notesPreserved": true
+    },
+    {
+      "id": "nth-reverse",
+      "bytes": 199,
+      "startPage": 22,
+      "sheets": 2,
+      "codeLines": 17,
+      "maxBottom": 969.625,
+      "codePreserved": true,
+      "notesPreserved": true
+    },
+    {
+      "id": "geo-circle",
+      "bytes": 13,
+      "startPage": 24,
+      "sheets": 1,
+      "codeLines": 3,
+      "maxBottom": 831.71875,
+      "codePreserved": true,
+      "notesPreserved": true
+    },
+    {
+      "id": "geo-heron",
+      "bytes": 126,
+      "startPage": 25,
+      "sheets": 1,
+      "codeLines": 5,
+      "maxBottom": 856.75,
+      "codePreserved": true,
+      "notesPreserved": true
+    },
+    {
+      "id": "geo-pythag",
+      "bytes": 17,
+      "startPage": 26,
+      "sheets": 1,
+      "codeLines": 2,
+      "maxBottom": 784.75,
+      "codePreserved": true,
+      "notesPreserved": true
+    },
+    {
+      "id": "geo-cone",
+      "bytes": 15,
+      "startPage": 27,
+      "sheets": 1,
+      "codeLines": 2,
+      "maxBottom": 829.75,
+      "codePreserved": true,
+      "notesPreserved": true
+    },
+    {
+      "id": "geo-distance",
+      "bytes": 51,
+      "startPage": 28,
+      "sheets": 1,
+      "codeLines": 4,
+      "maxBottom": 900.71875,
+      "codePreserved": true,
+      "notesPreserved": true
+    },
+    {
+      "id": "tri-sine",
+      "bytes": 24,
+      "startPage": 29,
+      "sheets": 1,
+      "codeLines": 2,
+      "maxBottom": 852.71875,
+      "codePreserved": true,
+      "notesPreserved": true
+    },
+    {
+      "id": "tri-cosine",
+      "bytes": 38,
+      "startPage": 30,
+      "sheets": 1,
+      "codeLines": 2,
+      "maxBottom": 807.71875,
+      "codePreserved": true,
+      "notesPreserved": true
+    },
+    {
+      "id": "tri-area",
+      "bytes": 21,
+      "startPage": 31,
+      "sheets": 1,
+      "codeLines": 2,
+      "maxBottom": 829.75,
+      "codePreserved": true,
+      "notesPreserved": true
+    },
+    {
+      "id": "tri-angle",
+      "bytes": 15,
+      "startPage": 32,
+      "sheets": 1,
+      "codeLines": 2,
+      "maxBottom": 807.71875,
+      "codePreserved": true,
+      "notesPreserved": true
+    },
+    {
+      "id": "sta-mean",
+      "bytes": 68,
+      "startPage": 33,
+      "sheets": 1,
+      "codeLines": 10,
+      "maxBottom": 1021.75,
+      "codePreserved": true,
+      "notesPreserved": true
+    },
+    {
+      "id": "sta-reg",
+      "bytes": 170,
+      "startPage": 34,
+      "sheets": 2,
+      "codeLines": 18,
+      "maxBottom": 937.5625,
+      "codePreserved": true,
+      "notesPreserved": true
+    },
+    {
+      "id": "sta-binomial",
+      "bytes": 106,
+      "startPage": 36,
+      "sheets": 1,
+      "codeLines": 8,
+      "maxBottom": 974.6875,
+      "codePreserved": true,
+      "notesPreserved": true
+    },
+    {
+      "id": "sta-weighted",
+      "bytes": 30,
+      "startPage": 37,
+      "sheets": 1,
+      "codeLines": 2,
+      "maxBottom": 853.65625,
+      "codePreserved": true,
+      "notesPreserved": true
+    },
+    {
+      "id": "sta-median3",
+      "bytes": 83,
+      "startPage": 38,
+      "sheets": 1,
+      "codeLines": 5,
+      "maxBottom": 856.75,
+      "codePreserved": true,
+      "notesPreserved": true
+    },
+    {
+      "id": "fin-compound",
+      "bytes": 25,
+      "startPage": 39,
+      "sheets": 1,
+      "codeLines": 2,
+      "maxBottom": 830.6875,
+      "codePreserved": true,
+      "notesPreserved": true
+    },
+    {
+      "id": "fin-simple",
+      "bytes": 24,
+      "startPage": 40,
+      "sheets": 1,
+      "codeLines": 2,
+      "maxBottom": 830.6875,
+      "codePreserved": true,
+      "notesPreserved": true
+    },
+    {
+      "id": "fin-loan",
+      "bytes": 75,
+      "startPage": 41,
+      "sheets": 1,
+      "codeLines": 4,
+      "maxBottom": 922.75,
+      "codePreserved": true,
+      "notesPreserved": true
+    },
+    {
+      "id": "fin-change",
+      "bytes": 20,
+      "startPage": 42,
+      "sheets": 1,
+      "codeLines": 2,
+      "maxBottom": 829.75,
+      "codePreserved": true,
+      "notesPreserved": true
+    },
+    {
+      "id": "calc-newton",
+      "bytes": 145,
+      "startPage": 43,
+      "sheets": 2,
+      "codeLines": 14,
+      "maxBottom": 1029.625,
+      "codePreserved": true,
+      "notesPreserved": true
+    },
+    {
+      "id": "calc-bisect",
+      "bytes": 93,
+      "startPage": 45,
+      "sheets": 1,
+      "codeLines": 8,
+      "maxBottom": 996.71875,
+      "codePreserved": true,
+      "notesPreserved": true
+    },
+    {
+      "id": "calc-trapezoid",
+      "bytes": 62,
+      "startPage": 46,
+      "sheets": 1,
+      "codeLines": 6,
+      "maxBottom": 925.75,
+      "codePreserved": true,
+      "notesPreserved": true
+    },
+    {
+      "id": "calc-derivative",
+      "bytes": 82,
+      "startPage": 47,
+      "sheets": 1,
+      "codeLines": 8,
+      "maxBottom": 973.75,
+      "codePreserved": true,
+      "notesPreserved": true
+    },
+    {
+      "id": "dat-leap",
+      "bytes": 96,
+      "startPage": 48,
+      "sheets": 1,
+      "codeLines": 6,
+      "maxBottom": 880.75,
+      "codePreserved": true,
+      "notesPreserved": true
+    },
+    {
+      "id": "dat-dow",
+      "bytes": 208,
+      "startPage": 49,
+      "sheets": 2,
+      "codeLines": 10,
+      "maxBottom": 1022.6875,
+      "codePreserved": true,
+      "notesPreserved": true
+    },
+    {
+      "id": "dat-doy",
+      "bytes": 325,
+      "startPage": 51,
+      "sheets": 2,
+      "codeLines": 20,
+      "maxBottom": 985.5625,
+      "codePreserved": true,
+      "notesPreserved": true
+    },
+    {
+      "id": "fun-guess",
+      "bytes": 80,
+      "startPage": 53,
+      "sheets": 1,
+      "codeLines": 10,
+      "maxBottom": 998.78125,
+      "codePreserved": true,
+      "notesPreserved": true
+    },
+    {
+      "id": "fun-dice",
+      "bytes": 80,
+      "startPage": 54,
+      "sheets": 1,
+      "codeLines": 5,
+      "maxBottom": 900.8125,
+      "codePreserved": true,
+      "notesPreserved": true
+    },
+    {
+      "id": "fun-table",
+      "bytes": 20,
+      "startPage": 55,
+      "sheets": 1,
+      "codeLines": 4,
+      "maxBottom": 832.75,
+      "codePreserved": true,
+      "notesPreserved": true
+    },
+    {
+      "id": "fun-fib",
+      "bytes": 51,
+      "startPage": 56,
+      "sheets": 1,
+      "codeLines": 6,
+      "maxBottom": 902.78125,
+      "codePreserved": true,
+      "notesPreserved": true
+    },
+    {
+      "id": "web-circle",
+      "bytes": 53,
+      "startPage": 57,
+      "sheets": 1,
+      "codeLines": 4,
+      "maxBottom": 990.6875,
+      "codePreserved": true,
+      "notesPreserved": true
+    },
+    {
+      "id": "web-triangle-area",
+      "bytes": 53,
+      "startPage": 58,
+      "sheets": 1,
+      "codeLines": 2,
+      "maxBottom": 919.71875,
+      "codePreserved": true,
+      "notesPreserved": true
+    },
+    {
+      "id": "web-normal",
+      "bytes": 134,
+      "startPage": 59,
+      "sheets": 2,
+      "codeLines": 7,
+      "maxBottom": 1019.65625,
+      "codePreserved": true,
+      "notesPreserved": true
+    },
+    {
+      "id": "web-simpson",
+      "bytes": 87,
+      "startPage": 61,
+      "sheets": 2,
+      "codeLines": 8,
+      "maxBottom": 1019.65625,
+      "codePreserved": true,
+      "notesPreserved": true
+    },
+    {
+      "id": "web-combine-sd",
+      "bytes": 141,
+      "startPage": 63,
+      "sheets": 2,
+      "codeLines": 10,
+      "maxBottom": 1023.59375,
+      "codePreserved": true,
+      "notesPreserved": true
+    },
+    {
+      "id": "web-quadratic-complex",
+      "bytes": 42,
+      "startPage": 65,
+      "sheets": 1,
+      "codeLines": 3,
+      "maxBottom": 965.75,
+      "codePreserved": true,
+      "notesPreserved": true
+    },
+    {
+      "id": "web-sphere",
+      "bytes": 17,
+      "startPage": 66,
+      "sheets": 1,
+      "codeLines": 3,
+      "maxBottom": 920.75,
+      "codePreserved": true,
+      "notesPreserved": true
+    },
+    {
+      "id": "web-sector",
+      "bytes": 26,
+      "startPage": 67,
+      "sheets": 1,
+      "codeLines": 3,
+      "maxBottom": 920.75,
+      "codePreserved": true,
+      "notesPreserved": true
+    },
+    {
+      "id": "web-det3",
+      "bytes": 78,
+      "startPage": 68,
+      "sheets": 1,
+      "codeLines": 1,
+      "maxBottom": 919.71875,
+      "codePreserved": true,
+      "notesPreserved": true
+    },
+    {
+      "id": "eq-cubic-full",
+      "bytes": 467,
+      "startPage": 69,
+      "sheets": 3,
+      "codeLines": 52,
+      "maxBottom": 1020.609375,
+      "codePreserved": true,
+      "notesPreserved": true
+    },
+    {
+      "id": "date-shift",
+      "bytes": 533,
+      "startPage": 72,
+      "sheets": 3,
+      "codeLines": 44,
+      "maxBottom": 1020.609375,
+      "codePreserved": true,
+      "notesPreserved": true
+    }
+  ]
+}

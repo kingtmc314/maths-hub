@@ -1,0 +1,355 @@
+
+> dualcalc@1.0.0 test:regression /home/ubuntu/dualcalc
+> tsx scripts/regression-numeric.ts && tsx scripts/regression-program.ts && tsx scripts/regression-calculator.ts && tsx scripts/regression-library.ts && tsx scripts/regression-integration.ts
+
+PASS comparison token 1≤2
+PASS comparison token 2≤1
+PASS comparison token 2≥1
+PASS comparison token 1≥2
+PASS comparison token 1≠2
+PASS comparison token 2≠2
+PASS comparison token 1<=2
+PASS comparison token 2>=1
+PASS comparison token 1!=2
+PASS comparison token 1<>2
+PASS Unicode comparisons preserve following program tokens
+PASS real error 1e100
+PASS real error 1e99×10
+PASS real error (1e99×10)÷10
+PASS real error (1e99×10)<1
+PASS real error 0^0
+PASS real error 0^-1
+PASS real error 70!
+PASS real error sinh(231)
+PASS real error (-2)^0.5
+PASS real error (-8)^(1/2)
+PASS real error sqrt(-1)
+PASS nonfinite literal AST is CalcError
+PASS nonfinite variable is CalcError
+PASS nonfinite random is CalcError
+PASS boundary 1e99 remains legal
+PASS factorial69 remains legal
+PASS generic factorial70 preserves legacy profile
+PASS generic magnitude preserves compatibility
+PASS 50FH numeric range is not invented from PLUS
+PASS real value 1e50^1
+PASS real value 1e30^3
+PASS real value 1e90^-2
+PASS real value (-8)^(1/3)
+PASS real value (-8)^(2/3)
+PASS real value (-8)^(-1/3)
+PASS real value (-32)^0.2
+PASS real value (-8)^(2/6)
+PASS real value (-8)^(1┘1┘3)
+PASS real value (-8)^2
+PASS real value 3x√(-8)
+PASS real value 1.5x√(-8)
+PASS real value nroot(3,-8)
+PASS real value 2+nroot(3,-8)
+PASS real value log(2,16)
+PASS real value ln(1)
+PASS real value pi-3.14159265358980
+PASS real value e-2.71828182845904
+PASS real value 10nCr2(2+1)
+PASS real value 2×10nCr2(2+1)
+PASS real value 2(2+1)nCr2
+PASS real value 1 or 10 and 0
+PASS real value 1 xor 10 and 0
+PASS private cPow unused square removed
+PASS negative fractional variable is not guessed into 1/3
+PASS near-one logarithm keeps Decimal input
+PASS near-one log quotient stays accurate
+PASS function domain log(1,2)
+PASS function domain log(0,2)
+PASS function domain log(2,0)
+PASS function domain ln(0)
+PASS function domain nroot(2,-1)
+PASS 3650 trig range DEG
+PASS 3650 trig range RAD
+PASS 3650 trig range GRA
+PASS 3650 rejects memory E
+PASS 3650 rejects memory F
+PASS generic E/F variables remain supported
+PASS CMPLX restricted (1+i)^2
+PASS CMPLX restricted (1+i)^0.5
+PASS CMPLX restricted 2^i
+PASS CMPLX restricted sqrt(1+i)
+PASS CMPLX restricted sqrt(-1)
+PASS CMPLX restricted (-1)^0.5
+PASS CMPLX restricted nroot(2,-1)
+PASS CMPLX postfix (1+i)²
+PASS CMPLX postfix (1+i)³
+PASS CMPLX postfix (1+i)⁻¹
+PASS complex component overflow is CalcError
+PASS complex private multiplication temp may exceed range
+PASS CMPLX excludes Pol(1,1)
+PASS CMPLX excludes Rec(1,0)
+PASS FIX retains trailing zeros
+PASS FIX formats zero
+PASS FIX rounded negative zero is unsigned
+PASS SCI significant digits 5/0.142857142857143
+PASS SCI significant digits 0/0.142857142857143
+PASS SCI significant digits 3/9.999
+PASS SCI significant digits 3/0
+PASS Norm no character slicing 0.1234567899
+PASS Norm no character slicing 0.2236067977
+PASS Norm no character slicing 0.09502547354
+PASS Norm no character slicing -0.09502547354
+PASS negative proper fraction retains sign
+PASS long fraction falls back to decimal
+PASS Rnd FIX3 changes internal number
+PASS Rnd SCI3 uses significant digits
+PASS Rnd SCI0 means ten digits
+PASS Rnd FIX2 compound example
+PASS Ran# zero arity Ran#
+PASS Ran# zero arity 100Ran#
+PASS Ran# zero arity 1000Ran#
+PASS Ran# zero arity Ran#()
+PASS Ran# AST has zero arguments
+PASS EXP postfix applies to scientific value
+PASS DRG radian marker converts without changing setup
+PASS DRG gradian marker converts without changing setup
+PASS DRG explicit degree token stays distinct from DMS
+PASS BASE BIN/10+1
+PASS BASE OCT/10+1
+PASS BASE HEX/1F+1
+PASS BASE DEC/7/2
+PASS BASE DEC/-7/2
+PASS BASE DEC/7/2×2
+PASS BASE BIN/1111111111
+PASS BASE OCT/7777777777
+PASS BASE HEX/FFFFFFFF
+PASS BASE DEC/hFFFFFFFF
+PASS BASE BIN/d5+h5
+PASS BASE DEC/d-5
+PASS BASE DEC/-2147483648
+PASS BASE DEC/1 or 10 and 0
+PASS BASE rejects BIN/2
+PASS BASE rejects OCT/8
+PASS BASE rejects DEC/1.5
+PASS BASE rejects DEC/1e3
+PASS BASE rejects DEC/1EXP3
+PASS BASE rejects DEC/1┘2
+PASS BASE rejects DEC/pi
+PASS BASE rejects DEC/sqrt(9)
+PASS BASE rejects DEC/1²
+PASS BASE rejects DEC/h
+PASS BASE rejects DEC/2147483647+1
+PASS BASE rejects DEC/-2147483648-1
+PASS BASE rejects DEC/4294967296 and 1
+PASS BASE rejects BIN/111111111+1
+PASS BASE rejects BIN/d512
+PASS BASE memory var is not hex digit
+PASS BASE program bare A remains variable
+PASS BASE program literal uses runtime base
+PASS BASE program alphanumeric literal uses runtime HEX
+PASS BASE direct-token width 2
+PASS BASE direct-token width 8
+PASS BASE direct-token width 16
+PASS radix-aware DEL helper preserves numeric meaning
+PASS base literal full word rejects excess width
+PASS base negative display width
+PASS BASE unary minus applies after signed HEX decode
+PASS BASE explicit negative prefix can be negated
+PASS forceBase DEC checks range
+PASS statement validation truncates BASE
+PASS added program setup command tokens
+PASS native program data and memory command tokens
+PASS M arithmetic is not a native memory command
+PASS native memory postfix accepts end and newline boundaries
+PASS calculus converges ∫(ln(X),1,e)
+PASS calculus converges ∫(X²,0,1)
+PASS calculus converges ∫(X²,1,0)
+PASS calculus converges d/dx(sin(X),pi/2)
+PASS calculus converges d/dx(X²,3)
+PASS calculus converges d/dx((X-10)³+X,10,0.01)
+PASS calculus converges d/dx((X-10)³+X,10)
+PASS calculus converges d/dx(X³,0)
+PASS calculus unavailable CMPLX/∫(X²,0,1)
+PASS calculus unavailable CMPLX/d/dx(X²,3)
+PASS calculus unavailable SD/∫(X²,0,1)
+PASS calculus unavailable SD/d/dx(X²,3)
+PASS calculus unavailable REG/∫(X²,0,1)
+PASS calculus unavailable REG/d/dx(X²,3)
+PASS calculus unavailable BASE/∫(X²,0,1)
+PASS calculus unavailable BASE/d/dx(X²,3)
+PASS calculus unavailable PROG/∫(X²,0,1)
+PASS calculus unavailable PROG/d/dx(X²,3)
+PASS 50FH calculus unavailable ∫(X²,0,1)
+PASS 50FH calculus unavailable d/dx(X²,3)
+PASS generic COMP calculus remains available
+PASS calculus forbidden AST ∫(Pol(X,1),0,1)
+PASS calculus forbidden AST d/dx(Rec(X,0),2)
+PASS calculus forbidden AST ∫(1+∫(X,0,1),0,1)
+PASS calculus forbidden AST ∫(X,0,d/dx(X²,1))
+PASS calculus forbidden AST d/dx(X²,2,∫(X,0,1))
+PASS calculus forbidden AST ∫(1┘Pol(X,1),0,1)
+PASS calculus forbidden AST ∫((∫(X,0,1))²,0,1)
+PASS invalid calculus has no coordinate side effects
+PASS divergent integral never returns partial success
+PASS endpoint singular integral converges or reports failure
+PASS calculus restores absent X property
+PASS calculus restores X on error
+PASS prediction immediate operand 4ŷ
+PASS prediction immediate operand 4xHat
+PASS prediction immediate operand 4xHat1
+PASS prediction immediate operand 4xHat2
+PASS prediction immediate operand 4+2ŷ
+PASS prediction immediate operand ŷ
+PASS prediction immediate operand ŷ(4)
+PASS prediction callback names are unprefixed
+PASS postfix prediction tokens supported
+PASS atomic const.N value survives parser
+PASS validation rejects invalid callback result
+PASS validation rejects complex in COMP
+{"passed":200,"failed":0,"physicalDeviceVerified":false}
+PASS expression Ans boundary
+PASS assignment Ans boundary
+PASS prompt Ans boundary
+PASS manual sequential square
+PASS same-expression Ans remains atomic
+PASS true conditional commits before body
+PASS false conditional commits relation
+PASS If condition commits before body
+PASS While false condition commits
+PASS onAns gets only successful statement boundaries
+PASS manual explicit output then terminal answer remains explicit
+PASS assignment ◢ is an output modifier
+PASS plain terminal expression does not require a print resume
+PASS one explicit pause then done, no implicit print
+PASS factor-like hidden assignment preserves last declared output
+PASS fibonacci-like loop preserves last output, not later update
+PASS structured If/For/While/Break remain supported
+PASS negative For step
+PASS strict 3650 rejects If 1:2
+PASS strict 3650 rejects For 1→A To 2:A◢
+PASS strict 3650 rejects For 1→A 2:A◢:Next
+PASS strict 3650 rejects While 1:Break
+PASS strict 3650 rejects ?
+PASS strict 3650 rejects ?→
+PASS strict 3650 rejects ?→Ans
+PASS strict 3650 rejects Goto A:Lbl A:2
+PASS strict 3650 rejects Lbl 10:2
+PASS strict 3650 rejects Lbl 1.5:2
+PASS strict 3650 rejects Fix 10:1
+PASS strict 3650 rejects Fix 1.5:1
+PASS strict 3650 rejects Sci -1:1
+PASS strict 3650 rejects Norm 3:1
+PASS strict 3650 rejects Norm:1
+PASS IfEnd omission stays permitted
+PASS strict labels allow every digit
+PASS missing label is Syntax ERROR, never Goto ERROR
+PASS generic extension behavior stays scoped
+PASS virtual increment skip agrees at top-level and inside block
+PASS M assignment, input and clear invoke canonical memory callback
+PASS ClrMemory preserves original shared variable object
+PASS failed prompt does not store or commit
+PASS angle and formatting setup synchronize context/display/callback
+PASS Norm2 and Sci0 preserve documented parameters
+PASS base setup affects later literal and synchronizes display
+PASS setup illegal 3650 run mode fails
+PASS frequency commands use existing setup callback
+PASS memory AST commits operand Ans and canonical total M
+PASS memory AST rejects overflow without changing M or Ans
+PASS stat AST stores fields and commits only x
+PASS parser accepts canonical DT and memory command token AST
+PASS M+/M- parse and update independent memory
+PASS DT parses SD frequency and REG coordinates
+PASS DT fields evaluate atomically with old Ans
+PASS DT failed field/callback never commits Ans
+PASS ClrStat supports getter-based contexts without replacing descriptor
+PASS official decimal capacity fixture counts 010
+PASS prompts are counted through nested control AST
+PASS watchdog is Simulator Limit with cancellable batch ticks
+PASS Calculator terminal has no extra EXE and preserves statement Ans
+PASS Calculator explicit output stays displayed after hidden assignment
+PASS Calculator clear and M canonical state remain shared
+PASS Calculator prompt to output to terminal uses exactly one output EXE
+Program regression: 62 passed, 0 failed
+PASS fx-50FHII physical STO and RCL
+PASS fx-50FHII M+ does not reevaluate Ans
+PASS fx-50FHII numeric character cursor
+PASS fx-50FHII overwrite INS
+PASS fx-50FHII CLR confirmation cancel
+PASS fx-50FHII CLR All resets slots/setup
+PASS fx-50FHII BASE physical keys and controlled digits
+PASS fx-50FHII CMPLX direct ENG i
+PASS fx-50FHII result unary function uses Ans
+PASS fx-50FHII SD min/max pages and DT Ans
+PASS fx-50FHII sample edit and CL
+PASS fx-50FHII stable variance and undefined sample SD
+PASS fx-50FHII REG TYPE preserves data and immediate prediction
+PASS fx-50FHII nested function comma in DT
+PASS fx-50FHII terminal program result no hidden pause
+PASS fx-50FHII program input/Ans and last declared output
+PASS fx-50FHII program error not completed and clean restart
+PASS fx-50FHII ClrMemory keeps shared variables
+PASS fx-50FHII save preserves run mode
+PASS fx-50FHII editor keys share draft
+PASS fx-3650PII physical STO and RCL
+PASS fx-3650PII M+ does not reevaluate Ans
+PASS fx-3650PII numeric character cursor
+PASS fx-3650PII overwrite INS
+PASS fx-3650PII CLR confirmation cancel
+PASS fx-3650PII CLR All resets slots/setup
+PASS fx-3650PII BASE physical keys and controlled digits
+PASS fx-3650PII CMPLX direct ENG i
+PASS fx-3650PII result unary function uses Ans
+PASS fx-3650PII SD min/max pages and DT Ans
+PASS fx-3650PII sample edit and CL
+PASS fx-3650PII stable variance and undefined sample SD
+PASS fx-3650PII REG TYPE preserves data and immediate prediction
+PASS fx-3650PII nested function comma in DT
+PASS fx-3650PII terminal program result no hidden pause
+PASS fx-3650PII program input/Ans and last declared output
+PASS fx-3650PII program error not completed and clean restart
+PASS fx-3650PII ClrMemory keeps shared variables
+PASS fx-3650PII save preserves run mode
+PASS fx-3650PII editor keys share draft
+PASS model switch cancels formula and generator
+PASS 3650 range error does not commit Ans/history
+PASS 3650 DRG suffix retains default DEG
+PASS 3650 unsupported vars/commands rejected at save
+PASS 3650 physical BASE function rejected before insertion
+PASS 3650 DMS conversion refuses range without changing Ans/settings
+PASS 3650 failed DMS presentation does not commit arithmetic result
+PASS 3650 DMS carry has no seconds or minutes sixty
+PASS invalid pasted lexical source cannot execute previous tokens
+Calculator regression: 49 successful checks
+{
+  "invariant": true,
+  "programs": 55,
+  "cases": 205,
+  "executions": 425,
+  "passed": 425,
+  "failed": 0,
+  "syntaxChecks": 110,
+  "syntaxFailed": 0,
+  "experimental": [],
+  "capacityBlocked": [
+    "fx-3650PII/eq-cubic-full: 467 B",
+    "fx-3650PII/date-shift: 533 B"
+  ],
+  "hardwareVerified": false,
+  "precisionPolicy": "unchanged 15-significant-digit engine; no global precision changes",
+  "allCapacityNumbersEstimated": true
+}
+PASS fx-50FHII BASE alphanumeric source is not implicit multiplication
+PASS fx-50FHII BASE runtime changes and bare variables
+PASS fx-50FHII physical AC uses shared new CMPLX mode
+PASS fx-50FHII existing editor mode cannot be silently changed
+PASS fx-3650PII BASE alphanumeric source is not implicit multiplication
+PASS fx-3650PII BASE runtime changes and bare variables
+PASS fx-3650PII physical AC uses shared new CMPLX mode
+PASS fx-3650PII existing editor mode cannot be silently changed
+PASS 3650 direct unsupported Int(2.5) does not commit
+PASS 3650 Studio shared preparation rejects Int(2.5)
+PASS 3650 direct unsupported Intg(-2.5) does not commit
+PASS 3650 Studio shared preparation rejects Intg(-2.5)
+PASS 3650 direct unsupported RanInt#(1,1) does not commit
+PASS 3650 Studio shared preparation rejects RanInt#(1,1)
+PASS 3650 shared Studio preparation rejects E/F read variables
+PASS 50FH unknown command evidence does not silently inherit 3650 ban
+PASS notes-off handbook always shows per-model evidence
+PASS notes-off full-program handbook retains evidence and capacity warning
+Integration regression: 18 passed

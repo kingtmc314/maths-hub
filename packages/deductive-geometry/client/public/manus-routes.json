@@ -1,0 +1,8 @@
+{
+  "routes": [
+    { "path": "/", "title": "GeoProof 動幾何 — DSE 演繹幾何動畫" },
+    { "path": "/topic/:slug", "title": "課題 — GeoProof 動幾何" },
+    { "path": "/reasons", "title": "理由銀行 — GeoProof 動幾何" },
+    { "path": "/about", "title": "課程範圍與額外知識 — GeoProof 動幾何" }
+  ]
+}

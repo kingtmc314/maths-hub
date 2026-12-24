@@ -1,0 +1,8 @@
+{
+  "url": "http://localhost:3000/",
+  "physicalAcMode": "CMPLX",
+  "terminal": "終端結果3",
+  "baseOutput": "2B",
+  "unsupportedAnalysis": "Syntax ERROR",
+  "pageErrors": []
+}

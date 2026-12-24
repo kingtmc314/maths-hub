@@ -1,0 +1,15 @@
+CAPACITY fx-3650PII: 467 B; full program cannot be saved (超出容量估算（467/390 B）)
+{
+  "cases": 57,
+  "capacities": {
+    "fx-3650PII": 467,
+    "fx-50FHII": 467
+  },
+  "checks": 347,
+  "failures": 0,
+  "metrics": {
+    "maximumScaledResidual": 3.518758894293577e-13,
+    "maximumScaledVieteError": 4.0000713852190595e-12,
+    "maximumScaledRootError": 1.1378009645568454e-10
+  }
+}

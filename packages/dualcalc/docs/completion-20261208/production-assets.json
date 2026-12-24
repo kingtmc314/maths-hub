@@ -1,0 +1,50 @@
+{
+  "url": "https://dualcalc.vercel.app",
+  "routes": [
+    {
+      "path": "/",
+      "status": 200
+    },
+    {
+      "path": "/library",
+      "status": 200
+    },
+    {
+      "path": "/library/eq-cubic-full",
+      "status": 200
+    },
+    {
+      "path": "/library/date-shift",
+      "status": 200
+    },
+    {
+      "path": "/studio",
+      "status": 200
+    },
+    {
+      "path": "/guide",
+      "status": 200
+    },
+    {
+      "path": "/export",
+      "status": 200
+    },
+    {
+      "path": "/about",
+      "status": 200
+    }
+  ],
+  "photos": [
+    {
+      "file": "fx-3650PII-face.png",
+      "sha256": "a16b34ca13135b8b7280b8ea25418f5673f0c502365832619da7f69ffa66469c",
+      "originalUnchanged": true
+    },
+    {
+      "file": "fx-50FHII-face.png",
+      "sha256": "330ea99394aac32a38209de64fdba8b627cd23d4b70d8a2b6d3d1e08db65a077",
+      "originalUnchanged": true
+    }
+  ],
+  "verifiedAt": "2026-12-07T22:34:54Z"
+}

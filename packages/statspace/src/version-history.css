@@ -1,0 +1,105 @@
+.vh-dialog {
+  box-sizing: border-box;
+  width: min(620px, calc(100% - 32px));
+  max-width: none;
+  max-height: min(760px, calc(100dvh - 32px));
+  padding: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+  border: 1px solid #dfeae0;
+  border-radius: 18px;
+  background: #f7f9f4;
+  color: #284b3a;
+  font-family: 'DM Sans', 'Noto Sans TC', sans-serif;
+  box-shadow: 0 24px 70px rgba(20, 54, 39, .22);
+}
+
+.vh-dialog *, .vh-dialog *::before, .vh-dialog *::after { box-sizing: border-box; }
+.vh-dialog::backdrop { background: rgba(17, 41, 32, .55); }
+
+.vh-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 28px 30px 25px;
+  color: #fff;
+  background: #174b3d;
+}
+.vh-header-content { min-width: 0; }
+.vh-kicker {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #c9ef8c;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1.1px;
+  line-height: 1.5;
+}
+.vh-kicker span { width: 7px; height: 7px; flex: none; border-radius: 50%; background: #c9ef8c; }
+.vh-header h2 { margin: 10px 0 6px; color: #fff; font-size: 24px; line-height: 1.3; letter-spacing: -.5px; }
+.vh-header p { margin: 0; color: #c9ddd0; font-size: 12px; line-height: 1.7; }
+.vh-header h2:focus-visible { outline: 3px solid #c9ef8c; outline-offset: 4px; border-radius: 2px; }
+.vh-close {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  flex: none;
+  min-height: 40px;
+  padding: 8px 11px;
+  border: 1px solid rgba(255, 255, 255, .36);
+  border-radius: 9px;
+  background: rgba(255, 255, 255, .09);
+  color: #fff;
+  font: inherit;
+  font-size: 11px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.vh-close:hover { background: rgba(255, 255, 255, .18); }
+.vh-close:focus-visible { outline: 3px solid #c9ef8c; outline-offset: 3px; }
+
+.vh-body { padding: 25px 30px 30px; }
+.vh-section-label {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin-bottom: 18px;
+  color: #61836b;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: .8px;
+}
+.vh-section-label svg { color: #7da96d; }
+.vh-timeline { list-style: none; margin: 0; padding: 0; }
+.vh-release { position: relative; padding-left: 26px; }
+.vh-release:not(:last-child) { padding-bottom: 16px; }
+.vh-release:not(:last-child)::before { content: ''; position: absolute; top: 14px; bottom: -3px; left: 5px; width: 1px; background: #cddfca; }
+.vh-timeline-dot { position: absolute; top: 14px; left: 0; width: 11px; height: 11px; border: 2px solid #b0c7ac; border-radius: 50%; background: #f7f9f4; }
+.vh-release-current .vh-timeline-dot { border-color: #79b65e; background: #79b65e; box-shadow: 0 0 0 4px #e3f1dc; }
+.vh-card { padding: 19px 21px 17px; border: 1px solid #e4ece2; border-radius: 14px; background: #fff; box-shadow: 0 5px 18px #204a3108; }
+.vh-card-heading { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
+.vh-release-label { display: block; color: #728d79; font-size: 10px; font-weight: 800; letter-spacing: .4px; line-height: 1.4; }
+.vh-card h3 { margin: 5px 0 0; color: #244d39; font-size: 18px; line-height: 1.2; letter-spacing: -.3px; }
+.vh-current-badge { flex: none; padding: 6px 9px; border-radius: 999px; background: #eaf5e6; color: #3c7548; font-size: 10px; font-weight: 800; line-height: 1.4; white-space: nowrap; }
+.vh-changes { display: grid; gap: 8px; margin: 16px 0 0; padding: 0; list-style: none; }
+.vh-changes li { position: relative; padding-left: 14px; color: #526e5c; font-size: 12px; line-height: 1.7; }
+.vh-changes li::before { content: ''; position: absolute; top: .72em; left: 1px; width: 5px; height: 5px; border-radius: 50%; background: #91bf7b; }
+
+@media (max-width: 520px) {
+  .vh-dialog { width: calc(100% - 24px); max-height: calc(100dvh - 24px); border-radius: 15px; }
+  .vh-header { padding: 22px 19px 21px; }
+  .vh-header h2 { font-size: 21px; }
+  .vh-close { min-height: 40px; padding: 8px; }
+  .vh-body { padding: 21px 17px 24px; }
+  .vh-release { padding-left: 21px; }
+  .vh-card { padding: 16px 15px; }
+  .vh-card h3 { font-size: 17px; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .vh-dialog[open] { animation: vh-appear .2s ease-out; }
+  @keyframes vh-appear { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+}

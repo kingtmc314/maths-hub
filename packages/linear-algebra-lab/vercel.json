@@ -1,0 +1,37 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": "vite",
+  "buildCommand": "GITHUB_PAGES=false pnpm build:client",
+  "installCommand": "pnpm install --frozen-lockfile",
+  "outputDirectory": "dist/public",
+  "rewrites": [
+    {
+      "source": "/apps/systems-of-equations",
+      "destination": "/apps/systems-of-equations/index.html"
+    },
+    {
+      "source": "/apps/systems-of-equations/:path*",
+      "destination": "/apps/systems-of-equations/index.html"
+    },
+    {
+      "source": "/apps/matrices",
+      "destination": "/apps/matrices/index.html"
+    },
+    {
+      "source": "/apps/matrices/:path*",
+      "destination": "/apps/matrices/index.html"
+    },
+    {
+      "source": "/apps/vector",
+      "destination": "/apps/vector/index.html"
+    },
+    {
+      "source": "/apps/vector/:path*",
+      "destination": "/apps/vector/index.html"
+    },
+    {
+      "source": "/:path*",
+      "destination": "/index.html"
+    }
+  ]
+}

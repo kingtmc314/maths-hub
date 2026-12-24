@@ -1,0 +1,38 @@
+== desktop 1280x900 ==
+initial katex: {'err': 0, 'empty': 0, 'total': 9}
+rail buttons: 6
+  M1 unit circle: canvases=2 katex={'err': 0, 'empty': 0, 'total': 9} scrollWidth=1280
+  sliders: 1 swept
+  dragged P across quadrants
+  M1 after interaction: canvases=2 katex={'err': 0, 'empty': 0, 'total': 7} scrollWidth=1280
+  M2 transformations: canvases=1 katex={'err': 0, 'empty': 0, 'total': 9} scrollWidth=1280
+  sliders: 4 swept
+  number field A set to 3
+  M2 after interaction: canvases=1 katex={'err': 0, 'empty': 0, 'total': 10} scrollWidth=1280
+  M3 compound angle: canvases=1 katex={'err': 0, 'empty': 0, 'total': 11} scrollWidth=1280
+  sliders: 2 swept
+  M3 after interaction: canvases=1 katex={'err': 0, 'empty': 0, 'total': 11} scrollWidth=1280
+  M4 superposition: canvases=1 katex={'err': 0, 'empty': 0, 'total': 7} scrollWidth=1280
+  sliders: 2 swept
+  M4 after interaction: canvases=1 katex={'err': 0, 'empty': 0, 'total': 7} scrollWidth=1280
+  M5 limit: canvases=1 katex={'err': 0, 'empty': 0, 'total': 8} scrollWidth=1280
+  sliders: 1 swept
+  M5 after interaction: canvases=1 katex={'err': 0, 'empty': 0, 'total': 8} scrollWidth=1280
+  M6 exam studio: canvases=1 katex={'err': 0, 'empty': 0, 'total': 4} scrollWidth=1280
+  subtab 1: 三角方程與通解
+  M6 tab 1: canvases=1 katex={'err': 0, 'empty': 0, 'total': 4} scrollWidth=1280
+  sliders: 0 swept
+  subtab 2: 恆等式證明
+  M6 tab 2: canvases=1 katex={'err': 0, 'empty': 0, 'total': 4} scrollWidth=1280
+  sliders: 1 swept
+  subtab 3: 輔角形式與極值
+  M6 tab 3: canvases=1 katex={'err': 0, 'empty': 0, 'total': 4} scrollWidth=1280
+  sliders: 2 swept
+  subtab 4: 三角函數微積分
+  M6 tab 4: canvases=1 katex={'err': 0, 'empty': 0, 'total': 4} scrollWidth=1280
+  sliders: 2 swept
+  M6 after interaction: canvases=1 katex={'err': 0, 'empty': 0, 'total': 4} scrollWidth=1280
+  EN language: canvases=1 katex={'err': 0, 'empty': 0, 'total': 4} scrollWidth=1280
+  EN h1: DSE M2 Problem-Solving Studio
+== console errors ==
+[]

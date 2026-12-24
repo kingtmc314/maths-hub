@@ -1,0 +1,52 @@
+== desktop 1280x900 ==
+  M3 compound: canvases=1 katex={'err': 0, 'total': 11} scrollWidth=1280 (vw=1280)
+  M3 double initial: canvases=1 katex={'err': 0, 'total': 12} scrollWidth=1280 (vw=1280)
+  M3 double: 1 sliders swept
+  M3 double fn=cos |LHS-RHS|=0.0
+  M3 double fn=sin |LHS-RHS|=0.0
+  M3 double all steps: canvases=1 katex={'err': 0, 'total': 25} scrollWidth=1280 (vw=1280)
+  M3 triple initial: canvases=1 katex={'err': 0, 'total': 11} scrollWidth=1280 (vw=1280)
+  M3 triple: 1 sliders swept
+  M3 triple fn=cos |LHS-RHS|=0.0
+  M3 triple fn=sin |LHS-RHS|=0.0
+  M3 triple all steps: canvases=1 katex={'err': 0, 'total': 24} scrollWidth=1280 (vw=1280)
+  M3 compound after steps: canvases=1 katex={'err': 0, 'total': 11} scrollWidth=1280 (vw=1280)
+  M4 beats: canvases=1 katex={'err': 0, 'total': 7} scrollWidth=1280 (vw=1280)
+  M4 sum-to-product initial: canvases=1 katex={'err': 0, 'total': 10} scrollWidth=1280 (vw=1280)
+  M4 sum: 2 sliders swept
+  M4 sum |LHS-RHS|=0.0
+  M4 sum all steps: canvases=1 katex={'err': 0, 'total': 24} scrollWidth=1280 (vw=1280)
+  M4 product-to-sum initial: canvases=1 katex={'err': 0, 'total': 18} scrollWidth=1280 (vw=1280)
+  M4 product: 2 sliders swept
+  M4 product |LHS-RHS|=0.0
+  M4 product all steps: canvases=1 katex={'err': 0, 'total': 18} scrollWidth=1280 (vw=1280)
+  EN M4 product: canvases=1 katex={'err': 0, 'total': 18} scrollWidth=1280 (vw=1280)
+  EN M4 sum: canvases=1 katex={'err': 0, 'total': 24} scrollWidth=1280 (vw=1280)
+  EN M3 double: canvases=1 katex={'err': 0, 'total': 12} scrollWidth=1280 (vw=1280)
+  console/page errors: []
+== mobile 390x844 ==
+  M3 compound: canvases=1 katex={'err': 0, 'total': 11} scrollWidth=390 (vw=390)
+  M3 double initial: canvases=1 katex={'err': 0, 'total': 12} scrollWidth=390 (vw=390)
+  M3 double: 1 sliders swept
+  M3 double fn=cos |LHS-RHS|=0.0
+  M3 double fn=sin |LHS-RHS|=0.0
+  M3 double all steps: canvases=1 katex={'err': 0, 'total': 25} scrollWidth=390 (vw=390)
+  M3 triple initial: canvases=1 katex={'err': 0, 'total': 11} scrollWidth=390 (vw=390)
+  M3 triple: 1 sliders swept
+  M3 triple fn=cos |LHS-RHS|=0.0
+  M3 triple fn=sin |LHS-RHS|=0.0
+  M3 triple all steps: canvases=1 katex={'err': 0, 'total': 24} scrollWidth=390 (vw=390)
+  M3 compound after steps: canvases=1 katex={'err': 0, 'total': 11} scrollWidth=390 (vw=390)
+  M4 beats: canvases=1 katex={'err': 0, 'total': 7} scrollWidth=390 (vw=390)
+  M4 sum-to-product initial: canvases=1 katex={'err': 0, 'total': 10} scrollWidth=390 (vw=390)
+  M4 sum: 2 sliders swept
+  M4 sum |LHS-RHS|=0.0
+  M4 sum all steps: canvases=1 katex={'err': 0, 'total': 24} scrollWidth=390 (vw=390)
+  M4 product-to-sum initial: canvases=1 katex={'err': 0, 'total': 18} scrollWidth=390 (vw=390)
+  M4 product: 2 sliders swept
+  M4 product |LHS-RHS|=0.0
+  M4 product all steps: canvases=1 katex={'err': 0, 'total': 18} scrollWidth=390 (vw=390)
+  EN M4 product: canvases=1 katex={'err': 0, 'total': 18} scrollWidth=390 (vw=390)
+  EN M4 sum: canvases=1 katex={'err': 0, 'total': 24} scrollWidth=390 (vw=390)
+  EN M3 double: canvases=1 katex={'err': 0, 'total': 12} scrollWidth=390 (vw=390)
+  console/page errors: []

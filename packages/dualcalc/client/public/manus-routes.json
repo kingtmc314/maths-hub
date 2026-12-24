@@ -1,0 +1,11 @@
+{
+  "routes": [
+    { "path": "/", "title": "計算機" },
+    { "path": "/library", "title": "程式庫" },
+    { "path": "/library/:id", "title": "程式詳情" },
+    { "path": "/studio", "title": "程式工作室" },
+    { "path": "/guide", "title": "說明書" },
+    { "path": "/export", "title": "PDF 匯出" },
+    { "path": "/about", "title": "關於" }
+  ]
+}

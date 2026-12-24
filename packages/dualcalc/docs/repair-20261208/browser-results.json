@@ -1,0 +1,161 @@
+{
+  "url": "http://localhost:3000/",
+  "rows": [
+    {
+      "viewport": {
+        "width": 1280,
+        "height": 900
+      },
+      "id": "CLR9",
+      "actual": "MemorSetup All 1  2  3"
+    },
+    {
+      "viewport": {
+        "width": 1280,
+        "height": 900
+      },
+      "id": "character-edit",
+      "actual": "1243 0"
+    },
+    {
+      "viewport": {
+        "width": 1280,
+        "height": 900
+      },
+      "id": "STO-RCL",
+      "actual": "8"
+    },
+    {
+      "viewport": {
+        "width": 1280,
+        "height": 900
+      },
+      "id": "unary-Ans",
+      "actual": "sin⁻¹(Ans) 30"
+    },
+    {
+      "viewport": {
+        "width": 1280,
+        "height": 900
+      },
+      "id": "program-123",
+      "actual": "P1 RUN ◢ 123"
+    },
+    {
+      "viewport": {
+        "width": 1280,
+        "height": 900
+      },
+      "id": "prompt-42",
+      "actual": "P1 A? 42"
+    },
+    {
+      "viewport": {
+        "width": 1280,
+        "height": 900
+      },
+      "id": "OFF",
+      "paintedPixels": 0
+    },
+    {
+      "viewport": {
+        "width": 1280,
+        "height": 900
+      },
+      "id": "BASE-alpha-A",
+      "actual": "A 0"
+    },
+    {
+      "viewport": {
+        "width": 1280,
+        "height": 900
+      },
+      "id": "geometry",
+      "photo": {
+        "x": 276.453125,
+        "y": 210.828125,
+        "width": 335.078125,
+        "height": 677.09375
+      },
+      "keyCount": 50
+    },
+    {
+      "viewport": {
+        "width": 393,
+        "height": 852
+      },
+      "id": "CLR9",
+      "actual": "MemorSetup All 1  2  3"
+    },
+    {
+      "viewport": {
+        "width": 393,
+        "height": 852
+      },
+      "id": "character-edit",
+      "actual": "1243 0"
+    },
+    {
+      "viewport": {
+        "width": 393,
+        "height": 852
+      },
+      "id": "STO-RCL",
+      "actual": "8"
+    },
+    {
+      "viewport": {
+        "width": 393,
+        "height": 852
+      },
+      "id": "unary-Ans",
+      "actual": "sin⁻¹(Ans) 30"
+    },
+    {
+      "viewport": {
+        "width": 393,
+        "height": 852
+      },
+      "id": "program-123",
+      "actual": "P1 RUN ◢ 123"
+    },
+    {
+      "viewport": {
+        "width": 393,
+        "height": 852
+      },
+      "id": "prompt-42",
+      "actual": "P1 A? 42"
+    },
+    {
+      "viewport": {
+        "width": 393,
+        "height": 852
+      },
+      "id": "OFF",
+      "paintedPixels": 0
+    },
+    {
+      "viewport": {
+        "width": 393,
+        "height": 852
+      },
+      "id": "BASE-alpha-A",
+      "actual": "A 0"
+    },
+    {
+      "viewport": {
+        "width": 393,
+        "height": 852
+      },
+      "id": "geometry",
+      "photo": {
+        "x": 56.921875,
+        "y": 208,
+        "width": 279.140625,
+        "height": 564.0625
+      },
+      "keyCount": 50
+    }
+  ]
+}

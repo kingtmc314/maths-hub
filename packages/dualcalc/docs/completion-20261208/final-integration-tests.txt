@@ -1,0 +1,20 @@
+PASS date-shift: physical model-switch RUN refuses total capacity before setup
+PASS date-shift: returning to larger model retains and runs the same source
+PASS eq-cubic-full: physical model-switch RUN refuses total capacity before setup
+PASS eq-cubic-full: returning to larger model retains and runs the same source
+PASS RUN guards shared total even when each individual slot fits 390 B
+PASS website serializer retains negative scientific exponent
+PASS website serializer retains positive scientific exponent
+PASS website serializer retains base suffix and ordinary text
+PASS ordinary calculation history retains scientific exponent
+PASS FMLA tiny result button, note and history retain scientific exponent
+PASS full cubic tiny root output list keeps exponent, unlike degree output
+PASS DMS failed M+ leaves M, Ans, result and display intact
+PASS DMS failed M− leaves M, Ans, result and display intact
+PASS DMS failed physical recall is atomic and clears pending RCL
+PASS valid large component input uses a safe decimal presentation: 10000000°0°0°
+PASS valid large component input uses a safe decimal presentation: -10000000°0°0°
+PASS valid large component input uses a safe decimal presentation: 9999999°60°0°
+PASS restored persisted smaller-model slots also refuse over-capacity RUN
+PASS component-input repair does not enable nonnative dms() source syntax
+{"passed":19,"failed":0,"hardwareVerified":false,"exactDmsOverflowPresentationVerified":false}

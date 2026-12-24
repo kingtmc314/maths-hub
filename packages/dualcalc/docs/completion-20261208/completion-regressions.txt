@@ -1,0 +1,635 @@
+
+> dualcalc@1.0.0 test:completion /home/ubuntu/dualcalc
+> tsx scripts/regression-native-modes.ts && tsx scripts/regression-formulas.ts && tsx scripts/regression-cubic-full.ts && tsx scripts/regression-date-shift.ts && tsx scripts/regression-final-integration.ts && tsx scripts/model-pipeline.ts
+
+PASS legal real native function COMP/sin(0) [E-17–18]
+PASS legal real native function COMP/cos(0) [E-17–18]
+PASS legal real native function COMP/tan(0) [E-17–18]
+PASS legal real native function COMP/asin(0) [E-17–18]
+PASS legal real native function COMP/acos(1) [E-17–18]
+PASS legal real native function COMP/atan(0) [E-17–18]
+PASS legal real native function COMP/sinh(0) [E-18]
+PASS legal real native function COMP/cosh(0) [E-18]
+PASS legal real native function COMP/tanh(0) [E-18]
+PASS legal real native function COMP/asinh(0) [E-18]
+PASS legal real native function COMP/acosh(1) [E-18]
+PASS legal real native function COMP/atanh(0) [E-18]
+PASS legal real native function COMP/log(2,16) [E-18–19]
+PASS legal real native function COMP/ln(1) [E-18–19]
+PASS legal real native function COMP/sqrt(9) [E-19]
+PASS legal real native function COMP/cbrt(-8) [E-19,55]
+PASS legal real native function COMP/nroot(3,-8) [E-19,55]
+PASS legal real native function COMP/(-8)^(1/3) [E-55]
+PASS legal real native function COMP/abs(-3) [E-23]
+PASS legal real native function COMP/Ran# [E-23]
+PASS legal real native function COMP/10nPr4 [E-23–24]
+PASS legal real native function COMP/10nCr4 [E-23–24]
+PASS legal real native function COMP/8! [E-23,55]
+PASS legal real native function COMP/Rnd(2.555) [E-24]
+PASS legal real native function COMP/2EXP3 [E-8–9]
+PASS legal real native function CMPLX/sin(0) [E-17–18]
+PASS legal real native function CMPLX/cos(0) [E-17–18]
+PASS legal real native function CMPLX/tan(0) [E-17–18]
+PASS legal real native function CMPLX/asin(0) [E-17–18]
+PASS legal real native function CMPLX/acos(1) [E-17–18]
+PASS legal real native function CMPLX/atan(0) [E-17–18]
+PASS legal real native function CMPLX/sinh(0) [E-18]
+PASS legal real native function CMPLX/cosh(0) [E-18]
+PASS legal real native function CMPLX/tanh(0) [E-18]
+PASS legal real native function CMPLX/asinh(0) [E-18]
+PASS legal real native function CMPLX/acosh(1) [E-18]
+PASS legal real native function CMPLX/atanh(0) [E-18]
+PASS legal real native function CMPLX/log(2,16) [E-18–19]
+PASS legal real native function CMPLX/ln(1) [E-18–19]
+PASS legal real native function CMPLX/sqrt(9) [E-19]
+PASS legal real native function CMPLX/cbrt(-8) [E-19,55]
+PASS legal real native function CMPLX/nroot(3,-8) [E-19,55]
+PASS legal real native function CMPLX/(-8)^(1/3) [E-55]
+PASS legal real native function CMPLX/abs(-3) [E-23]
+PASS legal real native function CMPLX/Ran# [E-23]
+PASS legal real native function CMPLX/10nPr4 [E-23–24]
+PASS legal real native function CMPLX/10nCr4 [E-23–24]
+PASS legal real native function CMPLX/8! [E-23,55]
+PASS legal real native function CMPLX/Rnd(2.555) [E-24]
+PASS legal real native function CMPLX/2EXP3 [E-8–9]
+PASS legal real native function SD/sin(0) [E-17–18]
+PASS legal real native function SD/cos(0) [E-17–18]
+PASS legal real native function SD/tan(0) [E-17–18]
+PASS legal real native function SD/asin(0) [E-17–18]
+PASS legal real native function SD/acos(1) [E-17–18]
+PASS legal real native function SD/atan(0) [E-17–18]
+PASS legal real native function SD/sinh(0) [E-18]
+PASS legal real native function SD/cosh(0) [E-18]
+PASS legal real native function SD/tanh(0) [E-18]
+PASS legal real native function SD/asinh(0) [E-18]
+PASS legal real native function SD/acosh(1) [E-18]
+PASS legal real native function SD/atanh(0) [E-18]
+PASS legal real native function SD/log(2,16) [E-18–19]
+PASS legal real native function SD/ln(1) [E-18–19]
+PASS legal real native function SD/sqrt(9) [E-19]
+PASS legal real native function SD/cbrt(-8) [E-19,55]
+PASS legal real native function SD/nroot(3,-8) [E-19,55]
+PASS legal real native function SD/(-8)^(1/3) [E-55]
+PASS legal real native function SD/abs(-3) [E-23]
+PASS legal real native function SD/Ran# [E-23]
+PASS legal real native function SD/10nPr4 [E-23–24]
+PASS legal real native function SD/10nCr4 [E-23–24]
+PASS legal real native function SD/8! [E-23,55]
+PASS legal real native function SD/Rnd(2.555) [E-24]
+PASS legal real native function SD/2EXP3 [E-8–9]
+PASS legal real native function REG/sin(0) [E-17–18]
+PASS legal real native function REG/cos(0) [E-17–18]
+PASS legal real native function REG/tan(0) [E-17–18]
+PASS legal real native function REG/asin(0) [E-17–18]
+PASS legal real native function REG/acos(1) [E-17–18]
+PASS legal real native function REG/atan(0) [E-17–18]
+PASS legal real native function REG/sinh(0) [E-18]
+PASS legal real native function REG/cosh(0) [E-18]
+PASS legal real native function REG/tanh(0) [E-18]
+PASS legal real native function REG/asinh(0) [E-18]
+PASS legal real native function REG/acosh(1) [E-18]
+PASS legal real native function REG/atanh(0) [E-18]
+PASS legal real native function REG/log(2,16) [E-18–19]
+PASS legal real native function REG/ln(1) [E-18–19]
+PASS legal real native function REG/sqrt(9) [E-19]
+PASS legal real native function REG/cbrt(-8) [E-19,55]
+PASS legal real native function REG/nroot(3,-8) [E-19,55]
+PASS legal real native function REG/(-8)^(1/3) [E-55]
+PASS legal real native function REG/abs(-3) [E-23]
+PASS legal real native function REG/Ran# [E-23]
+PASS legal real native function REG/10nPr4 [E-23–24]
+PASS legal real native function REG/10nCr4 [E-23–24]
+PASS legal real native function REG/8! [E-23,55]
+PASS legal real native function REG/Rnd(2.555) [E-24]
+PASS legal real native function REG/2EXP3 [E-8–9]
+PASS CMPLX nonzero real argument stays legal sin(30) [E-17–18]
+PASS CMPLX nonzero real argument stays legal asinh(1) [E-18]
+PASS CMPLX nonzero real argument stays legal ln(90) [E-19]
+PASS CMPLX i multiplied by real trig is legal [E-18 explicit example]
+PASS CMPLX rejects complex argument sin(1+i) [E-17–19,23–24; real-domain safety]
+PASS CMPLX rejects complex argument cos(1+i) [E-17–19,23–24; real-domain safety]
+PASS CMPLX rejects complex argument tan(1+i) [E-17–19,23–24; real-domain safety]
+PASS CMPLX rejects complex argument asin(i) [E-17–19,23–24; real-domain safety]
+PASS CMPLX rejects complex argument acos(i) [E-17–19,23–24; real-domain safety]
+PASS CMPLX rejects complex argument atan(i) [E-17–19,23–24; real-domain safety]
+PASS CMPLX rejects complex argument sinh(i) [E-17–19,23–24; real-domain safety]
+PASS CMPLX rejects complex argument cosh(i) [E-17–19,23–24; real-domain safety]
+PASS CMPLX rejects complex argument tanh(i) [E-17–19,23–24; real-domain safety]
+PASS CMPLX rejects complex argument asinh(i) [E-17–19,23–24; real-domain safety]
+PASS CMPLX rejects complex argument acosh(i) [E-17–19,23–24; real-domain safety]
+PASS CMPLX rejects complex argument atanh(i) [E-17–19,23–24; real-domain safety]
+PASS CMPLX rejects complex argument log(i) [E-17–19,23–24; real-domain safety]
+PASS CMPLX rejects complex argument ln(i) [E-17–19,23–24; real-domain safety]
+PASS CMPLX rejects complex argument sqrt(i) [E-17–19,23–24; real-domain safety]
+PASS CMPLX rejects complex argument cbrt(i) [E-17–19,23–24; real-domain safety]
+PASS CMPLX rejects complex argument nroot(3,i) [E-17–19,23–24; real-domain safety]
+PASS CMPLX rejects complex argument (1+i)^2 [E-17–19,23–24; real-domain safety]
+PASS CMPLX rejects complex argument 2^i [E-17–19,23–24; real-domain safety]
+PASS CMPLX rejects complex argument (1+i)! [E-17–19,23–24; real-domain safety]
+PASS CMPLX rejects complex argument nPr(3,i) [E-17–19,23–24; real-domain safety]
+PASS CMPLX rejects complex argument nCr(3,i) [E-17–19,23–24; real-domain safety]
+PASS CMPLX rejects complex argument Rnd(i) [E-17–19,23–24; real-domain safety]
+PASS legal complex-native operation (1+i)² [E-19,27]
+PASS legal complex-native operation (1+i)³ [E-19,27]
+PASS legal complex-native operation (1+i)⁻¹ [E-19,27]
+PASS legal complex-native operation Conjg(2+3i) [E-19,27]
+PASS legal CMPLX Abs [E-23,28]
+PASS legal CMPLX arg [E-28]
+PASS legal CMPLX polar literal [E-26–28]
+PASS exact3650 mode-aware lexer rejects extra Int(2.5) [E-8 native syntax list; E-17–24,25–28,31–36,40–43 complete native catalogue]
+PASS exact3650 Studio/program preparation rejects extra Int(2.5) [E-8 native syntax list; E-17–24,25–28,31–36,40–43 complete native catalogue]
+PASS exact3650 AST rejects extra before its arguments int [E-8 native syntax list; E-17–24,25–28,31–36,40–43 complete native catalogue; safety invariant]
+PASS exact3650 mode-aware lexer rejects extra Intg(-2.5) [E-8 native syntax list; E-17–24,25–28,31–36,40–43 complete native catalogue]
+PASS exact3650 Studio/program preparation rejects extra Intg(-2.5) [E-8 native syntax list; E-17–24,25–28,31–36,40–43 complete native catalogue]
+PASS exact3650 AST rejects extra before its arguments intg [E-8 native syntax list; E-17–24,25–28,31–36,40–43 complete native catalogue; safety invariant]
+PASS exact3650 mode-aware lexer rejects extra RanInt#(1,2) [E-8 native syntax list; E-17–24,25–28,31–36,40–43 complete native catalogue]
+PASS exact3650 Studio/program preparation rejects extra RanInt#(1,2) [E-8 native syntax list; E-17–24,25–28,31–36,40–43 complete native catalogue]
+PASS exact3650 AST rejects extra before its arguments ranint [E-8 native syntax list; E-17–24,25–28,31–36,40–43 complete native catalogue; safety invariant]
+PASS exact3650 mode-aware lexer rejects extra GCD(6,4) [E-8 native syntax list; E-17–24,25–28,31–36,40–43 complete native catalogue]
+PASS exact3650 Studio/program preparation rejects extra GCD(6,4) [E-8 native syntax list; E-17–24,25–28,31–36,40–43 complete native catalogue]
+PASS exact3650 AST rejects extra before its arguments gcd [E-8 native syntax list; E-17–24,25–28,31–36,40–43 complete native catalogue; safety invariant]
+PASS exact3650 mode-aware lexer rejects extra LCM(6,4) [E-8 native syntax list; E-17–24,25–28,31–36,40–43 complete native catalogue]
+PASS exact3650 Studio/program preparation rejects extra LCM(6,4) [E-8 native syntax list; E-17–24,25–28,31–36,40–43 complete native catalogue]
+PASS exact3650 AST rejects extra before its arguments lcm [E-8 native syntax list; E-17–24,25–28,31–36,40–43 complete native catalogue; safety invariant]
+PASS exact3650 mode-aware lexer rejects extra Min(2,3) [E-8 native syntax list; E-17–24,25–28,31–36,40–43 complete native catalogue]
+PASS exact3650 Studio/program preparation rejects extra Min(2,3) [E-8 native syntax list; E-17–24,25–28,31–36,40–43 complete native catalogue]
+PASS exact3650 AST rejects extra before its arguments min [E-8 native syntax list; E-17–24,25–28,31–36,40–43 complete native catalogue; safety invariant]
+PASS exact3650 mode-aware lexer rejects extra Max(2,3) [E-8 native syntax list; E-17–24,25–28,31–36,40–43 complete native catalogue]
+PASS exact3650 Studio/program preparation rejects extra Max(2,3) [E-8 native syntax list; E-17–24,25–28,31–36,40–43 complete native catalogue]
+PASS exact3650 AST rejects extra before its arguments max [E-8 native syntax list; E-17–24,25–28,31–36,40–43 complete native catalogue; safety invariant]
+PASS exact3650 mode-aware lexer rejects extra Mean(2,3) [E-8 native syntax list; E-17–24,25–28,31–36,40–43 complete native catalogue]
+PASS exact3650 Studio/program preparation rejects extra Mean(2,3) [E-8 native syntax list; E-17–24,25–28,31–36,40–43 complete native catalogue]
+PASS exact3650 AST rejects extra before its arguments mean [E-8 native syntax list; E-17–24,25–28,31–36,40–43 complete native catalogue; safety invariant]
+PASS exact3650 mode-aware lexer rejects extra Sum(2,3) [E-8 native syntax list; E-17–24,25–28,31–36,40–43 complete native catalogue]
+PASS exact3650 Studio/program preparation rejects extra Sum(2,3) [E-8 native syntax list; E-17–24,25–28,31–36,40–43 complete native catalogue]
+PASS exact3650 AST rejects extra before its arguments sum [E-8 native syntax list; E-17–24,25–28,31–36,40–43 complete native catalogue; safety invariant]
+PASS exact3650 mode-aware lexer rejects extra Det(1,2,3,4) [E-8 native syntax list; E-17–24,25–28,31–36,40–43 complete native catalogue]
+PASS exact3650 Studio/program preparation rejects extra Det(1,2,3,4) [E-8 native syntax list; E-17–24,25–28,31–36,40–43 complete native catalogue]
+PASS exact3650 AST rejects extra before its arguments det [E-8 native syntax list; E-17–24,25–28,31–36,40–43 complete native catalogue; safety invariant]
+PASS exact3650 mode-aware lexer rejects extra ReP(2) [E-8 native syntax list; E-17–24,25–28,31–36,40–43 complete native catalogue]
+PASS exact3650 Studio/program preparation rejects extra ReP(2) [E-8 native syntax list; E-17–24,25–28,31–36,40–43 complete native catalogue]
+PASS exact3650 AST rejects extra before its arguments rep [E-8 native syntax list; E-17–24,25–28,31–36,40–43 complete native catalogue; safety invariant]
+PASS exact3650 mode-aware lexer rejects extra ImP(2) [E-8 native syntax list; E-17–24,25–28,31–36,40–43 complete native catalogue]
+PASS exact3650 Studio/program preparation rejects extra ImP(2) [E-8 native syntax list; E-17–24,25–28,31–36,40–43 complete native catalogue]
+PASS exact3650 AST rejects extra before its arguments imp [E-8 native syntax list; E-17–24,25–28,31–36,40–43 complete native catalogue; safety invariant]
+PASS exact3650 mode-aware lexer rejects extra Trn(2) [E-8 native syntax list; E-17–24,25–28,31–36,40–43 complete native catalogue]
+PASS exact3650 Studio/program preparation rejects extra Trn(2) [E-8 native syntax list; E-17–24,25–28,31–36,40–43 complete native catalogue]
+PASS exact3650 AST rejects extra before its arguments trn [E-8 native syntax list; E-17–24,25–28,31–36,40–43 complete native catalogue; safety invariant]
+PASS exact3650 calculator error preserves Ans/history Mean(2,3) [E-14,56; catalogue exclusion]
+PASS exact3650 calculator error preserves Ans/history Sum(2,3) [E-14,56; catalogue exclusion]
+PASS exact3650 calculator error preserves Ans/history GCD(6,4) [E-14,56; catalogue exclusion]
+PASS exact3650 calculator error preserves Ans/history LCM(6,4) [E-14,56; catalogue exclusion]
+PASS exact3650 calculator error preserves Ans/history Min(2,3) [E-14,56; catalogue exclusion]
+PASS exact3650 calculator error preserves Ans/history Max(2,3) [E-14,56; catalogue exclusion]
+PASS generic extra catalogue is not silently 3650-banned Int(2.5) [legacy software compatibility; no hardware certification]
+PASS generic extra catalogue is not silently 3650-banned Intg(-2.5) [legacy software compatibility; no hardware certification]
+PASS generic extra catalogue is not silently 3650-banned RanInt#(1,1) [legacy software compatibility; no hardware certification]
+PASS generic extra catalogue is not silently 3650-banned GCD(6,4) [legacy software compatibility; no hardware certification]
+PASS generic extra catalogue is not silently 3650-banned LCM(6,4) [legacy software compatibility; no hardware certification]
+PASS generic extra catalogue is not silently 3650-banned Min(2,3) [legacy software compatibility; no hardware certification]
+PASS generic extra catalogue is not silently 3650-banned Max(2,3) [legacy software compatibility; no hardware certification]
+PASS generic extra catalogue is not silently 3650-banned Mean(2,3) [legacy software compatibility; no hardware certification]
+PASS generic extra catalogue is not silently 3650-banned Sum(2,3) [legacy software compatibility; no hardware certification]
+PASS generic extra catalogue is not silently 3650-banned Det(1,2,3,4) [legacy software compatibility; no hardware certification]
+PASS generic extra catalogue is not silently 3650-banned ReP(2) [legacy software compatibility; no hardware certification]
+PASS generic extra catalogue is not silently 3650-banned ImP(2) [legacy software compatibility; no hardware certification]
+PASS fx-50FHII extra catalogue is not silently 3650-banned Int(2.5) [legacy software compatibility; no hardware certification]
+PASS fx-50FHII extra catalogue is not silently 3650-banned Intg(-2.5) [legacy software compatibility; no hardware certification]
+PASS fx-50FHII extra catalogue is not silently 3650-banned RanInt#(1,1) [legacy software compatibility; no hardware certification]
+PASS fx-50FHII extra catalogue is not silently 3650-banned GCD(6,4) [legacy software compatibility; no hardware certification]
+PASS fx-50FHII extra catalogue is not silently 3650-banned LCM(6,4) [legacy software compatibility; no hardware certification]
+PASS fx-50FHII extra catalogue is not silently 3650-banned Min(2,3) [legacy software compatibility; no hardware certification]
+PASS fx-50FHII extra catalogue is not silently 3650-banned Max(2,3) [legacy software compatibility; no hardware certification]
+PASS fx-50FHII extra catalogue is not silently 3650-banned Mean(2,3) [legacy software compatibility; no hardware certification]
+PASS fx-50FHII extra catalogue is not silently 3650-banned Sum(2,3) [legacy software compatibility; no hardware certification]
+PASS fx-50FHII extra catalogue is not silently 3650-banned Det(1,2,3,4) [legacy software compatibility; no hardware certification]
+PASS fx-50FHII extra catalogue is not silently 3650-banned ReP(2) [legacy software compatibility; no hardware certification]
+PASS fx-50FHII extra catalogue is not silently 3650-banned ImP(2) [legacy software compatibility; no hardware certification]
+PASS whole AST preflight prevents earlier random and coordinate side effects [capability safety invariant]
+PASS whole AST preflight prevents prediction and commit callbacks [E-35 native prediction; capability safety invariant]
+PASS unsupported nested function is traversed inside unary [recursive AST safety invariant]
+PASS unsupported nested function is traversed inside postfix [recursive AST safety invariant]
+PASS unsupported nested function is traversed inside fraction [recursive AST safety invariant]
+PASS unsupported nested function is traversed inside dms [recursive AST safety invariant]
+PASS native Pol/Rec legal in COMP [E-20]
+PASS native Pol/Rec legal in SD [E-20]
+PASS native Pol/Rec legal in REG [E-20]
+PASS pol static and AST mode rejection CMPLX [E-20]
+PASS rec static and AST mode rejection CMPLX [E-20]
+PASS pol static and AST mode rejection BASE [E-20]
+PASS rec static and AST mode rejection BASE [E-20]
+PASS pol static and AST mode rejection PROG [E-20]
+PASS rec static and AST mode rejection PROG [E-20]
+PASS native calculus rejects CMPLX/integral before arguments [E-21–22]
+PASS native calculus rejects CMPLX/derivative before arguments [E-21–22]
+PASS native calculus rejects SD/integral before arguments [E-21–22]
+PASS native calculus rejects SD/derivative before arguments [E-21–22]
+PASS native calculus rejects REG/integral before arguments [E-21–22]
+PASS native calculus rejects REG/derivative before arguments [E-21–22]
+PASS native calculus rejects BASE/integral before arguments [E-21–22]
+PASS native calculus rejects BASE/derivative before arguments [E-21–22]
+PASS native calculus rejects PROG/integral before arguments [E-21–22]
+PASS native calculus rejects PROG/derivative before arguments [E-21–22]
+PASS COMP calculus remains legal [E-21–22]
+PASS BASE-only native not is legal [E-42–43]
+PASS native not unavailable in COMP [E-42–43]
+PASS native not unavailable in CMPLX [E-42–43]
+PASS native not unavailable in SD [E-42–43]
+PASS native not unavailable in REG [E-42–43]
+PASS BASE-only native neg is legal [E-42–43]
+PASS native neg unavailable in COMP [E-42–43]
+PASS native neg unavailable in CMPLX [E-42–43]
+PASS native neg unavailable in SD [E-42–43]
+PASS native neg unavailable in REG [E-42–43]
+PASS native statistical retrieval ID stat.n [E-31,33]
+PASS native statistical retrieval ID stat.sumX [E-31,33]
+PASS native statistical retrieval ID stat.sumX2 [E-31,33]
+PASS native statistical retrieval ID stat.meanX [E-31,34]
+PASS native statistical retrieval ID stat.sx [E-31,34]
+PASS native statistical retrieval ID stat.sigmaX [E-31,34]
+PASS native statistical retrieval ID stat.minX [E-31,35]
+PASS native statistical retrieval ID stat.maxX [E-31,36]
+PASS native statistical retrieval ID stat.sumY [E-33]
+PASS native statistical retrieval ID stat.sumY2 [E-33]
+PASS native statistical retrieval ID stat.sumXY [E-33]
+PASS native statistical retrieval ID stat.sumX2Y [E-34]
+PASS native statistical retrieval ID stat.sumX3 [E-34]
+PASS native statistical retrieval ID stat.sumX4 [E-34]
+PASS native statistical retrieval ID stat.meanY [E-34]
+PASS native statistical retrieval ID stat.sy [E-34]
+PASS native statistical retrieval ID stat.sigmaY [E-34]
+PASS native statistical retrieval ID stat.minY [E-36]
+PASS native statistical retrieval ID stat.maxY [E-36]
+PASS native statistical retrieval ID stat.a [E-34–35]
+PASS native statistical retrieval ID stat.b [E-34–35]
+PASS native statistical retrieval ID stat.c [E-35]
+PASS native statistical retrieval ID stat.r [E-35]
+PASS native statistical retrieval ID stat.xHat [E-35]
+PASS native statistical retrieval ID stat.xHat1 [E-35]
+PASS native statistical retrieval ID stat.xHat2 [E-35]
+PASS native statistical retrieval ID stat.yHat [E-35]
+PASS extra statistical retrieval q1 is not native [E-31,33–36 native command reference]
+PASS extra statistical retrieval median is not native [E-31,33–36 native command reference]
+PASS extra statistical retrieval q3 is not native [E-31,33–36 native command reference]
+PASS extra statistical retrieval madeUp is not native [E-31,33–36 native command reference]
+PASS strict trig limit DEG [E-54 visually verified strict <]
+PASS strict trig limit RAD [E-54 visually verified strict <]
+PASS strict trig limit GRA [E-54 visually verified strict <]
+PASS inclusive native domain sinh [E-54 visually verified ≤]
+PASS generic does not inherit sinh native limit [legacy compatibility, not hardware evidence]
+PASS fx-50FHII does not inherit sinh native limit [legacy compatibility, not hardware evidence]
+PASS inclusive native domain cosh [E-54 visually verified ≤]
+PASS generic does not inherit cosh native limit [legacy compatibility, not hardware evidence]
+PASS fx-50FHII does not inherit cosh native limit [legacy compatibility, not hardware evidence]
+PASS inclusive native domain asinh [E-54 visually verified ≤]
+PASS generic does not inherit asinh native limit [legacy compatibility, not hardware evidence]
+PASS fx-50FHII does not inherit asinh native limit [legacy compatibility, not hardware evidence]
+PASS inclusive native domain acosh [E-54 visually verified ≤]
+PASS generic does not inherit acosh native limit [legacy compatibility, not hardware evidence]
+PASS fx-50FHII does not inherit acosh native limit [legacy compatibility, not hardware evidence]
+PASS inclusive native domain atanh [E-54 visually verified ≤]
+PASS generic does not inherit atanh native limit [legacy compatibility, not hardware evidence]
+PASS fx-50FHII does not inherit atanh native limit [legacy compatibility, not hardware evidence]
+PASS native permutation/combination domain nPr(10000000000,1) [E-55 n<1e10 and factorial-ratio range]
+PASS native permutation/combination domain nCr(10000000000,1) [E-55 n<1e10 and factorial-ratio range]
+PASS native permutation/combination domain nPr(1000,1000) [E-55 n<1e10 and factorial-ratio range]
+PASS native permutation/combination domain nCr(200,100) [E-55 n<1e10 and factorial-ratio range]
+PASS large legal native combination [E-55 factorial-ratio range]
+PASS combination generic profile keeps finite larger ratio case [legacy compatibility, not hardware evidence]
+PASS native coordinate domain rejects negative radius [E-55 r≥0]
+PASS native coordinate magnitude validated before Pol side effect [E-55 coordinate magnitude]
+PASS date-agent native Fix0/Rnd support Rnd(2.49) [E-6,24,50–51]
+PASS date-agent native Fix0/Rnd support Rnd(2.5) [E-6,24,50–51]
+PASS date-agent native Fix0/Rnd support Rnd(-2.5) [E-6,24,50–51]
+PASS date-agent native Fix0/Rnd support Rnd(7/4)-Rnd(7/4-0.5) [E-6,24,50–51]
+PASS native negative cbrt retained for cubic-agent expressions [E-19,55]
+PASS nested Rnd arithmetic retained [E-24,51]
+PASS DMS canonical carry/sign 2°15°18 [E-13 sexagesimal arithmetic; software invariant, six-place precision not ROM-certified]
+PASS DMS canonical carry/sign 2°16°0 [E-13 sexagesimal arithmetic; software invariant, six-place precision not ROM-certified]
+PASS DMS canonical carry/sign 2°0°0 [E-13 sexagesimal arithmetic; software invariant, six-place precision not ROM-certified]
+PASS DMS canonical carry/sign −2°0°0 [E-13 sexagesimal arithmetic; software invariant, six-place precision not ROM-certified]
+PASS DMS canonical carry/sign 0°0°59.999999 [E-13 sexagesimal arithmetic; software invariant, six-place precision not ROM-certified]
+PASS DMS canonical carry/sign 0°0°0 [E-13 sexagesimal arithmetic; software invariant, six-place precision not ROM-certified]
+PASS DMS canonical carry/sign 0°0°0 [E-13 sexagesimal arithmetic; software invariant, six-place precision not ROM-certified]
+PASS native DMS conversion inclusive endpoint sign 1 [E-55 0≤|x|≤9999999°59′59″]
+PASS native DMS conversion above endpoint sign 1 [E-55]
+PASS native DMS conversion inclusive endpoint sign -1 [E-55 0≤|x|≤9999999°59′59″]
+PASS native DMS conversion above endpoint sign -1 [E-55]
+PASS model-aware formatReal raises true CalcError for DMS conversion domain [E-55–56]
+PASS DMS conversion range gate available before UI commit [E-55–56; API safety invariant]
+PASS generic DMS range is not 3650-banned [legacy compatibility, no hardware certification]
+PASS fx-50FHII DMS range is not 3650-banned [legacy compatibility, no hardware certification]
+PASS native DMS component domain 1/-1/0 [E-55 |a|,b,c<1e100; b,c≥0]
+PASS native DMS component domain 1/0/-1 [E-55 |a|,b,c<1e100; b,c≥0]
+PASS native DMS component domain 1e100/0/0 [E-55 |a|,b,c<1e100; b,c≥0]
+PASS native DMS component domain 1/1e100/0 [E-55 |a|,b,c<1e100; b,c≥0]
+PASS native DMS component domain 1/0/1e100 [E-55 |a|,b,c<1e100; b,c≥0]
+PASS native DMS input permits over-59 minutes rather than invented ban [E-55 separate component and conversion rows]
+PASS negative DMS input keeps the whole-value sign [E-13,55]
+PASS DMS component input is not restricted to conversion range [E-55 separate component and conversion rows]
+PASS DMS formatting never returns nonfinite success [numeric safety invariant]
+PASS no speculative underflow policy added [E-54 underflow behavior not determined]
+{"passed":327,"failed":0,"source":"fx-3650PII_EN.pdf RJA527880-001V01","physicalDeviceVerified":false,"exact50FHProfileVerified":false}
+PASS comparison formula 1 principal LCD
+PASS comparison formula 2 principal LCD
+PASS comparison formula 3 principal LCD
+PASS comparison formula 4 principal LCD
+PASS comparison formula 5 principal LCD
+PASS comparison formula 6 principal LCD
+PASS comparison formula 7 principal LCD
+PASS comparison formula 8 principal LCD
+PASS comparison formula 9 principal LCD
+PASS comparison formula 10 principal LCD
+PASS comparison formula 11 principal LCD
+PASS comparison formula 12 principal LCD
+PASS comparison formula 13 principal LCD
+PASS comparison formula 14 principal LCD
+PASS comparison formula 15 principal LCD
+PASS comparison formula 16 principal LCD
+PASS comparison formula 17 principal LCD
+PASS comparison formula 18 principal LCD
+PASS comparison formula 19 principal LCD
+PASS comparison formula 20 principal LCD
+PASS comparison formula 21 principal LCD
+PASS comparison formula 22 principal LCD
+PASS comparison formula 23 principal LCD
+PASS comparison formula 1 invalid domain
+PASS comparison formula 2 invalid domain
+PASS comparison formula 3 invalid domain
+PASS comparison formula 4 invalid domain
+PASS comparison formula 5 invalid domain
+PASS comparison formula 6 invalid domain
+PASS comparison formula 7 invalid domain
+PASS comparison formula 8 invalid domain
+PASS comparison formula 9 invalid domain
+PASS comparison formula 10 invalid domain
+PASS comparison formula 11 invalid domain
+PASS comparison formula 12 invalid domain
+PASS comparison formula 13 invalid domain
+PASS comparison formula 14 invalid domain
+PASS comparison formula 15 invalid domain
+PASS comparison formula 16 invalid domain
+PASS comparison formula 17 invalid domain
+PASS comparison formula 18 invalid domain
+PASS comparison formula 19 invalid domain
+PASS comparison formula 20 invalid domain
+PASS comparison formula 21 invalid domain
+PASS comparison formula 22 invalid domain
+PASS comparison formula 23 invalid domain
+PASS Formula No scrolling begins separately; DOWN three selects 03
+PASS EXE restart and retained blank inputs
+PASS dedicated same-named formula variables; no ordinary register overwrite
+PASS LOOK scroll and shifted EXIT preserve partially typed input
+PASS mode and memory clear remove formula memory
+PASS invalid formula AC actually clears error; valid rerun
+PASS formula expressions auto-close parentheses
+PASS website second-root navigation updates LCD and Ans
+PASS new calculation leaves completed formula; 3650 still gets derivative
+Formula regression: 55 successful checks; comparison-source software behavior, not exact hardware certification.
+CAPACITY fx-3650PII: 467 B; full program cannot be saved (超出容量估算（467/390 B）)
+{
+  "cases": 57,
+  "capacities": {
+    "fx-3650PII": 467,
+    "fx-50FHII": 467
+  },
+  "checks": 347,
+  "failures": 0,
+  "metrics": {
+    "maximumScaledResidual": 3.518758894293577e-13,
+    "maximumScaledVieteError": 4.0000713852190595e-12,
+    "maximumScaledRootError": 1.1378009645568454e-10
+  }
+}
+{
+  "id": "date-shift",
+  "category": "date",
+  "probes": 2870,
+  "executions": 5952,
+  "passed": 5952,
+  "failed": 0,
+  "publicApiExecutions": 53,
+  "publicApiFailed": 0,
+  "maxSteps": 208,
+  "allYearsEndpoints": false,
+  "syntax": [
+    {
+      "model": "fx-3650PII",
+      "strictSyntaxPass": true,
+      "estimatedBytes": 533,
+      "canonicalEstimatedBytes": 533,
+      "prompts": 4,
+      "variables": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "M",
+        "X",
+        "Y"
+      ],
+      "functions": [
+        "rnd"
+      ],
+      "commands": [
+        "Fix",
+        "Goto",
+        "Lbl",
+        "Norm"
+      ],
+      "sharedCapacity": 390,
+      "fitsEstimate": false,
+      "save": {
+        "ok": false,
+        "error": "超出容量估算（533/390 B）"
+      },
+      "bytesUsedAfterSave": 0
+    },
+    {
+      "model": "fx-50FHII",
+      "strictSyntaxPass": true,
+      "estimatedBytes": 533,
+      "canonicalEstimatedBytes": 533,
+      "prompts": 4,
+      "variables": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "M",
+        "X",
+        "Y"
+      ],
+      "functions": [
+        "rnd"
+      ],
+      "commands": [
+        "Fix",
+        "Goto",
+        "Lbl",
+        "Norm"
+      ],
+      "sharedCapacity": 680,
+      "fitsEstimate": true,
+      "save": {
+        "ok": true
+      },
+      "bytesUsedAfterSave": 533
+    }
+  ],
+  "sharedCapacityChecks": [
+    {
+      "model": "fx-3650PII",
+      "fillerBytes": 389,
+      "dateShiftSave": {
+        "ok": false,
+        "error": "超出容量估算（922/390 B）"
+      },
+      "pass": true
+    },
+    {
+      "model": "fx-50FHII",
+      "fillerBytes": 679,
+      "dateShiftSave": {
+        "ok": false,
+        "error": "超出容量估算（1212/680 B）"
+      },
+      "pass": true
+    }
+  ],
+  "hardwareVerified": false,
+  "capacityEstimatesOnly": true,
+  "precisionPolicy": "Unchanged engine/model precision; no Int/E/F or external function; no capacity suppression"
+}
+PASS date-shift: physical model-switch RUN refuses total capacity before setup
+PASS date-shift: returning to larger model retains and runs the same source
+PASS eq-cubic-full: physical model-switch RUN refuses total capacity before setup
+PASS eq-cubic-full: returning to larger model retains and runs the same source
+PASS RUN guards shared total even when each individual slot fits 390 B
+PASS website serializer retains negative scientific exponent
+PASS website serializer retains positive scientific exponent
+PASS website serializer retains base suffix and ordinary text
+PASS ordinary calculation history retains scientific exponent
+PASS FMLA tiny result button, note and history retain scientific exponent
+PASS full cubic tiny root output list keeps exponent, unlike degree output
+PASS DMS failed M+ leaves M, Ans, result and display intact
+PASS DMS failed M− leaves M, Ans, result and display intact
+PASS DMS failed physical recall is atomic and clears pending RCL
+PASS valid large component input uses a safe decimal presentation: 10000000°0°0°
+PASS valid large component input uses a safe decimal presentation: -10000000°0°0°
+PASS valid large component input uses a safe decimal presentation: 9999999°60°0°
+PASS restored persisted smaller-model slots also refuse over-capacity RUN
+PASS component-input repair does not enable nonnative dms() source syntax
+{"passed":19,"failed":0,"hardwareVerified":false,"exactDmsOverflowPresentationVerified":false}
+fx-50FHII eq-quadratic PASS ["1","2","1"] terminal 1
+fx-50FHII eq-linear2 PASS ["1","2"] terminal 2
+fx-50FHII eq-vertex PASS ["2","-1","4"] terminal 4
+fx-50FHII eq-exp PASS ["3"] terminal 3
+fx-50FHII eq-line PASS ["2","0"] terminal 0
+fx-50FHII alg-horner PASS ["41"] terminal 41
+fx-50FHII alg-ncr PASS ["10"] terminal 10
+fx-50FHII alg-ap PASS ["14","40"] terminal 40
+fx-50FHII alg-gp PASS ["54","80"] terminal 80
+fx-50FHII alg-abs PASS ["2","-3"] terminal -3
+fx-50FHII nth-gcd PASS ["6"] terminal 6
+fx-50FHII nth-lcm PASS ["36"] terminal 36
+fx-50FHII nth-prime PASS ["1"] terminal 1
+fx-50FHII nth-factor PASS ["2","2","3","7"] terminal 7
+fx-50FHII nth-reverse PASS ["4321"] terminal 4321
+fx-50FHII geo-circle PASS ["28.2743338823081","18.8495559215387"] terminal 18.8495559215387
+fx-50FHII geo-heron PASS ["6"] terminal 6
+fx-50FHII geo-pythag PASS ["5"] terminal 5
+fx-50FHII geo-cone PASS ["37.6991118430773"] terminal 37.6991118430773
+fx-50FHII geo-distance PASS ["5","1.5","2"] terminal 2
+fx-50FHII tri-sine PASS ["20"] terminal 20
+fx-50FHII tri-cosine PASS ["5"] terminal 5
+fx-50FHII tri-area PASS ["3"] terminal 3
+fx-50FHII tri-angle PASS ["36.869897645844"] terminal 36.869897645844
+fx-50FHII sta-mean PASS ["2","1"] terminal 1
+fx-50FHII sta-reg PASS ["2","0","0.999999999999998"] terminal 0.999999999999998
+fx-50FHII sta-binomial PASS ["0.375"] terminal 0.375
+fx-50FHII sta-weighted PASS ["84"] terminal 84
+fx-50FHII sta-median3 PASS ["2"] terminal 2
+fx-50FHII fin-compound PASS ["1102.5"] terminal 1102.5
+fx-50FHII fin-simple PASS ["1100"] terminal 1100
+fx-50FHII fin-loan PASS ["599.550525152752"] terminal 599.550525152752
+fx-50FHII fin-change PASS ["25"] terminal 25
+fx-50FHII calc-newton PASS ["3"] terminal 3
+fx-50FHII calc-bisect PASS ["1.25992105016487"] terminal 1.25992105016487
+fx-50FHII calc-trapezoid PASS ["0.33335"] terminal 0.33335
+fx-50FHII calc-derivative PASS ["12.000001"] terminal 12.000001
+fx-50FHII dat-leap PASS ["1"] terminal 1
+fx-50FHII dat-dow PASS ["2"] terminal 2
+fx-50FHII dat-doy PASS ["61"] terminal 61
+fx-50FHII fun-guess PASS ["0"] terminal 0
+fx-50FHII fun-dice PASS ["4"] terminal 4
+fx-50FHII fun-table PASS ["3","6","9","12","15","18","21","24","27","30"] terminal 30
+fx-50FHII fun-fib PASS ["0","1","1","2","3","5"] terminal 5
+fx-50FHII web-circle PASS ["2","-3","5"] terminal 5
+fx-50FHII web-triangle-area PASS ["3"] terminal 3
+fx-50FHII web-normal PASS ["0.341344741017885","0.158655258982115","0.841344741017885"] terminal 0.841344741017885
+fx-50FHII web-simpson PASS ["0.386293403804807"] terminal 0.386293403804807
+fx-50FHII web-combine-sd PASS ["68.3333333333333","13.4215829501922"] terminal 13.4215829501922
+fx-50FHII web-quadratic-complex PASS ["-1","2"] terminal 2
+fx-50FHII web-sphere PASS ["314.15926535898","523.5987755983"] terminal 523.5987755983
+fx-50FHII web-sector PASS ["94.2477796076939","1178.09724509618"] terminal 1178.09724509618
+fx-50FHII web-det3 PASS ["1"] terminal 1
+fx-50FHII eq-cubic-full PASS ["3","3","0","1","0","2","0"] terminal 0
+fx-50FHII date-shift PASS ["2024","2","1","3","32","1","335"] terminal 335
+fx-3650PII eq-quadratic PASS ["1","2","1"] terminal 1
+fx-3650PII eq-linear2 PASS ["1","2"] terminal 2
+fx-3650PII eq-vertex PASS ["2","-1","4"] terminal 4
+fx-3650PII eq-exp PASS ["3"] terminal 3
+fx-3650PII eq-line PASS ["2","0"] terminal 0
+fx-3650PII alg-horner PASS ["41"] terminal 41
+fx-3650PII alg-ncr PASS ["10"] terminal 10
+fx-3650PII alg-ap PASS ["14","40"] terminal 40
+fx-3650PII alg-gp PASS ["54","80"] terminal 80
+fx-3650PII alg-abs PASS ["2","-3"] terminal -3
+fx-3650PII nth-gcd PASS ["6"] terminal 6
+fx-3650PII nth-lcm PASS ["36"] terminal 36
+fx-3650PII nth-prime PASS ["1"] terminal 1
+fx-3650PII nth-factor PASS ["2","2","3","7"] terminal 7
+fx-3650PII nth-reverse PASS ["4321"] terminal 4321
+fx-3650PII geo-circle PASS ["28.2743338823082","18.8495559215388"] terminal 18.8495559215388
+fx-3650PII geo-heron PASS ["6"] terminal 6
+fx-3650PII geo-pythag PASS ["5"] terminal 5
+fx-3650PII geo-cone PASS ["37.6991118430777"] terminal 37.6991118430777
+fx-3650PII geo-distance PASS ["5","1.5","2"] terminal 2
+fx-3650PII tri-sine PASS ["20"] terminal 20
+fx-3650PII tri-cosine PASS ["5"] terminal 5
+fx-3650PII tri-area PASS ["3"] terminal 3
+fx-3650PII tri-angle PASS ["36.869897645844"] terminal 36.869897645844
+fx-3650PII sta-mean PASS ["2","1"] terminal 1
+fx-3650PII sta-reg PASS ["2","0","0.999999999999998"] terminal 0.999999999999998
+fx-3650PII sta-binomial PASS ["0.375"] terminal 0.375
+fx-3650PII sta-weighted PASS ["84"] terminal 84
+fx-3650PII sta-median3 PASS ["2"] terminal 2
+fx-3650PII fin-compound PASS ["1102.5"] terminal 1102.5
+fx-3650PII fin-simple PASS ["1100"] terminal 1100
+fx-3650PII fin-loan PASS ["599.550525152752"] terminal 599.550525152752
+fx-3650PII fin-change PASS ["25"] terminal 25
+fx-3650PII calc-newton PASS ["3"] terminal 3
+fx-3650PII calc-bisect PASS ["1.25992105016487"] terminal 1.25992105016487
+fx-3650PII calc-trapezoid PASS ["0.33335"] terminal 0.33335
+fx-3650PII calc-derivative PASS ["12.000001"] terminal 12.000001
+fx-3650PII dat-leap PASS ["1"] terminal 1
+fx-3650PII dat-dow PASS ["2"] terminal 2
+fx-3650PII dat-doy PASS ["61"] terminal 61
+fx-3650PII fun-guess PASS ["0"] terminal 0
+fx-3650PII fun-dice PASS ["4"] terminal 4
+fx-3650PII fun-table PASS ["3","6","9","12","15","18","21","24","27","30"] terminal 30
+fx-3650PII fun-fib PASS ["0","1","1","2","3","5"] terminal 5
+fx-3650PII web-circle PASS ["2","-3","5"] terminal 5
+fx-3650PII web-triangle-area PASS ["3"] terminal 3
+fx-3650PII web-normal PASS ["0.341344741017885","0.158655258982115","0.841344741017885"] terminal 0.841344741017885
+fx-3650PII web-simpson PASS ["0.386293403804807"] terminal 0.386293403804807
+fx-3650PII web-combine-sd PASS ["68.3333333333333","13.4215829501922"] terminal 13.4215829501922
+fx-3650PII web-quadratic-complex PASS ["-1","2"] terminal 2
+fx-3650PII web-sphere PASS ["314.15926535898","523.5987755983"] terminal 523.5987755983
+fx-3650PII web-sector PASS ["94.2477796076939","1178.09724509618"] terminal 1178.09724509618
+fx-3650PII web-det3 PASS ["1"] terminal 1
+fx-3650PII eq-cubic-full EXPECTED CAPACITY REJECTION 467 390 超出容量估算（467/390 B）
+fx-3650PII date-shift EXPECTED CAPACITY REJECTION 533 390 超出容量估算（533/390 B）
+MODEL PIPELINE: passed=108; expected-capacity-rejected=2; failed=0
+Software sample/terminal and capacity coverage only; no hardware equivalence certificate.

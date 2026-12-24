@@ -1,0 +1,56 @@
+PASS comparison formula 1 principal LCD
+PASS comparison formula 2 principal LCD
+PASS comparison formula 3 principal LCD
+PASS comparison formula 4 principal LCD
+PASS comparison formula 5 principal LCD
+PASS comparison formula 6 principal LCD
+PASS comparison formula 7 principal LCD
+PASS comparison formula 8 principal LCD
+PASS comparison formula 9 principal LCD
+PASS comparison formula 10 principal LCD
+PASS comparison formula 11 principal LCD
+PASS comparison formula 12 principal LCD
+PASS comparison formula 13 principal LCD
+PASS comparison formula 14 principal LCD
+PASS comparison formula 15 principal LCD
+PASS comparison formula 16 principal LCD
+PASS comparison formula 17 principal LCD
+PASS comparison formula 18 principal LCD
+PASS comparison formula 19 principal LCD
+PASS comparison formula 20 principal LCD
+PASS comparison formula 21 principal LCD
+PASS comparison formula 22 principal LCD
+PASS comparison formula 23 principal LCD
+PASS comparison formula 1 invalid domain
+PASS comparison formula 2 invalid domain
+PASS comparison formula 3 invalid domain
+PASS comparison formula 4 invalid domain
+PASS comparison formula 5 invalid domain
+PASS comparison formula 6 invalid domain
+PASS comparison formula 7 invalid domain
+PASS comparison formula 8 invalid domain
+PASS comparison formula 9 invalid domain
+PASS comparison formula 10 invalid domain
+PASS comparison formula 11 invalid domain
+PASS comparison formula 12 invalid domain
+PASS comparison formula 13 invalid domain
+PASS comparison formula 14 invalid domain
+PASS comparison formula 15 invalid domain
+PASS comparison formula 16 invalid domain
+PASS comparison formula 17 invalid domain
+PASS comparison formula 18 invalid domain
+PASS comparison formula 19 invalid domain
+PASS comparison formula 20 invalid domain
+PASS comparison formula 21 invalid domain
+PASS comparison formula 22 invalid domain
+PASS comparison formula 23 invalid domain
+PASS Formula No scrolling begins separately; DOWN three selects 03
+PASS EXE restart and retained blank inputs
+PASS dedicated same-named formula variables; no ordinary register overwrite
+PASS LOOK scroll and shifted EXIT preserve partially typed input
+PASS mode and memory clear remove formula memory
+PASS invalid formula AC actually clears error; valid rerun
+PASS formula expressions auto-close parentheses
+PASS website second-root navigation updates LCD and Ans
+PASS new calculation leaves completed formula; 3650 still gets derivative
+Formula regression: 55 successful checks; comparison-source software behavior, not exact hardware certification.

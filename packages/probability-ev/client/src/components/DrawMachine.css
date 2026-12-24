@@ -1,0 +1,91 @@
+.dm-root {
+  width: 100%;
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid #1c3a4c;
+  border-radius: 14px;
+  background: #071521;
+  box-shadow: 0 14px 32px rgba(4, 16, 28, 0.34);
+  color: #e2eef5;
+}
+
+.dm-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: clamp(295px, calc(100dvh - 305px), 445px);
+  overflow: hidden;
+}
+
+.dm-pool-ball { pointer-events: none; }
+
+/* Viewed at an angle: the elliptical plate turns in its own plane. */
+.dm-plate-rotor {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+.dm-running:not(.dm-reduced) .dm-plate-rotor {
+  animation: dm-plate 2.4s linear infinite;
+}
+@keyframes dm-plate { to { transform: rotate(360deg); } }
+
+.dm-readout {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 6px 12px;
+  min-height: 36px;
+  padding: 7px 12px;
+  border-top: 1px solid rgba(224, 190, 112, 0.24);
+  background: linear-gradient(90deg, #091b29 0%, #0c2335 55%, #091b29 100%);
+  font-family: inherit;
+  font-size: 10.5px;
+  font-weight: 700;
+  line-height: 1.35;
+  letter-spacing: .02em;
+}
+.dm-readout-state {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: #a7f3d0;
+  white-space: nowrap;
+}
+.dm-state-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #10b981;
+  box-shadow: 0 0 6px #10b981;
+  flex: none;
+}
+.dm-readout-results { min-width: 0; color: #f1f5f9; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+.dm-readout-results > span { color: #8ab0c4; font-size: 9.5px; }
+.dm-readout-results i {
+  display: inline-block;
+  height: 10px;
+  width: 1px;
+  margin: 0 7px;
+  background: rgba(148, 184, 200, 0.32);
+  vertical-align: -1px;
+}
+.dm-sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+@media (max-width: 520px) {
+  .dm-root { border-radius: 12px; }
+  .dm-readout { padding: 6px 10px; gap: 4px 10px; font-size: 10.5px; }
+  .dm-readout-results { flex-basis: 100%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .dm-root .dm-plate-rotor { animation: none !important; }
+}

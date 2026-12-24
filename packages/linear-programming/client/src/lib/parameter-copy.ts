@@ -1,0 +1,43 @@
+import type { Locale } from "./locale";
+
+export function parameterCopy(locale: Locale) {
+  return locale === "en" ? {
+    numeric: "Numeric objective", parametric: "Unknown coefficient", switchLabel: "Objective type",
+    parameter: "Unknown parameter", parameterHelp: "One lowercase Latin or Greek letter, distinct from the decision variables.",
+    parameterValue: "Current parameter value", fixedValue: "Known extremum / fixed target", fixedHelp: "This value stays fixed when the coefficient changes. The selected maximum / minimum is used for inverse solving.",
+    scope: "One parameter; coefficients and constants must be affine in it. Use ax+2y or (a+1)x+(2-a)y. No products of decision variables, powers, parameter denominators or unknown parameters in constraints.",
+    example: "Load parameter example", current: "Current coefficient · actual extremum", target: "Known target", inverse: "Solve the unknown coefficient", inverseKicker: "INVERSE VERTEX METHOD",
+    live: "Exact inverse analysis updates automatically; choose a solution below to plot it.",
+    valueError: "Enter an integer, decimal or fraction, e.g. -2 or 7/3.", targetError: "Enter a valid fixed target, e.g. 20 or 7/3.",
+    constraintParameter: "The unknown parameter cannot appear in constraints; keep the feasible region fixed.",
+    slider: "Explore coefficient with fixed target", sliderNote: "Slider range: −10 to 10 in steps of 0.1. Exact inputs outside this range are also accepted.",
+    outside: "The exact value is outside the slider range; its graph is still shown without rounding.",
+    unique: "One parameter value", multiple: "Multiple parameter values", interval: "A whole range of parameter values", all: "Every real parameter value", none: "No parameter value gives this extremum",
+    unsupported: "Inverse solving currently requires a bounded feasible region. This region is unbounded; coefficient exploration still works, but vertex comparison alone is not a valid inverse proof.",
+    invalid: "Complete the objective and constraints with exactly two decision variables before inverse solving.", infeasible: "The constraints have no feasible solution, so there is no extremum to match.",
+    apply: "Use this value", applyBoundary: "Use an endpoint", candidate: "Vertex equality candidates", verify: "Each accepted value satisfies every vertex bound and attains equality at at least one vertex. A constant vertex equal to the target can give a whole interval.",
+    ruleMax: "For a known maximum K: every vertex value ≤ K and at least one equals K.", ruleMin: "For a known minimum K: every vertex value ≥ K and at least one equals K.",
+    affineTable: "Exact objective values at vertices", decisionLabel: "Decision variables",
+    draft: "Complete the parameter objective and fixed target to see the inverse solution.",
+    identity: "Already equal to the target for every parameter", noEquality: "This vertex never equals the target",
+  } : {
+    numeric: "數值目標函數", parametric: "未知係數", switchLabel: "目標函數類型",
+    parameter: "未知參數", parameterHelp: "一個小寫英文字母／希臘字母，須與決策變數不同。",
+    parameterValue: "目前參數值", fixedValue: "已知極值／固定目標值", fixedHelp: "係數改變時，此值保持不變；反求使用上方所選的最大／最小值。",
+    scope: "只支援一個參數，係數及常數須是參數的一次式。可輸入 ax+2y 或 (a+1)x+(2-a)y；不支援決策變數相乘、次方、參數分母，限制條件亦不可含未知參數。",
+    example: "載入參數示例", current: "目前係數 · 實際極值", target: "已知目標", inverse: "反求未知係數", inverseKicker: "INVERSE VERTEX METHOD",
+    live: "反求分析會精確即時更新；選擇下方的解即可在圖上驗證。",
+    valueError: "請輸入整數、小數或分數，例如 -2 或 7/3。", targetError: "請輸入有效固定目標值，例如 20 或 7/3。",
+    constraintParameter: "未知參數不可出現在限制中；請保持可行域固定。",
+    slider: "固定目標值，探索係數", sliderNote: "滑桿範圍：−10 至 10，每格 0.1；亦接受範圍外的精確值輸入。",
+    outside: "精確值超出滑桿範圍；圖像仍使用原值，不會四捨五入。",
+    unique: "唯一參數值", multiple: "多個參數值", interval: "一段參數範圍", all: "所有實數參數值", none: "沒有參數值可得到此極值",
+    unsupported: "目前反求只支援有界可行域。此可行域無界，仍可調整係數觀察；但只比較頂點不足以證明反求答案。",
+    invalid: "請先完成目標函數及限制，並使用恰好兩個決策變數。", infeasible: "限制條件沒有可行解，因此沒有可配對的極值。",
+    apply: "套用此值", applyBoundary: "套用端點", candidate: "由頂點取等號的候選值", verify: "每個獲接納的值均符合所有頂點的大小界限，且至少一個頂點取等號；若某頂點恆等於目標值，答案可是一整段範圍。",
+    ruleMax: "已知最大值 K：每個頂點的目標值 ≤ K，且至少一個等於 K。", ruleMin: "已知最小值 K：每個頂點的目標值 ≥ K，且至少一個等於 K。",
+    affineTable: "各頂點的精確參數目標值", decisionLabel: "決策變數",
+    draft: "完成參數目標函數及固定目標值後，即可查看反求答案。",
+    identity: "此頂點對所有參數都等於目標值", noEquality: "此頂點永不等於目標值",
+  };
+}
